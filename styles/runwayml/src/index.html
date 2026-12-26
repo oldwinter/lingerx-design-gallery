@@ -1,0 +1,593 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LingerX v0.13.0 — Runway 风格旗舰落地页</title>
+    <meta
+      name="description"
+      content="LingerX v0.13.0：你的 AI 团队，跑在你自己的电脑上，按你的规矩办事。影院级极简界面呈现 PolyStrata、95.0% LoCoMo Memory Wiki 与 Privacy Airlock。"
+    />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23000000'/%3E%3Crect x='6' y='8' width='20' height='16' rx='2' fill='none' stroke='%23ffffff' stroke-width='1.5'/%3E%3Ccircle cx='16' cy='16' r='3.5' fill='%23ffffff'/%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..600;1,9..40,400..600&family=Noto+Sans+SC:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <!-- Minimal Transparent Cinema Navigation -->
+    <header class="rw-nav" id="rw-nav">
+      <div class="rw-nav-inner">
+        <a href="#hero" class="rw-wordmark" aria-label="LingerX">
+          <span class="rw-wordmark-dot" aria-hidden="true"></span>
+          <span>lingerx</span>
+          <span class="rw-wordmark-ver">0.13.0</span>
+        </a>
+
+        <nav class="rw-nav-links" aria-label="主导航">
+          <a href="#polystrata">PolyStrata</a>
+          <a href="#benchmarks">Benchmarks</a>
+          <a href="#airlock">Privacy Airlock</a>
+          <a href="#architecture">Memory &amp; Core</a>
+          <a href="#install">Install</a>
+        </nav>
+
+        <div class="rw-nav-right">
+          <a href="#install" class="rw-btn rw-btn--ghost">立即部署</a>
+          <button type="button" class="rw-menu-toggle" id="rw-menu-btn" aria-label="菜单" aria-expanded="false">
+            <span></span><span></span>
+          </button>
+        </div>
+      </div>
+      <div class="rw-mobile-nav" id="rw-mobile-nav" hidden>
+        <a href="#polystrata">PolyStrata 路由</a>
+        <a href="#benchmarks">硬件与 LoCoMo 基准</a>
+        <a href="#airlock">Privacy Airlock 气闸</a>
+        <a href="#architecture">Memory Wiki &amp; 内核</a>
+        <a href="#install">部署与 Ed25519 验签</a>
+      </div>
+    </header>
+
+    <main>
+      <!-- SCENE 01: FULL-BLEED CINEMATIC HERO (#000000) -->
+      <section class="rw-hero" id="hero">
+        <canvas id="rw-hero-canvas" class="rw-hero-canvas" aria-hidden="true"></canvas>
+
+        <div class="rw-hero-frame">
+          <div class="rw-hero-meta-top">
+            <span class="rw-micro-tag">REEL 01 / LINGERX V0.13.0 · ED25519 SIGNED</span>
+            <span class="rw-micro-tag" id="rw-timecode">TC 00:13:00:24 · LOCAL 0 B CLOUD</span>
+          </div>
+
+          <div class="rw-hero-content">
+            <p class="rw-section-label">YOUR AGENTS. YOUR MACHINE. YOUR RULES.</p>
+            <h1 class="rw-display">
+              你的 AI 团队，
+              <span>在自己的机器上静默运转。</span>
+            </h1>
+            <p class="rw-hero-sub">
+              以电影级克制掌控本地大模型与多代理工作流：12 GB 显卡驱动 125B 旗舰大脑、95.0% LoCoMo 本机纯文本记忆图谱、0 B 物理断网气闸，以及永不断电的 L1/L2 桌面内核。
+            </p>
+            <div class="rw-hero-actions">
+              <a href="#install" class="rw-btn rw-btn--light">获取 v0.13.0 →</a>
+              <a href="#polystrata" class="rw-btn rw-btn--ghost">进入 PolyStrata 监视器</a>
+            </div>
+          </div>
+
+          <div class="rw-hero-strip">
+            <div class="rw-hero-metric">
+              <span class="rw-micro-tag">12 GB VRAM · 125B</span>
+              <strong>45.5 tok/s</strong>
+            </div>
+            <div class="rw-hero-metric">
+              <span class="rw-micro-tag">4090 D · DFLASH2</span>
+              <strong>399 tok/s</strong>
+            </div>
+            <div class="rw-hero-metric">
+              <span class="rw-micro-tag">LOCOMO MEMORY</span>
+              <strong>95.0%</strong>
+            </div>
+            <div class="rw-hero-metric">
+              <span class="rw-micro-tag">AIR-GAP EGRESS</span>
+              <strong>0 B · ¥0.00</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TRUST BAR (Monochrome editorial strip) -->
+      <section class="rw-trust-bar" aria-label="支持的工作流与核心引擎">
+        <div class="rw-container rw-trust-inner">
+          <span class="rw-micro-tag">COMPATIBLE RUNTIME</span>
+          <div class="rw-trust-logos">
+            <span>Claude Code</span>
+            <span>Codex</span>
+            <span>Pi</span>
+            <span>Antigravity</span>
+            <span>Qwen4-35B-A3B</span>
+            <span>Inkling 2 Mini</span>
+            <span>Qwen3.8-Flash-Next</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCENE 02: ASYMMETRIC MAGAZINE RESEARCH GRID (Memory Wiki + Immortal Core + 24 GB Attribution) -->
+      <section class="rw-section rw-section--black" id="architecture">
+        <div class="rw-container">
+          <div class="rw-section-header">
+            <p class="rw-section-label">01 / SYSTEM ARCHITECTURE</p>
+            <h2 class="rw-heading">告诉一个助手，全员都知道；窗口更新，任务永不中断。</h2>
+          </div>
+
+          <div class="rw-editorial-grid">
+            <!-- Large Feature Card (Left 55%) -->
+            <article class="rw-feature-card rw-feature-card--large">
+              <div class="rw-card-visual">
+                <canvas id="rw-wiki-canvas" class="rw-card-canvas" aria-hidden="true"></canvas>
+                <div class="rw-card-overlay">
+                  <span class="rw-micro-tag">MEMORY WIKI · 95.0% LOCOMO</span>
+                  <span class="rw-micro-tag">ANOTHER ME · DREAMING</span>
+                </div>
+              </div>
+              <div class="rw-card-body">
+                <h3 class="rw-card-title">个人纯文本知识图谱 &amp; 主动式 Another Me</h3>
+                <p class="rw-card-desc">
+                  每夜自动将邮件、聊天与会议沉淀为本机纯文本 Markdown 知识图谱——可读、可 grep、可 Git 版本控制，跨 Claude Code、Codex、Pi 与 Antigravity 实时共享。夜间 Dreaming 递归自学习规则，配合 --on 持续事件监听与“无变化 0 Token 零打扰”安静契约。
+                </p>
+              </div>
+            </article>
+
+            <!-- Stacked Supporting Cards (Right 45%) -->
+            <div class="rw-editorial-stack">
+              <article class="rw-feature-card">
+                <div class="rw-card-body">
+                  <span class="rw-micro-tag">L1 / L2 IMMORTAL CORE · HERDR-CORE</span>
+                  <h3 class="rw-card-title">热升级保活、断点续跑与 WebGL 分屏终端</h3>
+                  <p class="rw-card-desc">
+                    L1 桌面壳热升级绝不杀死正在干活的代理进程；L2 意外重启后自动断点续跑。内置 Herdr-Core WebGL 分屏终端与结构化代码 Diff 对话视图，让复杂工程改动一目了然。
+                  </p>
+                </div>
+              </article>
+
+              <article class="rw-feature-card rw-mem-card">
+                <div class="rw-card-body">
+                  <div class="rw-mem-top">
+                    <div>
+                      <span class="rw-micro-tag">24 GB 四级进程归因 · 防 OOM</span>
+                      <h3 class="rw-card-title">实时内存透视与安全减压</h3>
+                    </div>
+                    <button type="button" class="rw-btn rw-btn--ghost" id="rw-reclaim-btn">安全减压</button>
+                  </div>
+                  <div class="rw-mem-bar-meta">
+                    <span>主机内存占用</span>
+                    <span id="rw-mem-readout">19.4 GB / 24.0 GB</span>
+                  </div>
+                  <div class="rw-mem-track">
+                    <i class="rw-mem-t1" id="rw-m1" style="width: 38%"></i>
+                    <i class="rw-mem-t2" id="rw-m2" style="width: 24%"></i>
+                    <i class="rw-mem-t3" id="rw-m3" style="width: 14%"></i>
+                    <i class="rw-mem-t4" id="rw-m4" style="width: 5%"></i>
+                  </div>
+                  <p class="rw-card-small" id="rw-mem-note">
+                    活跃 Agent (9.1 GB) 锁定受保护；可一键回收 5.5 GB 冷权重与渲染缓存而不杀任何进程。
+                  </p>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCENE 03: POLYSTRATA + BASINKV CINEMA MONITOR (#030303) -->
+      <section class="rw-section rw-section--deep" id="polystrata">
+        <div class="rw-container">
+          <div class="rw-section-header rw-section-header--split">
+            <div>
+              <p class="rw-section-label">02 / POLYSTRATA + BASINKV</p>
+              <h2 class="rw-heading">消费级显存，跑出旗舰级长程推理。</h2>
+            </div>
+            <p class="rw-section-lead">
+              热专家驻留 GPU VRAM、温专家协同系统 RAM、冷专家按需零阻塞调入 NVMe；BasinKV 稀疏卸载把 128K–256K 上下文压进本机内存，全本地零云端 Token 费（¥0.00）。
+            </p>
+          </div>
+
+          <div class="rw-poly-shell">
+            <div class="rw-poly-viewport">
+              <div class="rw-poly-vp-head">
+                <span class="rw-micro-tag" id="rw-poly-badge">MONITOR / 12 GB · 125B MOE</span>
+                <span class="rw-micro-tag">BASINKV SPARSE FIELD · ¥0.00 CLOUD</span>
+              </div>
+              <canvas id="rw-poly-canvas" width="840" height="360" aria-label="PolyStrata 三层显存光场路由与 BasinKV 稀疏曲线"></canvas>
+              <div class="rw-poly-vp-foot">
+                <span>VRAM 热专家</span>
+                <span>RAM 温专家</span>
+                <span>NVMe 冷专家</span>
+                <span id="rw-poly-split">VRAM 34% / RAM 54% / NVMe 12%</span>
+              </div>
+            </div>
+
+            <div class="rw-poly-panel">
+              <div class="rw-tier-list" role="tablist" aria-label="硬件档位选择" id="rw-tier-tabs">
+                <button type="button" class="rw-tier-btn" data-tier="8gb" aria-selected="false">
+                  <span>8 GB VRAM · 128K</span>
+                  <em>82–94 tok/s</em>
+                </button>
+                <button type="button" class="rw-tier-btn is-active" data-tier="12gb" aria-selected="true">
+                  <span>12 GB RTX 3060 · 125B</span>
+                  <em>45.5 tok/s</em>
+                </button>
+                <button type="button" class="rw-tier-btn" data-tier="24gb" aria-selected="false">
+                  <span>24 GB RTX 4090 D · 256K</span>
+                  <em>131–191 / 399</em>
+                </button>
+                <button type="button" class="rw-tier-btn" data-tier="m5" aria-selected="false">
+                  <span>Apple M5 Ultra · 256K</span>
+                  <em>105 tok/s</em>
+                </button>
+              </div>
+
+              <div class="rw-poly-bigstat">
+                <span class="rw-micro-tag">MEASURED THROUGHPUT</span>
+                <div class="rw-poly-tps-line">
+                  <strong id="rw-poly-tps">45.5</strong>
+                  <span>tok/s</span>
+                </div>
+                <p id="rw-poly-model">Qwen3.8-Flash-Next (125B MoE) · RTX 3060 12 GB + 64 GB RAM</p>
+              </div>
+
+              <div class="rw-poly-meta">
+                <div><span>上下文规格</span><strong id="rw-poly-ctx">128K BasinKV 稀疏卸载</strong></div>
+                <div><span>推理费用</span><strong>¥0.00 · 全本地运行</strong></div>
+                <div><span>调度说明</span><strong id="rw-poly-desc">12 GB 显卡协同 64 GB RAM 跑 125B 模型</strong></div>
+              </div>
+
+              <button type="button" class="rw-btn rw-btn--ghost rw-dflash-toggle" id="rw-dflash-btn" aria-pressed="false">
+                切换 DFlash2 投机解码（4090 D 峰值 399 tok/s）
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCENE 04: LIGHT EDITORIAL INTERLUDE (#e9ecf2 Cool Cloud + #ffffff) — BENCHMARKS -->
+      <section class="rw-section rw-section--cloud" id="benchmarks">
+        <div class="rw-container">
+          <div class="rw-section-header rw-section-header--split">
+            <div>
+              <p class="rw-section-label rw-label-dark">03 / BENCHMARKS &amp; RESEARCH</p>
+              <h2 class="rw-heading rw-ink-dark">消费级实测矩阵与 LoCoMo 95.0% 基准。</h2>
+            </div>
+            <div class="rw-filter-group" role="tablist" aria-label="硬件平台筛选" id="rw-bench-filters">
+              <button type="button" class="rw-filter-btn is-active" data-filter="all" aria-selected="true">全部 (6)</button>
+              <button type="button" class="rw-filter-btn" data-filter="mac" aria-selected="false">Apple Mac (3)</button>
+              <button type="button" class="rw-filter-btn" data-filter="nvidia" aria-selected="false">NVIDIA (3)</button>
+            </div>
+          </div>
+
+          <div class="rw-hw-table-wrap">
+            <div class="rw-hw-head">
+              <span>硬件档位</span>
+              <span>实测模型与量化</span>
+              <span>吞吐速度</span>
+              <span>SimplexAI 评分</span>
+              <span>能力对标</span>
+            </div>
+            <div class="rw-hw-rows" id="rw-hw-rows"></div>
+          </div>
+
+          <div class="rw-chart-pair">
+            <div class="rw-light-card">
+              <p class="rw-section-label rw-label-dark">LOCOMO LONG-TERM MEMORY</p>
+              <h3 class="rw-sub-heading-light">95.0% 个人长程记忆第一</h3>
+              <div class="rw-light-bars">
+                <div class="rw-lbar is-lead">
+                  <div class="rw-lbar-top"><span>LingerX Memory Wiki</span><strong>95.0%</strong></div>
+                  <div class="rw-lbar-track"><i data-pct="95.0" style="width: 95%"></i></div>
+                </div>
+                <div class="rw-lbar">
+                  <div class="rw-lbar-top"><span>Zep</span><strong>94.7%</strong></div>
+                  <div class="rw-lbar-track"><i data-pct="94.7" style="width: 94.7%"></i></div>
+                </div>
+                <div class="rw-lbar">
+                  <div class="rw-lbar-top"><span>Mem0</span><strong>92.5%</strong></div>
+                  <div class="rw-lbar-track"><i data-pct="92.5" style="width: 92.5%"></i></div>
+                </div>
+                <div class="rw-lbar">
+                  <div class="rw-lbar-top"><span>Hindsight</span><strong>92.0%</strong></div>
+                  <div class="rw-lbar-track"><i data-pct="92.0" style="width: 92%"></i></div>
+                </div>
+                <div class="rw-lbar">
+                  <div class="rw-lbar-top"><span>GPT-4o-mini</span><strong>72.9%</strong></div>
+                  <div class="rw-lbar-track"><i data-pct="72.9" style="width: 72.9%"></i></div>
+                </div>
+                <div class="rw-lbar">
+                  <div class="rw-lbar-top"><span>OpenAI Memory</span><strong>52.9%</strong></div>
+                  <div class="rw-lbar-track"><i data-pct="52.9" style="width: 52.9%"></i></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="rw-light-card">
+              <p class="rw-section-label rw-label-dark">LINGER BENCHMARK · 36 项工作流</p>
+              <h3 class="rw-sub-heading-light">55.6% (20/36) 本地 8 GB 反超云端</h3>
+              <div class="rw-light-bars">
+                <div class="rw-lbar is-lead">
+                  <div class="rw-lbar-top"><span>Inkling 2 Mini (本地 RTX 5060 8 GB)</span><strong>55.6% (20/36)</strong></div>
+                  <div class="rw-lbar-track"><i data-pct="55.6" style="width: 55.6%"></i></div>
+                </div>
+                <div class="rw-lbar">
+                  <div class="rw-lbar-top"><span>GPT-5.6-Sol</span><strong>41.7%</strong></div>
+                  <div class="rw-lbar-track"><i data-pct="41.7" style="width: 41.7%"></i></div>
+                </div>
+                <div class="rw-lbar">
+                  <div class="rw-lbar-top"><span>GPT-5.6-Luna</span><strong>22.2%</strong></div>
+                  <div class="rw-lbar-track"><i data-pct="22.2" style="width: 22.2%"></i></div>
+                </div>
+              </div>
+              <p class="rw-light-note">
+                在 36 项端到端真实工作流评测中，本地消费级 8 GB 显卡依托 Memory Wiki 精准召回与 PolyStrata 稳定推理，大幅领先云端对照基线。
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCENE 05: PRIVACY AIRLOCK DARKROOM (#000000 + 16px Alert Container) -->
+      <section class="rw-section rw-section--black" id="airlock">
+        <div class="rw-container">
+          <div class="rw-section-header rw-section-header--split">
+            <div>
+              <p class="rw-section-label">04 / PRIVACY AIRLOCK</p>
+              <h2 class="rw-heading">易失内存脱敏，一键切断公网归零 0 B。</h2>
+            </div>
+            <p class="rw-section-lead">
+              敏感密钥、内网 IP 与项目代号只在易失 RAM 中完成双向映射，原词永不离机、永不落盘，SSE 返回时毫秒级还原。
+            </p>
+          </div>
+
+          <!-- 16px Runway Alert Container for Airlock Controls -->
+          <div class="rw-alert-frame">
+            <div class="rw-airlock-controls">
+              <div class="rw-scene-tabs" role="tablist" aria-label="隐私脱敏场景" id="rw-airlock-scenes">
+                <button type="button" class="rw-btn rw-btn--light" data-scene="apikey" aria-selected="true">API Key 脱敏</button>
+                <button type="button" class="rw-btn rw-btn--ghost" data-scene="ip" aria-selected="false">内网 IP 10.24.8.19</button>
+                <button type="button" class="rw-btn rw-btn--ghost" data-scene="codename" aria-selected="false">机密项目代号</button>
+              </div>
+
+              <button type="button" class="rw-airgap-btn" id="rw-airgap-btn" aria-pressed="false">
+                <span class="rw-airgap-indicator" aria-hidden="true"></span>
+                <span id="rw-airgap-text">Air-Gap 0 B 纯本地硬锁：关闭</span>
+              </button>
+            </div>
+
+            <!-- 3-Frame Filmstrip Pipeline -->
+            <div class="rw-filmstrip">
+              <div class="rw-frame-card">
+                <div class="rw-frame-top">
+                  <span class="rw-micro-tag">FRAME A · LOCAL RAM</span>
+                  <span class="rw-micro-tag">0 DISK WRITE</span>
+                </div>
+                <div class="rw-frame-text" id="rw-airlock-raw"></div>
+              </div>
+
+              <div class="rw-frame-card rw-frame-card--wire">
+                <div class="rw-frame-top">
+                  <span class="rw-micro-tag">FRAME B · BOUNDARY WIRE</span>
+                  <span class="rw-micro-tag" id="rw-wire-state">RAM SCRUBBING</span>
+                </div>
+                <svg class="rw-wire-svg" viewBox="0 0 320 96" fill="none" aria-label="气闸流量连线状态">
+                  <rect x="4" y="14" width="102" height="68" rx="6" fill="#030303" stroke="#27272a" />
+                  <text x="14" y="36" fill="#ffffff" font-family="DM Sans, sans-serif" font-size="9">4 LOCAL PROCS</text>
+                  <text x="14" y="54" fill="#767d88" font-family="DM Sans, sans-serif" font-size="8.5">polystrata · herdr</text>
+                  <text x="14" y="68" fill="#767d88" font-family="DM Sans, sans-serif" font-size="8.5">wiki · airlock-ram</text>
+
+                  <line id="rw-wire-line" x1="106" y1="48" x2="214" y2="48" stroke="#ffffff" stroke-width="1.5" stroke-dasharray="5 4" />
+                  <circle id="rw-wire-dot" cx="160" cy="48" r="3.5" fill="#ffffff" />
+                  <g id="rw-wire-cut" opacity="0">
+                    <rect x="136" y="34" width="48" height="28" rx="4" fill="#000000" stroke="#e5484d" />
+                    <text x="160" y="52" text-anchor="middle" fill="#ff7b7f" font-family="DM Sans, sans-serif" font-size="11">0 B</text>
+                  </g>
+
+                  <rect x="214" y="14" width="102" height="68" rx="6" fill="#030303" stroke="#27272a" />
+                  <text x="224" y="36" fill="#a7a7a7" font-family="DM Sans, sans-serif" font-size="9">CLOUD API</text>
+                  <text x="224" y="54" fill="#ffffff" font-family="DM Sans, sans-serif" font-size="9" id="rw-cloud-token">[LX_KEY_01]</text>
+                  <text x="224" y="68" fill="#767d88" font-family="DM Sans, sans-serif" font-size="8.5" id="rw-cloud-bytes">EGRESS: 1.4 KB</text>
+                </svg>
+                <div class="rw-frame-text rw-frame-text--compact" id="rw-airlock-masked"></div>
+              </div>
+
+              <div class="rw-frame-card">
+                <div class="rw-frame-top">
+                  <span class="rw-micro-tag">FRAME C · SSE RESTORE</span>
+                  <span class="rw-micro-tag" id="rw-restore-tag">IN-PLACE MS</span>
+                </div>
+                <div class="rw-frame-text" id="rw-airlock-restored"></div>
+              </div>
+            </div>
+
+            <!-- 5-Category Transparent Audit & Security Capabilities -->
+            <div class="rw-audit-strip">
+              <div class="rw-audit-cell">
+                <span class="rw-micro-tag">NETWORK ACTIVITY</span>
+                <strong id="rw-audit-egress">1.4 KB · 0 明文</strong>
+                <p>五类进程与目的实时透明审计</p>
+              </div>
+              <div class="rw-audit-cell">
+                <span class="rw-micro-tag">FILL-NOT-REVEAL</span>
+                <strong>凭据金库代填</strong>
+                <p>自动填入密钥而不向模型暴露明文</p>
+              </div>
+              <div class="rw-audit-cell">
+                <span class="rw-micro-tag">OPEN KITCHEN</span>
+                <strong>一键 Take Over</strong>
+                <p>浏览器实时旁观并随时人工接管</p>
+              </div>
+              <div class="rw-audit-cell">
+                <span class="rw-micro-tag">HASH-LOCK</span>
+                <strong>SHA-256 外发审批</strong>
+                <p>1-bit 载荷篡改即刻 Fail-Closed 熔断</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCENE 06: INSTALL & ED25519 / SHA-256 APPROVAL (#030303) -->
+      <section class="rw-section rw-section--deep" id="install">
+        <div class="rw-container">
+          <div class="rw-section-header rw-section-header--split">
+            <div>
+              <p class="rw-section-label">05 / DEPLOYMENT &amp; VERIFICATION</p>
+              <h2 class="rw-heading">全端原生部署，边缘 Ed25519 Fail-Closed 验签。</h2>
+            </div>
+            <p class="rw-section-lead">
+              免 sudo / 免 UAC、强制 SHA-256 校验、升级完整保留 ~/.lingerx。支持 LINGERX_DRY_RUN=1 零副作用预检。
+            </p>
+          </div>
+
+          <div class="rw-deploy-grid">
+            <!-- Left: 4-Platform Installer + Dry Run Verifier -->
+            <div class="rw-deploy-panel">
+              <div class="rw-os-row" role="tablist" aria-label="操作系统切换" id="rw-os-tabs">
+                <button type="button" class="rw-btn rw-btn--light" data-os="macos" aria-selected="true">macOS</button>
+                <button type="button" class="rw-btn rw-btn--ghost" data-os="windows" aria-selected="false">Windows</button>
+                <button type="button" class="rw-btn rw-btn--ghost" data-os="linux" aria-selected="false">Linux</button>
+                <button type="button" class="rw-btn rw-btn--ghost" data-os="mobile" aria-selected="false">Mobile</button>
+              </div>
+
+              <div class="rw-os-meta">
+                <span class="rw-micro-tag" id="rw-os-pkg">APPLE SILICON (.DMG) · NATIVE</span>
+                <p id="rw-os-desc">原生 Apple Silicon 安装包，一行命令免 sudo 部署并保留 ~/.lingerx。</p>
+              </div>
+
+              <div class="rw-cmd-row">
+                <code id="rw-install-cmd">curl -fsSL https://lingerx.oldwinter.top/install.sh | sh</code>
+                <button type="button" class="rw-btn rw-btn--ghost" id="rw-copy-btn">复制</button>
+              </div>
+
+              <div class="rw-deploy-actions">
+                <button type="button" class="rw-btn rw-btn--light" id="rw-dryrun-btn">运行 LINGERX_DRY_RUN=1 预检</button>
+                <a href="https://github.com/oldwinter/linger" target="_blank" rel="noreferrer" class="rw-btn rw-btn--ghost">GitHub Release</a>
+              </div>
+
+              <div class="rw-console" aria-live="polite">
+                <div class="rw-console-bar">
+                  <span class="rw-micro-tag">CLOUDFLARE WORKER · ED25519 VERIFIER</span>
+                  <span class="rw-micro-tag" id="rw-dryrun-state">STANDBY</span>
+                </div>
+                <pre id="rw-dryrun-log">$ LINGERX_DRY_RUN=1 curl -fsSL https://lingerx.oldwinter.top/install.sh | sh
+# Pinned Public Key: a567f3d300e29dcfae274629069c93f36d3f33f96fb941ef67596518fb151f2c
+# 点击“运行 LINGERX_DRY_RUN=1 预检”演练 Fail-Closed 边缘验签流程</pre>
+              </div>
+            </div>
+
+            <!-- Right: 16px Alert Container — SHA-256 Payload Hash-Lock Approval Card -->
+            <div class="rw-hashlock-panel">
+              <div class="rw-hashlock-top">
+                <span class="rw-micro-tag">SHA-256 PAYLOAD HASH-LOCK</span>
+                <span class="rw-hash-status" id="rw-hash-status">PENDING APPROVAL</span>
+              </div>
+              <h3 class="rw-card-title">外发载荷哈希锁审批卡</h3>
+              <p class="rw-card-desc">
+                敏感外发动作须经本机 SHA-256 摘要锁定审批；点击下方可演练正常放行，或注入 1-bit 载荷篡改触发 Fail-Closed 熔断。
+              </p>
+
+              <div class="rw-hash-fields">
+                <div>
+                  <span class="rw-micro-tag">OPERATION</span>
+                  <code>agent:claude-code → webhook.prod/v1/publish</code>
+                </div>
+                <div>
+                  <span class="rw-micro-tag">LOCKED PAYLOAD</span>
+                  <code id="rw-hash-payload">{"version":"0.13.0","airGapCheck":true,"egress":"signed"}</code>
+                </div>
+                <div>
+                  <span class="rw-micro-tag">EXPECTED SHA-256</span>
+                  <code id="rw-hash-expected">4a91f0c82e7b53d10c4e89a2f6d1b07c3e95a84f21d0c6b7e3a9f54182c0d1e4</code>
+                </div>
+                <div>
+                  <span class="rw-micro-tag">COMPUTED SHA-256</span>
+                  <code id="rw-hash-computed">4a91f0c82e7b53d10c4e89a2f6d1b07c3e95a84f21d0c6b7e3a9f54182c0d1e4</code>
+                </div>
+              </div>
+
+              <p class="rw-hash-msg" id="rw-hash-msg">
+                摘要完全匹配。点击“批准放行”签发令牌，或点击“模拟 1-bit 篡改”验证熔断机制。
+              </p>
+
+              <div class="rw-hash-actions">
+                <button type="button" class="rw-btn rw-btn--light" id="rw-approve-btn">批准放行</button>
+                <button type="button" class="rw-btn rw-btn--ghost" id="rw-tamper-btn">模拟 1-bit 篡改</button>
+                <button type="button" class="rw-btn rw-btn--ghost" id="rw-reset-btn">重置</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCENE 07: MISSION STATEMENT CLOSE (#000000) -->
+      <section class="rw-mission">
+        <div class="rw-container rw-mission-inner">
+          <p class="rw-section-label">MANIFESTO</p>
+          <h2 class="rw-mission-text">
+            我们正在构建完全属于你的本地智能引擎——记忆沉淀在你的硬盘里，算力释放于你的显卡之上，边界永远由你定义。
+          </h2>
+          <div class="rw-mission-links">
+            <a href="#install" class="rw-btn rw-btn--light">立即下载 v0.13.0</a>
+            <a href="https://lingerx.oldwinter.top" target="_blank" rel="noreferrer" class="rw-btn rw-btn--ghost">lingerx.oldwinter.top</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- MINIMAL DARK FOOTER (#000000) -->
+    <footer class="rw-footer">
+      <div class="rw-container">
+        <div class="rw-footer-top">
+          <div class="rw-footer-brand">
+            <span class="rw-wordmark">lingerx</span>
+            <p>Your agents. Your machine. Your rules.</p>
+          </div>
+          <div class="rw-footer-cols">
+            <div>
+              <span class="rw-micro-tag">ENGINE</span>
+              <a href="#polystrata">PolyStrata + BasinKV</a>
+              <a href="#architecture">Memory Wiki 95.0%</a>
+              <a href="#architecture">Another Me &amp; Herdr-Core</a>
+            </div>
+            <div>
+              <span class="rw-micro-tag">SECURITY</span>
+              <a href="#airlock">Privacy Airlock</a>
+              <a href="#airlock">Air-Gap 0 B 硬锁</a>
+              <a href="#install">Ed25519 Fail-Closed</a>
+            </div>
+            <div>
+              <span class="rw-micro-tag">LINKS</span>
+              <a href="https://lingerx.oldwinter.top" target="_blank" rel="noreferrer">官方网站</a>
+              <a href="https://github.com/oldwinter/linger" target="_blank" rel="noreferrer">GitHub 仓库</a>
+              <a href="#benchmarks">实测硬件基准</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="rw-footer-legal">
+          <p>
+            LingerX v0.13.0 · Modified Apache 2.0 开源协议 · 上游 Linger：© 2026 SIMPLEX AI TECHNOLOGIES PTE. LTD.
+          </p>
+          <p>
+            设计语言来源：voltagent/awesome-design-md · getdesign.md · 风格 runwayml（灵感致敬，非官方隶属）。
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>
