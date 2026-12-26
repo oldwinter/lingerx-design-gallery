@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LingerX v0.13.0 — 你的本地 AI 全天候工作台 · Notion Style</title>
+  <meta name="description" content="LingerX v0.13.0：你的 AI 团队，跑在你自己的电脑上，按你的规矩办事。12 GB 显卡跑 125B、95.0% LoCoMo 本机纯文本记忆 Wiki、Privacy Airlock 0 B 离线硬锁。" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' rx='6' fill='%23ffffff' stroke='%231a1a1a' stroke-width='2.5'/%3E%3Cpath d='M10 9h4v11h8v3.5H10V9z' fill='%231a1a1a'/%3E%3Ccircle cx='22.5' cy='10.5' r='3' fill='%235645d4'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Promo Banner above Top Nav (Notion signature promo-banner) -->
+  <div class="nt-promo">
+    <div class="nt-container nt-promo-inner">
+      <span class="nt-badge-purple">v0.13.0 正式版</span>
+      <span>Ed25519 边缘验签桌面版已发布：消费级 12 GB 显卡直跑 125B 本地模型，云端 Token 费用 ¥0.00。</span>
+      <a href="#install" class="nt-link-blue">立即验证安装 →</a>
+    </div>
+  </div>
+
+  <!-- Sticky White Marketing Top Nav -->
+  <header class="nt-nav" id="top">
+    <div class="nt-container nt-nav-inner">
+      <a href="#top" class="nt-brand" aria-label="LingerX Workspace">
+        <span class="nt-brand-cube" aria-hidden="true">L</span>
+        <span class="nt-brand-title">LingerX</span>
+      </a>
+
+      <nav class="nt-nav-links" aria-label="主导航">
+        <a href="#polystrata" class="nt-nav-link">PolyStrata 引擎</a>
+        <a href="#workspace" class="nt-nav-link">Memory Wiki</a>
+        <a href="#airlock" class="nt-nav-link">Privacy Airlock</a>
+        <a href="#benchmarks" class="nt-nav-link">实测基准</a>
+        <a href="#install" class="nt-nav-link">下载与验签</a>
+      </nav>
+
+      <div class="nt-nav-actions">
+        <a href="https://github.com/oldwinter/linger" target="_blank" rel="noopener" class="nt-btn-ghost">GitHub</a>
+        <a href="#install" class="nt-btn-primary">免费本地部署</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. DEEP NAVY CENTERED HERO BAND + SCATTERED STICKY-NOTE DOTS/MESH CANVAS + BREAKOUT WORKSPACE MOCKUP -->
+    <section class="nt-hero-band">
+      <canvas id="nt-hero-canvas" class="nt-hero-canvas" aria-hidden="true"></canvas>
+
+      <div class="nt-container nt-hero-content">
+        <div class="nt-hero-badges">
+          <span class="nt-badge-purple">Another Me · Night Shift</span>
+          <span class="nt-hero-kicker-text">Your agents. Your machine. Your rules.</span>
+        </div>
+
+        <h1 class="nt-hero-display">
+          你的 AI 团队，<br />
+          在你的电脑上 24/7 运转。
+        </h1>
+
+        <p class="nt-hero-subtitle">
+          用消费级 12 GB 显卡驱动 125B 本地大脑，用 95.0% LoCoMo 本机 Markdown 知识图谱统一所有代理记忆，用易失 RAM 隐私气闸与 0 B 离线硬锁守住每一字节数据边界。
+        </p>
+
+        <div class="nt-hero-actions">
+          <a href="#install" class="nt-btn-primary nt-btn-lg">一行命令部署 v0.13.0</a>
+          <a href="#polystrata" class="nt-btn-sec-dark nt-btn-lg">体验 PolyStrata 路由</a>
+        </div>
+
+        <!-- Embedded Live Notion Workspace UI Mockup Card (Deep diffuse shadow) -->
+        <div class="nt-workspace-mockup" aria-label="LingerX 本地工作台实时预览">
+          <div class="nt-mock-sidebar">
+            <div class="nt-mock-ws-head">
+              <span class="nt-mock-avatar">LX</span>
+              <div>
+                <div class="nt-mock-ws-name">LingerX HQ</div>
+                <div class="nt-mock-ws-sub">~/.lingerx · Local-First</div>
+              </div>
+            </div>
+            <div class="nt-mock-nav-group">
+              <div class="nt-mock-nav-label">核心工作区</div>
+              <button type="button" class="nt-mock-nav-item is-active" data-ws-view="kanban">📋 夜间代理看板 (4)</button>
+              <button type="button" class="nt-mock-nav-item" data-ws-view="wiki">📚 Memory Wiki (95.0%)</button>
+              <button type="button" class="nt-mock-nav-item" data-ws-view="airlock">🔒 Airlock 流量审计</button>
+            </div>
+            <div class="nt-mock-nav-group">
+              <div class="nt-mock-nav-label">挂载代理</div>
+              <div class="nt-mock-agent-pill"><span class="nt-dot dot-green"></span>Claude Code · L1 保活</div>
+              <div class="nt-mock-agent-pill"><span class="nt-dot dot-purple"></span>Codex · Diff 审阅</div>
+              <div class="nt-mock-agent-pill"><span class="nt-dot dot-orange"></span>Another Me · --on 监听</div>
+              <div class="nt-mock-agent-pill"><span class="nt-dot dot-teal"></span>Antigravity · Open Kitchen</div>
+            </div>
+          </div>
+
+          <div class="nt-mock-main">
+            <div class="nt-mock-topbar">
+              <div class="nt-mock-breadcrumb">
+                <span>LingerX HQ</span>
+                <span>/</span>
+                <strong id="nt-mock-title">夜间代理与本地推理看板</strong>
+              </div>
+              <div class="nt-mock-meta-chips">
+                <span class="nt-tag-green">云端费用 ¥0.00</span>
+                <span class="nt-tag-purple">Ed25519 已验签</span>
+              </div>
+            </div>
+
+            <div class="nt-mock-board" id="nt-mock-board">
+              <!-- Populated dynamically by main.ts (with SSR fallback cards) -->
+              <div class="nt-kanban-col">
+                <div class="nt-kanban-head"><span class="nt-tag-orange">进行中 · Local GPU</span><span class="nt-kanban-cnt">2</span></div>
+                <div class="nt-kanban-card">
+                  <div class="nt-k-title">Qwen3.8-Flash-Next 125B 架构评审</div>
+                  <div class="nt-k-props">
+                    <span class="nt-tag-purple">RTX 3060 12 GB</span>
+                    <span class="nt-mono nt-k-num">45.5 tok/s</span>
+                  </div>
+                </div>
+                <div class="nt-kanban-card">
+                  <div class="nt-k-title">Qwen4-35B-A3B 256K 稀疏检索</div>
+                  <div class="nt-k-props">
+                    <span class="nt-tag-green">DFlash2</span>
+                    <span class="nt-mono nt-k-num">399 tok/s</span>
+                  </div>
+                </div>
+              </div>
+              <div class="nt-kanban-col">
+                <div class="nt-kanban-head"><span class="nt-tag-purple">夜间 Dreaming</span><span class="nt-kanban-cnt">2</span></div>
+                <div class="nt-kanban-card">
+                  <div class="nt-k-title">沉淀会议与邮件至 Markdown 图谱</div>
+                  <div class="nt-k-props">
+                    <span class="nt-tag-green">LoCoMo 95.0%</span>
+                    <span class="nt-mono nt-k-num">可 grep</span>
+                  </div>
+                </div>
+                <div class="nt-kanban-card">
+                  <div class="nt-k-title">安静自动化契约巡检</div>
+                  <div class="nt-k-props">
+                    <span class="nt-tag-orange">无变化 0 Token</span>
+                    <span class="nt-mono nt-k-num">--on</span>
+                  </div>
+                </div>
+              </div>
+              <div class="nt-kanban-col">
+                <div class="nt-kanban-head"><span class="nt-tag-green">已通过安全门禁</span><span class="nt-kanban-cnt">2</span></div>
+                <div class="nt-kanban-card">
+                  <div class="nt-k-title">Privacy Airlock 易失 RAM 脱敏</div>
+                  <div class="nt-k-props">
+                    <span class="nt-tag-green">0 B 原词出站</span>
+                    <span class="nt-mono nt-k-num">SSE 还原</span>
+                  </div>
+                </div>
+                <div class="nt-kanban-card">
+                  <div class="nt-k-title">SHA-256 载荷哈希锁审批</div>
+                  <div class="nt-k-props">
+                    <span class="nt-tag-purple">1-bit 熔断</span>
+                    <span class="nt-mono nt-k-num">Verified</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. MODULE #1: BOLD YELLOW HIGH-EMPHASIS BANNER + PASTEL TILES — POLYSTRATA + BASINKV (#polystrata) -->
+    <section class="nt-section" id="polystrata">
+      <div class="nt-container">
+        <div class="nt-section-intro">
+          <span class="nt-badge-orange">支柱 01 · PolyStrata + BasinKV</span>
+          <h2 class="nt-heading-1">把 125B 旗舰大脑，装进普通消费级显卡</h2>
+          <p class="nt-subtitle">热专家驻留 GPU VRAM、温专家协同系统 RAM、冷专家按需零阻塞调入 NVMe；叠加 BasinKV 稀疏长上下文卸载，128K–256K 全程丝滑不爆显存。</p>
+        </div>
+
+        <!-- Iconic Notion Bold Yellow Banner Card (#f9e79f) -->
+        <div class="nt-card-yellow-bold nt-poly-banner">
+          <div class="nt-poly-header">
+            <div>
+              <h3 class="nt-heading-3">PolyStrata MoE + BasinKV 实时路由工作台</h3>
+              <p class="nt-body-sm" id="nt-poly-desc">RTX 3060 12 GB + 64 GB RAM 协同调度 125B Claude 级模型，三层专家零阻塞接力。</p>
+            </div>
+            <div class="nt-poly-speed-card">
+              <span class="nt-caption-bold">实时生成速度</span>
+              <div class="nt-poly-speed-val">
+                <span class="nt-mono" id="nt-poly-tok">45.5</span>
+                <small>tok/s</small>
+              </div>
+            </div>
+          </div>
+
+          <!-- Notion Pill-Tab Selector (Allowed for top-level switching!) -->
+          <div class="nt-poly-controls">
+            <div class="nt-pill-tabs" role="tablist" aria-label="PolyStrata 硬件档位">
+              <button type="button" class="nt-pill-tab" data-nt-tier="gpu8" role="tab" aria-selected="false">8 GB · 128K (82–94 tok/s)</button>
+              <button type="button" class="nt-pill-tab is-active" data-nt-tier="gpu12" role="tab" aria-selected="true">12 GB · 125B (45.5 tok/s)</button>
+              <button type="button" class="nt-pill-tab" data-nt-tier="gpu24" role="tab" aria-selected="false">24 GB 4090 D · 256K</button>
+              <button type="button" class="nt-pill-tab" data-nt-tier="m5ultra" role="tab" aria-selected="false">Apple M5 Ultra · 105 tok/s</button>
+            </div>
+
+            <button type="button" class="nt-btn-dark" id="nt-dflash-btn" aria-pressed="false">
+              开启 DFlash2 投机解码 (399 tok/s)
+            </button>
+          </div>
+
+          <!-- White Inset Canvas Workspace Card -->
+          <div class="nt-poly-stage">
+            <div class="nt-poly-canvas-wrap">
+              <canvas id="nt-poly-canvas" width="780" height="300" aria-label="PolyStrata 专家分层与 BasinKV 稀疏显存实时动画"></canvas>
+            </div>
+            <div class="nt-poly-specs">
+              <div class="nt-spec-box">
+                <span class="nt-micro">当前模型</span>
+                <strong class="nt-mono" id="nt-spec-model">Qwen3.8-Flash-Next 125B</strong>
+              </div>
+              <div class="nt-spec-box">
+                <span class="nt-micro">硬件配置</span>
+                <strong class="nt-mono" id="nt-spec-hw">RTX 3060 12 GB + 64 GB RAM</strong>
+              </div>
+              <div class="nt-spec-box">
+                <span class="nt-micro">上下文与 BasinKV</span>
+                <strong class="nt-mono" id="nt-spec-ctx">128K · 显存压降 -76%</strong>
+              </div>
+              <div class="nt-spec-box">
+                <span class="nt-micro">热 / 温 / 冷 专家比例</span>
+                <strong class="nt-mono" id="nt-spec-split">38% VRAM · 44% RAM · 18% NVMe</strong>
+              </div>
+              <div class="nt-spec-box nt-spec-highlight">
+                <span class="nt-micro">云端 API 账单</span>
+                <strong class="nt-mono">¥0.00 · 100% 本地推理</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 Pastel Feature Tiles below Bold Yellow Banner (Peach / Rose / Mint) -->
+        <div class="nt-pastel-trio">
+          <article class="nt-card-peach">
+            <span class="nt-tag-orange">12 GB 奇迹</span>
+            <h3 class="nt-heading-4">125B Claude 级模型本地直跑</h3>
+            <p class="nt-body-sm">不必购置数十万元多卡服务器。一张 RTX 3060 12 GB 搭配 64 GB 系统内存即可稳定输出 <strong>45.5 tok/s</strong>。</p>
+          </article>
+          <article class="nt-card-rose">
+            <span class="nt-badge-pink">DFlash2 峰值</span>
+            <h3 class="nt-heading-4">4090 D 256K 飙至 399 tok/s</h3>
+            <p class="nt-body-sm">BasinKV 稀疏卸载让 24 GB 显存在 256K 上下文下稳定 <strong>131–191 tok/s</strong>，激活 DFlash2 投机解码瞬冲 <strong>399 tok/s</strong>。</p>
+          </article>
+          <article class="nt-card-mint">
+            <span class="nt-tag-green">Apple Silicon</span>
+            <h3 class="nt-heading-4">8 GB 显存与 M5 Ultra 全覆盖</h3>
+            <p class="nt-body-sm">8 GB 显卡可跑 <strong>82–94 tok/s @ 128K</strong>；Apple M5 Ultra 统一内存架构在 256K 上下文下全程稳守 <strong>105 tok/s</strong>。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. PASTEL WORKSPACE PILLARS: MEMORY WIKI + ANOTHER ME + L1/L2 KERNEL (#workspace) -->
+    <section class="nt-section nt-surface-band" id="workspace">
+      <div class="nt-container">
+        <div class="nt-section-intro">
+          <span class="nt-badge-purple">支柱 02 &amp; 04 · 记忆图谱与永不断电内核</span>
+          <h2 class="nt-heading-1">告诉一个助手，全员都知道</h2>
+          <p class="nt-subtitle">把记忆还给本机纯文本文件，把稳定性交给 L1/L2 双层保活内核，把每一 MB 内存归因摆在明面上。</p>
+        </div>
+
+        <div class="nt-bento-grid">
+          <article class="nt-card-sky nt-bento-item">
+            <div class="nt-bento-top">
+              <span class="nt-tag-purple">LoCoMo 95.0% 第一</span>
+              <h3 class="nt-heading-3">本机纯文本 Memory Wiki</h3>
+              <p class="nt-body-md">每夜自动将邮件、聊天与会议沉淀为本机纯文本 Markdown 知识图谱——可读、可 <code>grep</code>、可 Git 版本控制，永不锁定任何云厂商。跨 Claude Code / Codex / Pi / Antigravity 实时共享。</p>
+            </div>
+            <div class="nt-mini-doc">
+              <div class="nt-mini-doc-bar hf-mono">~/.lingerx/memory-wiki/decisions.md</div>
+              <div class="nt-mini-doc-body">
+                <div><strong># 2026-Q4 架构共识</strong></div>
+                <div>- 默认启用 <code>BasinKV</code> 稀疏注意力，阈值 128K</div>
+                <div>- 敏感内网 IP <code>10.24.8.19</code> 强制经过 Privacy Airlock</div>
+                <div>- 同步对象：<span class="nt-tag-purple">Claude Code</span> <span class="nt-tag-green">Codex</span> <span class="nt-tag-orange">Pi</span></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="nt-card-lavender nt-bento-item">
+            <div class="nt-bento-top">
+              <span class="nt-tag-purple">主动式 Another Me</span>
+              <h3 class="nt-heading-3">夜间 Dreaming &amp; 安静自动化契约</h3>
+              <p class="nt-body-md">夜间递归自学习你的编码习惯与团队语境，配合 <code>--on</code> 持续事件监听主动跟进事项。严格遵守<strong>安静自动化契约</strong>：环境无变化时消耗 <strong>0 Token</strong>、零弹窗打扰。</p>
+            </div>
+            <div class="nt-quiet-status">
+              <div class="nt-quiet-row"><span>03:00 Dreaming 规则提炼</span><span class="nt-tag-green">已完成 · +3 条偏好</span></div>
+              <div class="nt-quiet-row"><span>--on 仓库事件监听</span><span class="nt-tag-purple">静默待命 · 0 Token</span></div>
+              <div class="nt-quiet-row"><span>Browser Open Kitchen</span><span class="nt-tag-orange">实时旁观 / Take Over</span></div>
+            </div>
+          </article>
+
+          <article class="nt-card-cream nt-bento-wide">
+            <div class="nt-kernel-grid">
+              <div>
+                <span class="nt-tag-orange">L1 / L2 内核 · Herdr-Core</span>
+                <h3 class="nt-heading-3">热升级不杀代理，24 GB 内存四级精准减压</h3>
+                <p class="nt-body-md"><strong>L1 桌面壳热升级保活</strong>，更新客户端绝不中断正在编码的代理；<strong>L2 意外重启断点续跑</strong>无缝接续任务；内置 <strong>Herdr-Core</strong> WebGL 分屏终端与结构化 Diff 对话视图。</p>
+                <div class="nt-relief-actions">
+                  <button type="button" class="nt-btn-primary" id="nt-relief-btn">一键安全减压 (不杀活跃 Agent)</button>
+                  <span class="nt-mono nt-relief-status" id="nt-relief-status">21.4 / 24.0 GB · 建议释放冷缓存</span>
+                </div>
+              </div>
+
+              <div class="nt-mem-cards">
+                <div class="nt-mem-item">
+                  <div class="nt-mem-head"><span>T1 · 活跃 Agent (免杀保护)</span><strong class="nt-mono" id="nt-m1">6.2 GB</strong></div>
+                  <div class="nt-bar-bg"><div class="nt-bar-fg fg-purple" id="nt-b1" style="width: 26%"></div></div>
+                </div>
+                <div class="nt-mem-item">
+                  <div class="nt-mem-head"><span>T2 · PolyStrata 温专家权重</span><strong class="nt-mono" id="nt-m2">7.8 GB</strong></div>
+                  <div class="nt-bar-bg"><div class="nt-bar-fg fg-teal" id="nt-b2" style="width: 32.5%"></div></div>
+                </div>
+                <div class="nt-mem-item">
+                  <div class="nt-mem-head"><span>T3 · 浏览器与渲染壳缓存</span><strong class="nt-mono" id="nt-m3">4.9 GB</strong></div>
+                  <div class="nt-bar-bg"><div class="nt-bar-fg fg-orange" id="nt-b3" style="width: 20.4%"></div></div>
+                </div>
+                <div class="nt-mem-item">
+                  <div class="nt-mem-head"><span>T4 · Wiki 临时索引页</span><strong class="nt-mono" id="nt-m4">2.5 GB</strong></div>
+                  <div class="nt-bar-bg"><div class="nt-bar-fg fg-green" id="nt-b4" style="width: 10.4%"></div></div>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. MODULE #2: PRIVACY AIRLOCK SANDBOX + AIR-GAP 0 B HARD LOCK (#airlock) -->
+    <section class="nt-section" id="airlock">
+      <div class="nt-container">
+        <div class="nt-section-intro">
+          <span class="nt-badge-pink">支柱 03 · Privacy Airlock 隐私气闸</span>
+          <h2 class="nt-heading-1">原词永不离机，一键硬锁公网出站归零 0 B</h2>
+          <p class="nt-subtitle">纯易失 RAM 实时脱敏 API Key、内网 IP 与项目代号，SSE 流式返回时毫秒级原位还原；搭配 Fill-Not-Reveal 凭据金库与五类 Network Activity 实时审计。</p>
+        </div>
+
+        <div class="nt-airlock-doc" id="nt-airlock-doc">
+          <!-- Underline Segmented Tabs (Notion signature segmented-tab) + Air-Gap Toggle -->
+          <div class="nt-airlock-bar">
+            <div class="nt-seg-tabs" role="tablist" aria-label="脱敏演练场景">
+              <button type="button" class="nt-seg-tab is-active" data-nt-scene="apikey" role="tab" aria-selected="true">API Key 生产部署</button>
+              <button type="button" class="nt-seg-tab" data-nt-scene="ip" role="tab" aria-selected="false">内网 10.24.8.19 排障</button>
+              <button type="button" class="nt-seg-tab" data-nt-scene="codename" role="tab" aria-selected="false">机密项目代号纪要</button>
+            </div>
+
+            <div class="nt-airgap-wrap">
+              <button type="button" class="nt-airgap-btn" id="nt-airgap-btn" aria-pressed="false">
+                <span class="nt-airgap-dot"></span>
+                <span id="nt-airgap-label">开启 Air-Gap 0 B 纯本地硬锁</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 3-Column Visual Redaction Flow -->
+          <div class="nt-airlock-stages">
+            <div class="nt-stage-card">
+              <div class="nt-stage-head">
+                <span class="nt-caption-bold">1. 本机指令 (易失 RAM)</span>
+                <span class="nt-tag-orange">含真实敏感词</span>
+              </div>
+              <pre class="nt-code-block" id="nt-scene-raw"></pre>
+              <div class="nt-stage-note">映射字典仅驻留易失内存，永不落盘、永不写日志。</div>
+            </div>
+
+            <div class="nt-stage-card nt-stage-cloud" id="nt-stage-cloud">
+              <div class="nt-stage-head">
+                <span class="nt-caption-bold" id="nt-cloud-title">2. 云端所见载荷 (脱敏占位符)</span>
+                <span class="nt-tag-purple" id="nt-cloud-tag">0 明文泄漏</span>
+              </div>
+              <pre class="nt-code-block" id="nt-scene-cloud"></pre>
+              <div class="nt-stage-note" id="nt-cloud-note">云端模型仅处理脱敏后的安全占位符，无法触达真实凭据。</div>
+            </div>
+
+            <div class="nt-stage-card">
+              <div class="nt-stage-head">
+                <span class="nt-caption-bold">3. 本机 SSE 原位还原</span>
+                <span class="nt-tag-green" id="nt-restore-tag">0.4 ms 还原</span>
+              </div>
+              <pre class="nt-code-block" id="nt-scene-restored"></pre>
+              <div class="nt-stage-note">Fill-Not-Reveal 凭据金库直接代填执行，模型全程不可见明文。</div>
+            </div>
+          </div>
+
+          <!-- 4-Process Hard Lock & 5-Class Network Activity Table -->
+          <div class="nt-audit-strip">
+            <div class="nt-audit-summary">
+              <div class="nt-caption-bold">Network Activity · 五类边界出站审计</div>
+              <div class="nt-audit-big">
+                <span class="nt-mono" id="nt-outbound-val">2.0 KB</span>
+                <span class="nt-tag-green" id="nt-outbound-badge">仅脱敏占位符 · 原词 0 B</span>
+              </div>
+            </div>
+            <div class="nt-proc-list">
+              <div class="nt-proc-pill"><span class="nt-mono">herdr-core</span><strong class="nt-mono" id="nt-p1">1.2 KB</strong></div>
+              <div class="nt-proc-pill"><span class="nt-mono">memory-wiki</span><strong class="nt-mono" id="nt-p2">0 B</strong></div>
+              <div class="nt-proc-pill"><span class="nt-mono">another-me</span><strong class="nt-mono" id="nt-p3">0.8 KB</strong></div>
+              <div class="nt-proc-pill"><span class="nt-mono">polystrata-d</span><strong class="nt-mono" id="nt-p4">0 B</strong></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. MODULE #3: 4-TIER HARDWARE CARDS + DENSE COMPARISON TABLE + LOCOMO 95% STAT ROW (#benchmarks) -->
+    <section class="nt-section nt-surface-band" id="benchmarks">
+      <div class="nt-container">
+        <div class="nt-section-intro">
+          <span class="nt-badge-purple">实测基准 · 硬件档位与记忆排名</span>
+          <h2 class="nt-heading-1">6 档真实消费级硬件实测，一份表格一目了然</h2>
+          <p class="nt-subtitle">涵盖 Apple Silicon 与 NVIDIA 消费级显卡，全部实测模型、量化格式、吞吐速度与 SimplexAI 评分透明公开。</p>
+        </div>
+
+        <!-- Iconic Notion 4-Tier Featured Row (1 Purple-Bordered Featured Card) -->
+        <div class="nt-tier-row">
+          <div class="nt-pricing-card">
+            <div class="nt-tier-top"><span class="nt-tag-orange">轻薄入门</span></div>
+            <h3 class="nt-heading-4">Mac 16 GB</h3>
+            <div class="nt-tier-metric"><span class="nt-mono">41</span> <small>tok/s</small></div>
+            <p class="nt-body-sm">Spark-X2.6-4B Q4_K_M · SimplexAI <strong>31.5</strong> · 对标 <strong>≈ Gemini 2.5 Pro</strong></p>
+          </div>
+          <div class="nt-pricing-card">
+            <div class="nt-tier-top"><span class="nt-tag-green">主流显卡</span></div>
+            <h3 class="nt-heading-4">NVIDIA 8 GB</h3>
+            <div class="nt-tier-metric"><span class="nt-mono">50</span> <small>tok/s</small></div>
+            <p class="nt-body-sm">Inkling 2 Mini UD-Q3_K_XL · SimplexAI <strong>53.9</strong> · 对标 <strong>≈ Claude Sonnet 4.6</strong></p>
+          </div>
+          <div class="nt-pricing-card">
+            <div class="nt-tier-top"><span class="nt-tag-purple">高性价比</span></div>
+            <h3 class="nt-heading-4">NVIDIA 12 GB</h3>
+            <div class="nt-tier-metric"><span class="nt-mono">68</span> <small>tok/s</small></div>
+            <p class="nt-body-sm">Inkling 2 Mini UD-Q3_K_XL · 另可协同 64 GB RAM 跑 125B 达 <strong>45.5 tok/s</strong></p>
+          </div>
+          <div class="nt-pricing-card nt-pricing-featured">
+            <div class="nt-tier-top"><span class="nt-badge-popular">旗舰推荐</span></div>
+            <h3 class="nt-heading-4">NVIDIA 24 GB</h3>
+            <div class="nt-tier-metric"><span class="nt-mono">128.5</span> <small>tok/s</small></div>
+            <p class="nt-body-sm">Qwen3.8-Flash-Next GSQ-RCO IQ2_XS · SimplexAI <strong>58.8</strong> · <strong>≈ Claude Opus 4.6</strong></p>
+          </div>
+        </div>
+
+        <!-- Filterable Dense Comparison Table (Notion comparison-table) -->
+        <div class="nt-table-wrap">
+          <div class="nt-table-head-bar">
+            <div class="nt-pill-tabs" role="tablist" aria-label="硬件厂商筛选">
+              <button type="button" class="nt-pill-tab is-active" data-nt-hw="all" role="tab" aria-selected="true">全部硬件 (6)</button>
+              <button type="button" class="nt-pill-tab" data-nt-hw="mac" role="tab" aria-selected="false">Apple Mac (3)</button>
+              <button type="button" class="nt-pill-tab" data-nt-hw="nvidia" role="tab" aria-selected="false">NVIDIA GPU (3)</button>
+            </div>
+            <span class="nt-caption">点击筛选器即时切换对比 · 100% 本地实测数据</span>
+          </div>
+          <div class="nt-table-scroll">
+            <table class="nt-comp-table">
+              <thead>
+                <tr>
+                  <th>硬件档位</th>
+                  <th>实测模型与量化</th>
+                  <th>吞吐速度</th>
+                  <th>SimplexAI 评分</th>
+                  <th>能力对标层级</th>
+                </tr>
+              </thead>
+              <tbody id="nt-hw-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Notion Stat Row: LoCoMo 95.0% & Linger Benchmark 55.6% (20/36) -->
+        <div class="nt-stat-row">
+          <div class="nt-stat-panel">
+            <div class="nt-stat-head">
+              <div>
+                <h3 class="nt-heading-4">LoCoMo 长程记忆基准第一</h3>
+                <p class="nt-caption">本机纯文本 Memory Wiki 登顶长程记忆准确率</p>
+              </div>
+              <strong class="nt-stat-big nt-mono">95.0%</strong>
+            </div>
+            <div class="nt-bars" id="nt-locomo-bars">
+              <div class="nt-bar-item is-top">
+                <div class="nt-bar-meta"><span>LingerX Memory Wiki</span><strong class="nt-mono">95.0%</strong></div>
+                <div class="nt-bar-track"><div class="nt-bar-progress" data-w="95.0"></div></div>
+              </div>
+              <div class="nt-bar-item">
+                <div class="nt-bar-meta"><span>Zep</span><span class="nt-mono">94.7%</span></div>
+                <div class="nt-bar-track"><div class="nt-bar-progress" data-w="94.7"></div></div>
+              </div>
+              <div class="nt-bar-item">
+                <div class="nt-bar-meta"><span>Mem0</span><span class="nt-mono">92.5%</span></div>
+                <div class="nt-bar-track"><div class="nt-bar-progress" data-w="92.5"></div></div>
+              </div>
+              <div class="nt-bar-item">
+                <div class="nt-bar-meta"><span>Hindsight</span><span class="nt-mono">92.0%</span></div>
+                <div class="nt-bar-track"><div class="nt-bar-progress" data-w="92.0"></div></div>
+              </div>
+              <div class="nt-bar-item">
+                <div class="nt-bar-meta"><span>GPT-4o-mini</span><span class="nt-mono">72.9%</span></div>
+                <div class="nt-bar-track"><div class="nt-bar-progress" data-w="72.9"></div></div>
+              </div>
+              <div class="nt-bar-item">
+                <div class="nt-bar-meta"><span>OpenAI Memory</span><span class="nt-mono">52.9%</span></div>
+                <div class="nt-bar-track"><div class="nt-bar-progress" data-w="52.9"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="nt-stat-panel">
+            <div class="nt-stat-head">
+              <div>
+                <h3 class="nt-heading-4">Linger Benchmark 36 项工作流</h3>
+                <p class="nt-caption">本地 RTX 5060 8 GB 实测超越云端闭源模型</p>
+              </div>
+              <strong class="nt-stat-big nt-mono">55.6%</strong>
+            </div>
+            <div class="nt-bars" id="nt-linger-bars">
+              <div class="nt-bar-item is-top">
+                <div class="nt-bar-meta"><span>Inkling 2 Mini (本地 RTX 5060 8 GB)</span><strong class="nt-mono">55.6% (20/36)</strong></div>
+                <div class="nt-bar-track"><div class="nt-bar-progress" data-w="55.6"></div></div>
+              </div>
+              <div class="nt-bar-item">
+                <div class="nt-bar-meta"><span>GPT-5.6-Sol</span><span class="nt-mono">41.7%</span></div>
+                <div class="nt-bar-track"><div class="nt-bar-progress" data-w="41.7"></div></div>
+              </div>
+              <div class="nt-bar-item">
+                <div class="nt-bar-meta"><span>GPT-5.6-Luna</span><span class="nt-mono">22.2%</span></div>
+                <div class="nt-bar-track"><div class="nt-bar-progress" data-w="22.2"></div></div>
+              </div>
+            </div>
+            <div class="nt-stat-note">
+              全部 36 项任务覆盖真实代码库检索、跨文件 Diff、终端执行与长记忆召回，本地 8 GB 显存端到端零 API 费用完成 20 项。
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. MODULE #4: INSTALL COMMAND CENTER + ED25519 DRY-RUN + SHA-256 APPROVAL CARD (#install) -->
+    <section class="nt-section" id="install">
+      <div class="nt-container">
+        <div class="nt-cta-banner-light">
+          <div class="nt-section-intro nt-intro-tight">
+            <span class="nt-badge-purple">支柱 05 · 全端原生与可验真供应链</span>
+            <h2 class="nt-heading-1">一行命令安装，零信任验签审批</h2>
+            <p class="nt-subtitle">免 sudo / 免 UAC、强制 SHA-256 校验、升级保留 <code>~/.lingerx</code>，Cloudflare Worker 边缘执行 Ed25519 Fail-Closed 验签。</p>
+          </div>
+
+          <div class="nt-install-grid">
+            <!-- Left: 4-Platform Install + Ed25519 Dry-Run -->
+            <div class="nt-card-base nt-install-box">
+              <div class="nt-install-top">
+                <h3 class="nt-heading-4">选择你的平台</h3>
+                <span class="nt-tag-green">v0.13.0 Signed</span>
+              </div>
+
+              <div class="nt-pill-tabs" role="tablist" aria-label="平台安装选择">
+                <button type="button" class="nt-pill-tab is-active" data-nt-os="macos" role="tab" aria-selected="true">macOS</button>
+                <button type="button" class="nt-pill-tab" data-nt-os="windows" role="tab" aria-selected="false">Windows</button>
+                <button type="button" class="nt-pill-tab" data-nt-os="linux" role="tab" aria-selected="false">Linux</button>
+                <button type="button" class="nt-pill-tab" data-nt-os="mobile" role="tab" aria-selected="false">Mobile</button>
+              </div>
+
+              <div class="nt-cmd-bar">
+                <code class="nt-mono nt-cmd-code" id="nt-install-cmd">curl -fsSL https://lingerx.oldwinter.top/install.sh | sh</code>
+                <button type="button" class="nt-btn-secondary" id="nt-copy-btn">复制</button>
+              </div>
+
+              <div class="nt-pkg-tags" id="nt-pkg-tags">
+                <span class="nt-tag-purple">macOS Apple Silicon (.dmg)</span>
+                <span class="nt-tag-green">免 sudo</span>
+                <span class="nt-tag-orange">保留 ~/.lingerx</span>
+              </div>
+
+              <div class="nt-ed-card">
+                <div class="nt-ed-head">
+                  <span class="nt-caption-bold">Ed25519 固定公钥指纹 (Fail-Closed)</span>
+                  <button type="button" class="nt-btn-primary" id="nt-dryrun-btn">运行 LINGERX_DRY_RUN=1 预检</button>
+                </div>
+                <div class="nt-mono nt-fp">a567f3d300e29dcfae274629069c93f36d3f33f96fb941ef67596518fb151f2c</div>
+                <div class="nt-term" id="nt-dryrun-term" aria-live="polite">
+                  <div class="nt-term-muted">$ LINGERX_DRY_RUN=1 curl -fsSL https://lingerx.oldwinter.top/install.sh | sh</div>
+                  <div>点击按钮模拟执行零副作用预检与 Cloudflare Worker 边缘 Ed25519 验签...</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: Notion Property-Styled SHA-256 Payload Hash-Lock Approval Card -->
+            <div class="nt-card-base nt-approval-box" id="nt-approval-box">
+              <div class="nt-install-top">
+                <div>
+                  <h3 class="nt-heading-4">SHA-256 载荷哈希锁审批卡</h3>
+                  <p class="nt-caption">外发前对载荷逐字节签名；1-bit 篡改即刻熔断</p>
+                </div>
+                <span class="nt-tag-orange" id="nt-ap-status">待审批</span>
+              </div>
+
+              <div class="nt-prop-table">
+                <div class="nt-prop-row">
+                  <span class="nt-prop-key">操作类型</span>
+                  <span class="nt-prop-val"><span class="nt-tag-purple">Outbound Webhook</span></span>
+                </div>
+                <div class="nt-prop-row">
+                  <span class="nt-prop-key">锁定 SHA-256</span>
+                  <span class="nt-prop-val nt-mono nt-hash-sm" id="nt-hash-lock">...</span>
+                </div>
+                <div class="nt-prop-row">
+                  <span class="nt-prop-key">实时 SHA-256</span>
+                  <span class="nt-prop-val nt-mono nt-hash-sm" id="nt-hash-now">...</span>
+                </div>
+              </div>
+
+              <pre class="nt-payload-view nt-mono" id="nt-payload-view"></pre>
+
+              <div class="nt-tamper-banner" id="nt-tamper-banner" hidden>
+                <strong>熔断拦截 (FAIL-CLOSED)：</strong>载荷已被篡改 1 字节，SHA-256 哈希锁失配，外发批准按钮已永久锁死，必须重置后重新核验。
+              </div>
+
+              <div class="nt-ap-actions">
+                <button type="button" class="nt-btn-primary nt-btn-full" id="nt-approve-btn">验证 SHA-256 并批准放行</button>
+                <div class="nt-ap-row">
+                  <button type="button" class="nt-btn-secondary" id="nt-tamper-btn">模拟 1 字节篡改熔断</button>
+                  <button type="button" class="nt-btn-ghost" id="nt-reset-btn">重置载荷</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Multi-Column Light Footer (Notion footer-region) -->
+  <footer class="nt-footer">
+    <div class="nt-container">
+      <div class="nt-footer-grid">
+        <div class="nt-footer-brand">
+          <div class="nt-brand">
+            <span class="nt-brand-cube" aria-hidden="true">L</span>
+            <span class="nt-brand-title">LingerX</span>
+          </div>
+          <p class="nt-footer-desc">Your agents. Your machine. Your rules.<br />你的 AI 团队，跑在你自己的电脑上，按你的规矩办事。</p>
+        </div>
+        <div class="nt-footer-col">
+          <h4>产品引擎</h4>
+          <a href="#polystrata">PolyStrata + BasinKV</a>
+          <a href="#workspace">Memory Wiki 95.0%</a>
+          <a href="#workspace">Another Me Dreaming</a>
+          <a href="#workspace">L1/L2 &amp; Herdr-Core</a>
+        </div>
+        <div class="nt-footer-col">
+          <h4>安全与实测</h4>
+          <a href="#airlock">Privacy Airlock 气闸</a>
+          <a href="#airlock">Air-Gap 0 B 硬锁</a>
+          <a href="#benchmarks">6 档消费级硬件实测</a>
+          <a href="#install">Ed25519 &amp; SHA-256 锁</a>
+        </div>
+        <div class="nt-footer-col">
+          <h4>开源与下载</h4>
+          <a href="https://lingerx.oldwinter.top" target="_blank" rel="noopener">官方网站</a>
+          <a href="https://github.com/oldwinter/linger" target="_blank" rel="noopener">GitHub 仓库</a>
+          <a href="./DESIGN.md">Notion DESIGN.md</a>
+        </div>
+      </div>
+
+      <div class="nt-footer-bottom">
+        <span>LingerX 采用 <strong>Modified Apache 2.0</strong> 开源协议 · 上游致敬 Linger（© 2026 SIMPLEX AI TECHNOLOGIES PTE. LTD.）</span>
+        <span>DESIGN.md 来源：<code>voltagent/awesome-design-md</code> · <code>getdesign.md</code> · slug: <code>notion</code></span>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LingerX v0.13.0 — 以本机极速运转的 AI 团队 · Superhuman Style</title>
+  <meta name="description" content="LingerX v0.13.0：你的 AI 团队，跑在你自己的电脑上，按你的规矩办事。12 GB 显卡跑 125B、95.0% LoCoMo 个人记忆 Wiki、Privacy Airlock 0 B 离线硬锁。" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231b1938'/%3E%3Cpath d='M9 21L16 8l7 13h-4.2L16 15.2 13.2 21H9z' fill='%23c9b4fa'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Sticky Editorial Navigation (Switches from Dark Indigo over Hero to Crisp White on Body) -->
+  <header class="sh-nav is-dark" id="sh-nav">
+    <div class="sh-container sh-nav-inner">
+      <a href="#top" class="sh-brand" aria-label="LingerX">
+        <span class="sh-brand-mark" aria-hidden="true"></span>
+        <span class="sh-brand-word">LINGERX</span>
+        <span class="sh-brand-ver">v0.13.0</span>
+      </a>
+
+      <nav class="sh-nav-links" aria-label="主导航">
+        <a href="#polystrata">PolyStrata</a>
+        <a href="#memory">Memory Wiki</a>
+        <a href="#airlock">Privacy Airlock</a>
+        <a href="#benchmarks">Benchmarks</a>
+      </nav>
+
+      <a href="#install" class="sh-nav-cta" id="sh-nav-cta">开始部署</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- CANVAS 1: DEEP INDIGO NAVY HALF-BLEED EDITORIAL HERO (#1b1938 -> #0e0c1f + Violet-Sky Atmosphere) -->
+    <section class="sh-hero" id="sh-hero">
+      <canvas id="sh-hero-canvas" class="sh-hero-canvas" aria-hidden="true"></canvas>
+
+      <div class="sh-container sh-hero-grid">
+        <div class="sh-hero-copy">
+          <div class="sh-hero-eyebrow">
+            <span>LingerX v0.13.0</span>
+            <span class="sh-eyebrow-sep">·</span>
+            <span>Ed25519 Signed Desktop</span>
+          </div>
+
+          <h1 class="sh-display-xxl">
+            你的 AI 团队，<br />
+            跑在你自己的电脑上。
+          </h1>
+
+          <p class="sh-hero-lead">
+            <strong>Your agents. Your machine. Your rules.</strong>
+            消费级 12 GB 显卡驱动 125B Claude 级本地大脑、95.0% LoCoMo 本机纯文本记忆图谱，以及 0 B 纯本地硬锁隐私气闸——按你的规矩，以本机极速运转。
+          </p>
+
+          <!-- SINGLE Hero-Only Pale-Violet Pill CTA (Strict Superhuman DESIGN.md Rule) -->
+          <div class="sh-hero-cta-wrap">
+            <a href="#install" class="sh-btn-hero-pill">一行命令部署 v0.13.0</a>
+          </div>
+
+          <div class="sh-hero-foot-metrics">
+            <div>
+              <span class="sh-mono sh-hm-val">45.5 tok/s</span>
+              <span class="sh-hm-lbl">RTX 3060 12 GB · 125B</span>
+            </div>
+            <div>
+              <span class="sh-mono sh-hm-val">95.0%</span>
+              <span class="sh-hm-lbl">LoCoMo 记忆第一</span>
+            </div>
+            <div>
+              <span class="sh-mono sh-hm-val">0 B</span>
+              <span class="sh-hm-lbl">Air-Gap 纯本地出站</span>
+            </div>
+            <div>
+              <span class="sh-mono sh-hm-val">¥0.00</span>
+              <span class="sh-hm-lbl">全本地云端 Token 费</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Half-Bleed Twilight Editorial Subject & Live Command Velocity Card -->
+        <div class="sh-hero-visual" aria-label="暮光速度意象与本地代理遥测">
+          <div class="sh-portrait-frame">
+            <svg class="sh-portrait-svg" viewBox="0 0 460 520" fill="none" aria-hidden="true">
+              <defs>
+                <radialGradient id="twilightGlow" cx="62%" cy="34%" r="62%">
+                  <stop offset="0%" stop-color="#c9b4fa" stop-opacity="0.72" />
+                  <stop offset="45%" stop-color="#6b7be0" stop-opacity="0.34" />
+                  <stop offset="100%" stop-color="#0e0c1f" stop-opacity="0" />
+                </radialGradient>
+                <linearGradient id="silGrad" x1="160" y1="90" x2="360" y2="510" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#2c2754" />
+                  <stop offset="55%" stop-color="#171430" />
+                  <stop offset="100%" stop-color="#0b0918" />
+                </linearGradient>
+                <linearGradient id="rimLight" x1="180" y1="110" x2="290" y2="410" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#e5d9ff" stop-opacity="0.9" />
+                  <stop offset="60%" stop-color="#c9b4fa" stop-opacity="0.45" />
+                  <stop offset="100%" stop-color="#c9b4fa" stop-opacity="0" />
+                </linearGradient>
+              </defs>
+              <rect width="460" height="520" rx="16" fill="#13112a" />
+              <rect width="460" height="520" rx="16" fill="url(#twilightGlow)" />
+              <!-- Architectural horizon & twilight light arcs -->
+              <path d="M0 370 Q210 305 460 350" stroke="#c9b4fa" stroke-opacity="0.24" stroke-width="1.2" />
+              <path d="M0 405 Q240 340 460 390" stroke="#99b6ff" stroke-opacity="0.16" stroke-width="1" />
+              <circle cx="320" cy="146" r="88" stroke="#c9b4fa" stroke-opacity="0.18" stroke-width="1" />
+              <circle cx="320" cy="146" r="136" stroke="#c9b4fa" stroke-opacity="0.09" stroke-width="1" />
+              <!-- Editorial twilight profile silhouette looking off-frame -->
+              <path d="M236 132c28 0 50 22 50 52 0 18-7 33-15 44l10 15c6 8 4 19-4 25 28 14 58 38 78 76 14 28 24 72 28 176H104c8-78 24-136 48-174 18-29 41-47 64-57l-6-22c-16-12-26-34-26-60 0-43 22-75 52-75z" fill="url(#silGrad)" />
+              <path d="M236 132c28 0 50 22 50 52 0 18-7 33-15 44l10 15c6 8 4 19-4 25 28 14 58 38 78 76" stroke="url(#rimLight)" stroke-width="2" stroke-linecap="round" />
+            </svg>
+
+            <!-- Floating Superhuman-grade Command Telemetry Overlay -->
+            <div class="sh-float-telemetry">
+              <div class="sh-ft-row">
+                <span class="sh-ft-key">⌘K · LOCAL INFERENCE</span>
+                <span class="sh-mono sh-ft-live" id="sh-hero-live">399.0 tok/s · DFlash2</span>
+              </div>
+              <div class="sh-ft-divider"></div>
+              <div class="sh-ft-items">
+                <div class="sh-ft-item">
+                  <span>Qwen3.8-Flash-Next 125B</span>
+                  <span class="sh-mono">45.5 tok/s · 12 GB</span>
+                </div>
+                <div class="sh-ft-item">
+                  <span>Memory Wiki · LoCoMo</span>
+                  <span class="sh-mono">95.0% · Pure MD</span>
+                </div>
+                <div class="sh-ft-item">
+                  <span>Privacy Airlock · RAM</span>
+                  <span class="sh-mono">0 B Leak · Verified</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CANVAS 2: QUIET WHITE BODY (#ffffff) — MODULE #1: POLYSTRATA + BASINKV (#polystrata) -->
+    <section class="sh-section sh-bg-white" id="polystrata">
+      <div class="sh-container">
+        <div class="sh-section-head">
+          <div class="sh-eyebrow-light">01 · PolyStrata + BasinKV</div>
+          <h2 class="sh-display-xl">
+            消费级 12 GB 显卡，<br />
+            驱动 125B Claude 级大脑。
+          </h2>
+          <p class="sh-body-lg">
+            热专家驻留 GPU VRAM、温专家协同系统 RAM、冷专家零阻塞调入 NVMe；BasinKV 稀疏卸载让 128K–256K 长上下文以本机极速响应，全程零云端 Token 费（¥0.00）。
+          </p>
+        </div>
+
+        <!-- Category Pill Tabs (Superhuman pill-tab-light) + 8px Rectangular DFlash2 Toggle -->
+        <div class="sh-poly-toolbar">
+          <div class="sh-pill-group" role="tablist" aria-label="硬件档位切换">
+            <button type="button" class="sh-pill-tab" data-sh-tier="gpu8" role="tab" aria-selected="false">8 GB · 128K</button>
+            <button type="button" class="sh-pill-tab is-active" data-sh-tier="gpu12" role="tab" aria-selected="true">12 GB · 125B</button>
+            <button type="button" class="sh-pill-tab" data-sh-tier="gpu24" role="tab" aria-selected="false">24 GB 4090 D · 256K</button>
+            <button type="button" class="sh-pill-tab" data-sh-tier="m5ultra" role="tab" aria-selected="false">Apple M5 Ultra</button>
+          </div>
+
+          <button type="button" class="sh-btn-outline" id="sh-dflash-toggle" aria-pressed="false">
+            DFlash2 投机解码 (399 tok/s)
+          </button>
+        </div>
+
+        <div class="sh-card-light sh-poly-card">
+          <div class="sh-poly-grid">
+            <div class="sh-poly-canvas-col">
+              <div class="sh-poly-canvas-head">
+                <div>
+                  <div class="sh-mono sh-model-tag" id="sh-poly-model">Qwen3.8-Flash-Next 125B</div>
+                  <p class="sh-caption" id="sh-poly-desc">RTX 3060 12 GB + 64 GB RAM 协同调度 125B 模型，三层专家无感零阻塞切换。</p>
+                </div>
+                <div class="sh-poly-rate">
+                  <span class="sh-mono sh-rate-num" id="sh-poly-tok">45.5</span>
+                  <span class="sh-caption">tok/s</span>
+                </div>
+              </div>
+              <canvas id="sh-poly-canvas" width="680" height="290" aria-label="PolyStrata 与 BasinKV 实时路由速度图"></canvas>
+            </div>
+
+            <div class="sh-poly-side">
+              <div class="sh-kv-item">
+                <span class="sh-micro">硬件档案</span>
+                <strong class="sh-mono" id="sh-poly-hw">RTX 3060 12 GB + 64 GB RAM</strong>
+              </div>
+              <div class="sh-kv-item">
+                <span class="sh-micro">稀疏上下文</span>
+                <strong class="sh-mono" id="sh-poly-ctx">128K · BasinKV -76%</strong>
+              </div>
+              <div class="sh-kv-item">
+                <span class="sh-micro">分层专家配比</span>
+                <div class="sh-split-bars">
+                  <div class="sh-split-row">
+                    <span>VRAM</span>
+                    <div class="sh-track"><div class="sh-fill fill-indigo" id="sh-bar-hot" style="width: 38%"></div></div>
+                    <span class="sh-mono" id="sh-pct-hot">38%</span>
+                  </div>
+                  <div class="sh-split-row">
+                    <span>RAM</span>
+                    <div class="sh-track"><div class="sh-fill fill-violet" id="sh-bar-warm" style="width: 44%"></div></div>
+                    <span class="sh-mono" id="sh-pct-warm">44%</span>
+                  </div>
+                  <div class="sh-split-row">
+                    <span>NVMe</span>
+                    <div class="sh-track"><div class="sh-fill fill-teal" id="sh-bar-cold" style="width: 18%"></div></div>
+                    <span class="sh-mono" id="sh-pct-cold">18%</span>
+                  </div>
+                </div>
+              </div>
+              <div class="sh-kv-item">
+                <span class="sh-micro">云端 API 账单</span>
+                <strong class="sh-mono sh-teal-text">¥0.00 / 1M Tokens</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 Alternating Soft Feature Rows (#fafaf8, 8px radius, 24px padding) -->
+        <div class="sh-feature-trio">
+          <div class="sh-card-row">
+            <h3 class="sh-display-md">8 GB 显存 · 128K</h3>
+            <p class="sh-body-md">Qwen4-35B-A3B 配合 BasinKV 在消费级 8 GB 显存下稳定输出 <strong>82–94 tok/s</strong>。</p>
+          </div>
+          <div class="sh-card-row">
+            <h3 class="sh-display-md">4090 D · 399 tok/s</h3>
+            <p class="sh-body-md">24 GB 显存在 256K 窗口飙至 <strong>131–191 tok/s</strong>，开启 DFlash2 峰值直达 <strong>399 tok/s</strong>。</p>
+          </div>
+          <div class="sh-card-row">
+            <h3 class="sh-display-md">Apple M5 Ultra</h3>
+            <p class="sh-body-md">统一内存零拷贝直通，256K 长上下文全程恒定 <strong>105 tok/s</strong>，静音不降频。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ALTERNATING CANVAS-SOFT (#fafaf8): MEMORY WIKI + ANOTHER ME + L1/L2 KERNEL (#memory) -->
+    <section class="sh-section sh-bg-soft" id="memory">
+      <div class="sh-container">
+        <div class="sh-section-head">
+          <div class="sh-eyebrow-light">02 &amp; 04 · Memory Wiki &amp; L1/L2 Keepalive</div>
+          <h2 class="sh-display-xl">
+            告诉一个助手，<br />
+            全员都知道。
+          </h2>
+          <p class="sh-body-lg">
+            本机纯文本 Markdown 知识图谱以 <strong>95.0%</strong> 登顶 LoCoMo 长程记忆基准，跨 Claude Code / Codex / Pi / Antigravity 共享，并由 L1/L2 永不断电内核与 Herdr-Core 分屏终端护航。
+          </p>
+        </div>
+
+        <div class="sh-editorial-two">
+          <article class="sh-card-light">
+            <div class="sh-micro">MEMORY WIKI · ANOTHER ME</div>
+            <h3 class="sh-display-lg">每夜 Dreaming 沉淀，安静自动化契约</h3>
+            <p class="sh-body-md">每夜自动将邮件、聊天与会议提炼为本机纯文本 Markdown 知识图谱（可读、可 <code>grep</code>、可 Git 版本控制、永不锁定云厂商）。搭配 <code>--on</code> 持续事件监听，环境无变化时消耗 <strong>0 Token</strong>、零打扰。</p>
+            <div class="sh-editorial-list">
+              <div class="sh-ed-line"><span>LoCoMo 长程记忆排名</span><strong class="sh-mono">95.0% (#1)</strong></div>
+              <div class="sh-ed-line"><span>共享代理生态</span><span class="sh-mono">Claude Code · Codex · Pi · Antigravity</span></div>
+              <div class="sh-ed-line"><span>Browser Open Kitchen</span><span>实时旁观 · 一键 Take Over 接管</span></div>
+            </div>
+          </article>
+
+          <article class="sh-card-light">
+            <div class="sh-micro">L1 / L2 KERNEL · 24 GB ATTRIBUTION</div>
+            <h3 class="sh-display-lg">热升级不杀代理，四级进程精准减压</h3>
+            <p class="sh-body-md"><strong>L1 桌面壳热升级保活</strong>不杀活跃代理；<strong>L2 意外重启断点续跑</strong>无缝恢复现场；内置 <strong>Herdr-Core</strong> WebGL 分屏终端与结构化代码 Diff 视图。</p>
+            <div class="sh-mem-box">
+              <div class="sh-mem-summary">
+                <span class="sh-caption">24 GB 消费级内存四级归因</span>
+                <strong class="sh-mono" id="sh-mem-status">21.4 / 24.0 GB</strong>
+              </div>
+              <div class="sh-mem-bars">
+                <div class="sh-split-row"><span>T1 活跃 Agent</span><div class="sh-track"><div class="sh-fill fill-indigo" style="width: 26%"></div></div><span class="sh-mono">6.2 GB</span></div>
+                <div class="sh-split-row"><span>T2 温专家层</span><div class="sh-track"><div class="sh-fill fill-violet" id="sh-mb2" style="width: 32.5%"></div></div><span class="sh-mono" id="sh-mv2">7.8 GB</span></div>
+                <div class="sh-split-row"><span>T3 渲染壳缓存</span><div class="sh-track"><div class="sh-fill fill-teal" id="sh-mb3" style="width: 20.4%"></div></div><span class="sh-mono" id="sh-mv3">4.9 GB</span></div>
+                <div class="sh-split-row"><span>T4 临时索引页</span><div class="sh-track"><div class="sh-fill fill-mute" id="sh-mb4" style="width: 10.4%"></div></div><span class="sh-mono" id="sh-mv4">2.5 GB</span></div>
+              </div>
+              <button type="button" class="sh-btn-primary" id="sh-relief-btn">一键安全减压 (不杀活跃 Agent)</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUIET WHITE CANVAS (#ffffff): MODULE #2 — PRIVACY AIRLOCK & AIR-GAP 0 B (#airlock) -->
+    <section class="sh-section sh-bg-white" id="airlock">
+      <div class="sh-container">
+        <div class="sh-section-head">
+          <div class="sh-eyebrow-light">03 · Privacy Airlock</div>
+          <h2 class="sh-display-xl">
+            原词永不离机，<br />
+            一键硬锁归零 0 B。
+          </h2>
+          <p class="sh-body-lg">
+            云端调用前在纯易失内存中双向脱敏 API Key、内网 IP 与项目代号，SSE 流式返回时毫秒级原位还原；搭配 Fill-Not-Reveal 凭据金库与五类 Network Activity 透明审计。
+          </p>
+        </div>
+
+        <div class="sh-airlock-controls">
+          <div class="sh-pill-group" role="tablist" aria-label="脱敏场景切换">
+            <button type="button" class="sh-pill-tab is-active" data-sh-scene="apikey" role="tab" aria-selected="true">API Key 部署指令</button>
+            <button type="button" class="sh-pill-tab" data-sh-scene="ip" role="tab" aria-selected="false">内网 10.24.8.19 排障</button>
+            <button type="button" class="sh-pill-tab" data-sh-scene="codename" role="tab" aria-selected="false">机密代号架构评审</button>
+          </div>
+
+          <button type="button" class="sh-btn-primary" id="sh-airgap-btn" aria-pressed="false">
+            开启 Air-Gap 0 B 纯本地硬锁
+          </button>
+        </div>
+
+        <div class="sh-airlock-shell" id="sh-airlock-shell">
+          <div class="sh-airlock-cols">
+            <div class="sh-air-card">
+              <div class="sh-air-head">
+                <span class="sh-micro">01 · LOCAL VOLATILE RAM</span>
+                <span class="sh-air-pill pill-warn">敏感明文</span>
+              </div>
+              <pre class="sh-code" id="sh-al-raw"></pre>
+              <span class="sh-caption">映射表仅驻留易失内存，永不落盘。</span>
+            </div>
+
+            <div class="sh-air-card sh-air-cloud" id="sh-al-cloud-card">
+              <div class="sh-air-head">
+                <span class="sh-micro" id="sh-al-mid-title">02 · CLOUD PAYLOAD (REDACTED)</span>
+                <span class="sh-air-pill pill-indigo" id="sh-al-mid-pill">0 明文泄漏</span>
+              </div>
+              <pre class="sh-code" id="sh-al-cloud"></pre>
+              <span class="sh-caption" id="sh-al-mid-foot">云端端点仅见脱敏占位符。</span>
+            </div>
+
+            <div class="sh-air-card">
+              <div class="sh-air-head">
+                <span class="sh-micro">03 · LOCAL SSE RESTORED</span>
+                <span class="sh-air-pill pill-teal" id="sh-al-res-pill">0.4 ms 还原</span>
+              </div>
+              <pre class="sh-code" id="sh-al-restored"></pre>
+              <span class="sh-caption">Fill-Not-Reveal 金库代填执行，无侵入。</span>
+            </div>
+          </div>
+
+          <div class="sh-audit-bar">
+            <div class="sh-audit-left">
+              <span class="sh-micro">NETWORK ACTIVITY · 5 类边界出站审计</span>
+              <div class="sh-audit-num">
+                <strong class="sh-mono" id="sh-out-bytes">2.0 KB</strong>
+                <span class="sh-caption" id="sh-out-desc">仅脱敏占位符 · 原词 0 B 离机</span>
+              </div>
+            </div>
+            <div class="sh-proc-strip">
+              <div class="sh-proc-chip"><span class="sh-mono">herdr-core</span><strong class="sh-mono" id="sh-p1">1.2 KB</strong></div>
+              <div class="sh-proc-chip"><span class="sh-mono">memory-wiki</span><strong class="sh-mono" id="sh-p2">0 B</strong></div>
+              <div class="sh-proc-chip"><span class="sh-mono">another-me</span><strong class="sh-mono" id="sh-p3">0.8 KB</strong></div>
+              <div class="sh-proc-chip"><span class="sh-mono">polystrata-d</span><strong class="sh-mono" id="sh-p4">0 B</strong></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ALTERNATING CANVAS-SOFT (#fafaf8): MODULE #3 — BENCHMARKS & INVERTED INDIGO FEATURED TIER (#benchmarks) -->
+    <section class="sh-section sh-bg-soft" id="benchmarks">
+      <div class="sh-container">
+        <div class="sh-section-head">
+          <div class="sh-eyebrow-light">04 · Verified Consumer Benchmarks</div>
+          <h2 class="sh-display-xl">
+            六档实机基准，<br />
+            冷静且无可辩驳。
+          </h2>
+          <p class="sh-body-lg">
+            从 16 GB Apple Silicon 到 24 GB RTX 4090 D，全部吞吐速度与 SimplexAI / LoCoMo / Linger Benchmark 评分 100% 真实核验。
+          </p>
+        </div>
+
+        <!-- Superhuman Binary Polarity 3-Up Tier Row (2 White + 1 Inverted Indigo Featured) -->
+        <div class="sh-tier-grid">
+          <div class="sh-pricing-card">
+            <div class="sh-micro">APPLE SILICON</div>
+            <h3 class="sh-display-lg">Mac 16 – 32 GB</h3>
+            <div class="sh-tier-num sh-mono">29.9 – 41 <small>tok/s</small></div>
+            <p class="sh-body-md">Spark-X2.6-4B 到 Inkling 2 Mini Q4_K_M，SimplexAI 最高 <strong>54.2</strong>，静音随行。</p>
+            <div class="sh-tier-foot">对标 ≈ Gemini 2.5 Pro / Claude Sonnet 4.6</div>
+          </div>
+
+          <div class="sh-pricing-card">
+            <div class="sh-micro">MAINSTREAM GPU</div>
+            <h3 class="sh-display-lg">NVIDIA 8 – 12 GB</h3>
+            <div class="sh-tier-num sh-mono">50 – 68 <small>tok/s</small></div>
+            <p class="sh-body-md">Inkling 2 Mini UD-Q3_K_XL 实测 <strong>53.9</strong> 分；12 GB 协同 64 GB RAM 可跑 125B 达 45.5 tok/s。</p>
+            <div class="sh-tier-foot">RTX 5060 8 GB · Linger Benchmark 55.6% (20/36)</div>
+          </div>
+
+          <div class="sh-pricing-card sh-pricing-featured">
+            <div class="sh-micro sh-micro-on-dark">FLAGSHIP LOCAL</div>
+            <h3 class="sh-display-lg sh-text-on-dark">NVIDIA 24 GB + 64 GB</h3>
+            <div class="sh-tier-num sh-mono sh-text-violet">128.5 <small>tok/s</small></div>
+            <p class="sh-body-md sh-text-on-dark-mute">Qwen3.8-Flash-Next GSQ-RCO IQ2_XS 拿下 SimplexAI <strong class="sh-text-on-dark">58.8</strong> 分，256K + DFlash2 峰值 399 tok/s。</p>
+            <div class="sh-tier-foot sh-foot-on-dark">对标 ≈ Claude Opus 4.6 · 云端费用 ¥0.00</div>
+          </div>
+        </div>
+
+        <!-- Filterable 6-Row Hardware Table -->
+        <div class="sh-table-card">
+          <div class="sh-table-top">
+            <div class="sh-pill-group" role="tablist" aria-label="筛选硬件平台">
+              <button type="button" class="sh-pill-tab is-active" data-sh-hw="all" role="tab" aria-selected="true">全部 (6)</button>
+              <button type="button" class="sh-pill-tab" data-sh-hw="mac" role="tab" aria-selected="false">Apple Mac (3)</button>
+              <button type="button" class="sh-pill-tab" data-sh-hw="nvidia" role="tab" aria-selected="false">NVIDIA (3)</button>
+            </div>
+            <span class="sh-caption">100% 消费级实机核验 · v0.13.0</span>
+          </div>
+          <div class="sh-table-scroll">
+            <table class="sh-table">
+              <thead>
+                <tr>
+                  <th>硬件档位</th>
+                  <th>实测模型与量化</th>
+                  <th>吞吐速度</th>
+                  <th>SimplexAI 评分</th>
+                  <th>能力对标层级</th>
+                </tr>
+              </thead>
+              <tbody id="sh-hw-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Side-by-Side Editorial Comparison: LoCoMo 95.0% & Linger Benchmark 55.6% -->
+        <div class="sh-eval-two">
+          <div class="sh-card-light">
+            <div class="sh-eval-head">
+              <div>
+                <div class="sh-micro">LOCOMO LONG-TERM MEMORY</div>
+                <h3 class="sh-display-md">Memory Wiki 排名第一</h3>
+              </div>
+              <strong class="sh-eval-big sh-mono">95.0%</strong>
+            </div>
+            <div class="sh-eval-list">
+              <div class="sh-eval-item is-lead"><div class="sh-eval-meta"><span>LingerX Memory Wiki</span><strong class="sh-mono">95.0%</strong></div><div class="sh-track"><div class="sh-eval-bar" data-w="95.0"></div></div></div>
+              <div class="sh-eval-item"><div class="sh-eval-meta"><span>Zep</span><span class="sh-mono">94.7%</span></div><div class="sh-track"><div class="sh-eval-bar" data-w="94.7"></div></div></div>
+              <div class="sh-eval-item"><div class="sh-eval-meta"><span>Mem0</span><span class="sh-mono">92.5%</span></div><div class="sh-track"><div class="sh-eval-bar" data-w="92.5"></div></div></div>
+              <div class="sh-eval-item"><div class="sh-eval-meta"><span>Hindsight</span><span class="sh-mono">92.0%</span></div><div class="sh-track"><div class="sh-eval-bar" data-w="92.0"></div></div></div>
+              <div class="sh-eval-item"><div class="sh-eval-meta"><span>GPT-4o-mini</span><span class="sh-mono">72.9%</span></div><div class="sh-track"><div class="sh-eval-bar" data-w="72.9"></div></div></div>
+              <div class="sh-eval-item"><div class="sh-eval-meta"><span>OpenAI Memory</span><span class="sh-mono">52.9%</span></div><div class="sh-track"><div class="sh-eval-bar" data-w="52.9"></div></div></div>
+            </div>
+          </div>
+
+          <div class="sh-card-light">
+            <div class="sh-eval-head">
+              <div>
+                <div class="sh-micro">LINGER BENCHMARK · 36 END-TO-END TASKS</div>
+                <h3 class="sh-display-md">本地 8 GB 跑赢云端闭源</h3>
+              </div>
+              <strong class="sh-eval-big sh-mono">55.6%</strong>
+            </div>
+            <div class="sh-eval-list">
+              <div class="sh-eval-item is-lead"><div class="sh-eval-meta"><span>Inkling 2 Mini (本地 RTX 5060 8 GB)</span><strong class="sh-mono">55.6% (20/36)</strong></div><div class="sh-track"><div class="sh-eval-bar" data-w="55.6"></div></div></div>
+              <div class="sh-eval-item"><div class="sh-eval-meta"><span>GPT-5.6-Sol</span><span class="sh-mono">41.7%</span></div><div class="sh-track"><div class="sh-eval-bar" data-w="41.7"></div></div></div>
+              <div class="sh-eval-item"><div class="sh-eval-meta"><span>GPT-5.6-Luna</span><span class="sh-mono">22.2%</span></div><div class="sh-track"><div class="sh-eval-bar" data-w="22.2"></div></div></div>
+            </div>
+            <p class="sh-caption sh-eval-foot">36 项真实工作流端到端实测：代码库探索、Diff 生成、终端校验与记忆调用全本地闭环。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CANVAS 3 (NON-NEGOTIABLE): SIGNATURE CLOSING DEEP-TEAL CTA BAND (#0e3030 + #155555) — MODULE #4 (#install) -->
+    <section class="sh-teal-band" id="install">
+      <div class="sh-container">
+        <div class="sh-teal-header">
+          <div class="sh-micro sh-teal-eyebrow">05 · SUPPLY CHAIN &amp; VERIFIED DEPLOYMENT</div>
+          <h2 class="sh-display-xl sh-text-on-dark">
+            一行命令落地，<br />
+            每一字节可验真。
+          </h2>
+          <p class="sh-body-lg sh-teal-lead">
+            免 sudo / 免 UAC、强制 SHA-256 校验、升级完整保留 <code>~/.lingerx</code>，Cloudflare Worker 边缘执行 Ed25519 Fail-Closed 验签。
+          </p>
+        </div>
+
+        <div class="sh-teal-grid">
+          <!-- Left: 4-Platform Command Center + LINGERX_DRY_RUN=1 Ed25519 Verifier -->
+          <div class="sh-teal-panel">
+            <div class="sh-teal-panel-head">
+              <h3 class="sh-display-md sh-text-on-dark">全平台原生一键安装</h3>
+              <span class="sh-mono sh-teal-chip">v0.13.0 Ed25519</span>
+            </div>
+
+            <div class="sh-teal-tabs" role="tablist" aria-label="平台选择">
+              <button type="button" class="sh-teal-tab is-active" data-sh-os="macos" role="tab" aria-selected="true">macOS</button>
+              <button type="button" class="sh-teal-tab" data-sh-os="windows" role="tab" aria-selected="false">Windows</button>
+              <button type="button" class="sh-teal-tab" data-sh-os="linux" role="tab" aria-selected="false">Linux</button>
+              <button type="button" class="sh-teal-tab" data-sh-os="mobile" role="tab" aria-selected="false">Mobile</button>
+            </div>
+
+            <div class="sh-teal-cmd-box">
+              <code class="sh-mono sh-teal-cmd" id="sh-install-cmd">curl -fsSL https://lingerx.oldwinter.top/install.sh | sh</code>
+              <button type="button" class="sh-btn-on-teal" id="sh-copy-btn">复制命令</button>
+            </div>
+
+            <div class="sh-teal-pkg-note" id="sh-pkg-note">
+              macOS Apple Silicon (.dmg) · 免 sudo · 强制 SHA-256 · 升级保留 ~/.lingerx
+            </div>
+
+            <div class="sh-teal-ed">
+              <div class="sh-teal-ed-top">
+                <span class="sh-micro sh-teal-eyebrow">ED25519 FIXED PUBLIC KEY FINGERPRINT</span>
+                <button type="button" class="sh-btn-on-teal-ghost" id="sh-dryrun-btn">运行 LINGERX_DRY_RUN=1 预检</button>
+              </div>
+              <div class="sh-mono sh-teal-fp">a567f3d300e29dcfae274629069c93f36d3f33f96fb941ef67596518fb151f2c</div>
+              <div class="sh-teal-term sh-mono" id="sh-dryrun-term" aria-live="polite">
+                <div class="sh-tt-muted">$ LINGERX_DRY_RUN=1 curl -fsSL https://lingerx.oldwinter.top/install.sh | sh</div>
+                <div>点击上方按钮播放 Fail-Closed Ed25519 边缘验签模拟终端...</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Interactive SHA-256 Payload Hash-Lock Approval Card -->
+          <div class="sh-teal-panel sh-approval-panel" id="sh-approval-panel">
+            <div class="sh-teal-panel-head">
+              <div>
+                <h3 class="sh-display-md sh-text-on-dark">SHA-256 载荷哈希锁审批卡</h3>
+                <p class="sh-teal-sub">外发前逐字节锁死摘要，1-bit 篡改立即熔断拒签</p>
+              </div>
+              <span class="sh-ap-badge is-pending" id="sh-ap-badge">待签名审批</span>
+            </div>
+
+            <pre class="sh-teal-payload sh-mono" id="sh-payload-pre"></pre>
+
+            <div class="sh-hash-box sh-mono">
+              <div class="sh-hash-line"><span>LOCKED</span><span id="sh-hash-lock">...</span></div>
+              <div class="sh-hash-line"><span>CURRENT</span><span id="sh-hash-now">...</span></div>
+            </div>
+
+            <div class="sh-meltdown-alert" id="sh-meltdown-alert" hidden>
+              <strong>FAIL-CLOSED 熔断已触发：</strong>检测到载荷发生 1 字节篡改，当前 SHA-256 摘要失配，审批放行通道已硬锁关闭。
+            </div>
+
+            <div class="sh-teal-ap-actions">
+              <button type="button" class="sh-btn-on-teal sh-btn-block" id="sh-approve-btn">核验 SHA-256 并批准放行</button>
+              <div class="sh-teal-ap-sub">
+                <button type="button" class="sh-btn-on-teal-ghost" id="sh-tamper-btn">模拟 1 字节篡改熔断</button>
+                <button type="button" class="sh-btn-on-teal-ghost" id="sh-reset-btn">重置原始载荷</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Quiet Editorial White 4-Column Footer -->
+  <footer class="sh-footer">
+    <div class="sh-container">
+      <div class="sh-footer-grid">
+        <div class="sh-footer-col">
+          <div class="sh-brand sh-footer-brand">
+            <span class="sh-brand-mark is-dark" aria-hidden="true"></span>
+            <span class="sh-brand-word">LINGERX</span>
+          </div>
+          <p class="sh-footer-note">Your agents. Your machine. Your rules.<br />你的 AI 团队，跑在你自己的电脑上，按你的规矩办事。</p>
+        </div>
+
+        <div class="sh-footer-col">
+          <h4>架构支柱</h4>
+          <a href="#polystrata" class="sh-link-inline">PolyStrata + BasinKV</a>
+          <a href="#memory" class="sh-link-inline">Memory Wiki 95.0%</a>
+          <a href="#airlock" class="sh-link-inline">Privacy Airlock 气闸</a>
+          <a href="#memory" class="sh-link-inline">Herdr-Core &amp; L1/L2</a>
+        </div>
+
+        <div class="sh-footer-col">
+          <h4>实测与安全</h4>
+          <a href="#benchmarks" class="sh-link-inline">6 档硬件实测</a>
+          <a href="#benchmarks" class="sh-link-inline">Linger Benchmark 55.6%</a>
+          <a href="#install" class="sh-link-inline">Ed25519 Fail-Closed</a>
+          <a href="#install" class="sh-link-inline">SHA-256 载荷锁</a>
+        </div>
+
+        <div class="sh-footer-col">
+          <h4>项目与规范</h4>
+          <a href="https://lingerx.oldwinter.top" target="_blank" rel="noopener" class="sh-link-inline">lingerx.oldwinter.top</a>
+          <a href="https://github.com/oldwinter/linger" target="_blank" rel="noopener" class="sh-link-inline">github.com/oldwinter/linger</a>
+          <a href="./DESIGN.md" class="sh-link-inline">Superhuman DESIGN.md</a>
+        </div>
+      </div>
+
+      <div class="sh-footer-legal">
+        <span>LingerX 遵循 <strong>Modified Apache 2.0</strong> 开源协议 · 上游致敬 Linger（© 2026 SIMPLEX AI TECHNOLOGIES PTE. LTD.）</span>
+        <span>DESIGN.md 来源：<code>voltagent/awesome-design-md</code> · <code>getdesign.md</code> · slug: <code>superhuman</code></span>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>
