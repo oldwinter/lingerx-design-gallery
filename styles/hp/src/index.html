@@ -1,0 +1,733 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LingerX v0.13.0 — 你的 AI 团队，跑在你自己的电脑上 | HP Style</title>
+    <meta
+      name="description"
+      content="LingerX v0.13.0 旗舰落地页（HP 设计语言演绎）：PolyStrata 12 GB 跑 125B、BasinKV 256K 零云端费、95.0% LoCoMo 记忆 Wiki、Privacy Airlock 隐私气闸与 Ed25519 验签部署。"
+    />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23024ad8'/%3E%3Cpolygon points='11,6 15,6 11,26 7,26' fill='%23ffffff'/%3E%3Cpolygon points='19,6 23,6 19,26 15,26' fill='%23c9e0fc'/%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <!-- HP Dark Utility Strip (36px, #1a1a1a) -->
+    <div class="hp-utility-strip" role="region" aria-label="版本状态栏">
+      <div class="hp-container hp-utility-inner">
+        <div class="hp-utility-left">
+          <span>LingerX v0.13.0 Ed25519 签名正式版</span>
+          <span class="hp-utility-sep" aria-hidden="true">|</span>
+          <span>个人工作站 · 企业内网 · Modified Apache 2.0</span>
+        </div>
+        <div class="hp-utility-right">
+          <a href="#benchmarks">6 档实机基准</a>
+          <a href="#install">Ed25519 公钥验签</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- HP White Top Navigation Bar (64px, 1px #e8e8e8 bottom hairline) -->
+    <header class="hp-nav-bar">
+      <div class="hp-container hp-nav-inner">
+        <a href="#top" class="hp-brand" aria-label="LingerX 首页">
+          <span class="hp-slash-mark" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 28 28">
+              <circle cx="14" cy="14" r="14" fill="#024ad8" />
+              <polygon points="10.5,5.5 13.8,5.5 10.2,22.5 6.9,22.5" fill="#ffffff" />
+              <polygon points="17.2,5.5 20.5,5.5 16.9,22.5 13.6,22.5" fill="#c9e0fc" />
+            </svg>
+          </span>
+          <span class="hp-brand-text">LingerX</span>
+          <span class="hp-brand-badge">v0.13.0</span>
+        </a>
+
+        <nav class="hp-nav-links" aria-label="主导航">
+          <a href="#polystrata" class="hp-nav-link is-active">PolyStrata 算力</a>
+          <a href="#pillars" class="hp-nav-link">记忆与内核</a>
+          <a href="#airlock" class="hp-nav-link">隐私气闸</a>
+          <a href="#benchmarks" class="hp-nav-link">硬件目录</a>
+          <a href="#install" class="hp-nav-link">部署验签</a>
+        </nav>
+
+        <div class="hp-nav-actions">
+          <a href="#install" class="hp-btn-primary hp-nav-cta">DOWNLOAD v0.13.0</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- HERO SECTION: White canvas + Architectural 60° HP Electric Blue Chevrons flanking hero-promo-card -->
+      <section class="hp-hero-section" aria-label="LingerX 核心产品展示">
+        <div class="hp-hero-stage-outer">
+          <!-- Architectural HP Blue Chevrons (0px radius, 60° parallelograms flanking hero card) -->
+          <div class="hp-chevron hp-chevron-left" aria-hidden="true"></div>
+          <div class="hp-chevron hp-chevron-right" aria-hidden="true"></div>
+
+          <div class="hp-container">
+            <div class="hp-hero-card">
+              <!-- Left: 16px-rounded Hardware Telemetry Canvas Frame -->
+              <div class="hp-hero-visual">
+                <canvas id="hpHeroCanvas" class="hp-hero-canvas" aria-label="LingerX 本地工作站多专家总线与光学遥测实时画面"></canvas>
+                <div class="hp-hero-overlay-chips">
+                  <span class="hp-chip-dark">RTX 4090 D · 399 tok/s</span>
+                  <span class="hp-chip-soft">BasinKV 256K · ¥0.00 云端费</span>
+                </div>
+              </div>
+
+              <!-- Right: Copy Block (Weight 500 Display Headline + Coral Tag + Sharp 4px Uppercase CTAs) -->
+              <div class="hp-hero-copy">
+                <div class="hp-hero-tag-row">
+                  <span class="hp-badge-coral">v0.13.0 零云端 Token 费</span>
+                  <span class="hp-badge-outline">ED25519 签名正式版</span>
+                </div>
+                <h1 class="hp-display-xxl">
+                  你的 AI 团队，<br />
+                  跑在你自己的电脑上。
+                </h1>
+                <p class="hp-body-lg hp-hero-lead">
+                  Your agents. Your machine. Your rules. 用消费级 12 GB 显卡驱动 125B 旗舰大脑，95.0%
+                  LoCoMo 本机纯文本记忆跨助手共享，Privacy Airlock 易失内存脱敏并支持 0 B 纯本地硬锁。
+                </p>
+
+                <div class="hp-hero-metrics">
+                  <div>
+                    <strong class="hp-metric-val">45.5 tok/s</strong>
+                    <span class="hp-caption-sm">12 GB 跑 125B 旗舰</span>
+                  </div>
+                  <div>
+                    <strong class="hp-metric-val">95.0%</strong>
+                    <span class="hp-caption-sm">LoCoMo 长程记忆 #1</span>
+                  </div>
+                  <div>
+                    <strong class="hp-metric-val">0 B</strong>
+                    <span class="hp-caption-sm">Air-Gap 四进程离线</span>
+                  </div>
+                </div>
+
+                <div class="hp-hero-cta-row">
+                  <a href="#install" class="hp-btn-primary">GET LINGERX v0.13.0</a>
+                  <a href="#polystrata" class="hp-btn-outline-ink">EXPLORE POLYSTRATA</a>
+                </div>
+              </div>
+            </div>
+
+            <!-- HP "Our Products" 6-up card-category-icon strip (8px radius) -->
+            <div class="hp-cat-strip" aria-label="核心模块快捷导航">
+              <a href="#polystrata" class="hp-cat-card">
+                <span class="hp-cat-icon" aria-hidden="true">
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M7 20h10M12 16v4"/></svg>
+                </span>
+                <span class="hp-body-emphasis">PolyStrata 125B</span>
+                <span class="hp-caption-sm">12 GB 跑旗舰模型</span>
+              </a>
+              <a href="#polystrata" class="hp-cat-card">
+                <span class="hp-cat-icon" aria-hidden="true">
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 17l5-5 4 4 7-9"/><path d="M16 7h4v4"/></svg>
+                </span>
+                <span class="hp-body-emphasis">BasinKV 256K</span>
+                <span class="hp-caption-sm">DFlash2 399 tok/s</span>
+              </a>
+              <a href="#pillars" class="hp-cat-card">
+                <span class="hp-cat-icon" aria-hidden="true">
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h5"/></svg>
+                </span>
+                <span class="hp-body-emphasis">Memory Wiki</span>
+                <span class="hp-caption-sm">95.0% LoCoMo 第一</span>
+              </a>
+              <a href="#airlock" class="hp-cat-card">
+                <span class="hp-cat-icon" aria-hidden="true">
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/></svg>
+                </span>
+                <span class="hp-body-emphasis">Privacy Airlock</span>
+                <span class="hp-caption-sm">易失 RAM + 0 B 硬锁</span>
+              </a>
+              <a href="#pillars" class="hp-cat-card">
+                <span class="hp-cat-icon" aria-hidden="true">
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3M13 15h4"/></svg>
+                </span>
+                <span class="hp-body-emphasis">Herdr-Core 内核</span>
+                <span class="hp-caption-sm">L1/L2 永不断电</span>
+              </a>
+              <a href="#install" class="hp-cat-card">
+                <span class="hp-cat-icon" aria-hidden="true">
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/></svg>
+                </span>
+                <span class="hp-body-emphasis">Ed25519 验真</span>
+                <span class="hp-caption-sm">Fail-Closed 供应链</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- BAND 2: CLOUD (#f7f7f7) — #polystrata (4-Column HP Pricing-Tier Hardware Switcher + Telemetry Stage) -->
+      <section class="hp-band-cloud hp-section" id="polystrata" data-section="polystrata">
+        <div class="hp-container">
+          <div class="hp-section-header">
+            <div>
+              <span class="hp-eyebrow">POLYSTRATA MoE + BASINKV SPARSE OFFLOAD</span>
+              <h2 class="hp-display-xl">为每档消费级工作站精准调度本地算力</h2>
+            </div>
+            <p class="hp-body-md hp-charcoal">
+              热专家驻留 GPU VRAM、温专家协同系统内存 RAM、冷专家由 NVMe 零阻塞按需调入。点击下方任意硬件配置卡，实时观测三层专家吞吐与 BasinKV 稀疏显存曲线。
+            </p>
+          </div>
+
+          <!-- 4-Column HP card-pricing-tier Hardware Selector (Featured card uses #024ad8 top bar & blue stamp, never dark!) -->
+          <div class="hp-tier-grid" role="tablist" aria-label="PolyStrata 硬件档位">
+            <button type="button" class="hp-tier-card is-active" role="tab" aria-selected="true" data-hp-poly="t8">
+              <div class="hp-tier-head">
+                <span class="hp-display-sm">8 GB 显存</span>
+                <span class="hp-caption-sm">Qwen4-35B-A3B</span>
+              </div>
+              <div class="hp-price-stamp">82–94 <small>tok/s</small></div>
+              <p class="hp-caption-md hp-charcoal">BasinKV 128K 长上下文 · 消费级主流显卡流畅驾驭</p>
+              <span class="hp-tier-cta">SELECTED · 128K</span>
+            </button>
+
+            <button type="button" class="hp-tier-card" role="tab" aria-selected="false" data-hp-poly="t12">
+              <div class="hp-tier-head">
+                <span class="hp-display-sm">12 GB 跑 125B</span>
+                <span class="hp-caption-sm">RTX 3060 + 64 GB RAM</span>
+              </div>
+              <div class="hp-price-stamp">45.5 <small>tok/s</small></div>
+              <p class="hp-caption-md hp-charcoal">Qwen3.8-Flash-Next 125B Claude 级模型本地直跑</p>
+              <span class="hp-tier-cta">INSPECT · 125B</span>
+            </button>
+
+            <button type="button" class="hp-tier-card hp-tier-featured" role="tab" aria-selected="false" data-hp-poly="t24">
+              <div class="hp-tier-head">
+                <span class="hp-display-sm">24 GB 4090 D</span>
+                <span class="hp-badge-coral">DFlash2 峰值</span>
+              </div>
+              <div class="hp-price-stamp hp-blue-text">399 <small>tok/s</small></div>
+              <p class="hp-caption-md hp-charcoal">常规 131–191 tok/s @ 256K，DFlash2 投机解码飙至 399</p>
+              <span class="hp-tier-cta">INSPECT · 256K</span>
+            </button>
+
+            <button type="button" class="hp-tier-card" role="tab" aria-selected="false" data-hp-poly="tm5">
+              <div class="hp-tier-head">
+                <span class="hp-display-sm">Apple M5 Ultra</span>
+                <span class="hp-caption-sm">统一内存工作站</span>
+              </div>
+              <div class="hp-price-stamp">105 <small>tok/s</small></div>
+              <p class="hp-caption-md hp-charcoal">256K 超长上下文全天候稳定输出 · 静音零噪音</p>
+              <span class="hp-tier-cta">INSPECT · M5 ULTRA</span>
+            </button>
+          </div>
+
+          <!-- Interactive Telemetry Monitor Panel (White 16px Soft-Lift Card) -->
+          <div class="hp-poly-console">
+            <div class="hp-poly-canvas-col">
+              <div class="hp-console-bar">
+                <span class="hp-body-emphasis" id="hpPolyTitle">Qwen4-35B-A3B · 8 GB 显存 BasinKV 128K 路由</span>
+                <span class="hp-badge-ink" id="hpPolyCost">¥0.00 云端费</span>
+              </div>
+              <div class="hp-canvas-frame">
+                <canvas id="hpPolyCanvas" class="hp-poly-canvas" aria-label="PolyStrata 三级专家通道与 BasinKV 稀疏曲线"></canvas>
+              </div>
+              <div class="hp-console-legend">
+                <span><i class="hp-sw hp-sw-blue"></i>GPU VRAM 热专家</span>
+                <span><i class="hp-sw hp-sw-storm"></i>System RAM 温专家</span>
+                <span><i class="hp-sw hp-sw-ink"></i>NVMe SSD 零阻塞冷层</span>
+              </div>
+            </div>
+
+            <div class="hp-poly-metrics-col">
+              <div class="hp-live-readout">
+                <span class="hp-caption-sm hp-graphite">REAL-TIME THROUGHPUT</span>
+                <div class="hp-readout-num"><span id="hpPolySpeed">88</span> <small>tok/s</small></div>
+                <span class="hp-caption-md hp-charcoal" id="hpPolyRange">实测 82–94 tok/s · 上下文窗口 128K</span>
+              </div>
+
+              <p class="hp-body-md hp-charcoal" id="hpPolyDesc">
+                BasinKV 稀疏注意力卸载把 128K 长上下文压进 8 GB 消费级显存，热专家常驻 VRAM 零抖动，全程零云端 Token 账单。
+              </p>
+
+              <div class="hp-allocation-list">
+                <div class="hp-alloc-row">
+                  <div class="hp-alloc-label">
+                    <span>GPU VRAM 热专家驻留</span>
+                    <strong id="hpVramVal">62% · 7.2 / 8 GB</strong>
+                  </div>
+                  <div class="hp-alloc-track"><div class="hp-alloc-fill hp-fill-blue" id="hpVramBar" style="width: 62%"></div></div>
+                </div>
+                <div class="hp-alloc-row">
+                  <div class="hp-alloc-label">
+                    <span>System RAM 温专家协同</span>
+                    <strong id="hpRamVal">28% · 18 GB</strong>
+                  </div>
+                  <div class="hp-alloc-track"><div class="hp-alloc-fill hp-fill-storm" id="hpRamBar" style="width: 28%"></div></div>
+                </div>
+                <div class="hp-alloc-row">
+                  <div class="hp-alloc-label">
+                    <span>NVMe 冷专家异步预取</span>
+                    <strong id="hpNvmeVal">10% · 命中率 99.4%</strong>
+                  </div>
+                  <div class="hp-alloc-track"><div class="hp-alloc-fill hp-fill-ink" id="hpNvmeBar" style="width: 10%"></div></div>
+                </div>
+              </div>
+
+              <div class="hp-poly-actions">
+                <a href="#benchmarks" class="hp-btn-primary">COMPARE ALL 6 TIERS</a>
+                <a href="#install" class="hp-btn-text-link">查看本地安装要求 →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- BAND 3: PURE WHITE (#ffffff) — Memory Wiki, Another Me & L1/L2 Kernel (HP card-product-feature rows) -->
+      <section class="hp-band-white hp-section" id="pillars">
+        <div class="hp-container">
+          <div class="hp-section-header">
+            <div>
+              <span class="hp-eyebrow">MEMORY WIKI · ANOTHER ME · L1/L2 KERNEL</span>
+              <h2 class="hp-display-xl">告诉一个助手，全员都知道。</h2>
+            </div>
+            <p class="hp-body-md hp-charcoal">
+              所有上下文以可读、可 grep、可版本控制的本机纯文本 Markdown 沉淀，跨越 Claude Code、Codex、Pi 与 Antigravity，并在永不断电的内核上持续运转。
+            </p>
+          </div>
+
+          <div class="hp-feature-stack">
+            <!-- Feature Row 1 -->
+            <article class="hp-feature-row">
+              <div class="hp-feature-diagram hp-diagram-storm">
+                <div class="hp-diag-tag">LOCOMO BENCHMARK · #1</div>
+                <div class="hp-diag-big">95.0%</div>
+                <div class="hp-diag-nodes">
+                  <span>Claude Code</span>
+                  <span>Codex</span>
+                  <span>Pi</span>
+                  <span>Antigravity</span>
+                </div>
+                <p class="hp-caption-sm">每夜自动沉淀邮件 / 聊天 / 会议 → 本机 Markdown 知识图谱</p>
+              </div>
+              <div class="hp-feature-copy">
+                <span class="hp-eyebrow">PILLAR 02 · PERSONAL MEMORY WIKI</span>
+                <h3 class="hp-display-md">95.0% LoCoMo 第一名 · 永不锁定云厂商</h3>
+                <p class="hp-body-md hp-charcoal">
+                  LingerX Memory Wiki 每夜自动整理跨应用工作轨迹为本机纯文本 Markdown 图谱，可随时 <code>grep</code> 与 Git 追踪；同时驱动主动式 <strong>Another Me</strong> 夜间 <code>Dreaming</code> 递归自学习与 <code>--on</code> 事件监听，严格遵守<strong>安静自动化契约</strong>（无变化 0 Token、零打扰）。
+                </p>
+                <div class="hp-inline-specs">
+                  <span><strong>95.0%</strong> LingerX</span>
+                  <span>94.7% Zep</span>
+                  <span>92.5% Mem0</span>
+                  <span>52.9% OpenAI Memory</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Feature Row 2 -->
+            <article class="hp-feature-row hp-feature-row-rev">
+              <div class="hp-feature-copy">
+                <span class="hp-eyebrow">PILLAR 04 · L1/L2 KERNEL &amp; HERDR-CORE</span>
+                <h3 class="hp-display-md">L1/L2 永不断电内核与 24 GB 四级进程归因</h3>
+                <p class="hp-body-md hp-charcoal">
+                  <strong>L1 桌面壳热升级保活</strong>：升级客户端绝不中断正在编码的 Agent；<strong>L2 意外重启断点续跑</strong>：异常恢复后无缝续接工作流。内置 <strong>Herdr-Core</strong> WebGL 分屏终端与结构化代码 Diff 视图，并通过四级进程归因精准透视 24 GB 内存开销，一键安全减压防 OOM。
+                </p>
+                <div class="hp-inline-specs">
+                  <span>L1 热升级保活</span>
+                  <span>L2 断点续跑</span>
+                  <span>Herdr-Core WebGL 分屏</span>
+                  <span>24 GB 四级减压不杀 Agent</span>
+                </div>
+              </div>
+              <div class="hp-feature-diagram hp-diagram-ink">
+                <div class="hp-diag-tag">24 GB RAM · 4-LEVEL ATTRIBUTION</div>
+                <div class="hp-ram-bars">
+                  <div><span>L1 · Active Agents (保活锁)</span><strong>7.4 GB</strong></div>
+                  <div><span>L2 · PolyStrata 热权重</span><strong>9.8 GB</strong></div>
+                  <div><span>L3 · BasinKV 稀疏缓存</span><strong>3.6 GB</strong></div>
+                  <div><span>L4 · 可安全回收页缓存</span><strong>3.2 GB</strong></div>
+                </div>
+                <p class="hp-caption-sm">一键安全减压仅释放 L4 缓存，活跃 Agent 零中断</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- BAND 4: DARK INK SLAB (#1a1a1a) — #airlock (Privacy Airlock Interactive Sandbox + Air-Gap 0 B) -->
+      <section class="hp-band-dark hp-section" id="airlock" data-section="airlock">
+        <div class="hp-container">
+          <div class="hp-section-header hp-header-dark">
+            <div>
+              <span class="hp-eyebrow hp-eyebrow-bright">PILLAR 03 · PRIVACY AIRLOCK &amp; AIR-GAP 0 B</span>
+              <h2 class="hp-display-xl hp-on-ink">易失内存双向脱敏，或一键彻底离线 0 B。</h2>
+            </div>
+            <p class="hp-body-md hp-dark-muted">
+              云端调用前在纯易失 RAM 实时替换密钥、内网 IP 与机密项目代号，原词永不离机、永不落盘，SSE 返回毫秒级还原；开启 Air-Gap 硬锁后四进程公网出站即刻归零。
+            </p>
+          </div>
+
+          <div class="hp-airlock-toolbar">
+            <div class="hp-pill-group" role="tablist" aria-label="Privacy Airlock 脱敏场景">
+              <button type="button" class="hp-dark-pill is-active" role="tab" aria-selected="true" data-hp-scene="key">
+                API Key 拦截
+              </button>
+              <button type="button" class="hp-dark-pill" role="tab" aria-selected="false" data-hp-scene="ip">
+                内网 IP 10.24.8.19
+              </button>
+              <button type="button" class="hp-dark-pill" role="tab" aria-selected="false" data-hp-scene="project">
+                机密项目代号
+              </button>
+            </div>
+
+            <button type="button" class="hp-airgap-btn" id="hpAirgapToggle" aria-pressed="false">
+              <span class="hp-airgap-led" aria-hidden="true"></span>
+              <span id="hpAirgapLabel">ENABLE AIR-GAP 0 B LOCK</span>
+            </button>
+          </div>
+
+          <div class="hp-airlock-board" id="hpAirlockBoard">
+            <article class="hp-dark-card">
+              <div class="hp-dark-card-head">
+                <span class="hp-caption-bold">01 · VOLATILE RAM INPUT</span>
+                <span class="hp-chip-soft">仅驻留易失内存</span>
+              </div>
+              <div class="hp-dark-code" id="hpAirlockIn"></div>
+              <div class="hp-kv-box" id="hpAirlockMap"></div>
+            </article>
+
+            <article class="hp-dark-card hp-dark-card-center">
+              <div class="hp-dark-card-head">
+                <span class="hp-caption-bold" id="hpAirlockMidTitle">02 · SANITIZED CLOUD EGRESS</span>
+                <span class="hp-badge-coral" id="hpAirlockStateTag">脱敏放行</span>
+              </div>
+              <div class="hp-dark-code" id="hpAirlockOut"></div>
+              <div class="hp-egress-stat">
+                <span>公网出站流量计量</span>
+                <strong id="hpAirlockBytes">412 B (已脱敏)</strong>
+              </div>
+            </article>
+
+            <article class="hp-dark-card">
+              <div class="hp-dark-card-head">
+                <span class="hp-caption-bold">03 · SSE MILLISECOND RESTORE</span>
+                <span class="hp-chip-soft" id="hpAirlockEndTag">本地无损还原</span>
+              </div>
+              <div class="hp-dark-code" id="hpAirlockRestore"></div>
+              <p class="hp-caption-md hp-dark-muted" id="hpAirlockNote">
+                云端返回流在抵达本地内存边界时毫秒级还原真实凭据与内网地址，零明文落盘。
+              </p>
+            </article>
+          </div>
+
+          <!-- 5-Category Network Activity Audit + Fill-Not-Reveal + Open Kitchen -->
+          <div class="hp-security-row">
+            <div class="hp-audit-panel">
+              <h3 class="hp-display-xs hp-on-ink">Network Activity · 五类边界透明审计</h3>
+              <ul class="hp-audit-rows">
+                <li><span>1. 本地 PolyStrata 推理环回</span><strong class="hp-st-ok">127.0.0.1 · LOCAL</strong></li>
+                <li><span>2. 云端 API 出口 (Airlock 过滤)</span><strong class="hp-st-ext" data-normal="412 B · MASKED">412 B · MASKED</strong></li>
+                <li><span>3. Fill-Not-Reveal 凭据金库代填</span><strong class="hp-st-ok">0 B 明文暴露给模型</strong></li>
+                <li><span>4. Browser Open Kitchen 实时旁观</span><strong class="hp-st-ext" data-normal="LIVE · 一键 Take Over">LIVE · 一键 Take Over</strong></li>
+                <li><span>5. Cloudflare Worker Ed25519 更新</span><strong class="hp-st-ext" data-normal="PINNED · FAIL-CLOSED">PINNED · FAIL-CLOSED</strong></li>
+              </ul>
+            </div>
+
+            <div class="hp-guard-cards">
+              <div class="hp-guard-tile">
+                <span class="hp-eyebrow hp-eyebrow-bright">FILL-NOT-REVEAL</span>
+                <h4 class="hp-display-xs hp-on-ink">代填不泄密</h4>
+                <p class="hp-caption-md hp-dark-muted">密码、Token 由本地宿主直注入表单，模型上下文完全不可见原始密钥。</p>
+              </div>
+              <div class="hp-guard-tile">
+                <span class="hp-eyebrow hp-eyebrow-bright">OPEN KITCHEN</span>
+                <h4 class="hp-display-xs hp-on-ink">一键 Take Over 接管</h4>
+                <p class="hp-caption-md hp-dark-muted">实时透视浏览器自动化步骤，敏感确认前随时一键切回人工操作。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- BAND 5: PURE WHITE (#ffffff) — #benchmarks (HP Catalog Grid + LoCoMo & Linger Benchmark) -->
+      <section class="hp-band-white hp-section" id="benchmarks" data-section="benchmarks">
+        <div class="hp-container">
+          <div class="hp-section-header">
+            <div>
+              <span class="hp-eyebrow">VERIFIED HARDWARE CATALOG · 6 CONFIGURATIONS</span>
+              <h2 class="hp-display-xl">消费级实机基准与能力对标</h2>
+            </div>
+            <!-- HP Pill Category Tabs (9999px pill, active #1a1a1a ink) -->
+            <div class="hp-cat-tabs" role="tablist" aria-label="按厂商筛选实测硬件">
+              <button type="button" class="hp-cat-tab is-active" data-hp-hw="all" aria-selected="true">全部 6 档</button>
+              <button type="button" class="hp-cat-tab" data-hp-hw="mac" aria-selected="false">Apple Mac</button>
+              <button type="button" class="hp-cat-tab" data-hp-hw="nvidia" aria-selected="false">NVIDIA</button>
+            </div>
+          </div>
+
+          <div class="hp-product-grid" id="hpHwGrid" aria-live="polite"></div>
+
+          <!-- Storm & HP Blue Comparison Panels: LoCoMo 95.0% + Linger Benchmark 55.6% (20/36) -->
+          <div class="hp-compare-grid">
+            <article class="hp-compare-card">
+              <div class="hp-compare-top">
+                <div>
+                  <span class="hp-eyebrow">LOCOMO LONG-TERM MEMORY</span>
+                  <h3 class="hp-display-sm">个人记忆 Wiki · 95.0% 行业第一</h3>
+                </div>
+                <span class="hp-badge-ink">95.0%</span>
+              </div>
+              <div class="hp-bar-stack" id="hpLocomoBars">
+                <div class="hp-bar-row is-lead">
+                  <div class="hp-bar-meta"><span>LingerX Memory Wiki</span><strong>95.0%</strong></div>
+                  <div class="hp-bar-bg"><div class="hp-bar-fg" data-hp-bar="95"></div></div>
+                </div>
+                <div class="hp-bar-row">
+                  <div class="hp-bar-meta"><span>Zep</span><strong>94.7%</strong></div>
+                  <div class="hp-bar-bg"><div class="hp-bar-fg" data-hp-bar="94.7"></div></div>
+                </div>
+                <div class="hp-bar-row">
+                  <div class="hp-bar-meta"><span>Mem0</span><strong>92.5%</strong></div>
+                  <div class="hp-bar-bg"><div class="hp-bar-fg" data-hp-bar="92.5"></div></div>
+                </div>
+                <div class="hp-bar-row">
+                  <div class="hp-bar-meta"><span>Hindsight</span><strong>92.0%</strong></div>
+                  <div class="hp-bar-bg"><div class="hp-bar-fg" data-hp-bar="92"></div></div>
+                </div>
+                <div class="hp-bar-row">
+                  <div class="hp-bar-meta"><span>GPT-4o-mini</span><strong>72.9%</strong></div>
+                  <div class="hp-bar-bg"><div class="hp-bar-fg" data-hp-bar="72.9"></div></div>
+                </div>
+                <div class="hp-bar-row">
+                  <div class="hp-bar-meta"><span>OpenAI Memory</span><strong>52.9%</strong></div>
+                  <div class="hp-bar-bg"><div class="hp-bar-fg" data-hp-bar="52.9"></div></div>
+                </div>
+              </div>
+            </article>
+
+            <article class="hp-compare-card hp-compare-storm">
+              <div class="hp-compare-top">
+                <div>
+                  <span class="hp-eyebrow">LINGER BENCHMARK · 36 WORKFLOWS</span>
+                  <h3 class="hp-display-sm">本地 8 GB 显卡端到端胜出云端旗舰</h3>
+                </div>
+                <span class="hp-badge-coral">20 / 36</span>
+              </div>
+              <p class="hp-caption-md hp-charcoal">
+                基于 36 项真实工程与办公工作流端到端实测，RTX 5060 8 GB 本地运行 Inkling 2 Mini 达到 55.6% 完成率，大幅领先云端参照模型。
+              </p>
+              <div class="hp-bar-stack" id="hpLingerBars">
+                <div class="hp-bar-row is-lead">
+                  <div class="hp-bar-meta"><span>Inkling 2 Mini (本地 RTX 5060 8 GB)</span><strong>55.6% (20/36)</strong></div>
+                  <div class="hp-bar-bg"><div class="hp-bar-fg" data-hp-bar="55.6"></div></div>
+                </div>
+                <div class="hp-bar-row">
+                  <div class="hp-bar-meta"><span>GPT-5.6-Sol</span><strong>41.7%</strong></div>
+                  <div class="hp-bar-bg"><div class="hp-bar-fg" data-hp-bar="41.7"></div></div>
+                </div>
+                <div class="hp-bar-row">
+                  <div class="hp-bar-meta"><span>GPT-5.6-Luna</span><strong>22.2%</strong></div>
+                  <div class="hp-bar-bg"><div class="hp-bar-fg" data-hp-bar="22.2"></div></div>
+                </div>
+              </div>
+              <div class="hp-storm-note">
+                <strong>补充核验：</strong>RTX 4090 D 24 GB @ 256K 达 131–191 tok/s（DFlash2 峰值 399 tok/s）· Apple M5 Ultra 稳态 105 tok/s。
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- BAND 6: FOG (#e8e8e8) — #install (Deployment Console + SHA-256 Approval + HP FAQ Rows) -->
+      <section class="hp-band-fog hp-section" id="install" data-section="install">
+        <div class="hp-container">
+          <div class="hp-section-header">
+            <div>
+              <span class="hp-eyebrow">NATIVE DEPLOYMENT &amp; CRYPTOGRAPHIC APPROVAL</span>
+              <h2 class="hp-display-xl">全端原生安装 · Fail-Closed 验真</h2>
+            </div>
+            <p class="hp-body-md hp-charcoal">
+              免 sudo / 免 UAC，支持 <code>LINGERX_DRY_RUN=1</code> 零副作用预检与 Cloudflare Worker 边缘 Ed25519 固定公钥验签，外发操作强制通过 SHA-256 载荷哈希锁。
+            </p>
+          </div>
+
+          <div class="hp-install-grid">
+            <!-- Left: Install + Dry-Run Card (16px card, 4px inputs & uppercase buttons) -->
+            <div class="hp-card-surface">
+              <div class="hp-card-surface-head">
+                <h3 class="hp-display-sm">一行命令部署与原生包下载</h3>
+                <span class="hp-badge-outline">保留 ~/.lingerx</span>
+              </div>
+
+              <div class="hp-os-pills" role="tablist" aria-label="选择目标平台">
+                <button type="button" class="hp-cat-tab is-active" data-hp-os="macos" aria-selected="true">macOS</button>
+                <button type="button" class="hp-cat-tab" data-hp-os="windows" aria-selected="false">Windows</button>
+                <button type="button" class="hp-cat-tab" data-hp-os="linux" aria-selected="false">Linux</button>
+                <button type="button" class="hp-cat-tab" data-hp-os="mobile" aria-selected="false">Mobile</button>
+              </div>
+
+              <div class="hp-cmd-field">
+                <code id="hpInstallCmd">curl -fsSL https://lingerx.oldwinter.top/install.sh | sh</code>
+                <button type="button" class="hp-btn-primary hp-btn-compact" id="hpCopyBtn">COPY</button>
+              </div>
+
+              <p class="hp-caption-md hp-charcoal" id="hpInstallPkg">
+                原生包：<strong>macOS Apple Silicon (.dmg)</strong> · 免 sudo · 强制 SHA-256 校验
+              </p>
+
+              <div class="hp-dryrun-block">
+                <div class="hp-dryrun-head">
+                  <span class="hp-caption-bold">ED25519 FAIL-CLOSED DRY-RUN 预检</span>
+                  <button type="button" class="hp-btn-outline hp-btn-compact" id="hpDryRunBtn">RUN DRY-RUN</button>
+                </div>
+                <pre class="hp-terminal" id="hpDryRunOut">$ LINGERX_DRY_RUN=1 curl -fsSL https://lingerx.oldwinter.top/install.sh | sh
+[pinned-ed25519] a567f3d300e29dcfae274629069c93f36d3f33f96fb941ef67596518fb151f2c
+[policy] Fail-Closed · Zero-Mutation Precheck Ready</pre>
+              </div>
+            </div>
+
+            <!-- Right: SHA-256 Payload Hash-Lock Approval Card -->
+            <div class="hp-card-surface hp-approval-surface" id="hpShaCard">
+              <div class="hp-card-surface-head">
+                <h3 class="hp-display-sm">SHA-256 载荷哈希锁审批卡</h3>
+                <span class="hp-badge-ink" id="hpShaPill">PENDING</span>
+              </div>
+              <p class="hp-caption-md hp-charcoal">
+                外发 API 调用或代码推送前锁定精确字节摘要；哪怕 1 字节在审批后被篡改，执行边界即刻熔断阻拦。
+              </p>
+
+              <pre class="hp-payload-pre" id="hpShaPayload">{
+  "action": "deploy.release_note",
+  "repo": "oldwinter/linger",
+  "version": "v0.13.0",
+  "cloud_token_cost": 0.00
+}</pre>
+
+              <div class="hp-hash-stack">
+                <div class="hp-hash-item">
+                  <span class="hp-caption-sm hp-graphite">APPROVED SHA-256</span>
+                  <code id="hpShaLocked">9c71e4b208f3d6a14c22e90b517f483a2d6e09f1c3b745a8d2e6f0139b8c4a21</code>
+                </div>
+                <div class="hp-hash-item">
+                  <span class="hp-caption-sm hp-graphite">EXECUTION SHA-256</span>
+                  <code id="hpShaLive">9c71e4b208f3d6a14c22e90b517f483a2d6e09f1c3b745a8d2e6f0139b8c4a21</code>
+                </div>
+              </div>
+
+              <div class="hp-sha-banner" id="hpShaStatus">
+                摘要一致：点击“APPROVE &amp; SEND”模拟签名放行，或点击“INJECT 1-BYTE TAMPER”验证熔断。
+              </div>
+
+              <div class="hp-sha-btns">
+                <button type="button" class="hp-btn-primary" id="hpApproveBtn">APPROVE &amp; SEND</button>
+                <button type="button" class="hp-btn-outline-danger" id="hpTamperBtn">INJECT 1-BYTE TAMPER</button>
+                <button type="button" class="hp-btn-text-link" id="hpResetBtn">重置载荷</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- HP FAQ Accordion Rows (8px radius white rows on Fog band) -->
+          <div class="hp-faq-block">
+            <h3 class="hp-display-md">工程部署常见问题</h3>
+            <div class="hp-faq-list">
+              <div class="hp-faq-row is-open">
+                <button type="button" class="hp-faq-trigger" aria-expanded="true">
+                  <span>Windows 机器是否需要配置 WSL 或管理员 UAC 权限？</span>
+                  <span class="hp-faq-caret" aria-hidden="true">−</span>
+                </button>
+                <div class="hp-faq-body">
+                  不需要。LingerX v0.13.0 Windows x64 提供原生 <code>setup.exe</code> 与免安装 <code>portable.zip</code>，内置 PowerShell 与 Git Bash 运行环境，免 UAC 权限即可完成安装与升级。
+                </div>
+              </div>
+              <div class="hp-faq-row">
+                <button type="button" class="hp-faq-trigger" aria-expanded="false">
+                  <span>升级 LingerX 桌面端会杀掉正在运行的 Claude Code / Codex 任务吗？</span>
+                  <span class="hp-faq-caret" aria-hidden="true">+</span>
+                </button>
+                <div class="hp-faq-body">
+                  不会。得益于 L1 桌面壳热升级保活与 L2 意外重启断点续跑内核，更新过程保持底层 Agent 会话完整存活，并始终保留你的 <code>~/.lingerx</code> 纯文本记忆图谱。
+                </div>
+              </div>
+              <div class="hp-faq-row">
+                <button type="button" class="hp-faq-trigger" aria-expanded="false">
+                  <span>如何验证安装脚本未被中间人篡改？</span>
+                  <span class="hp-faq-caret" aria-hidden="true">+</span>
+                </button>
+                <div class="hp-faq-body">
+                  先以 <code>LINGERX_DRY_RUN=1</code> 运行零副作用预检，核对 Cloudflare Worker 边缘 Fail-Closed Ed25519 固定公钥指纹 <code>a567f3d300e29dcfae274629069c93f36d3f33f96fb941ef67596518fb151f2c</code> 及安装包 SHA-256 校验值。
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- BAND 7: HP DARK HELP-BAND PRELUDE (#1a1a1a) -->
+      <section class="hp-help-band" aria-label="快速入口与支持">
+        <div class="hp-container hp-help-inner">
+          <span class="hp-eyebrow hp-eyebrow-bright">HOW CAN LINGERX HELP YOUR WORKSTATION?</span>
+          <h2 class="hp-display-lg hp-on-ink">现在就把 AI 团队装进你自己的机器</h2>
+          <div class="hp-help-pills">
+            <a href="#install" class="hp-dark-pill is-active">一行命令安装</a>
+            <a href="#polystrata" class="hp-dark-pill">12 GB 跑 125B</a>
+            <a href="#airlock" class="hp-dark-pill">Air-Gap 0 B 离线</a>
+            <a href="#benchmarks" class="hp-dark-pill">查看 6 档硬件实测</a>
+            <a href="https://github.com/oldwinter/linger" target="_blank" rel="noopener noreferrer" class="hp-dark-pill">GitHub 开源仓库</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- HP DARK 5-COLUMN FOOTER (#1a1a1a) -->
+    <footer class="hp-footer">
+      <div class="hp-container">
+        <div class="hp-footer-grid">
+          <div class="hp-footer-col">
+            <h3 class="hp-body-emphasis hp-on-ink">LingerX v0.13.0</h3>
+            <p class="hp-caption-md hp-dark-muted">你的 AI 团队，跑在你自己的电脑上，按你的规矩办事。</p>
+          </div>
+          <div class="hp-footer-col">
+            <h3 class="hp-body-emphasis hp-on-ink">本地大脑</h3>
+            <a href="#polystrata">PolyStrata MoE</a>
+            <a href="#polystrata">BasinKV 256K</a>
+            <a href="#benchmarks">DFlash2 399 tok/s</a>
+          </div>
+          <div class="hp-footer-col">
+            <h3 class="hp-body-emphasis hp-on-ink">记忆与内核</h3>
+            <a href="#pillars">Memory Wiki (95.0%)</a>
+            <a href="#pillars">Another Me Dreaming</a>
+            <a href="#pillars">Herdr-Core &amp; L1/L2</a>
+          </div>
+          <div class="hp-footer-col">
+            <h3 class="hp-body-emphasis hp-on-ink">安全边界</h3>
+            <a href="#airlock">Privacy Airlock</a>
+            <a href="#airlock">Air-Gap 0 B 硬锁</a>
+            <a href="#install">SHA-256 哈希锁</a>
+          </div>
+          <div class="hp-footer-col">
+            <h3 class="hp-body-emphasis hp-on-ink">官方入口</h3>
+            <a href="https://lingerx.oldwinter.top" target="_blank" rel="noopener noreferrer">lingerx.oldwinter.top</a>
+            <a href="https://github.com/oldwinter/linger" target="_blank" rel="noopener noreferrer">github.com/oldwinter/linger</a>
+            <a href="#install">Ed25519 公钥验签</a>
+          </div>
+        </div>
+
+        <div class="hp-footer-legal">
+          <p>
+            LingerX v0.13.0 · 开源协议 <strong>Modified Apache 2.0</strong> · 上游致谢 Linger (© 2026 SIMPLEX AI TECHNOLOGIES PTE. LTD.)。
+          </p>
+          <p>
+            设计语言参考自 <code>voltagent/awesome-design-md</code> · <code>getdesign.md</code> · slug: <code>hp</code>（灵感致敬，非 HP 官方页面）。
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>
