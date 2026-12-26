@@ -1,0 +1,705 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LingerX v0.13.0 — Suno Design System Edition</title>
+    <meta
+      name="description"
+      content="LingerX v0.13.0：你的 AI 团队，跑在你自己的电脑上，按你的规矩办事。基于 Suno DESIGN.md 暗室聆听美学打造。"
+    />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%23101012'/%3E%3Ccircle cx='16' cy='16' r='10' fill='url(%23g)'/%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='32' y2='32'%3E%3Cstop stop-color='%23e64468'/%3E%3Cstop offset='1' stop-color='%23e66121'/%3E%3C/linearGradient%3E%3C/defs%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <!-- TOP NAV (80px sticky on #101012) -->
+    <header class="top-nav" id="top">
+      <div class="container top-nav__inner">
+        <a href="#top" class="wordmark" aria-label="LingerX 首页">LINGERX</a>
+
+        <nav class="top-nav__links" aria-label="主导航">
+          <a href="#polystrata" class="nav-link">PolyStrata</a>
+          <a href="#airlock" class="nav-link">Privacy Airlock</a>
+          <a href="#benchmarks" class="nav-link">硬件与记忆</a>
+          <a href="#install" class="nav-link">安装与验签</a>
+        </nav>
+
+        <div class="top-nav__actions">
+          <a
+            href="https://github.com/oldwinter/linger"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-ghost hide-sm"
+            >GitHub</a
+          >
+          <a href="#install" class="btn-primary">免费安装 v0.13.0</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- PROMO STRIP (46px) -->
+    <div class="promo-strip">
+      <div class="container promo-strip__inner">
+        <span class="promo-title">LingerX v0.13.0 Ed25519 正式版</span>
+        <span class="promo-pink">本地 125B · 云端费 ¥0.00</span>
+        <span class="promo-clock mono" id="promo-telemetry">399 tok/s PEAK · 95.0% LOCOMO · 0 B AIR-GAP</span>
+      </div>
+    </div>
+
+    <main>
+      <!-- HERO: Suno Listening Room + Grainy Gold/Red/Magenta Aura + Interactive Prompt Composer + Tilted Covers -->
+      <section class="hero-stage" id="hero">
+        <canvas id="suno-aura-canvas" class="aura-canvas" aria-hidden="true"></canvas>
+        <div class="grain-layer" aria-hidden="true"></div>
+
+        <div class="container hero-stage__inner">
+          <div class="hero-copy">
+            <p class="hero-kicker-serif">Your agents. Your machine. Your rules.</p>
+            <h1 class="display-hero">你的 AI 团队，在自己的电脑上安静协奏。</h1>
+            <p class="hero-lead">
+              LingerX v0.13.0 将 125B 旗舰大脑、95.0% LoCoMo 本机记忆图谱与纯易失 RAM 隐私气闸融于一身——没有云端窃听，没有订阅账单，一切按你的规矩运转。
+            </p>
+          </div>
+
+          <!-- Suno Prompt Box (760px glass composer with gold & pink side glows + ONLY chromatic Create button) -->
+          <div class="prompt-shell">
+            <div class="prompt-glow-left" aria-hidden="true"></div>
+            <div class="prompt-glow-right" aria-hidden="true"></div>
+            <div class="prompt-box">
+              <div class="prompt-top">
+                <input
+                  type="text"
+                  id="hero-prompt-input"
+                  class="prompt-input"
+                  value="用 RTX 3060 12 GB 本地调度 Qwen3.8-Flash-Next 125B 并同步 Memory Wiki"
+                  aria-label="向本地 LingerX 团队下达指令"
+                />
+              </div>
+              <div class="prompt-toolbar">
+                <div class="prompt-chips">
+                  <button
+                    type="button"
+                    class="btn-prompt-chip is-active"
+                    data-prompt="用 RTX 3060 12 GB 本地调度 Qwen3.8-Flash-Next 125B 并同步 Memory Wiki"
+                    data-reply="PolyStrata 已锁定 12 GB 热专家 + 64 GB RAM 温专家，45.5 tok/s 就绪，云端费用 ¥0.00。"
+                  >
+                    125B 本地路由
+                  </button>
+                  <button
+                    type="button"
+                    class="btn-prompt-chip"
+                    data-prompt="开启 Air-Gap 0 B 纯本地硬锁，审计 10.24.8.19 内网架构"
+                    data-reply="Privacy Airlock 已切断全部公网 Socket（0 B 出站），四进程纯本地闭环运行中。"
+                  >
+                    Air-Gap 0 B
+                  </button>
+                  <button
+                    type="button"
+                    class="btn-prompt-chip"
+                    data-prompt="启动 Another Me 夜间 Dreaming，同步规则至 Claude Code 与 Codex"
+                    data-reply="Memory Wiki (LoCoMo 95.0%) 已沉淀纯文本 Markdown 知识图谱，跨 4 款 Agent 实时共享。"
+                  >
+                    Dreaming 记忆
+                  </button>
+                </div>
+                <button type="button" class="btn-create" id="hero-create-btn">
+                  <span>立即编排</span>
+                </button>
+              </div>
+            </div>
+            <div class="prompt-echo mono" id="hero-prompt-echo" aria-live="polite">
+              <span class="echo-dot"></span>
+              <span>PolyStrata 已锁定 12 GB 热专家 + 64 GB RAM 温专家，45.5 tok/s 就绪，云端费用 ¥0.00。</span>
+            </div>
+          </div>
+
+          <!-- Tilted Portrait Cover-Art Row (Suno signature: cover art brings the chromatic color) -->
+          <div class="covers-stage" aria-label="LingerX 四大核心乐章封面">
+            <a href="#polystrata" class="song-card tilt-l2">
+              <div class="song-cover cover-amber">
+                <div class="cover-art-ring"></div>
+                <div class="cover-art-bars" aria-hidden="true">
+                  <span></span><span></span><span></span><span></span><span></span>
+                </div>
+                <div class="cover-badges">
+                  <span class="cover-glass-pill mono">399 tok/s</span>
+                  <span class="cover-glass-pill">DFlash2</span>
+                </div>
+              </div>
+              <div class="song-meta">
+                <strong class="song-title">PolyStrata + BasinKV</strong>
+                <span class="song-sub">12 GB 跑 125B · 256K 稀疏卸载</span>
+              </div>
+            </a>
+
+            <a href="#benchmarks" class="song-card tilt-l1">
+              <div class="song-cover cover-magenta">
+                <div class="cover-art-orb"></div>
+                <div class="cover-badges">
+                  <span class="cover-glass-pill mono">95.0%</span>
+                  <span class="cover-glass-pill">LoCoMo #1</span>
+                </div>
+              </div>
+              <div class="song-meta">
+                <strong class="song-title">Memory Wiki · Another Me</strong>
+                <span class="song-sub">纯文本图谱 · 夜间 Dreaming</span>
+              </div>
+            </a>
+
+            <a href="#airlock" class="song-card tilt-r1">
+              <div class="song-cover cover-emerald">
+                <div class="cover-art-grid"></div>
+                <div class="cover-badges">
+                  <span class="cover-glass-pill mono">0 B</span>
+                  <span class="cover-glass-pill">Air-Gap</span>
+                </div>
+              </div>
+              <div class="song-meta">
+                <strong class="song-title">Privacy Airlock</strong>
+                <span class="song-sub">易失 RAM 脱敏 · SSE 原位还原</span>
+              </div>
+            </a>
+
+            <a href="#install" class="song-card tilt-r2">
+              <div class="song-cover cover-aqua">
+                <div class="cover-art-wave"></div>
+                <div class="cover-badges">
+                  <span class="cover-glass-pill mono">Ed25519</span>
+                  <span class="cover-glass-pill">L1/L2</span>
+                </div>
+              </div>
+              <div class="song-meta">
+                <strong class="song-title">Herdr-Core &amp; 验签链</strong>
+                <span class="song-sub">热升级保活 · SHA-256 哈希锁</span>
+              </div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 2: POLYSTRATA + BASINKV LISTENING ROOM STAGE -->
+      <section class="section-band section-aura-mid" id="polystrata">
+        <div class="container">
+          <div class="section-head-center">
+            <div class="tag-pair">
+              <span class="saving-tag">¥0.00 云端费</span>
+              <span class="offer-tag">125B 本地推理</span>
+            </div>
+            <h2 class="heading-serif">把 125B 旗舰算力，调进消费级显存</h2>
+            <p class="section-lead">
+              PolyStrata 将热专家驻留 GPU VRAM、温专家协同系统 RAM、冷专家零阻塞预取自 NVMe，搭配 BasinKV 128K–256K 稀疏卸载。切换下方真实硬件档位，监听实时声场路由。
+            </p>
+          </div>
+
+          <!-- Suno Segmented Toggle for 4 Hardware Tiers -->
+          <div class="poly-controls-bar">
+            <div class="segmented-toggle" role="tablist" aria-label="硬件档位切换">
+              <button type="button" class="seg-btn" data-tier="8gb" role="tab" aria-selected="false">
+                8 GB · 128K
+              </button>
+              <button
+                type="button"
+                class="seg-btn is-active"
+                data-tier="12gb"
+                role="tab"
+                aria-selected="true"
+              >
+                12 GB · 125B
+                <span class="offer-tag">旗舰</span>
+              </button>
+              <button type="button" class="seg-btn" data-tier="24gb" role="tab" aria-selected="false">
+                24 GB · 4090 D
+                <span class="saving-tag">399 tok/s</span>
+              </button>
+              <button type="button" class="seg-btn" data-tier="m5" role="tab" aria-selected="false">
+                Apple M5 Ultra
+              </button>
+            </div>
+
+            <button type="button" class="btn-ghost dflash-pill" id="suno-dflash-btn" disabled>
+              DFlash2 投机解码：仅 4090 D 可用
+            </button>
+          </div>
+
+          <!-- Suno Media Frame (36px radius) -->
+          <div class="media-frame poly-frame">
+            <div class="poly-frame__top">
+              <div>
+                <span class="frame-kicker mono" id="suno-poly-hw">RTX 3060 12 GB + 64 GB RAM</span>
+                <h3 class="card-title-lg" id="suno-poly-model">Qwen3.8-Flash-Next · 125B MoE</h3>
+              </div>
+              <div class="poly-live-badges">
+                <span class="saving-tag mono" id="suno-poly-split">HOT 18% · WARM 56% · COLD 26%</span>
+                <span class="badge-popular mono" id="suno-poly-ctx">128K BASINKV</span>
+              </div>
+            </div>
+
+            <div class="poly-canvas-stage">
+              <canvas id="suno-poly-canvas"></canvas>
+            </div>
+
+            <p class="poly-frame__desc" id="suno-poly-desc">
+              热专家常驻 12 GB GPU VRAM，温专家协同 64 GB 系统内存异步流水线调度，冷专家按需零阻塞调入 NVMe，稳态输出 45.5 tok/s。
+            </p>
+          </div>
+
+          <!-- 3 Suno Stat Cards (Editorial New / Instrument Serif 64px stat figures!) -->
+          <div class="stats-grid-3">
+            <div class="stat-card">
+              <div class="stat-figure" id="suno-stat-tps">45.5</div>
+              <div class="stat-label">实测吞吐速度 (tok/s)</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-figure" id="suno-stat-ctx">128K</div>
+              <div class="stat-label">BasinKV 稀疏上下文窗口</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-figure">¥0.00</div>
+              <div class="stat-label">云端 Token 支出 · L1/L2 永不断电</div>
+            </div>
+          </div>
+
+          <!-- 4-Up Feature Cards (L1/L2 + Herdr-Core + 24 GB Attribution + Another Me) -->
+          <div class="feature-grid-4">
+            <article class="suno-feature-card">
+              <div class="feature-swatch swatch-gold"><span>L1</span></div>
+              <h4 class="feature-title">L1 桌面壳热升级保活</h4>
+              <p class="feature-body">升级桌面端不杀正在运行的 Claude Code / Codex / Pi / Antigravity。</p>
+            </article>
+            <article class="suno-feature-card">
+              <div class="feature-swatch swatch-pink"><span>L2</span></div>
+              <h4 class="feature-title">L2 意外重启断点续跑</h4>
+              <p class="feature-body">异常重启后工作流无缝续接，长任务零丢失。</p>
+            </article>
+            <article class="suno-feature-card">
+              <div class="feature-swatch swatch-aqua"><span>HC</span></div>
+              <h4 class="feature-title">Herdr-Core WebGL 终端</h4>
+              <p class="feature-body">内置分屏终端与结构化代码 Diff 对话视图，高密可控。</p>
+            </article>
+            <article class="suno-feature-card">
+              <div class="feature-swatch swatch-green"><span>24G</span></div>
+              <h4 class="feature-title">四级进程内存归因</h4>
+              <p class="feature-body">24 GB 消费级内存精准透视，一键安全减压防 OOM。</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 3: PRIVACY AIRLOCK + AIR-GAP 0 B -->
+      <section class="section-band" id="airlock">
+        <div class="container">
+          <div class="airlock-top-row">
+            <div>
+              <h2 class="heading-serif">听得见结果，漏不出一字节隐私</h2>
+              <p class="section-lead">
+                Privacy Airlock 在纯易失 RAM 内实时脱敏密钥、内网 IP 与项目代号，原词永不离机、永不落盘；SSE 返回时毫秒级原位还原。拉下 Air-Gap 硬锁，公网出站瞬间归零 0 B。
+              </p>
+            </div>
+            <div class="airgap-pill-panel" id="suno-airgap-panel">
+              <div class="airgap-meter-line">
+                <span class="airgap-caption">实时公网出站</span>
+                <strong class="airgap-big mono" id="suno-airgap-bytes">1.42 KB</strong>
+              </div>
+              <button
+                type="button"
+                class="btn-primary-md"
+                id="suno-airgap-toggle"
+                aria-pressed="false"
+              >
+                开启 Air-Gap 0 B 硬锁
+              </button>
+            </div>
+          </div>
+
+          <div class="airlock-controls">
+            <div class="segmented-toggle" role="tablist" aria-label="脱敏测试场景">
+              <button type="button" class="seg-btn is-active" data-sc="apikey" role="tab" aria-selected="true">
+                生产 API Key
+              </button>
+              <button type="button" class="seg-btn" data-sc="ip" role="tab" aria-selected="false">
+                内网 IP 10.24.8.19
+              </button>
+              <button type="button" class="seg-btn" data-sc="project" role="tab" aria-selected="false">
+                机密项目代号
+              </button>
+            </div>
+            <button type="button" class="btn-ghost" id="suno-airlock-replay">重放脱敏与 SSE 还原</button>
+          </div>
+
+          <div class="airlock-3col">
+            <article class="plan-card airlock-card">
+              <div class="airlock-card__head">
+                <span class="badge-popular">01 · RAM INGEST</span>
+                <span class="saving-tag mono">DISK 0 B</span>
+              </div>
+              <h3 class="card-title">本机明文（纯易失内存）</h3>
+              <pre class="airlock-pre mono" id="suno-air-in"></pre>
+              <p class="caption-body">Fill-Not-Reveal 凭据金库代填，不向模型暴露原始凭据。</p>
+            </article>
+
+            <article class="plan-card airlock-card" id="suno-air-mid-card">
+              <div class="airlock-card__head">
+                <span class="badge-best-value" id="suno-air-mid-badge">02 · REDACTED TUNNEL</span>
+                <span class="offer-tag mono" id="suno-air-mid-tag">0 字符明文</span>
+              </div>
+              <h3 class="card-title" id="suno-air-mid-title">气闸出站载荷（仅占位符）</h3>
+              <pre class="airlock-pre mono" id="suno-air-out"></pre>
+              <p class="caption-body" id="suno-air-mid-note">请求结束即刻销毁易失映射表，云端零留痕。</p>
+            </article>
+
+            <article class="plan-card airlock-card">
+              <div class="airlock-card__head">
+                <span class="badge-top-tier">03 · SSE RESTORE</span>
+                <span class="saving-tag mono" id="suno-air-lat">0.8 ms</span>
+              </div>
+              <h3 class="card-title" id="suno-air-res-title">SSE 流式原位还原</h3>
+              <pre class="airlock-pre mono" id="suno-air-res"></pre>
+              <p class="caption-body">Browser Open Kitchen 实时旁观，任意时刻一键 Take Over 接管。</p>
+            </article>
+          </div>
+
+          <!-- 5-Category Transparent Network Activity (Suno Compare Table grammar) -->
+          <div class="compare-table-wrap">
+            <div class="compare-group-row">NETWORK ACTIVITY · 五类边界透明进程审计</div>
+            <div class="compare-rows" id="suno-audit-rows">
+              <div class="compare-row">
+                <span>1. PolyStrata 本地推理进程</span>
+                <span class="mono muted-col">127.0.0.1:11434</span>
+                <span class="mono green-col" data-normal="0 B 公网" data-airgap="0 B 纯本地">0 B 公网</span>
+              </div>
+              <div class="compare-row">
+                <span>2. Privacy Airlock 云端气闸</span>
+                <span class="mono muted-col" data-normal="仅脱敏占位符" data-airgap="SOCKET 硬阻断">仅脱敏占位符</span>
+                <span class="mono" data-normal="1.42 KB" data-airgap="0 B">1.42 KB</span>
+              </div>
+              <div class="compare-row">
+                <span>3. Memory Wiki 本机图谱</span>
+                <span class="mono muted-col">~/.lingerx/wiki/*.md</span>
+                <span class="mono green-col" data-normal="0 B 公网" data-airgap="0 B 纯本地">0 B 公网</span>
+              </div>
+              <div class="compare-row">
+                <span>4. Fill-Not-Reveal 凭据金库</span>
+                <span class="mono muted-col">OS Keychain 隔离通道</span>
+                <span class="mono green-col" data-normal="0 B 明文" data-airgap="0 B 纯本地">0 B 明文</span>
+              </div>
+              <div class="compare-row">
+                <span>5. Ed25519 边缘更新验签</span>
+                <span class="mono muted-col" data-normal="Cloudflare Worker" data-airgap="离线锁定">Cloudflare Worker</span>
+                <span class="mono" data-normal="412 B" data-airgap="0 B">412 B</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 4: HARDWARE BENCHMARKS (SUNO TIER CARDS) + LOCOMO 95.0% -->
+      <section class="section-band section-aura-pricing" id="benchmarks">
+        <div class="container">
+          <div class="section-head-center">
+            <div class="sale-banner-chip">100% 实机压测 · 拒绝云端水分</div>
+            <h2 class="heading-serif">6 档消费级硬件与 95.0% 记忆基准</h2>
+            <p class="section-lead">
+              告诉一个助手，全员都知道。Memory Wiki 跨 Claude Code / Codex / Pi / Antigravity 共享纯文本知识图谱，LoCoMo 95.0% 登顶第一。
+            </p>
+            <div class="segmented-toggle bench-filter-toggle" role="tablist" aria-label="硬件平台筛选">
+              <button type="button" class="seg-btn is-active" data-hw="all" role="tab" aria-selected="true">
+                全部 6 档
+              </button>
+              <button type="button" class="seg-btn" data-hw="mac" role="tab" aria-selected="false">
+                Apple Mac
+              </button>
+              <button type="button" class="seg-btn" data-hw="nvidia" role="tab" aria-selected="false">
+                NVIDIA GPU
+              </button>
+            </div>
+          </div>
+
+          <!-- Suno Plan-Style Hardware Cards (Standard / Premier Pink Tint / Platinum Aqua Glow) -->
+          <div class="suno-hw-grid" id="suno-hw-grid"></div>
+
+          <!-- Dual Suno Comparison Panels: LoCoMo 95.0% & Linger Benchmark 55.6% -->
+          <div class="bench-split-2">
+            <div class="plan-card bench-panel">
+              <div class="bench-panel__head">
+                <div>
+                  <span class="table-badge-popular">LOCOMO #1</span>
+                  <h3 class="heading-md">个人长程记忆基准 · 95.0%</h3>
+                </div>
+                <span class="saving-tag">纯文本可 grep</span>
+              </div>
+              <p class="caption-body">
+                每夜自动沉淀邮件、聊天与会议为 Markdown 知识图谱；主动式 Another Me 夜间 Dreaming 递归自学习，安静自动化契约保证无变化 0 Token 零打扰。
+              </p>
+              <div class="suno-bars" id="suno-locomo-bars">
+                <div class="suno-bar-row is-top">
+                  <div class="suno-bar-meta">
+                    <strong>LingerX Memory Wiki</strong>
+                    <span class="mono">95.0%</span>
+                  </div>
+                  <div class="suno-bar-track"><i data-w="95.0" style="width: 95%"></i></div>
+                </div>
+                <div class="suno-bar-row">
+                  <div class="suno-bar-meta">
+                    <span>Zep</span>
+                    <span class="mono">94.7%</span>
+                  </div>
+                  <div class="suno-bar-track"><i data-w="94.7" style="width: 94.7%"></i></div>
+                </div>
+                <div class="suno-bar-row">
+                  <div class="suno-bar-meta">
+                    <span>Mem0</span>
+                    <span class="mono">92.5%</span>
+                  </div>
+                  <div class="suno-bar-track"><i data-w="92.5" style="width: 92.5%"></i></div>
+                </div>
+                <div class="suno-bar-row">
+                  <div class="suno-bar-meta">
+                    <span>Hindsight</span>
+                    <span class="mono">92.0%</span>
+                  </div>
+                  <div class="suno-bar-track"><i data-w="92.0" style="width: 92%"></i></div>
+                </div>
+                <div class="suno-bar-row">
+                  <div class="suno-bar-meta">
+                    <span>GPT-4o-mini</span>
+                    <span class="mono">72.9%</span>
+                  </div>
+                  <div class="suno-bar-track"><i data-w="72.9" style="width: 72.9%"></i></div>
+                </div>
+                <div class="suno-bar-row">
+                  <div class="suno-bar-meta">
+                    <span>OpenAI Memory</span>
+                    <span class="mono">52.9%</span>
+                  </div>
+                  <div class="suno-bar-track"><i data-w="52.9" style="width: 52.9%"></i></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="plan-card-platinum bench-panel">
+              <div class="bench-panel__head">
+                <div>
+                  <span class="badge-top-tier">36 项端到端工作流</span>
+                  <h3 class="heading-md">Linger Benchmark · 55.6%</h3>
+                </div>
+                <span class="saving-tag mono">20 / 36 PASS</span>
+              </div>
+              <p class="caption-body">
+                消费级本地 RTX 5060 8 GB 运行 Inkling 2 Mini，在 36 项真实工作流中大幅领跑云端闭源模型，并支持 <span class="mono">--on</span> 持续事件监听。
+              </p>
+              <div class="suno-bars" id="suno-linger-bars">
+                <div class="suno-bar-row is-platinum">
+                  <div class="suno-bar-meta">
+                    <strong>Inkling 2 Mini (本地 RTX 5060 8 GB)</strong>
+                    <span class="mono">55.6% (20/36)</span>
+                  </div>
+                  <div class="suno-bar-track"><i data-w="55.6" style="width: 55.6%"></i></div>
+                </div>
+                <div class="suno-bar-row">
+                  <div class="suno-bar-meta">
+                    <span>GPT-5.6-Sol</span>
+                    <span class="mono">41.7%</span>
+                  </div>
+                  <div class="suno-bar-track"><i data-w="41.7" style="width: 41.7%"></i></div>
+                </div>
+                <div class="suno-bar-row">
+                  <div class="suno-bar-meta">
+                    <span>GPT-5.6-Luna</span>
+                    <span class="mono">22.2%</span>
+                  </div>
+                  <div class="suno-bar-track"><i data-w="22.2" style="width: 22.2%"></i></div>
+                </div>
+              </div>
+
+              <div class="shared-agents-strip">
+                <span class="caption">Memory Wiki 跨代理共享</span>
+                <div class="agent-pill-row">
+                  <span class="agent-chip">Claude Code</span>
+                  <span class="agent-chip">Codex</span>
+                  <span class="agent-chip">Pi</span>
+                  <span class="agent-chip">Antigravity</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 5: INSTALL COMMANDER + ED25519 + SHA-256 HASH LOCK -->
+      <section class="section-band" id="install">
+        <div class="container">
+          <div class="section-head-center">
+            <h2 class="heading-serif">一行命令安装，全链 Ed25519 可验真</h2>
+            <p class="section-lead">
+              免 sudo / 免 UAC，升级保留 <span class="mono">~/.lingerx</span>。支持 <span class="mono">LINGERX_DRY_RUN=1</span> 零副作用预检与外发前 SHA-256 载荷哈希锁。
+            </p>
+          </div>
+
+          <div class="install-2col">
+            <!-- Left: Native Install + Dry-Run Verification -->
+            <div class="plan-card install-card">
+              <div class="install-card__top">
+                <div class="segmented-toggle" role="tablist" aria-label="选择操作系统">
+                  <button type="button" class="seg-btn is-active" data-os="macos" role="tab" aria-selected="true">
+                    macOS
+                  </button>
+                  <button type="button" class="seg-btn" data-os="windows" role="tab" aria-selected="false">
+                    Windows
+                  </button>
+                  <button type="button" class="seg-btn" data-os="linux" role="tab" aria-selected="false">
+                    Linux
+                  </button>
+                  <button type="button" class="seg-btn" data-os="mobile" role="tab" aria-selected="false">
+                    Mobile
+                  </button>
+                </div>
+              </div>
+
+              <p class="caption-body" id="suno-os-meta">
+                macOS Apple Silicon (.dmg) · 免 sudo · 强制 SHA-256 校验 · 升级保留 ~/.lingerx
+              </p>
+
+              <pre class="install-code-box mono" id="suno-os-cmd">curl -fsSL https://lingerx.oldwinter.top/install.sh | sh</pre>
+
+              <div class="install-btn-row">
+                <button type="button" class="btn-download" id="suno-copy-btn">复制安装命令</button>
+                <button type="button" class="btn-ghost" id="suno-dryrun-btn">
+                  播放 LINGERX_DRY_RUN=1 验签
+                </button>
+              </div>
+
+              <div class="dryrun-screen mono" id="suno-dryrun-log" aria-live="polite">
+                <div><span class="dim">$</span> LINGERX_DRY_RUN=1 curl -fsSL https://lingerx.oldwinter.top/install.sh | sh</div>
+                <div class="dim"># 点击上方按钮演练 Cloudflare Worker 边缘 Ed25519 Fail-Closed 验签</div>
+              </div>
+
+              <div class="ed-key-strip mono">
+                <span class="dim">ED25519 PINNED PUBLIC KEY:</span>
+                <span class="key-val">a567f3d300e29dcfae274629069c93f36d3f33f96fb941ef67596518fb151f2c</span>
+              </div>
+            </div>
+
+            <!-- Right: Premier-Tinted SHA-256 Payload Hash-Lock Approval Card -->
+            <div class="plan-card-premier approval-card" id="suno-approval-card">
+              <div class="approval-top">
+                <div>
+                  <span class="badge-best-value" id="suno-hash-badge">SHA-256 载荷哈希锁</span>
+                  <h3 class="plan-name">外发审批与 1-Byte 篡改熔断</h3>
+                </div>
+                <span class="saving-tag mono" id="suno-hash-state">待审批</span>
+              </div>
+
+              <p class="caption-body">
+                外发前实时锁定载荷 SHA-256 摘要。点击「批准放行」核验通过，或点击「注入 1 字节篡改」观察瞬时 TOCTOU 熔断阻断。
+              </p>
+
+              <pre class="approval-payload mono" id="suno-payload-pre"></pre>
+
+              <div class="hash-box mono">
+                <div>
+                  <span class="dim">LOCKED SHA-256:</span>
+                  <div class="hash-hex" id="suno-hash-locked"></div>
+                </div>
+                <div>
+                  <span class="dim">LIVE SHA-256:</span>
+                  <div class="hash-hex" id="suno-hash-live"></div>
+                </div>
+              </div>
+
+              <div class="approval-msg" id="suno-approval-msg">
+                摘要匹配中，等待你的审批决策。
+              </div>
+
+              <div class="approval-btns">
+                <button type="button" class="btn-plan-pro" id="suno-approve-btn">批准并放行</button>
+                <button type="button" class="btn-ghost" id="suno-tamper-btn">模拟 1-Byte 篡改</button>
+                <button type="button" class="btn-plan-free" id="suno-reset-btn" hidden>恢复原载荷</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- SUNO FOOTER -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-top">
+          <div class="footer-brand-col">
+            <div class="wordmark">LINGERX</div>
+            <p class="caption-body footer-tag">
+              Your agents. Your machine. Your rules.<br />
+              v0.13.0 · Modified Apache 2.0
+            </p>
+            <div class="social-row">
+              <a
+                href="https://lingerx.oldwinter.top"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-social mono"
+                aria-label="官方网站"
+                >LX</a
+              >
+              <a
+                href="https://github.com/oldwinter/linger"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-social mono"
+                aria-label="GitHub 仓库"
+                >GH</a
+              >
+            </div>
+          </div>
+
+          <div class="footer-links-3">
+            <div class="footer-col">
+              <h4>核心引擎</h4>
+              <a href="#polystrata">PolyStrata MoE</a>
+              <a href="#polystrata">BasinKV 256K</a>
+              <a href="#benchmarks">Memory Wiki 95.0%</a>
+              <a href="#polystrata">Herdr-Core L1/L2</a>
+            </div>
+            <div class="footer-col">
+              <h4>边界与验签</h4>
+              <a href="#airlock">Privacy Airlock</a>
+              <a href="#airlock">Air-Gap 0 B 硬锁</a>
+              <a href="#install">Ed25519 Fail-Closed</a>
+              <a href="#install">SHA-256 哈希锁</a>
+            </div>
+            <div class="footer-col">
+              <h4>官方与规范</h4>
+              <a href="https://lingerx.oldwinter.top" target="_blank" rel="noopener noreferrer"
+                >lingerx.oldwinter.top</a
+              >
+              <a href="https://github.com/oldwinter/linger" target="_blank" rel="noopener noreferrer"
+                >github.com/oldwinter/linger</a
+              >
+              <span>DESIGN.md: suno</span>
+              <span>voltagent/awesome-design-md · getdesign.md</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p class="legal">
+            Modified Apache 2.0 开源协议 · 上游 Linger © 2026 SIMPLEX AI TECHNOLOGIES PTE. LTD. ·
+            设计语言来源：voltagent/awesome-design-md / getdesign.md (`suno`)
+          </p>
+          <span class="btn-language">简体中文 · v0.13.0</span>
+        </div>
+      </div>
+    </footer>
+
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>
