@@ -1,0 +1,652 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LingerX v0.13.0 — PlayStation Launch Edition · 你的 AI 团队，在本地硬件全速觉醒</title>
+    <meta
+      name="description"
+      content="LingerX v0.13.0 主机级本地多智能体工作站：PolyStrata 12 GB 显卡跑 125B、95.0% LoCoMo 个人记忆 Wiki、Privacy Airlock 0 B 硬锁与 Ed25519 可验签安装。"
+    />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230070d1'/%3E%3Cpath d='M10 8h6.5c3.2 0 5.5 1.9 5.5 5s-2.3 5-5.5 5H13v6h-3V8zm3 7.3h3.2c1.6 0 2.7-.8 2.7-2.3s-1.1-2.3-2.7-2.3H13v4.6z' fill='%23ffffff'/%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;700&family=Roboto:wght@300;400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <!-- Primary Nav (48px pure black) + Sub-Nav (40px pure black) -->
+    <header class="ps-header" id="top">
+      <div class="ps-primary-nav">
+        <div class="ps-container ps-primary-nav__inner">
+          <a href="#top" class="ps-brand" aria-label="LingerX 首页">
+            <svg width="26" height="22" viewBox="0 0 28 24" fill="none" aria-hidden="true">
+              <path d="M12 2v20l4-1.3V6.6c0-1.1.8-1.7 1.8-1.3l3.1 1.2c1.5.6 2.1 1.7 2.1 3.3 0 1.8-1 2.9-2.8 3.2l-2.6.5v3.4l3.5-.7c3.6-.8 5.9-3.1 5.9-6.6 0-3.3-1.8-5.7-5.6-7L14.8.4C13.1-.2 12 .6 12 2z" fill="#ffffff" />
+              <path d="M10 15.6l-7.2 2.5C1.3 18.6.5 19.6.8 20.6c.4 1.1 1.9 1.6 4.1 1.2L10 20.4v-4.8z" fill="#53b1ff" />
+            </svg>
+            <span class="ps-brand__word">LingerX</span>
+          </a>
+
+          <nav class="ps-nav-links" aria-label="主导航">
+            <a href="#hero" class="ps-nav-link">发布概览</a>
+            <a href="#polystrata" class="ps-nav-link">PolyStrata 硬件</a>
+            <a href="#airlock" class="ps-nav-link">Privacy Airlock</a>
+            <a href="#memory" class="ps-nav-link">Memory Wiki</a>
+            <a href="#benchmarks" class="ps-nav-link">实测基准</a>
+            <a href="#install" class="ps-nav-link">下载与验签</a>
+          </nav>
+
+          <div class="ps-nav-right">
+            <span class="ps-badge-info">v0.13.0</span>
+            <a href="#install" class="ps-btn-pill-sm">立即获取</a>
+            <button
+              type="button"
+              class="ps-burger"
+              id="psNavToggle"
+              aria-label="打开菜单"
+              aria-expanded="false"
+            >
+              <span></span><span></span><span></span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="ps-sub-nav">
+        <div class="ps-container ps-sub-nav__inner">
+          <span class="ps-sub-nav__lead">Your agents. Your machine. Your rules.</span>
+          <div class="ps-sub-nav__items">
+            <a href="#polystrata">12 GB 跑 125B (45.5 tok/s)</a>
+            <a href="#polystrata">DFlash2 399 tok/s</a>
+            <a href="#memory">95.0% LoCoMo #1</a>
+            <a href="#airlock">Air-Gap 0 B 硬锁</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="ps-mobile-drawer" id="psMobileDrawer" hidden>
+        <a href="#hero">发布概览</a>
+        <a href="#polystrata">PolyStrata 硬件</a>
+        <a href="#airlock">Privacy Airlock</a>
+        <a href="#memory">Memory Wiki &amp; 内核</a>
+        <a href="#benchmarks">实测基准</a>
+        <a href="#install">下载与验签</a>
+      </div>
+    </header>
+
+    <main>
+      <!-- CHAPTER 1: DARK HERO BAND (#000000) -->
+      <section class="ps-band ps-band--dark ps-hero" id="hero">
+        <canvas class="ps-hero__canvas" id="psHeroCanvas" aria-hidden="true"></canvas>
+        <div class="ps-container ps-hero__inner">
+          <div class="ps-hero__content">
+            <div class="ps-hero__badges">
+              <span class="ps-badge-info">ED25519 签名桌面正式版</span>
+              <span class="ps-hero__ver">Modified Apache 2.0 · ¥0.00 云端费</span>
+            </div>
+            <h1 class="ps-display-xl" id="psHeroTitle">你的 AI 团队，跑在你自己的电脑上。</h1>
+            <p class="ps-body-dark ps-hero__desc" id="psHeroDesc">
+              以消费级主机硬件驱动旗舰级本地大脑：12 GB 显卡直跑 125B 模型、95.0% LoCoMo 个人记忆 Wiki、易失 RAM 双向隐私气闸，一切按你的规矩办事。
+            </p>
+            <div class="ps-hero__actions">
+              <a href="#polystrata" class="ps-btn ps-btn--primary">探索 PolyStrata 引擎</a>
+              <a href="#install" class="ps-btn ps-btn--secondary-dark">一行命令安装 v0.13.0</a>
+            </div>
+          </div>
+
+          <!-- Console-trailer interactive chapter preview tiles (8px radius + pagination dots) -->
+          <div class="ps-hero-rail" aria-label="核心章节切换">
+            <button type="button" class="ps-hero-tile is-active" data-chapter="0">
+              <span class="ps-hero-tile__tag">01 · POLYSTRATA</span>
+              <strong>12 GB 显卡跑 125B</strong>
+              <span>45.5 tok/s · 4090 D 峰值 399</span>
+            </button>
+            <button type="button" class="ps-hero-tile" data-chapter="1">
+              <span class="ps-hero-tile__tag">02 · MEMORY WIKI</span>
+              <strong>95.0% LoCoMo 榜首</strong>
+              <span>纯文本 Markdown · 全员共享</span>
+            </button>
+            <button type="button" class="ps-hero-tile" data-chapter="2">
+              <span class="ps-hero-tile__tag">03 · AIRLOCK</span>
+              <strong>易失 RAM 与 0 B 硬锁</strong>
+              <span>原词永不离机 · SSE 毫秒还原</span>
+            </button>
+            <button type="button" class="ps-hero-tile" data-chapter="3">
+              <span class="ps-hero-tile__tag">04 · KERNEL</span>
+              <strong>L1/L2 永不断电</strong>
+              <span>Herdr-Core 终端 · Ed25519 验签</span>
+            </button>
+          </div>
+          <div class="ps-dots" aria-hidden="true">
+            <span class="ps-dot is-active" data-dot="0"></span>
+            <span class="ps-dot" data-dot="1"></span>
+            <span class="ps-dot" data-dot="2"></span>
+            <span class="ps-dot" data-dot="3"></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- CHAPTER 2: LIGHT HARDWARE SHOWCASE (#ffffff) — #polystrata -->
+      <section class="ps-band ps-band--light" id="polystrata">
+        <div class="ps-container">
+          <div class="ps-showcase">
+            <div class="ps-showcase__copy">
+              <span class="ps-badge-info">POLYSTRATA + BASINKV</span>
+              <h2 class="ps-display-lg">四档消费级硬件，全速释放本地旗舰大脑。</h2>
+              <p class="ps-body-light">
+                热专家驻留 GPU VRAM、温专家协同系统 RAM、冷专家零阻塞调入 NVMe；BasinKV 稀疏卸载把 128K–256K 长上下文装进日常显卡，全程零云端 Token 费。
+              </p>
+
+              <div class="ps-hw-spec-card">
+                <div class="ps-hw-spec-card__row">
+                  <span class="ps-caption-light">当前实测档位</span>
+                  <strong id="psPolyHw">RTX 3060 12 GB + 64 GB RAM</strong>
+                </div>
+                <div class="ps-hw-spec-card__row">
+                  <span class="ps-caption-light">运行模型</span>
+                  <strong id="psPolyModel">Qwen3.8-Flash-Next (125B)</strong>
+                </div>
+                <div class="ps-hw-spec-card__row">
+                  <span class="ps-caption-light">上下文与费用</span>
+                  <strong id="psPolyCtx">BasinKV 128K · 云费 ¥0.00</strong>
+                </div>
+                <div class="ps-hw-spec-card__speed">
+                  <span class="ps-speed-num" id="psPolySpeed">45.5</span>
+                  <span class="ps-speed-unit">tok/s</span>
+                </div>
+
+                <div class="ps-strata-list">
+                  <div class="ps-strata-item">
+                    <div class="ps-strata-item__head">
+                      <span>热专家 · GPU VRAM</span><strong id="psHotPct">62%</strong>
+                    </div>
+                    <div class="ps-meter"><i id="psHotBar" style="width: 62%"></i></div>
+                  </div>
+                  <div class="ps-strata-item">
+                    <div class="ps-strata-item__head">
+                      <span>温专家 · System RAM</span><strong id="psWarmPct">28%</strong>
+                    </div>
+                    <div class="ps-meter"><i class="is-mid" id="psWarmBar" style="width: 28%"></i></div>
+                  </div>
+                  <div class="ps-strata-item">
+                    <div class="ps-strata-item__head">
+                      <span>冷专家 · NVMe 零阻塞</span><strong id="psColdPct">10%</strong>
+                    </div>
+                    <div class="ps-meter"><i class="is-cold" id="psColdBar" style="width: 10%"></i></div>
+                  </div>
+                </div>
+
+                <div class="ps-showcase__actions">
+                  <button type="button" class="ps-btn ps-btn--primary" id="psDflashBtn" hidden>
+                    开启 DFlash2 投机解码 (399 tok/s)
+                  </button>
+                  <a href="#benchmarks" class="ps-btn ps-btn--secondary-light">查看 6 档完整测试</a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Wide 8px light hardware cutaway canvas -->
+            <div class="ps-showcase__stage">
+              <div class="ps-stage-head">
+                <span class="ps-stage-title">PolyStrata 实时分层调度与 BasinKV 稀疏曲线</span>
+                <div class="ps-stage-paddles">
+                  <button type="button" class="ps-paddle ps-paddle--light" id="psTierPrev" aria-label="上一硬件档位">‹</button>
+                  <button type="button" class="ps-paddle ps-paddle--light" id="psTierNext" aria-label="下一硬件档位">›</button>
+                </div>
+              </div>
+              <canvas id="psPolyCanvas" class="ps-poly-canvas" aria-label="PolyStrata 硬件路由可视化"></canvas>
+              <div class="ps-stage-legend">
+                <span><i class="ps-lg-dot ps-lg-dot--blue"></i>VRAM 热专家通道</span>
+                <span><i class="ps-lg-dot ps-lg-dot--sky"></i>RAM 温专家总线</span>
+                <span><i class="ps-lg-dot ps-lg-dot--ink"></i>BasinKV 稀疏卸载包络</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- PlayStation Console Accessory-Style 4-Up Thumbnail Selector -->
+          <div class="ps-tier-strip" role="tablist" aria-label="选择硬件档位">
+            <button type="button" class="ps-tier-card" data-tier="8gb" role="tab" aria-selected="false">
+              <span class="ps-tier-card__kicker">8 GB 消费级显存</span>
+              <strong>Qwen4-35B-A3B</strong>
+              <span>82–94 tok/s @ 128K</span>
+            </button>
+            <button type="button" class="ps-tier-card is-active" data-tier="12gb" role="tab" aria-selected="true">
+              <span class="ps-tier-card__kicker">12 GB + 64 GB RAM</span>
+              <strong>125B Claude 级</strong>
+              <span>45.5 tok/s 稳态协同</span>
+            </button>
+            <button type="button" class="ps-tier-card" data-tier="24gb" role="tab" aria-selected="false">
+              <span class="ps-tier-card__kicker">RTX 4090 D 24 GB</span>
+              <strong>256K + DFlash2</strong>
+              <span>131–191 · 峰值 399 tok/s</span>
+            </button>
+            <button type="button" class="ps-tier-card" data-tier="m5" role="tab" aria-selected="false">
+              <span class="ps-tier-card__kicker">Apple M5 Ultra</span>
+              <strong>256K 统一内存</strong>
+              <span>105 tok/s 稳定输出</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- CHAPTER 3: DARK PRIVACY AIRLOCK BAND (#000000) — #airlock -->
+      <section class="ps-band ps-band--dark" id="airlock">
+        <div class="ps-container">
+          <div class="ps-band-head ps-band-head--split">
+            <div>
+              <span class="ps-badge-info">PRIVACY AIRLOCK · 透明边界</span>
+              <h2 class="ps-display-lg">易失 RAM 双向脱敏，与一键 0 B 硬锁。</h2>
+              <p class="ps-body-dark">
+                外发云端前在易失内存实时替换 API Key、内网 IP 与项目代号，原词永不离机、永不落盘，SSE 返回瞬间原位还原；切换 Air-Gap 后四进程公网出站硬阻断归零。
+              </p>
+            </div>
+            <div class="ps-airgap-cta">
+              <button
+                type="button"
+                class="ps-btn ps-btn--primary"
+                id="psAirgapToggle"
+                aria-pressed="false"
+              >
+                切换 Air-Gap 0 B 纯本地硬锁
+              </button>
+              <span class="ps-airgap-status" id="psAirgapLabel">
+                当前状态：易失 RAM 双向脱敏守护中 · 公网明文 0 B
+              </span>
+            </div>
+          </div>
+
+          <div class="ps-dark-pills" role="tablist" aria-label="选择隐私气闸场景">
+            <button type="button" class="ps-dark-pill is-active" data-scene="apikey" role="tab" aria-selected="true">
+              API Key 密钥脱敏
+            </button>
+            <button type="button" class="ps-dark-pill" data-scene="ip" role="tab" aria-selected="false">
+              内网 IP (10.24.8.19)
+            </button>
+            <button type="button" class="ps-dark-pill" data-scene="codename" role="tab" aria-selected="false">
+              机密项目代号映射
+            </button>
+            <button type="button" class="ps-btn ps-btn--secondary-dark ps-btn--compact" id="psReplayAirlock">
+              重放双向脱敏
+            </button>
+          </div>
+
+          <div class="ps-airlock-cards">
+            <article class="ps-dark-card">
+              <div class="ps-dark-card__top">
+                <span class="ps-caption-dark">01 · LOCAL VOLATILE RAM</span>
+                <span class="ps-tag-dark">本机明文</span>
+              </div>
+              <h3 class="ps-heading-md">本地原始上下文</h3>
+              <div class="ps-code-panel" id="psAirLocal"></div>
+              <p class="ps-caption-dark">Fill-Not-Reveal 凭据金库：代填表单但不向模型暴露明文密码</p>
+            </article>
+
+            <article class="ps-dark-card ps-dark-card--mid" id="psAirWireCard">
+              <div class="ps-dark-card__top">
+                <span class="ps-caption-dark">02 · BOUNDARY INSPECTION</span>
+                <span class="ps-tag-blue" id="psAirWireTag">脱敏占位符外发</span>
+              </div>
+              <h3 class="ps-heading-md" id="psAirWireTitle">云端通道可见载荷</h3>
+              <div class="ps-code-panel" id="psAirRedacted"></div>
+              <div class="ps-wire-bar">
+                <span>公网出站字节</span>
+                <strong id="psAirBytes">0 B 明文 / 218 B 脱敏</strong>
+              </div>
+            </article>
+
+            <article class="ps-dark-card">
+              <div class="ps-dark-card__top">
+                <span class="ps-caption-dark">03 · SSE INSTANT RESTORE</span>
+                <span class="ps-tag-dark" id="psAirSseTag">毫秒原位还原</span>
+              </div>
+              <h3 class="ps-heading-md">本机流式还原结果</h3>
+              <div class="ps-code-panel" id="psAirRestored"></div>
+              <p class="ps-caption-dark">Browser Open Kitchen 实时旁观 · 随时一键 Take Over 人工接管</p>
+            </article>
+          </div>
+
+          <!-- 4-Process Boundary Matrix -->
+          <div class="ps-proc-strip" id="psProcStrip">
+            <div class="ps-proc-cell">
+              <span class="ps-caption-dark">lingerx-core</span>
+              <strong>0 B 公网</strong>
+              <span class="ps-caption-dark">本地 IPC 总线</span>
+            </div>
+            <div class="ps-proc-cell">
+              <span class="ps-caption-dark">polystrata-engine</span>
+              <strong>0 B 公网</strong>
+              <span class="ps-caption-dark">本地 VRAM/RAM 推理</span>
+            </div>
+            <div class="ps-proc-cell">
+              <span class="ps-caption-dark">airlock-gateway</span>
+              <strong id="psProxyStat">0 B 明文</strong>
+              <span class="ps-caption-dark" id="psProxyDesc">五类边界透明审计</span>
+            </div>
+            <div class="ps-proc-cell">
+              <span class="ps-caption-dark">herdr-sandbox</span>
+              <strong>0 B 凭据</strong>
+              <span class="ps-caption-dark">Open Kitchen 隔离态</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CHAPTER 4: LIGHT MEMORY WIKI & KERNEL BAND (#ffffff) — Features the ONE PS Plus Gold Banner -->
+      <section class="ps-band ps-band--light" id="memory">
+        <div class="ps-container">
+          <!-- Signature ps-plus-banner: The ONLY gold gradient in the entire PlayStation design system -->
+          <div class="ps-plus-banner">
+            <div class="ps-plus-banner__gold" aria-hidden="true"></div>
+            <div class="ps-plus-banner__body">
+              <div class="ps-plus-banner__left">
+                <span class="ps-plus-kicker">MEMORY WIKI &amp; ANOTHER ME · LOCOMO #1</span>
+                <h2 class="ps-heading-xl-light">告诉一个助手，全员都知道。</h2>
+                <p class="ps-body-dark">
+                  每夜 Dreaming 递归自学习，把邮件、聊天与会议沉淀为本机纯文本 Markdown 知识图谱（可读、可 grep、可 Git 版本控制），跨 Claude Code / Codex / Pi / Antigravity 实时共享。遵循安静自动化契约：无变化 0 Token 零打扰，支持 --on 持续事件监听。
+                </p>
+              </div>
+              <div class="ps-plus-banner__stats">
+                <div class="ps-plus-stat">
+                  <span class="ps-plus-stat__num">95.0%</span>
+                  <span class="ps-caption-dark">LoCoMo 长程记忆第一</span>
+                </div>
+                <div class="ps-plus-stat">
+                  <span class="ps-plus-stat__num">0 Token</span>
+                  <span class="ps-caption-dark">安静自动化契约</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3 Cool-Tinted 8px Product Cards (#f5f7fa) for L1/L2, Herdr-Core & 24 GB Attribution -->
+          <div class="ps-feature-grid">
+            <article class="ps-product-card">
+              <span class="ps-badge-info">L1 / L2 永不断电</span>
+              <h3 class="ps-heading-lg">热升级保活 · 断点续跑</h3>
+              <p class="ps-body-sm-light">
+                L1 桌面壳热升级绝不中断正在工作的 Claude Code、Codex、Pi 与 Antigravity；L2 意外重启后自动从检查点无缝恢复任务。
+              </p>
+            </article>
+
+            <article class="ps-product-card">
+              <span class="ps-badge-info">HERDR-CORE</span>
+              <h3 class="ps-heading-lg">WebGL 分屏终端与代码 Diff</h3>
+              <p class="ps-body-sm-light">
+                内置 GPU 加速 WebGL 多分屏终端与结构化代码 Diff 对话视图，让多智能体并行变更与实时人工接管清晰同屏。
+              </p>
+            </article>
+
+            <article class="ps-product-card">
+              <div class="ps-ram-head">
+                <span class="ps-badge-info">24 GB 四级归因</span>
+                <button type="button" class="ps-link-btn" id="psRamBtn">一键安全减压</button>
+              </div>
+              <h3 class="ps-heading-lg">精准防 OOM，绝不杀活跃 Agent</h3>
+              <div class="ps-ram-bars" id="psRamBars">
+                <div class="ps-ram-line"><span>L1 活跃 Agent</span><strong data-val>8.2 GB</strong></div>
+                <div class="ps-ram-line"><span>L2 PolyStrata KV</span><strong data-val>6.8 GB</strong></div>
+                <div class="ps-ram-line"><span>L3 浏览器渲染</span><strong data-val>5.3 GB</strong></div>
+                <div class="ps-ram-line"><span>L4 闲置缓存</span><strong data-val>2.6 GB</strong></div>
+              </div>
+              <p class="ps-caption-light" id="psRamSummary">当前占用 22.9 / 24.0 GB</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- CHAPTER 5: LIGHT UTILITY BENCHMARKS BAND (#f3f3f3) — #benchmarks -->
+      <section class="ps-band ps-band--soft" id="benchmarks">
+        <div class="ps-container">
+          <div class="ps-band-head ps-band-head--split">
+            <div>
+              <span class="ps-badge-info">VERIFIED BENCHMARKS</span>
+              <h2 class="ps-display-lg">六档真实消费级硬件，与双榜实测对比。</h2>
+              <p class="ps-body-light">
+                按平台即时筛选 Apple Mac 与 NVIDIA 6 档实机数据，并列审阅 LoCoMo 95.0% 与 Linger Benchmark 55.6% (20/36) 端到端成绩。
+              </p>
+            </div>
+
+            <div class="ps-filter-bar" role="tablist" aria-label="硬件筛选">
+              <button type="button" class="ps-filter-pill is-active" data-filter="all" role="tab" aria-selected="true">
+                全部 6 档
+              </button>
+              <button type="button" class="ps-filter-pill" data-filter="mac" role="tab" aria-selected="false">
+                Apple Mac
+              </button>
+              <button type="button" class="ps-filter-pill" data-filter="nvidia" role="tab" aria-selected="false">
+                NVIDIA GPU
+              </button>
+            </div>
+          </div>
+
+          <div class="ps-bench-grid" id="psBenchGrid"></div>
+
+          <div class="ps-compare-grid">
+            <article class="ps-feature-card">
+              <div class="ps-compare-card__head">
+                <h3 class="ps-heading-lg">LoCoMo 长程记忆基准</h3>
+                <span class="ps-badge-info">95.0% #1</span>
+              </div>
+              <div class="ps-chart-rows">
+                <div class="ps-chart-row is-lead">
+                  <div class="ps-chart-row__label"><span>LingerX Memory Wiki</span><strong>95.0%</strong></div>
+                  <div class="ps-chart-track"><div class="ps-chart-fill" data-w="95"></div></div>
+                </div>
+                <div class="ps-chart-row">
+                  <div class="ps-chart-row__label"><span>Zep</span><strong>94.7%</strong></div>
+                  <div class="ps-chart-track"><div class="ps-chart-fill" data-w="94.7"></div></div>
+                </div>
+                <div class="ps-chart-row">
+                  <div class="ps-chart-row__label"><span>Mem0</span><strong>92.5%</strong></div>
+                  <div class="ps-chart-track"><div class="ps-chart-fill" data-w="92.5"></div></div>
+                </div>
+                <div class="ps-chart-row">
+                  <div class="ps-chart-row__label"><span>Hindsight</span><strong>92.0%</strong></div>
+                  <div class="ps-chart-track"><div class="ps-chart-fill" data-w="92"></div></div>
+                </div>
+                <div class="ps-chart-row">
+                  <div class="ps-chart-row__label"><span>GPT-4o-mini</span><strong>72.9%</strong></div>
+                  <div class="ps-chart-track"><div class="ps-chart-fill" data-w="72.9"></div></div>
+                </div>
+                <div class="ps-chart-row">
+                  <div class="ps-chart-row__label"><span>OpenAI Memory</span><strong>52.9%</strong></div>
+                  <div class="ps-chart-track"><div class="ps-chart-fill" data-w="52.9"></div></div>
+                </div>
+              </div>
+            </article>
+
+            <article class="ps-feature-card">
+              <div class="ps-compare-card__head">
+                <h3 class="ps-heading-lg">Linger Benchmark（36 项真实工作流）</h3>
+                <span class="ps-badge-info">55.6% (20/36)</span>
+              </div>
+              <p class="ps-body-sm-light">
+                仅凭消费级本地 RTX 5060 8 GB 运行 Inkling 2 Mini，即在 36 项端到端工作流中显著领先云端对比模型。
+              </p>
+              <div class="ps-chart-rows">
+                <div class="ps-chart-row is-lead">
+                  <div class="ps-chart-row__label"><span>Inkling 2 Mini (本地 RTX 5060 8 GB)</span><strong>55.6% (20/36)</strong></div>
+                  <div class="ps-chart-track"><div class="ps-chart-fill" data-w="55.6"></div></div>
+                </div>
+                <div class="ps-chart-row">
+                  <div class="ps-chart-row__label"><span>GPT-5.6-Sol</span><strong>41.7%</strong></div>
+                  <div class="ps-chart-track"><div class="ps-chart-fill" data-w="41.7"></div></div>
+                </div>
+                <div class="ps-chart-row">
+                  <div class="ps-chart-row__label"><span>GPT-5.6-Luna</span><strong>22.2%</strong></div>
+                  <div class="ps-chart-track"><div class="ps-chart-fill" data-w="22.2"></div></div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- CHAPTER 6: DARK INSTALL & SUPPLY-CHAIN BAND (#121314 -> #000000) — #install -->
+      <section class="ps-band ps-band--gradient-dark" id="install">
+        <div class="ps-container">
+          <div class="ps-band-head">
+            <span class="ps-badge-info">ED25519 FAIL-CLOSED · 全端原生</span>
+            <h2 class="ps-display-lg">一行命令即刻部署，全链可验签。</h2>
+            <p class="ps-body-dark">
+              覆盖 macOS Apple Silicon、Windows x64（免 WSL）、Linux x64 与移动端协同端。免 sudo / 免 UAC，强制 SHA-256 校验，升级完整保留 ~/.lingerx。
+            </p>
+          </div>
+
+          <div class="ps-install-layout">
+            <!-- Left: Platform Switcher + Commerce Orange Copy Pill + Dry-Run Verification -->
+            <div class="ps-install-col">
+              <div class="ps-dark-card">
+                <div class="ps-dark-pills ps-dark-pills--compact" role="tablist" aria-label="选择目标平台">
+                  <button type="button" class="ps-dark-pill is-active" data-plat="macos" role="tab" aria-selected="true">macOS</button>
+                  <button type="button" class="ps-dark-pill" data-plat="windows" role="tab" aria-selected="false">Windows</button>
+                  <button type="button" class="ps-dark-pill" data-plat="linux" role="tab" aria-selected="false">Linux</button>
+                  <button type="button" class="ps-dark-pill" data-plat="mobile" role="tab" aria-selected="false">Mobile</button>
+                </div>
+
+                <div class="ps-install-meta" id="psPlatMeta">macOS Apple Silicon (.dmg) · 免 sudo · 保留 ~/.lingerx</div>
+                <div class="ps-cmd-input-row">
+                  <input
+                    type="text"
+                    class="ps-text-input"
+                    id="psCmdInput"
+                    readonly
+                    aria-label="安装命令"
+                    value="curl -fsSL https://lingerx.oldwinter.top/install.sh | sh"
+                  />
+                  <!-- Commerce Orange (#d53b00) pill strictly reserved for acquire/get action -->
+                  <button type="button" class="ps-btn ps-btn--commerce" id="psCopyBtn">
+                    复制安装命令
+                  </button>
+                </div>
+                <p class="ps-caption-dark" id="psPlatNote">
+                  支持 LINGERX_DRY_RUN=1 零副作用预检 · 强制 SHA-256 二进制校验
+                </p>
+              </div>
+
+              <div class="ps-dark-card">
+                <div class="ps-dark-card__top">
+                  <div>
+                    <span class="ps-caption-dark">CLOUDFLARE WORKER ED25519 VERIFIER</span>
+                    <h3 class="ps-heading-md">LINGERX_DRY_RUN=1 模拟验签终端</h3>
+                  </div>
+                  <button type="button" class="ps-btn ps-btn--primary ps-btn--compact" id="psDryRunBtn">
+                    执行模拟验签
+                  </button>
+                </div>
+                <div class="ps-code-panel ps-code-panel--tall" id="psDryRunOut" aria-live="polite">
+$ LINGERX_DRY_RUN=1 curl -fsSL https://lingerx.oldwinter.top/install.sh | sh
+[Ed25519 固定公钥指纹]
+a567f3d300e29dcfae274629069c93f36d3f33f96fb941ef67596518fb151f2c
+[状态] 就绪 — 点击「执行模拟验签」核对 Cloudflare Worker Fail-Closed 验签链
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: Interactive SHA-256 Payload Hash Lock Approval Card -->
+            <div class="ps-dark-card ps-approval-card" id="psApprovalCard">
+              <div class="ps-dark-card__top">
+                <span class="ps-caption-dark">SHA-256 PAYLOAD HASH LOCK</span>
+                <span class="ps-tag-blue" id="psApprovalBadge">等待人工审批</span>
+              </div>
+              <h3 class="ps-heading-lg-dark">外发载荷哈希锁审批卡</h3>
+              <p class="ps-body-dark ps-body-dark--sm">
+                外发指令执行前先锁定 SHA-256 载荷摘要；若中间环节被篡改哪怕 1 字节，哈希立即失配并触发 Fail-Closed 熔断阻断。
+              </p>
+
+              <div class="ps-code-panel" id="psPayloadText"></div>
+
+              <div class="ps-hash-block">
+                <div class="ps-hash-line">
+                  <span class="ps-caption-dark">审批锁定 SHA-256</span>
+                  <span class="ps-hash-val" id="psHashLocked">计算中…</span>
+                </div>
+                <div class="ps-hash-line">
+                  <span class="ps-caption-dark">执行前实时 SHA-256</span>
+                  <span class="ps-hash-val" id="psHashLive">计算中…</span>
+                </div>
+              </div>
+
+              <div class="ps-approval-btns">
+                <button type="button" class="ps-btn ps-btn--primary ps-btn--compact" id="psApproveBtn">
+                  批准放行
+                </button>
+                <button type="button" class="ps-btn ps-btn--warn ps-btn--compact" id="psTamperBtn">
+                  模拟 1 字节篡改
+                </button>
+                <button type="button" class="ps-btn ps-btn--secondary-dark ps-btn--compact" id="psResetBtn">
+                  重置载荷
+                </button>
+              </div>
+
+              <div class="ps-approval-msg" id="psApprovalMsg" aria-live="polite">
+                摘要一致 · 可安全批准放行，或点击「模拟 1 字节篡改」验证 1-bit 熔断。
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- PLAYSTATION BLUE FOOTER (#0070d1) -->
+    <footer class="ps-footer">
+      <div class="ps-container">
+        <div class="ps-footer__top">
+          <div class="ps-footer__brand">
+            <div class="ps-brand">
+              <svg width="28" height="24" viewBox="0 0 28 24" fill="none" aria-hidden="true">
+                <path d="M12 2v20l4-1.3V6.6c0-1.1.8-1.7 1.8-1.3l3.1 1.2c1.5.6 2.1 1.7 2.1 3.3 0 1.8-1 2.9-2.8 3.2l-2.6.5v3.4l3.5-.7c3.6-.8 5.9-3.1 5.9-6.6 0-3.3-1.8-5.7-5.6-7L14.8.4C13.1-.2 12 .6 12 2z" fill="#ffffff" />
+                <path d="M10 15.6l-7.2 2.5C1.3 18.6.5 19.6.8 20.6c.4 1.1 1.9 1.6 4.1 1.2L10 20.4v-4.8z" fill="#ffffff" opacity="0.78" />
+              </svg>
+              <span class="ps-brand__word">LingerX v0.13.0</span>
+            </div>
+            <p class="ps-footer__tagline">
+              Your agents. Your machine. Your rules. 你的 AI 团队，跑在你自己的电脑上，按你的规矩办事。
+            </p>
+          </div>
+
+          <div class="ps-footer__col">
+            <h4>核心能力</h4>
+            <a href="#polystrata">PolyStrata + BasinKV</a>
+            <a href="#memory">95.0% LoCoMo Memory Wiki</a>
+            <a href="#airlock">Privacy Airlock 0 B 硬锁</a>
+            <a href="#memory">Herdr-Core &amp; L1/L2 内核</a>
+          </div>
+
+          <div class="ps-footer__col">
+            <h4>官方入口</h4>
+            <a href="https://lingerx.oldwinter.top" target="_blank" rel="noopener noreferrer">lingerx.oldwinter.top</a>
+            <a href="https://github.com/oldwinter/linger" target="_blank" rel="noopener noreferrer">github.com/oldwinter/linger</a>
+            <a href="#benchmarks">6 档硬件实测基准</a>
+            <a href="#install">Ed25519 Fail-Closed 验签</a>
+          </div>
+
+          <div class="ps-footer__col">
+            <h4>设计规范署名</h4>
+            <span>风格 slug：playstation</span>
+            <span>来源：voltagent/awesome-design-md</span>
+            <span>分析：getdesign.md (PlayStation)</span>
+          </div>
+        </div>
+
+        <div class="ps-footer__bottom">
+          <p>
+            LingerX 遵循 Modified Apache 2.0 开源协议 · 上游项目 Linger（© 2026 SIMPLEX AI TECHNOLOGIES PTE. LTD.）。
+          </p>
+          <p>
+            设计语言忠实演绎自 voltagent/awesome-design-md · getdesign.md（playstation），非 Sony / PlayStation 官方页面。
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

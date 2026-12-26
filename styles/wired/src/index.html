@@ -1,0 +1,684 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WIRED × LingerX v0.13.0 — 你的 AI 团队，跑在自己的电脑上</title>
+    <meta
+      name="description"
+      content="WIRED 深度专题呈现 LingerX v0.13.0：12 GB 显卡跑 125B、95.0% LoCoMo 个人记忆 Wiki、Privacy Airlock 易失 RAM 脱敏与 0 B 纯本地硬锁。"
+    />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000000'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='18' fill='%23ffffff'%3EW%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Lora:wght@400;700&family=Noto+Sans+SC:wght@400;700&family=Noto+Serif+SC:wght@400;700&family=Playfair+Display:wght@400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <!-- WIRED Masthead + Section Nav -->
+    <header class="wd-header" id="top">
+      <div class="wd-masthead">
+        <div class="wd-container wd-masthead__inner">
+          <div class="wd-masthead__left">
+            <button
+              type="button"
+              class="wd-burger"
+              id="wdNavToggle"
+              aria-label="展开栏目菜单"
+              aria-expanded="false"
+            >
+              <span></span><span></span><span></span>
+            </button>
+            <span class="wd-issue-tag">SPECIAL ISSUE · v0.13.0</span>
+          </div>
+
+          <a href="#top" class="wd-wordmark" aria-label="WIRED × LingerX 专题首页">
+            <span class="wd-wm-tile is-inv">W</span>
+            <span class="wd-wm-tile">I</span>
+            <span class="wd-wm-tile is-inv">R</span>
+            <span class="wd-wm-tile">E</span>
+            <span class="wd-wm-tile is-inv">D</span>
+            <span class="wd-wm-sep">×</span>
+            <span class="wd-wm-sub">LINGERX</span>
+          </a>
+
+          <div class="wd-masthead__right">
+            <a href="#install" class="wd-btn wd-btn--primary wd-btn--nav">获取 v0.13.0</a>
+          </div>
+        </div>
+      </div>
+
+      <nav class="wd-nav-strip" aria-label="专题栏目">
+        <div class="wd-container wd-nav-strip__inner">
+          <a href="#hero" class="wd-nav-link">封面报道</a>
+          <a href="#polystrata" class="wd-nav-link">POLYSTRATA 架构</a>
+          <a href="#airlock" class="wd-nav-link">PRIVACY AIRLOCK 调查</a>
+          <a href="#memory" class="wd-nav-link">MEMORY WIKI &amp; 内核</a>
+          <a href="#benchmarks" class="wd-nav-link">WIRED 实验室基准</a>
+          <a href="#install" class="wd-nav-link">验签手册</a>
+        </div>
+      </nav>
+
+      <div class="wd-mobile-nav" id="wdMobileNav" hidden>
+        <a href="#hero">封面报道</a>
+        <a href="#polystrata">PolyStrata 架构</a>
+        <a href="#airlock">Privacy Airlock 调查</a>
+        <a href="#memory">Memory Wiki &amp; 内核</a>
+        <a href="#benchmarks">WIRED 实验室基准</a>
+        <a href="#install">验签手册</a>
+      </div>
+    </header>
+
+    <main>
+      <!-- COVER STORY HERO BAND -->
+      <section class="wd-hero" id="hero">
+        <div class="wd-container">
+          <div class="wd-front-grid">
+            <!-- Main Cover Story -->
+            <article class="wd-cover-story">
+              <div class="wd-cover-meta">
+                <span class="wd-eyebrow">COVER STORY · LOCAL INFRASTRUCTURE</span>
+                <span class="wd-caption">ED25519 SIGNED · MODIFIED APACHE 2.0</span>
+              </div>
+
+              <h1 class="wd-display-hero">你的 AI 团队，在本地桌面重写算力秩序。</h1>
+
+              <p class="wd-lead-serif">
+                Your agents. Your machine. Your rules. LingerX v0.13.0 把 125B 旗舰模型塞进 12 GB 消费级显卡，以 95.0% LoCoMo 纯文本记忆 Wiki 与 0 B 纯本地气闸，让个人电脑成为无需云端 Token 账单的自主 AI 机房。
+              </p>
+
+              <div class="wd-byline-row">
+                <span class="wd-avatar" aria-hidden="true">LX</span>
+                <span class="wd-byline-text">文 / LINGERX SYSTEMS DESK · 实机核验报告 · 零云端费 ¥0.00</span>
+              </div>
+
+              <!-- Monochrome 60fps Editorial Halftone & Oscilloscope Cover Canvas -->
+              <figure class="wd-cover-figure">
+                <div class="wd-cover-frame">
+                  <canvas id="wdHeroCanvas" class="wd-hero-canvas" aria-label="WIRED 单色半调与示波器动态封面插图"></canvas>
+                  <div class="wd-cover-overlay">
+                    <span>FIG. 01 — POLYSTRATA 125B × BASINKV 256K REAL-TIME SIGNAL PRINT</span>
+                    <button type="button" class="wd-icon-circle" id="wdHeroPulseBtn" title="切换信号模式" aria-label="切换封面信号模式">
+                      ⟳
+                    </button>
+                  </div>
+                </div>
+                <figcaption class="wd-caption">
+                  实时生成单色半调矩阵与本地推理波形：12 GB RTX 3060 实测 45.5 tok/s，RTX 4090 D 开启 DFlash2 峰值 399 tok/s。
+                </figcaption>
+              </figure>
+
+              <div class="wd-hero-actions">
+                <a href="#install" class="wd-btn wd-btn--primary">立即部署 LingerX v0.13.0</a>
+                <a href="#polystrata" class="wd-btn wd-btn--outline">阅读技术剖面 ↓</a>
+              </div>
+            </article>
+
+            <!-- Right Rail: WIRED Bylined Story Rows (1px #e0e0e0 hairline dividers) -->
+            <aside class="wd-rail" aria-label="本期要点快讯">
+              <div class="wd-rail__head">
+                <span class="wd-eyebrow">THE DISPATCH · 五大支柱</span>
+              </div>
+
+              <a href="#polystrata" class="wd-story-row">
+                <span class="wd-eyebrow">01 · INFERENCE</span>
+                <h2 class="wd-story-row__title">12 GB 显卡直跑 125B Claude 级模型，稳态 45.5 tok/s</h2>
+                <p class="wd-story-row__deck">热专家驻留 VRAM、温专家协同 RAM、冷专家零阻塞调入 NVMe；4090 D + DFlash2 峰值飙至 399 tok/s。</p>
+                <span class="wd-byline-mini">POLYSTRATA + BASINKV · ¥0.00 云端费</span>
+              </a>
+
+              <a href="#memory" class="wd-story-row">
+                <span class="wd-eyebrow">02 · MEMORY WIKI</span>
+                <h2 class="wd-story-row__title">LoCoMo 长程记忆 95.0% 夺冠：告诉一个助手，全员都知道</h2>
+                <p class="wd-story-row__deck">每夜 Dreaming 沉淀本机纯文本 Markdown 知识图谱，跨 Claude Code / Codex / Pi / Antigravity 同步。</p>
+                <span class="wd-byline-mini">ANOTHER ME · 安静自动化 0 TOKEN</span>
+              </a>
+
+              <a href="#airlock" class="wd-story-row">
+                <span class="wd-eyebrow">03 · PRIVACY AIRLOCK</span>
+                <h2 class="wd-story-row__title">纯易失 RAM 双向脱敏，与一键 0 B 四进程离线硬锁</h2>
+                <p class="wd-story-row__deck">API Key 与内网 IP 原词永不离机、永不落盘，SSE 毫秒还原；外发前强制 SHA-256 哈希锁审批。</p>
+                <span class="wd-byline-mini">ZERO-EGRESS · FILL-NOT-REVEAL</span>
+              </a>
+
+              <a href="#memory" class="wd-story-row">
+                <span class="wd-eyebrow">04 · KERNEL</span>
+                <h2 class="wd-story-row__title">L1 热升级不断电、L2 断点续跑与 Herdr-Core 分屏终端</h2>
+                <p class="wd-story-row__deck">24 GB 消费级内存四级进程归因，一键安全减压回收闲置缓存，绝不杀活跃 Agent。</p>
+                <span class="wd-byline-mini">HERDR-CORE · WEBGL DIFF</span>
+              </a>
+
+              <a href="#install" class="wd-story-row wd-story-row--last">
+                <span class="wd-eyebrow">05 · SUPPLY CHAIN</span>
+                <h2 class="wd-story-row__title">Cloudflare 边缘 Ed25519 Fail-Closed 可验签安装链</h2>
+                <p class="wd-story-row__deck">一行命令免 sudo / 免 UAC 安装，支持 LINGERX_DRY_RUN=1 零副作用预检并保留 ~/.lingerx。</p>
+                <span class="wd-byline-mini">ED25519 FINGERPRINT VERIFIED</span>
+              </a>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- FEATURE 01: #polystrata — WIRED Print Infographic Spread -->
+      <section class="wd-section" id="polystrata">
+        <div class="wd-container">
+          <div class="wd-rule-head">
+            <span class="wd-eyebrow">FEATURE 01 / POLYSTRATA + BASINKV</span>
+            <span class="wd-caption">INTERACTIVE ARCHITECTURE SCHEMATIC</span>
+          </div>
+
+          <div class="wd-spread-intro">
+            <h2 class="wd-display-lg">把 125B 旗舰大脑，写进消费级显卡的物理边界。</h2>
+            <p class="wd-body-serif-lg">
+              传统云端推理以每次调用计费并暴露上下文；LingerX 的 PolyStrata 引擎通过三级专家热/温/冷分层与 BasinKV 稀疏长上下文卸载，让 8 GB 至 24 GB 显卡及 Apple M5 Ultra 直接承载 128K–256K 工作流。查阅下方四档实机剖面，或跳至
+              <a href="#benchmarks" class="wd-inline-link">WIRED 实验室 6 档完整测试表</a>
+              核对每一项吞吐读数。
+            </p>
+          </div>
+
+          <!-- 0px Square Hardware Tabs -->
+          <div class="wd-square-tabs" role="tablist" aria-label="选择实测硬件档位">
+            <button type="button" class="wd-tab" data-tier="8gb" role="tab" aria-selected="false">
+              8 GB · 128K (82–94 tok/s)
+            </button>
+            <button type="button" class="wd-tab is-active" data-tier="12gb" role="tab" aria-selected="true">
+              12 GB · 125B (45.5 tok/s)
+            </button>
+            <button type="button" class="wd-tab" data-tier="24gb" role="tab" aria-selected="false">
+              24 GB 4090 D · 256K
+            </button>
+            <button type="button" class="wd-tab" data-tier="m5" role="tab" aria-selected="false">
+              Apple M5 Ultra · 256K
+            </button>
+          </div>
+
+          <div class="wd-poly-grid">
+            <div class="wd-poly-diagram">
+              <div class="wd-poly-diagram__bar">
+                <span class="wd-eyebrow">FIG. 02 — THREE-TIER MOE &amp; BASINKV CURVE</span>
+                <button type="button" class="wd-btn wd-btn--outline wd-btn--sm" id="wdDflashBtn" hidden>
+                  开启 DFlash2 (399 tok/s)
+                </button>
+              </div>
+              <canvas id="wdPolyCanvas" class="wd-poly-canvas" aria-label="PolyStrata 单色印刷风架构图"></canvas>
+              <div class="wd-poly-caption">
+                <span>■ 实黑块：GPU VRAM 热专家</span>
+                <span>▤ 斜线块：System RAM 温专家</span>
+                <span>□ 线框块：NVMe 零阻塞冷专家</span>
+              </div>
+            </div>
+
+            <div class="wd-poly-spec">
+              <span class="wd-eyebrow" id="wdPolyTierLabel">RTX 3060 12 GB + 64 GB RAM</span>
+              <div class="wd-serif-metric">
+                <span id="wdPolySpeed">45.5</span>
+                <small>tok/s</small>
+              </div>
+              <h3 class="wd-display-sm" id="wdPolyModel">Qwen3.8-Flash-Next (125B)</h3>
+              <p class="wd-body-serif-md" id="wdPolyDesc">
+                Claude 级旗舰本地推理：热专家常驻 12 GB VRAM、温专家协同 64 GB RAM、冷专家按需零阻塞调入 NVMe，云端 Token 账单恒为 ¥0.00。
+              </p>
+
+              <dl class="wd-spec-dl">
+                <div class="wd-spec-dl__row">
+                  <dt>热专家 · GPU VRAM</dt>
+                  <dd id="wdHotVal">62%</dd>
+                </div>
+                <div class="wd-spec-dl__row">
+                  <dt>温专家 · System RAM</dt>
+                  <dd id="wdWarmVal">28%</dd>
+                </div>
+                <div class="wd-spec-dl__row">
+                  <dt>冷专家 · NVMe 按需</dt>
+                  <dd id="wdColdVal">10%</dd>
+                </div>
+                <div class="wd-spec-dl__row">
+                  <dt>上下文窗口</dt>
+                  <dd id="wdCtxVal">BasinKV 128K</dd>
+                </div>
+                <div class="wd-spec-dl__row">
+                  <dt>云端 Token 费用</dt>
+                  <dd>¥0.00</dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FEATURE 02: #airlock — Investigative Security Dossier -->
+      <section class="wd-section" id="airlock">
+        <div class="wd-container">
+          <div class="wd-rule-head">
+            <span class="wd-eyebrow">FEATURE 02 / PRIVACY AIRLOCK DOSSIER</span>
+            <span class="wd-caption">VOLATILE RAM REDACTION &amp; AIR-GAP 0 B AUDIT</span>
+          </div>
+
+          <div class="wd-airlock-top">
+            <div>
+              <h2 class="wd-display-lg">一份绝不外泄原词的机密通讯档案。</h2>
+              <p class="wd-body-serif-lg">
+                在任何数据触及公网前，Privacy Airlock 于纯易失内存中自动涂黑密钥、内网 IP 与项目代号（永不落盘），待 SSE 流式返回再毫秒原位还原；或拨动右侧硬锁开关，将四进程公网出站直接归零为 0 B。
+              </p>
+            </div>
+
+            <div class="wd-airgap-box" id="wdAirgapBox">
+              <span class="wd-eyebrow">AIR-GAP 0 B HARD LOCK</span>
+              <strong id="wdAirgapState">当前：易失 RAM 双向脱敏</strong>
+              <button type="button" class="wd-btn wd-btn--primary wd-btn--full" id="wdAirgapBtn" aria-pressed="false">
+                启用 Air-Gap 0 B 四进程硬锁
+              </button>
+            </div>
+          </div>
+
+          <div class="wd-square-tabs" role="tablist" aria-label="脱敏演练场景">
+            <button type="button" class="wd-tab is-active" data-scene="apikey" role="tab" aria-selected="true">
+              档案 A · API Key 密钥
+            </button>
+            <button type="button" class="wd-tab" data-scene="ip" role="tab" aria-selected="false">
+              档案 B · 内网 IP (10.24.8.19)
+            </button>
+            <button type="button" class="wd-tab" data-scene="codename" role="tab" aria-selected="false">
+              档案 C · 机密项目代号
+            </button>
+            <button type="button" class="wd-btn wd-btn--outline wd-btn--sm" id="wdReplayAir">
+              重放脱敏与还原
+            </button>
+          </div>
+
+          <div class="wd-dossier-grid">
+            <article class="wd-dossier-col">
+              <div class="wd-dossier-col__head">
+                <span class="wd-eyebrow">01 / LOCAL PLAINTEXT</span>
+                <span class="wd-caption">仅驻留本机内存</span>
+              </div>
+              <div class="wd-dossier-body" id="wdAirLocal"></div>
+              <p class="wd-caption">Fill-Not-Reveal 凭据金库：系统代填表单，模型全程不可见明文。</p>
+            </article>
+
+            <article class="wd-dossier-col wd-dossier-col--mid" id="wdAirMid">
+              <div class="wd-dossier-col__head">
+                <span class="wd-eyebrow">02 / REDACTED BOUNDARY</span>
+                <span class="wd-caption" id="wdAirWireTag">公网仅见匿名占位符</span>
+              </div>
+              <div class="wd-dossier-body" id="wdAirMasked"></div>
+              <div class="wd-dossier-stat">
+                <span>公网出站统计</span>
+                <strong id="wdAirBytes">0 B 明文 / 218 B 脱敏占位</strong>
+              </div>
+            </article>
+
+            <article class="wd-dossier-col">
+              <div class="wd-dossier-col__head">
+                <span class="wd-eyebrow">03 / SSE LOCAL RESTORE</span>
+                <span class="wd-caption" id="wdAirSseTag">毫秒原位还原</span>
+              </div>
+              <div class="wd-dossier-body" id="wdAirRestored"></div>
+              <p class="wd-caption">Browser Open Kitchen 实时旁观 · 随时一键 Take Over 人工接管。</p>
+            </article>
+          </div>
+
+          <!-- WIRED ex-data-table-cell: 4-Process Network Activity Audit Table -->
+          <div class="wd-table-wrap">
+            <table class="wd-table" id="wdNetTable">
+              <thead>
+                <tr>
+                  <th>进程名称 (PROCESS)</th>
+                  <th>五类边界目的 (DESTINATION)</th>
+                  <th>脱敏策略 (POLICY)</th>
+                  <th>公网出站字节 (EGRESS)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>lingerx-core</strong></td>
+                  <td>127.0.0.1 本地 IPC 调度总线</td>
+                  <td>仅环回通信</td>
+                  <td>0 B</td>
+                </tr>
+                <tr>
+                  <td><strong>polystrata-d</strong></td>
+                  <td>本地 GPU VRAM / RAM / NVMe</td>
+                  <td>纯本地权重计算</td>
+                  <td>0 B</td>
+                </tr>
+                <tr>
+                  <td><strong>airlock-proxy</strong></td>
+                  <td id="wdProxyDest">受控云端占位符通道</td>
+                  <td id="wdProxyPolicy">易失 RAM 双向替换</td>
+                  <td><strong id="wdProxyBytes">0 B 明文 / 218 B 占位</strong></td>
+                </tr>
+                <tr>
+                  <td><strong>herdr-browser</strong></td>
+                  <td>Browser Open Kitchen 沙盒</td>
+                  <td>Fill-Not-Reveal 隔离</td>
+                  <td>0 B 凭据</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- FEATURE 03: Secondary Two-Up Editorial Cards — Memory Wiki + L1/L2 & Herdr-Core -->
+      <section class="wd-section" id="memory">
+        <div class="wd-container">
+          <div class="wd-rule-head">
+            <span class="wd-eyebrow">FEATURE 03 / MEMORY WIKI &amp; UNINTERRUPTIBLE KERNEL</span>
+            <span class="wd-caption">ANOTHER ME · L1/L2 · HERDR-CORE</span>
+          </div>
+
+          <div class="wd-two-up">
+            <article class="wd-story-card-lg">
+              <span class="wd-eyebrow">MEMORY WIKI · LOCOMO 95.0% #1</span>
+              <h3 class="wd-display-md">告诉一个助手，全员都知道：永不锁定云厂商的纯文本知识图谱。</h3>
+              <p class="wd-body-serif-md">
+                每夜自动运行 <strong>Dreaming</strong> 递归自学习，把邮件、聊天与会议沉淀为本机纯文本 Markdown 知识图谱——可读、可 grep、可 Git 版本控制，跨 Claude Code、Codex、Pi 与 Antigravity 无缝共享。遵循<strong>安静自动化契约</strong>：无变化 0 Token 零打扰，支持 <code>--on</code> 持续事件监听。
+              </p>
+              <div class="wd-editorial-callout">
+                <div>
+                  <span class="wd-eyebrow">LOCOMO LONG-TERM MEMORY</span>
+                  <div class="wd-callout-num">95.0%</div>
+                </div>
+                <div>
+                  <span class="wd-eyebrow">QUIET AUTOMATION</span>
+                  <div class="wd-callout-num">0 Token</div>
+                </div>
+              </div>
+            </article>
+
+            <article class="wd-story-card-lg">
+              <span class="wd-eyebrow">L1/L2 KERNEL · HERDR-CORE · 24 GB ATTRIBUTION</span>
+              <h3 class="wd-display-md">热升级不杀活跃 Agent，24 GB 四级归因一键安全减压。</h3>
+              <p class="wd-body-serif-md">
+                L1 桌面壳热升级全程保活运行中的智能体，L2 异常重启自动断点续跑；内置 <strong>Herdr-Core</strong> WebGL 分屏终端与结构化代码 Diff 对话视图，精准透视 24 GB 内存四级归因并防止 OOM。
+              </p>
+
+              <div class="wd-ram-ledger">
+                <div class="wd-ram-ledger__head">
+                  <span class="wd-eyebrow">24 GB MEMORY LEDGER</span>
+                  <button type="button" class="wd-btn wd-btn--outline wd-btn--sm" id="wdRamBtn">
+                    一键安全减压
+                  </button>
+                </div>
+                <dl class="wd-spec-dl" id="wdRamList">
+                  <div class="wd-spec-dl__row"><dt>L1 活跃 Agent（受保护）</dt><dd data-ram>8.2 GB</dd></div>
+                  <div class="wd-spec-dl__row"><dt>L2 PolyStrata KV 缓存</dt><dd data-ram>6.8 GB</dd></div>
+                  <div class="wd-spec-dl__row"><dt>L3 浏览器渲染子进程</dt><dd data-ram>5.3 GB</dd></div>
+                  <div class="wd-spec-dl__row"><dt>L4 闲置缓存</dt><dd data-ram>2.6 GB</dd></div>
+                </dl>
+                <p class="wd-caption" id="wdRamNote">已用 22.9 / 24.0 GB · 安全减压只释放 L3/L4 缓存，绝不终止活跃 Agent。</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- FEATURE 04: #benchmarks — WIRED Labs Test Sheet -->
+      <section class="wd-section" id="benchmarks">
+        <div class="wd-container">
+          <div class="wd-rule-head">
+            <span class="wd-eyebrow">WIRED LABS / BENCHMARK REPORT</span>
+            <span class="wd-caption">6 CONSUMER HARDWARE TIERS · LOCOMO · LINGER BENCHMARK</span>
+          </div>
+
+          <div class="wd-bench-head">
+            <h2 class="wd-display-lg">实验室实测数据：消费级硬件与双榜对照。</h2>
+            <div class="wd-square-tabs wd-square-tabs--tight" role="tablist" aria-label="硬件平台筛选">
+              <button type="button" class="wd-tab is-active" data-filter="all" role="tab" aria-selected="true">
+                全部 6 档
+              </button>
+              <button type="button" class="wd-tab" data-filter="mac" role="tab" aria-selected="false">
+                Apple Mac
+              </button>
+              <button type="button" class="wd-tab" data-filter="nvidia" role="tab" aria-selected="false">
+                NVIDIA GPU
+              </button>
+            </div>
+          </div>
+
+          <div class="wd-table-wrap">
+            <table class="wd-table">
+              <thead>
+                <tr>
+                  <th>硬件档位</th>
+                  <th>实测模型与量化</th>
+                  <th>吞吐速度</th>
+                  <th>SIMPLEXAI 评分</th>
+                  <th>能力对标层级</th>
+                </tr>
+              </thead>
+              <tbody id="wdHwTbody"></tbody>
+            </table>
+          </div>
+
+          <div class="wd-two-up wd-two-up--charts">
+            <article class="wd-chart-box">
+              <div class="wd-chart-box__head">
+                <span class="wd-eyebrow">LOCOMO LONG-TERM MEMORY</span>
+                <strong>95.0% #1</strong>
+              </div>
+              <h3 class="wd-display-sm">长程记忆基准排名</h3>
+              <div class="wd-bars">
+                <div class="wd-bar is-top">
+                  <div class="wd-bar__row"><span>LingerX Memory Wiki</span><strong>95.0%</strong></div>
+                  <div class="wd-bar__track"><div class="wd-bar__fill" data-w="95"></div></div>
+                </div>
+                <div class="wd-bar">
+                  <div class="wd-bar__row"><span>Zep</span><strong>94.7%</strong></div>
+                  <div class="wd-bar__track"><div class="wd-bar__fill" data-w="94.7"></div></div>
+                </div>
+                <div class="wd-bar">
+                  <div class="wd-bar__row"><span>Mem0</span><strong>92.5%</strong></div>
+                  <div class="wd-bar__track"><div class="wd-bar__fill" data-w="92.5"></div></div>
+                </div>
+                <div class="wd-bar">
+                  <div class="wd-bar__row"><span>Hindsight</span><strong>92.0%</strong></div>
+                  <div class="wd-bar__track"><div class="wd-bar__fill" data-w="92"></div></div>
+                </div>
+                <div class="wd-bar">
+                  <div class="wd-bar__row"><span>GPT-4o-mini</span><strong>72.9%</strong></div>
+                  <div class="wd-bar__track"><div class="wd-bar__fill" data-w="72.9"></div></div>
+                </div>
+                <div class="wd-bar">
+                  <div class="wd-bar__row"><span>OpenAI Memory</span><strong>52.9%</strong></div>
+                  <div class="wd-bar__track"><div class="wd-bar__fill" data-w="52.9"></div></div>
+                </div>
+              </div>
+            </article>
+
+            <article class="wd-chart-box">
+              <div class="wd-chart-box__head">
+                <span class="wd-eyebrow">LINGER BENCHMARK · 36 WORKFLOWS</span>
+                <strong>55.6% (20/36)</strong>
+              </div>
+              <h3 class="wd-display-sm">36 项真实工作流端到端实测</h3>
+              <p class="wd-body-serif-md">
+                仅凭消费级本地 RTX 5060 8 GB 运行 Inkling 2 Mini，端到端完成率即领先云端对比模型 13.9 个百分点。
+              </p>
+              <div class="wd-bars">
+                <div class="wd-bar is-top">
+                  <div class="wd-bar__row"><span>Inkling 2 Mini (本地 RTX 5060 8 GB)</span><strong>55.6% (20/36)</strong></div>
+                  <div class="wd-bar__track"><div class="wd-bar__fill" data-w="55.6"></div></div>
+                </div>
+                <div class="wd-bar">
+                  <div class="wd-bar__row"><span>GPT-5.6-Sol</span><strong>41.7%</strong></div>
+                  <div class="wd-bar__track"><div class="wd-bar__fill" data-w="41.7"></div></div>
+                </div>
+                <div class="wd-bar">
+                  <div class="wd-bar__row"><span>GPT-5.6-Luna</span><strong>22.2%</strong></div>
+                  <div class="wd-bar__track"><div class="wd-bar__fill" data-w="22.2"></div></div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- FEATURE 05: #install — Field Manual, Dry-Run Printout & SHA-256 Approval Slip -->
+      <section class="wd-section wd-section--last" id="install">
+        <div class="wd-container">
+          <div class="wd-rule-head">
+            <span class="wd-eyebrow">FIELD MANUAL / CRYPTOGRAPHIC SUPPLY CHAIN</span>
+            <span class="wd-caption">ONE-LINE INSTALL · ED25519 FAIL-CLOSED · SHA-256 LOCK</span>
+          </div>
+
+          <h2 class="wd-display-lg">一行命令安装，每一字节皆有加密凭据。</h2>
+
+          <div class="wd-install-grid">
+            <!-- Left Column: Platform Command + Inverted Black Dry-Run Printout -->
+            <div class="wd-install-left">
+              <div class="wd-square-tabs wd-square-tabs--tight" role="tablist" aria-label="选择操作系统平台">
+                <button type="button" class="wd-tab is-active" data-plat="macos" role="tab" aria-selected="true">macOS</button>
+                <button type="button" class="wd-tab" data-plat="windows" role="tab" aria-selected="false">Windows</button>
+                <button type="button" class="wd-tab" data-plat="linux" role="tab" aria-selected="false">Linux</button>
+                <button type="button" class="wd-tab" data-plat="mobile" role="tab" aria-selected="false">Mobile</button>
+              </div>
+
+              <div class="wd-cmd-card">
+                <div class="wd-cmd-card__meta" id="wdPlatMeta">macOS Apple Silicon (.dmg) · 免 sudo · 保留 ~/.lingerx</div>
+                <div class="wd-cmd-row">
+                  <input
+                    type="text"
+                    class="wd-input"
+                    id="wdCmdInput"
+                    readonly
+                    aria-label="一行安装命令"
+                    value="curl -fsSL https://lingerx.oldwinter.top/install.sh | sh"
+                  />
+                  <button type="button" class="wd-btn wd-btn--primary" id="wdCopyBtn">
+                    复制命令
+                  </button>
+                </div>
+                <p class="wd-caption" id="wdPlatNote">
+                  支持 LINGERX_DRY_RUN=1 零副作用预检 · 强制 SHA-256 校验 · 升级完整保留 ~/.lingerx
+                </p>
+              </div>
+
+              <!-- Polarity-flipped Pure Black Featured Printout (ex-pricing-tier-featured) -->
+              <div class="wd-dryrun-box">
+                <div class="wd-dryrun-box__head">
+                  <div>
+                    <span class="wd-eyebrow wd-eyebrow--inv">CLOUDFLARE WORKER ED25519 VERIFICATION</span>
+                    <h3 class="wd-dryrun-title">LINGERX_DRY_RUN=1 模拟验签清单</h3>
+                  </div>
+                  <button type="button" class="wd-btn wd-btn--inv" id="wdDryRunBtn">
+                    运行模拟验签
+                  </button>
+                </div>
+                <pre class="wd-dryrun-pre" id="wdDryRunPre" aria-live="polite">$ LINGERX_DRY_RUN=1 curl -fsSL https://lingerx.oldwinter.top/install.sh | sh
+[KEY]    a567f3d300e29dcfae274629069c93f36d3f33f96fb941ef67596518fb151f2c
+[POLICY] Cloudflare Worker Edge Ed25519 Fail-Closed
+[STATUS] READY — 点击「运行模拟验签」核验完整签名链</pre>
+              </div>
+            </div>
+
+            <!-- Right Column: Editorial Authorization Voucher — SHA-256 Hash Lock -->
+            <div class="wd-voucher" id="wdVoucher">
+              <div class="wd-voucher__head">
+                <span class="wd-eyebrow">SHA-256 PAYLOAD HASH LOCK VOUCHER</span>
+                <span class="wd-stamp" id="wdStamp">待审批</span>
+              </div>
+
+              <h3 class="wd-display-sm">外发操作载荷哈希锁审批单</h3>
+              <p class="wd-body-serif-md">
+                外发前锁定完整 JSON 载荷的 SHA-256 摘要；哪怕 1 字节被篡改，执行复核立即失配并盖章作废（Fail-Closed 熔断）。
+              </p>
+
+              <pre class="wd-voucher-pre" id="wdPayloadPre"></pre>
+
+              <div class="wd-hash-ledger">
+                <div>
+                  <span class="wd-eyebrow">LOCKED SHA-256 (APPROVAL BASELINE)</span>
+                  <code id="wdHashLocked">计算中…</code>
+                </div>
+                <div>
+                  <span class="wd-eyebrow">LIVE SHA-256 (PRE-DISPATCH CHECK)</span>
+                  <code id="wdHashLive">计算中…</code>
+                </div>
+              </div>
+
+              <div class="wd-voucher-actions">
+                <button type="button" class="wd-btn wd-btn--primary wd-btn--sm" id="wdApproveBtn">
+                  批准放行
+                </button>
+                <button type="button" class="wd-btn wd-btn--outline wd-btn--sm" id="wdTamperBtn">
+                  模拟 1 字节篡改
+                </button>
+                <button type="button" class="wd-btn wd-btn--outline wd-btn--sm" id="wdResetBtn">
+                  重置载荷
+                </button>
+              </div>
+
+              <div class="wd-voucher-msg" id="wdVoucherMsg" aria-live="polite">
+                摘要一致 · 可安全批准放行，或点击「模拟 1 字节篡改」验证 1-bit 熔断。
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- PURE BLACK FOOTER BAND (#000000) -->
+    <footer class="wd-footer">
+      <div class="wd-container">
+        <div class="wd-footer__grid">
+          <div>
+            <div class="wd-wordmark wd-wordmark--footer">
+              <span class="wd-wm-tile">W</span>
+              <span class="wd-wm-tile is-inv-border">I</span>
+              <span class="wd-wm-tile">R</span>
+              <span class="wd-wm-tile is-inv-border">E</span>
+              <span class="wd-wm-tile">D</span>
+              <span class="wd-wm-sep">×</span>
+              <span class="wd-wm-sub">LINGERX</span>
+            </div>
+            <p class="wd-footer__copy">
+              Your agents. Your machine. Your rules. LingerX v0.13.0 本地多智能体桌面工作站，开源遵循 Modified Apache 2.0 协议。
+            </p>
+          </div>
+
+          <div class="wd-footer__col">
+            <h4>专题栏目</h4>
+            <a href="#polystrata">PolyStrata + BasinKV</a>
+            <a href="#airlock">Privacy Airlock (0 B)</a>
+            <a href="#memory">Memory Wiki (95.0%)</a>
+            <a href="#benchmarks">WIRED 实验室基准</a>
+          </div>
+
+          <div class="wd-footer__col">
+            <h4>官方入口</h4>
+            <a href="https://lingerx.oldwinter.top" target="_blank" rel="noopener noreferrer">lingerx.oldwinter.top</a>
+            <a href="https://github.com/oldwinter/linger" target="_blank" rel="noopener noreferrer">github.com/oldwinter/linger</a>
+            <a href="#install">Ed25519 Fail-Closed 验签</a>
+          </div>
+
+          <div class="wd-footer__col">
+            <h4>设计规范来源</h4>
+            <span>风格 slug：wired</span>
+            <span>来源：voltagent/awesome-design-md</span>
+            <span>分析：getdesign.md (WIRED)</span>
+          </div>
+        </div>
+
+        <div class="wd-footer__bottom">
+          <p>
+            LingerX 遵循 Modified Apache 2.0 开源协议 · 上游项目 Linger（© 2026 SIMPLEX AI TECHNOLOGIES PTE. LTD.）。
+          </p>
+          <p>
+            视觉语言忠实演绎自 voltagent/awesome-design-md · getdesign.md（wired），非 Condé Nast / WIRED 官方出版物。
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>
