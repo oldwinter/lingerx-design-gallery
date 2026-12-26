@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LingerX v0.13.0 — 本地 AI Agent 工程运行时 | VoltAgent Design Edition</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23101010' stroke='%233d3a39'/%3E%3Cpath d='M17.5 5L8.5 18h6.5l-1 9 9.5-13.5h-6.5L17.5 5z' fill='%2300d992'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Sticky Dark Navigation -->
+  <header class="va-nav">
+    <div class="va-container va-nav-inner">
+      <a href="#top" class="va-brand">
+        <span class="va-bolt" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M13.5 2L5 14h6l-1 8 9-12.5h-6L13.5 2z" fill="#00d992" />
+          </svg>
+        </span>
+        <span class="va-brand-name">LingerX</span>
+        <span class="va-pill-tag va-pill-live"><i class="va-live-dot"></i>v0.13.0</span>
+      </a>
+
+      <nav class="va-nav-links" aria-label="主导航">
+        <a href="#polystrata" class="va-nav-link">PolyStrata</a>
+        <a href="#airlock" class="va-nav-link">Privacy Airlock</a>
+        <a href="#benchmarks" class="va-nav-link">Benchmarks</a>
+        <a href="#install" class="va-nav-link">Install &amp; Verify</a>
+      </nav>
+
+      <div class="va-nav-actions">
+        <a href="https://github.com/oldwinter/linger" target="_blank" rel="noopener noreferrer" class="va-btn-outline va-btn-sm">GitHub</a>
+        <a href="#install" class="va-btn-primary va-btn-sm">安装 v0.13.0</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Asymmetric Developer Hero Band -->
+    <section class="va-hero">
+      <div class="va-container va-hero-grid">
+        <div class="va-hero-copy">
+          <div class="va-eyebrow">LOCAL AI AGENT ENGINEERING RUNTIME</div>
+          <h1 class="va-display-xl">
+            你的 AI 团队，跑在你自己的电脑上，按你的规矩办事。
+          </h1>
+          <p class="va-body-lg va-hero-lead">
+            <strong class="va-ink-strong">Your agents. Your machine. Your rules.</strong>
+            消费级 12 GB 显卡畅跑 125B Claude 级本地模型，跨 Claude Code / Codex / Pi / Antigravity 共享 95.0% LoCoMo 纯文本记忆图谱，并以纯易失 RAM 气闸与 Ed25519 Fail-Closed 验签守住全链路主权。
+          </p>
+
+          <div class="va-hero-cli">
+            <span class="va-cli-prompt" aria-hidden="true">$</span>
+            <code class="va-code-inline" id="hero-cli-text">curl -fsSL https://lingerx.oldwinter.top/install.sh | sh</code>
+            <button type="button" class="va-copy-mini" id="hero-cli-copy">Copy</button>
+          </div>
+
+          <div class="va-hero-actions">
+            <a href="#install" class="va-btn-primary">开始本地部署 →</a>
+            <a href="#polystrata" class="va-btn-outline">PolyStrata 实时路由台</a>
+            <a href="#airlock" class="va-btn-ghost">Air-Gap 0 B 演练</a>
+          </div>
+
+          <div class="va-hero-pills">
+            <span class="va-pill-tag">Modified Apache 2.0</span>
+            <span class="va-pill-tag">Ed25519 Fail-Closed</span>
+            <span class="va-pill-tag">L1/L2 永不断电</span>
+            <span class="va-pill-tag">¥0.00 云端 Token 费</span>
+          </div>
+        </div>
+
+        <!-- Hero Right: Code-Editor Mockup + Live 60fps Canvas Agent Topology -->
+        <div class="va-hero-ide">
+          <div class="va-ide-header">
+            <div class="va-ide-tabs" role="tablist" aria-label="Hero 视图切换">
+              <button type="button" class="va-ide-tab is-active" data-view="graph" role="tab" aria-selected="true">live-topology.canvas</button>
+              <button type="button" class="va-ide-tab" data-view="code" role="tab" aria-selected="false">lingerx.runtime.ts</button>
+            </div>
+            <div class="va-ide-status">
+              <span class="va-live-dot"></span>
+              <span class="va-mono-xs">HERDR-CORE · 4 AGENTS ACTIVE</span>
+            </div>
+          </div>
+
+          <div class="va-ide-stage">
+            <div class="va-ide-panel is-active" id="hero-panel-graph">
+              <canvas id="va-hero-canvas" width="600" height="340" aria-label="LingerX 多代理实时拓扑画布"></canvas>
+              <div class="va-ide-footer-bar">
+                <span>MEMORY WIKI: <strong>95.0% LoCoMo</strong></span>
+                <span>AIRLOCK: <strong>VOLATILE RAM</strong></span>
+                <span>PEAK: <strong>399 tok/s</strong></span>
+              </div>
+            </div>
+
+            <div class="va-ide-panel" id="hero-panel-code">
+              <pre class="va-code-block"><code><span class="t-mute">// LingerX v0.13.0 — Multi-Agent Local Sovereign Runtime</span>
+<span class="t-kw">import</span> { createRuntime, PolyStrata, PrivacyAirlock } <span class="t-kw">from</span> <span class="t-str">'@lingerx/core'</span>;
+
+<span class="t-kw">export const</span> team = <span class="t-fn">createRuntime</span>({
+  version: <span class="t-str">'v0.13.0'</span>,
+  kernel: { l1HotUpgrade: <span class="t-green">true</span>, l2CrashResume: <span class="t-green">true</span> },
+  agents: [<span class="t-str">'claude-code'</span>, <span class="t-str">'codex'</span>, <span class="t-str">'pi'</span>, <span class="t-str">'antigravity'</span>],
+  brain: <span class="t-fn">PolyStrata</span>({
+    model: <span class="t-str">'Qwen3.8-Flash-Next-125B'</span>,
+    tiers: { hot: <span class="t-str">'VRAM 12GB'</span>, warm: <span class="t-str">'RAM 64GB'</span>, cold: <span class="t-str">'NVMe'</span> },
+    basinKV: { context: <span class="t-str">'256K'</span>, dflash2: <span class="t-green">true</span> }, <span class="t-mute">// up to 399 tok/s</span>
+  }),
+  memoryWiki: { path: <span class="t-str">'~/.lingerx/wiki'</span>, format: <span class="t-str">'markdown'</span>, dreaming: <span class="t-green">true</span> },
+  airlock: <span class="t-fn">PrivacyAirlock</span>({ volatileRamOnly: <span class="t-green">true</span>, airGapBytes: <span class="t-green">0</span> }),
+});</code></pre>
+              <div class="va-ide-footer-bar">
+                <span>QUIET CONTRACT: <strong>0 TOKEN IDLE</strong></span>
+                <button type="button" class="va-copy-mini" id="copy-hero-snippet">Copy TS</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Signature VoltAgent 2px Electric-Green Divider Band -->
+    <section class="va-green-band" aria-label="核心实测指标条">
+      <div class="va-container va-green-band-grid">
+        <div class="va-metric-strip-item">
+          <span class="va-mono-val">45.5 tok/s</span>
+          <span class="va-mono-lbl">RTX 3060 12 GB · 125B MoE</span>
+        </div>
+        <div class="va-metric-strip-item">
+          <span class="va-mono-val">399 tok/s</span>
+          <span class="va-mono-lbl">RTX 4090 D 24 GB + DFlash2</span>
+        </div>
+        <div class="va-metric-strip-item">
+          <span class="va-mono-val">95.0%</span>
+          <span class="va-mono-lbl">LoCoMo 长程记忆全球第一</span>
+        </div>
+        <div class="va-metric-strip-item">
+          <span class="va-mono-val">55.6%</span>
+          <span class="va-mono-lbl">Linger Benchmark (20/36)</span>
+        </div>
+        <div class="va-metric-strip-item">
+          <span class="va-mono-val">0 B / ¥0</span>
+          <span class="va-mono-lbl">Air-Gap 零出站 · 零 Token 费</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 1: PolyStrata MoE + BasinKV Engineering Workbench -->
+    <section id="polystrata" class="va-band va-dashed-top">
+      <div class="va-container">
+        <div class="va-section-header">
+          <div class="va-eyebrow">POLYSTRATA MOE · BASINKV SPARSE OFFLOAD</div>
+          <h2 class="va-display-lg">消费级 12 GB 显存跑 125B 旗舰大脑，全程本地零账单</h2>
+          <p class="va-body-md va-section-sub">
+            热专家驻留 GPU VRAM、温专家协同系统 RAM、冷专家按需零阻塞调入 NVMe。切换下方 4 档真实硬件，观察专家矩阵实时调度与 BasinKV 128K–256K 显存压缩曲线。
+          </p>
+        </div>
+
+        <div class="va-control-row" role="tablist" aria-label="PolyStrata 硬件档位">
+          <button type="button" class="va-tab-btn" data-tier="8gb" role="tab" aria-selected="false">8 GB 显存 · 128K</button>
+          <button type="button" class="va-tab-btn is-active" data-tier="12gb" role="tab" aria-selected="true">12 GB · 125B (45.5 tok/s)</button>
+          <button type="button" class="va-tab-btn" data-tier="24gb" role="tab" aria-selected="false">24 GB 4090 D · 256K + DFlash2</button>
+          <button type="button" class="va-tab-btn" data-tier="m5" role="tab" aria-selected="false">Apple M5 Ultra · 105 tok/s</button>
+
+          <button type="button" class="va-dflash-btn" id="va-dflash-btn" aria-pressed="false">
+            DFlash2 投机解码: <strong id="va-dflash-state">OFF</strong>
+          </button>
+        </div>
+
+        <div class="va-poly-grid">
+          <!-- Left: Oscilloscope & 64-Expert Matrix Canvas -->
+          <div class="va-card-code">
+            <div class="va-card-code-head">
+              <span class="va-mono-sm" id="va-poly-title">Qwen3.8-Flash-Next (125B) · RTX 3060 12 GB + 64 GB RAM</span>
+              <span class="va-pill-tag va-pill-live"><i class="va-live-dot"></i>LIVE ROUTER</span>
+            </div>
+            <canvas id="va-poly-canvas" width="740" height="310" aria-label="PolyStrata 专家热力矩阵与 BasinKV 实时遥测"></canvas>
+            <div class="va-canvas-legend">
+              <span><i class="va-swatch sw-hot"></i>HOT · GPU VRAM</span>
+              <span><i class="va-swatch sw-warm"></i>WARM · SYSTEM RAM</span>
+              <span><i class="va-swatch sw-cold"></i>COLD · NVME ZERO-STALL</span>
+              <span><i class="va-swatch sw-curve"></i>BASINKV 稀疏保留曲线</span>
+            </div>
+          </div>
+
+          <!-- Right: 3px Emphasized Telemetry Card -->
+          <div class="va-card-emphasized">
+            <div class="va-eyebrow">TELEMETRY READOUT</div>
+            <div class="va-big-counter">
+              <span id="va-poly-speed">45.5</span>
+              <small>tok/s</small>
+            </div>
+            <p class="va-body-sm va-muted" id="va-poly-note">RTX 3060 12 GB + 64 GB RAM 稳态实测</p>
+
+            <div class="va-kv-list">
+              <div class="va-kv-row">
+                <span>上下文窗口</span>
+                <code id="va-poly-ctx">128K</code>
+              </div>
+              <div class="va-kv-row">
+                <span>热专家 VRAM</span>
+                <code id="va-poly-vram">11.4 GB</code>
+              </div>
+              <div class="va-kv-row">
+                <span>温专家 RAM</span>
+                <code id="va-poly-ram">48.2 GB</code>
+              </div>
+              <div class="va-kv-row">
+                <span>云端 Token 费</span>
+                <code class="va-green-code">¥0.00</code>
+              </div>
+            </div>
+
+            <div class="va-stream-box">
+              <div class="va-stream-label">ROUTING EVENT LOG</div>
+              <div class="va-stream-text" id="va-poly-log">[polystrata] hot=34% warm=46% cold=20% · zero PCIe stall</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3-up Core Architecture Cards (1px #3d3a39 Hairline Chrome) -->
+        <div class="va-three-grid">
+          <article class="va-card-feature">
+            <div class="va-card-head">
+              <span class="va-eyebrow">MEMORY WIKI · ANOTHER ME</span>
+              <span class="va-pill-tag">95.0% LoCoMo</span>
+            </div>
+            <h3 class="va-display-sm">告诉一个助手，全员都知道</h3>
+            <p class="va-body-sm">
+              每夜自动将邮件、聊天与会议沉淀为本机纯文本 Markdown 知识图谱（可读、可 grep、可版本控制）。夜间 Dreaming 递归自学习规则，恪守安静自动化契约（无变化 0 Token 零打扰）与 <code>--on</code> 持续事件监听。
+            </p>
+          </article>
+
+          <article class="va-card-feature">
+            <div class="va-card-head">
+              <span class="va-eyebrow">L1 / L2 RESILIENT KERNEL</span>
+              <span class="va-pill-tag">0 中断</span>
+            </div>
+            <h3 class="va-display-sm">L1 热升级保活 · L2 断点续跑</h3>
+            <p class="va-body-sm">
+              L1 桌面壳热升级绝不杀掉正在干活的 Claude Code / Codex / Pi / Antigravity；L2 遭遇异常重启时自动从检查点无缝恢复，长链路工程任务永不断电。
+            </p>
+          </article>
+
+          <article class="va-card-feature">
+            <div class="va-card-head">
+              <span class="va-eyebrow">HERDR-CORE · 4-TIER GUARD</span>
+              <span class="va-pill-tag">24 GB 防 OOM</span>
+            </div>
+            <h3 class="va-display-sm">WebGL 分屏终端与四级进程归因</h3>
+            <p class="va-body-sm">
+              Herdr-Core 内置 WebGL 分屏终端与结构化代码 Diff 对话视图；针对 24 GB 消费级内存提供四级进程归因与一键安全减压，优先回收冷缓存而不杀活跃 Agent。
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Privacy Airlock & Air-Gap 0 B Sandbox -->
+    <section id="airlock" class="va-band va-dashed-top">
+      <div class="va-container">
+        <div class="va-section-header">
+          <div class="va-eyebrow">PRIVACY AIRLOCK · VOLATILE RAM BOUNDARY</div>
+          <h2 class="va-display-lg">纯易失 RAM 双向实时脱敏，一键硬锁 0 B 离线</h2>
+          <p class="va-body-md va-section-sub">
+            云端调用前在易失内存瞬间置换密钥、内网 IP 与机密项目代号，原词永不离机、永不落盘，SSE 返回时毫秒级原位还原；开启 Air-Gap 硬锁后四进程全面切断公网，出站严格归零 0 B。
+          </p>
+        </div>
+
+        <div class="va-airlock-toolbar">
+          <div class="va-scenario-group" role="tablist" aria-label="脱敏演练场景">
+            <button type="button" class="va-tab-btn is-active" data-sc="apikey" role="tab" aria-selected="true">API Key 脱敏</button>
+            <button type="button" class="va-tab-btn" data-sc="ip" role="tab" aria-selected="false">内网 IP 10.24.8.19</button>
+            <button type="button" class="va-tab-btn" data-sc="codename" role="tab" aria-selected="false">机密代号 + Fill-Not-Reveal</button>
+          </div>
+
+          <button type="button" class="va-airgap-switch" id="va-airgap-btn" aria-pressed="false">
+            <span class="va-switch-led" aria-hidden="true"></span>
+            <span id="va-airgap-text">Air-Gap 0 B 四进程硬锁：OFF</span>
+            <code id="va-airgap-bytes">OUTBOUND: 1.4 KB</code>
+          </button>
+        </div>
+
+        <!-- 3-Stage Pipeline -->
+        <div class="va-pipeline" id="va-airlock-pipeline">
+          <div class="va-pipe-card">
+            <div class="va-pipe-top">
+              <span class="va-mono-xs">01 // LOCAL VOLATILE RAM</span>
+              <span class="va-pill-tag">NO DISK I/O</span>
+            </div>
+            <h3 class="va-pipe-title">本机原始上下文</h3>
+            <div class="va-pipe-code" id="va-air-in"></div>
+          </div>
+
+          <div class="va-pipe-bridge" aria-hidden="true">
+            <span class="va-bridge-line"></span>
+            <span class="va-bridge-tag" id="va-bridge-1">SCRUB →</span>
+          </div>
+
+          <div class="va-pipe-card va-pipe-mid" id="va-pipe-mid">
+            <div class="va-pipe-top">
+              <span class="va-mono-xs" id="va-mid-eyebrow">02 // CLOUD WIRE PAYLOAD</span>
+              <span class="va-pill-tag va-pill-live" id="va-mid-pill">MASKED</span>
+            </div>
+            <h3 class="va-pipe-title" id="va-mid-title">公网出站占位符载荷</h3>
+            <div class="va-pipe-code" id="va-air-mid"></div>
+          </div>
+
+          <div class="va-pipe-bridge" aria-hidden="true">
+            <span class="va-bridge-line"></span>
+            <span class="va-bridge-tag" id="va-bridge-2">← SSE</span>
+          </div>
+
+          <div class="va-pipe-card">
+            <div class="va-pipe-top">
+              <span class="va-mono-xs">03 // LOCAL SSE RESTORE</span>
+              <span class="va-pill-tag">&lt; 0.4ms</span>
+            </div>
+            <h3 class="va-pipe-title">原位还原 + 安全接管</h3>
+            <div class="va-pipe-code" id="va-air-out"></div>
+          </div>
+        </div>
+
+        <!-- 5-Category Network Activity Table (VoltAgent ex-data-table-cell) -->
+        <div class="va-table-wrap">
+          <div class="va-table-head-bar">
+            <span class="va-eyebrow">NETWORK ACTIVITY · 五类透明审计表</span>
+            <span class="va-mono-xs">Fill-Not-Reveal 凭据金库 · Browser Open Kitchen 实时旁观 / Take Over</span>
+          </div>
+          <div class="va-table-scroll">
+            <table class="va-table">
+              <thead>
+                <tr>
+                  <th>进程 / 边界类别</th>
+                  <th>目标域</th>
+                  <th>脱敏策略</th>
+                  <th>当前出站字节</th>
+                  <th>状态</th>
+                </tr>
+              </thead>
+              <tbody id="va-audit-tbody">
+                <tr>
+                  <td><code>lingerx-core</code></td>
+                  <td>127.0.0.1 (Loopback)</td>
+                  <td>纯本地调度</td>
+                  <td class="va-audit-b" data-norm="0 B" data-gap="0 B">0 B</td>
+                  <td><span class="va-status-green">LOCAL ONLY</span></td>
+                </tr>
+                <tr>
+                  <td><code>polystrata-engine</code></td>
+                  <td>VRAM / RAM / NVMe</td>
+                  <td>离线推理引擎</td>
+                  <td class="va-audit-b" data-norm="0 B" data-gap="0 B">0 B</td>
+                  <td><span class="va-status-green">LOCAL ONLY</span></td>
+                </tr>
+                <tr>
+                  <td><code>airlock-proxy</code></td>
+                  <td>External LLM API</td>
+                  <td>Volatile RAM 双向置换</td>
+                  <td class="va-audit-b" data-norm="1.4 KB (Masked)" data-gap="0 B (HARD-BLOCKED)">1.4 KB (Masked)</td>
+                  <td class="va-audit-s" data-norm="SANITIZED" data-gap="0 B LOCKED"><span class="va-status-green">SANITIZED</span></td>
+                </tr>
+                <tr>
+                  <td><code>credential-vault</code></td>
+                  <td>Fill-Not-Reveal</td>
+                  <td>代填不暴露明文给模型</td>
+                  <td class="va-audit-b" data-norm="0 B" data-gap="0 B">0 B</td>
+                  <td><span class="va-status-green">ISOLATED</span></td>
+                </tr>
+                <tr>
+                  <td><code>browser-kitchen</code></td>
+                  <td>Open Kitchen</td>
+                  <td>实时旁观 + 一键 Take Over</td>
+                  <td class="va-audit-b" data-norm="Supervised" data-gap="0 B (HARD-BLOCKED)">Supervised</td>
+                  <td class="va-audit-s" data-norm="TAKE OVER READY" data-gap="0 B LOCKED"><span class="va-status-green">TAKE OVER READY</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Benchmarks (6 Verified Tiers + Polarity-Flipped Featured Card + LoCoMo 95.0%) -->
+    <section id="benchmarks" class="va-band va-dashed-top">
+      <div class="va-container">
+        <div class="va-section-header">
+          <div class="va-eyebrow">VERIFIED HARDWARE &amp; MEMORY BENCHMARKS</div>
+          <h2 class="va-display-lg">6 档真实消费级硬件实测 · LoCoMo 95.0% 第一</h2>
+          <p class="va-body-md va-section-sub">
+            按平台筛选真实 Mac 与 NVIDIA 量化实测吞吐与 SimplexAI 能力对标，直观对比 LoCoMo 长程记忆与 Linger Benchmark 36 项真实工作流完成率。
+          </p>
+        </div>
+
+        <div class="va-control-row" role="tablist" aria-label="硬件筛选">
+          <button type="button" class="va-tab-btn is-active" data-hw="all" role="tab" aria-selected="true">全部 6 档</button>
+          <button type="button" class="va-tab-btn" data-hw="mac" role="tab" aria-selected="false">Apple Mac (3)</button>
+          <button type="button" class="va-tab-btn" data-hw="nvidia" role="tab" aria-selected="false">NVIDIA GPU (3)</button>
+        </div>
+
+        <div class="va-hw-grid" id="va-hw-grid">
+          <!-- Populated from verified LINGERX_BRIEF rows -->
+        </div>
+
+        <!-- Dual Comparison Charts -->
+        <div class="va-bench-split">
+          <div class="va-card-feature">
+            <div class="va-card-head">
+              <span class="va-eyebrow">LOCOMO LONG-TERM MEMORY</span>
+              <span class="va-pill-tag va-pill-live">#1 · 95.0%</span>
+            </div>
+            <h3 class="va-display-sm">个人纯文本 Memory Wiki 登顶 LoCoMo</h3>
+            <div class="va-meter-list">
+              <div class="va-meter-row is-top">
+                <div class="va-meter-meta"><strong>LingerX Memory Wiki</strong><code>95.0%</code></div>
+                <div class="va-meter-track"><div class="va-meter-fill" data-w="95.0" style="width:95%"></div></div>
+              </div>
+              <div class="va-meter-row">
+                <div class="va-meter-meta"><span>Zep</span><code>94.7%</code></div>
+                <div class="va-meter-track"><div class="va-meter-fill" data-w="94.7" style="width:94.7%"></div></div>
+              </div>
+              <div class="va-meter-row">
+                <div class="va-meter-meta"><span>Mem0</span><code>92.5%</code></div>
+                <div class="va-meter-track"><div class="va-meter-fill" data-w="92.5" style="width:92.5%"></div></div>
+              </div>
+              <div class="va-meter-row">
+                <div class="va-meter-meta"><span>Hindsight</span><code>92.0%</code></div>
+                <div class="va-meter-track"><div class="va-meter-fill" data-w="92.0" style="width:92%"></div></div>
+              </div>
+              <div class="va-meter-row">
+                <div class="va-meter-meta"><span>GPT-4o-mini</span><code>72.9%</code></div>
+                <div class="va-meter-track"><div class="va-meter-fill" data-w="72.9" style="width:72.9%"></div></div>
+              </div>
+              <div class="va-meter-row">
+                <div class="va-meter-meta"><span>OpenAI Memory</span><code>52.9%</code></div>
+                <div class="va-meter-track"><div class="va-meter-fill" data-w="52.9" style="width:52.9%"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="va-card-feature">
+            <div class="va-card-head">
+              <span class="va-eyebrow">LINGER BENCHMARK · 36 WORKFLOWS</span>
+              <span class="va-pill-tag va-pill-live">55.6% (20/36)</span>
+            </div>
+            <h3 class="va-display-sm">本地 RTX 5060 8 GB 端到端领跑</h3>
+            <div class="va-meter-list">
+              <div class="va-meter-row is-top">
+                <div class="va-meter-meta"><strong>Inkling 2 Mini (本地 RTX 5060 8 GB)</strong><code>55.6% (20/36)</code></div>
+                <div class="va-meter-track"><div class="va-meter-fill" data-w="55.6" style="width:55.6%"></div></div>
+              </div>
+              <div class="va-meter-row">
+                <div class="va-meter-meta"><span>GPT-5.6-Sol</span><code>41.7%</code></div>
+                <div class="va-meter-track"><div class="va-meter-fill" data-w="41.7" style="width:41.7%"></div></div>
+              </div>
+              <div class="va-meter-row">
+                <div class="va-meter-meta"><span>GPT-5.6-Luna</span><code>22.2%</code></div>
+                <div class="va-meter-track"><div class="va-meter-fill" data-w="22.2" style="width:22.2%"></div></div>
+              </div>
+            </div>
+
+            <div class="va-bench-callout">
+              <code>// 实测结论：8 GB 本地小卡 + Memory Wiki 即可超越多项闭源云模型</code>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: One-Line Install Console + Ed25519 Dry-Run + SHA-256 Hash-Lock Approval -->
+    <section id="install" class="va-band va-dashed-top">
+      <div class="va-container">
+        <div class="va-section-header">
+          <div class="va-eyebrow">INSTALL &amp; CRYPTOGRAPHIC SUPPLY CHAIN</div>
+          <h2 class="va-display-lg">全端原生一行安装 · Ed25519 验签与 SHA-256 审批锁</h2>
+        </div>
+
+        <div class="va-install-grid">
+          <!-- Left: Platform Commands & Ed25519 Dry Run -->
+          <div class="va-card-code">
+            <div class="va-card-code-head">
+              <div class="va-platform-row" role="tablist" aria-label="平台切换">
+                <button type="button" class="va-tab-btn is-active" data-os="macos" role="tab" aria-selected="true">macOS</button>
+                <button type="button" class="va-tab-btn" data-os="windows" role="tab" aria-selected="false">Windows</button>
+                <button type="button" class="va-tab-btn" data-os="linux" role="tab" aria-selected="false">Linux</button>
+                <button type="button" class="va-tab-btn" data-os="mobile" role="tab" aria-selected="false">Mobile</button>
+              </div>
+              <button type="button" class="va-copy-mini" id="va-copy-install">Copy</button>
+            </div>
+
+            <div class="va-install-body">
+              <div class="va-mono-xs va-muted" id="va-os-meta">MACOS APPLE SILICON (.DMG) · 免 sudo · 保留 ~/.lingerx</div>
+              <pre class="va-cmd-box"><code id="va-os-cmd">curl -fsSL https://lingerx.oldwinter.top/install.sh | sh</code></pre>
+              <p class="va-body-sm va-muted" id="va-os-desc">支持 LINGERX_DRY_RUN=1 零副作用预检 · 强制 SHA-256 校验 · 升级完整保留 ~/.lingerx</p>
+
+              <div class="va-dryrun-wrap">
+                <div class="va-dryrun-top">
+                  <div>
+                    <div class="va-eyebrow">ED25519 FAIL-CLOSED VERIFIER</div>
+                    <div class="va-fp-code">PINNED KEY: a567f3d300e29dcfae274629069c93f36d3f33f96fb941ef67596518fb151f2c</div>
+                  </div>
+                  <button type="button" class="va-btn-primary va-btn-sm" id="va-dryrun-btn">执行 LINGERX_DRY_RUN=1</button>
+                </div>
+                <pre class="va-terminal-out" id="va-dryrun-out" aria-live="polite">$ LINGERX_DRY_RUN=1 curl -fsSL https://lingerx.oldwinter.top/install.sh | sh
+[idle] 点击按钮播放 Cloudflare Worker 边缘 Ed25519 Fail-Closed 验签流程。</pre>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: 3px Emphasized SHA-256 Hash-Lock Approval Card -->
+          <div class="va-card-emphasized" id="va-approval-card">
+            <div class="va-card-head">
+              <span class="va-eyebrow">SHA-256 PAYLOAD HASH LOCK</span>
+              <span class="va-pill-tag va-pill-live" id="va-approval-pill">PENDING</span>
+            </div>
+            <h3 class="va-display-md">外发载荷 SHA-256 哈希锁审批卡</h3>
+            <p class="va-body-sm va-muted">
+              审批动作与载荷字节级绑定。点击“模拟 1 字节篡改”验证防 TOCTOU 熔断保护。
+            </p>
+
+            <textarea id="va-payload-area" class="va-text-input" rows="5" readonly aria-label="外发 JSON 载荷"></textarea>
+
+            <div class="va-hash-panel">
+              <div class="va-hash-line">
+                <span>LOCKED SHA-256</span>
+                <code id="va-hash-locked">computing...</code>
+              </div>
+              <div class="va-hash-line">
+                <span>LIVE SHA-256</span>
+                <code id="va-hash-live">computing...</code>
+              </div>
+            </div>
+
+            <div class="va-approval-msg" id="va-approval-msg" role="status" aria-live="polite">
+              哈希一致：可执行一次性签名放行。
+            </div>
+
+            <div class="va-approval-btns">
+              <button type="button" class="va-btn-primary" id="va-approve-btn">批准并签署外发</button>
+              <button type="button" class="va-btn-outline" id="va-tamper-btn">模拟 1 字节篡改</button>
+              <button type="button" class="va-btn-ghost" id="va-reset-btn">重置载荷</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Dark Footer -->
+  <footer class="va-footer va-dashed-top">
+    <div class="va-container va-footer-inner">
+      <div class="va-footer-top">
+        <div>
+          <div class="va-brand">
+            <span class="va-bolt" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                <path d="M13.5 2L5 14h6l-1 8 9-12.5h-6L13.5 2z" fill="#00d992" />
+              </svg>
+            </span>
+            <span class="va-brand-name">LingerX v0.13.0</span>
+          </div>
+          <p class="va-body-sm va-muted" style="margin-top:8px;">Your agents. Your machine. Your rules.</p>
+        </div>
+
+        <div class="va-footer-links">
+          <a href="https://lingerx.oldwinter.top" target="_blank" rel="noopener noreferrer">lingerx.oldwinter.top</a>
+          <a href="https://github.com/oldwinter/linger" target="_blank" rel="noopener noreferrer">github.com/oldwinter/linger</a>
+          <a href="#polystrata">PolyStrata</a>
+          <a href="#airlock">Privacy Airlock</a>
+          <a href="#benchmarks">Benchmarks</a>
+        </div>
+      </div>
+
+      <div class="va-footer-legal">
+        <p>LingerX 开源遵循 <strong>Modified Apache 2.0</strong> 协议 · 致敬上游 Linger（<strong>© 2026 SIMPLEX AI TECHNOLOGIES PTE. LTD.</strong>）。</p>
+        <p>设计系统依据 <strong>VoltAgent</strong> <code>DESIGN.md</code>（来源：<code>voltagent/awesome-design-md</code> · <code>getdesign.md</code> · slug: <code>voltagent</code>）。</p>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>
