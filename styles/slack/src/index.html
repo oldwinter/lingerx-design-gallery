@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LingerX v0.13.0 — Slack Design System Edition</title>
+  <meta name="description" content="你的 AI 团队，跑在你自己的电脑上，按你的规矩办事。LingerX v0.13.0 旗舰桌面工作台 — Slack 深茄紫与粉彩网格视觉演绎。" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234a154b'/%3E%3Crect x='7' y='12' width='18' height='3' rx='1.5' fill='%23ffffff'/%3E%3Crect x='7' y='17' width='18' height='3' rx='1.5' fill='%23d9bdde'/%3E%3Crect x='12' y='7' width='3' height='18' rx='1.5' fill='%23007a5a'/%3E%3Crect x='17' y='7' width='3' height='18' rx='1.5' fill='%23f4ede4'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&family=Lato:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Sticky Light Top Navigation (nav-bar-light) -->
+  <header class="slk-nav" id="top-nav">
+    <div class="slk-container slk-nav__inner">
+      <a href="#hero" class="slk-brand" aria-label="LingerX Home">
+        <span class="slk-brand__mark" aria-hidden="true">
+          <i class="slk-hash slk-hash--a"></i>
+          <i class="slk-hash slk-hash--b"></i>
+          <i class="slk-hash slk-hash--c"></i>
+          <i class="slk-hash slk-hash--d"></i>
+        </span>
+        <span class="slk-brand__word">LingerX</span>
+        <span class="slk-pill-cap">v0.13.0</span>
+      </a>
+
+      <nav class="slk-nav__links" aria-label="主导航">
+        <a href="#polystrata" class="slk-nav__link">PolyStrata 算力</a>
+        <a href="#pillars" class="slk-nav__link">Memory Wiki</a>
+        <a href="#airlock" class="slk-nav__link">Privacy Airlock</a>
+        <a href="#benchmarks" class="slk-nav__link">硬件实测</a>
+        <a href="#install" class="slk-nav__link">原生安装</a>
+      </nav>
+
+      <div class="slk-nav__actions">
+        <a href="https://github.com/oldwinter/linger" target="_blank" rel="noopener noreferrer" class="slk-btn slk-btn--secondary slk-nav__gh">GitHub</a>
+        <a href="#install" class="slk-btn slk-btn--primary">立即部署</a>
+        <button type="button" class="slk-menu-pill" id="slk-menu-btn" aria-label="展开导航菜单" aria-expanded="false">菜单</button>
+      </div>
+    </div>
+
+    <div class="slk-mobile-nav" id="slk-mobile-nav" hidden>
+      <a href="#polystrata">PolyStrata + BasinKV 算力台</a>
+      <a href="#pillars">Memory Wiki &amp; Herdr-Core</a>
+      <a href="#airlock">Privacy Airlock 隐私气闸</a>
+      <a href="#benchmarks">6 档硬件与 LoCoMo 95.0%</a>
+      <a href="#install">全端部署与 Ed25519 验签</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO: Pastel-Mesh Gradient Backdrop + Floating Product UI Mockup -->
+    <section class="slk-hero" id="hero">
+      <div class="slk-hero__mesh" aria-hidden="true">
+        <canvas id="slk-hero-canvas"></canvas>
+      </div>
+      <div class="slk-container slk-hero__inner">
+        <div class="slk-hero__copy">
+          <span class="slk-pill-cap">MODIFIED APACHE 2.0 · ED25519 签名桌面正式版</span>
+          <h1 class="slk-hero__title">
+            你的 AI 团队，<br />
+            协作在你的本机之上。
+          </h1>
+          <p class="slk-hero__motto">Your agents. Your machine. Your rules.</p>
+          <p class="slk-hero__lead">
+            把 125B 本地大模型、95.0% LoCoMo 纯文本记忆 Wiki、易失 RAM 隐私气闸与永不断电的多代理终端合而为一。让 Claude Code、Codex、Pi 与 Antigravity 按你的规矩协同运转，云端 Token 账单永远归零（¥0.00）。
+          </p>
+          <div class="slk-hero__ctas">
+            <a href="#install" class="slk-btn slk-btn--primary slk-btn--lg">一行命令免费部署</a>
+            <a href="#polystrata" class="slk-btn slk-btn--outline slk-btn--lg">探索实时路由台</a>
+          </div>
+          <p class="slk-hero__inline-note">
+            支持 macOS / Windows / Linux / Mobile 原生安装，查看 <a href="#benchmarks" class="slk-inline-link">6 档真实消费级硬件基准数据 →</a>
+          </p>
+        </div>
+
+        <!-- Floating Product UI Mockup sitting directly ABOVE the pastel-mesh gradient -->
+        <div class="slk-mockup" aria-label="LingerX 桌面工作区实时预览">
+          <div class="slk-mockup__sidebar">
+            <div class="slk-mockup__ws-head">
+              <strong>LingerX Local HQ</strong>
+              <span class="slk-online-badge">● 4 代理在线</span>
+            </div>
+            <div class="slk-mockup__group-title">LIVE CHANNELS</div>
+            <button type="button" class="slk-chan-btn is-active" data-chan="polystrata"># polystrata-moe</button>
+            <button type="button" class="slk-chan-btn" data-chan="wiki"># memory-wiki</button>
+            <button type="button" class="slk-chan-btn" data-chan="airlock"># privacy-airlock</button>
+            <button type="button" class="slk-chan-btn" data-chan="herdr"># herdr-core-diff</button>
+            <div class="slk-mockup__sidebar-foot">
+              <span>Air-Gap Ready</span>
+              <strong>¥0.00 / mo</strong>
+            </div>
+          </div>
+
+          <div class="slk-mockup__main">
+            <div class="slk-mockup__topbar">
+              <div>
+                <strong id="mockup-chan-title"># polystrata-moe</strong>
+                <span class="slk-mockup__topic" id="mockup-chan-topic">热/温/冷专家零阻塞调度 · BasinKV 128K–256K</span>
+              </div>
+              <span class="slk-pill-cap slk-pill-cap--green">LOCAL · VERIFIED</span>
+            </div>
+
+            <div class="slk-mockup__feed" id="mockup-feed"></div>
+
+            <div class="slk-mockup__composer">
+              <span class="slk-mockup__prompt">⌘K 向全员助手下发指令（告诉一个助手，全员都知道）</span>
+              <span class="slk-pill-cap">ED25519 LOCKED</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SIGNATURE STATISTICS ROW (card-stat with 50px aubergine numerals) -->
+    <section class="slk-stats-band slk-reveal">
+      <div class="slk-container">
+        <div class="slk-stats-grid">
+          <article class="slk-stat-card">
+            <span class="slk-pill-cap">12 GB VRAM · 125B</span>
+            <div class="slk-stat-num">45.5 tok/s</div>
+            <p class="slk-stat-desc">RTX 3060 12 GB + 64 GB RAM 驱动 Qwen3.8-Flash-Next 125B Claude 级本地模型，零云端费用。</p>
+          </article>
+          <article class="slk-stat-card">
+            <span class="slk-pill-cap">LOCOMO BENCHMARK #1</span>
+            <div class="slk-stat-num">95.0%</div>
+            <p class="slk-stat-desc">LingerX Memory Wiki 登顶长程个人记忆榜首，本机纯文本 Markdown 知识图谱跨代理共享。</p>
+          </article>
+          <article class="slk-stat-card">
+            <span class="slk-pill-cap">DFLASH2 · 256K PEAK</span>
+            <div class="slk-stat-num">399 tok/s</div>
+            <p class="slk-stat-desc">RTX 4090 D 24 GB 开启 DFlash2 投机解码峰值速度；Air-Gap 硬锁一键实现 0 B 公网出站。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 1: POLYSTRATA MOE + BASINKV ON WARM CREAM TRACK -->
+    <section class="slk-section slk-section--cream slk-reveal" id="polystrata">
+      <div class="slk-container">
+        <div class="slk-section__head">
+          <span class="slk-pill-cap slk-pill-cap--white">POLYSTRATA + BASINKV · 本地旗舰大脑</span>
+          <h2 class="slk-h2">消费级显卡也能满速奔跑，告别按 Token 计费。</h2>
+          <p class="slk-lead">
+            热专家驻留 GPU VRAM、温专家协同系统 RAM、冷专家按需零阻塞调入 NVMe；搭配 BasinKV 稀疏长上下文卸载，轻松覆盖 128K–256K 工程上下文。
+          </p>
+        </div>
+
+        <div class="slk-poly-shell">
+          <div class="slk-poly-controls">
+            <div class="slk-pill-group" role="tablist" aria-label="选择硬件档位">
+              <button type="button" class="slk-btn slk-btn--secondary is-active" data-poly="8g" role="tab" aria-selected="true">8 GB · 128K</button>
+              <button type="button" class="slk-btn slk-btn--secondary" data-poly="12g" role="tab" aria-selected="false">12 GB · 125B</button>
+              <button type="button" class="slk-btn slk-btn--secondary" data-poly="24g" role="tab" aria-selected="false">24 GB 4090 D</button>
+              <button type="button" class="slk-btn slk-btn--secondary" data-poly="m5" role="tab" aria-selected="false">Apple M5 Ultra</button>
+            </div>
+            <button type="button" class="slk-btn slk-btn--outline" id="slk-dflash-btn" aria-pressed="false">
+              开启 DFlash2 投机解码 (399 tok/s)
+            </button>
+          </div>
+
+          <div class="slk-poly-body">
+            <div class="slk-poly-canvas-panel">
+              <div class="slk-panel-bar">
+                <strong id="slk-poly-title">Qwen4-35B-A3B · 消费级 8 GB VRAM + BasinKV 128K</strong>
+                <span class="slk-pill-cap slk-pill-cap--green">云端 Token 费 ¥0.00</span>
+              </div>
+              <canvas id="slk-poly-canvas" width="800" height="320"></canvas>
+              <div class="slk-poly-legend">
+                <span><i class="slk-swatch slk-swatch--aub"></i>热专家 (GPU VRAM)</span>
+                <span><i class="slk-swatch slk-swatch--blue"></i>温专家 (System RAM)</span>
+                <span><i class="slk-swatch slk-swatch--mute"></i>冷专家 (NVMe 零阻塞)</span>
+                <span><i class="slk-swatch slk-swatch--green"></i>BasinKV 稀疏上下文曲线</span>
+              </div>
+            </div>
+
+            <div class="slk-poly-readout">
+              <div class="slk-poly-bigstat">
+                <span class="slk-pill-cap">实时吞吐</span>
+                <div class="slk-poly-tps-row">
+                  <span id="slk-poly-tps">88.0</span>
+                  <small>tok/s</small>
+                </div>
+                <p id="slk-poly-sub">实测 82–94 tok/s @ 128K 长上下文</p>
+              </div>
+
+              <dl class="slk-spec-dl">
+                <div><dt>运行模型</dt><dd id="slk-poly-model">Qwen4-35B-A3B</dd></div>
+                <div><dt>硬件协同</dt><dd id="slk-poly-hw">8 GB VRAM + 32 GB RAM</dd></div>
+                <div><dt>稀疏上下文</dt><dd id="slk-poly-ctx">128K BasinKV 卸载</dd></div>
+              </dl>
+
+              <div class="slk-alloc-bars">
+                <div class="slk-alloc-item">
+                  <div class="slk-alloc-head"><span>GPU VRAM 热专家</span><strong id="slk-vram-pct">42%</strong></div>
+                  <div class="slk-alloc-track"><div class="slk-alloc-fill slk-alloc-fill--aub" id="slk-vram-bar" style="width:42%"></div></div>
+                </div>
+                <div class="slk-alloc-item">
+                  <div class="slk-alloc-head"><span>System RAM 温专家</span><strong id="slk-ram-pct">38%</strong></div>
+                  <div class="slk-alloc-track"><div class="slk-alloc-fill slk-alloc-fill--blue" id="slk-ram-bar" style="width:38%"></div></div>
+                </div>
+                <div class="slk-alloc-item">
+                  <div class="slk-alloc-head"><span>NVMe 冷专家按需</span><strong id="slk-nvme-pct">20%</strong></div>
+                  <div class="slk-alloc-track"><div class="slk-alloc-fill slk-alloc-fill--mute" id="slk-nvme-bar" style="width:20%"></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: MEMORY WIKI & HERDR-CORE PILLARS -->
+    <section class="slk-section slk-reveal" id="pillars">
+      <div class="slk-container">
+        <div class="slk-section__head">
+          <span class="slk-pill-cap">MEMORY WIKI · ANOTHER ME · HERDR-CORE</span>
+          <h2 class="slk-h2">告诉一个助手，全员都知道。升级不断电，内存不崩盘。</h2>
+          <p class="slk-lead">
+            本机纯文本知识图谱配合 L1/L2 永不断电代理内核，让多模型团队像真人同事一样在同一语境下持续接力。
+          </p>
+        </div>
+
+        <div class="slk-pillar-grid">
+          <!-- Featured Aubergine Card (card-pricing-featured pattern) -->
+          <article class="slk-card slk-card--aubergine">
+            <span class="slk-pill-cap slk-pill-cap--white">95.0% LOCOMO #1</span>
+            <h3 class="slk-h3 slk-h3--white">Memory Wiki 个人记忆图谱</h3>
+            <p>
+              每夜自动将邮件、聊天与会议沉淀为本机纯文本 Markdown 知识图谱——可读、可 grep、可 Git 版本控制，跨 Claude Code、Codex、Pi 与 Antigravity 实时共享。
+            </p>
+            <ul class="slk-check-list slk-check-list--white">
+              <li>夜间 <strong>Dreaming</strong> 递归自学习个人决策规则</li>
+              <li><strong>安静自动化契约</strong>：无变化 0 Token 零打扰</li>
+              <li><code>--on</code> 持续事件监听，按需唤醒协作</li>
+            </ul>
+            <a href="#benchmarks" class="slk-link-on-aub">查看 LoCoMo 95.0% 完整对比数据 →</a>
+          </article>
+
+          <!-- Cream Feature Card 2 -->
+          <article class="slk-card slk-card--cream">
+            <span class="slk-pill-cap slk-pill-cap--white">L1 / L2 UNSTOPPABLE KERNEL</span>
+            <h3 class="slk-h3">热升级保活 · 断点续跑 · Herdr-Core</h3>
+            <p>
+              <strong>L1 桌面壳热升级保活</strong>：升级客户端绝不终止正在执行的代理；<strong>L2 意外重启断点续跑</strong>：断电或崩溃后无缝接管未完成任务。
+            </p>
+            <p>
+              内置 <strong>Herdr-Core</strong> WebGL 分屏终端与结构化代码 Diff 对话视图，代码审查与终端操作同屏协同，不再在十几个窗口间迷路。
+            </p>
+            <div class="slk-agent-pills">
+              <span class="slk-pill-cap slk-pill-cap--white">Claude Code</span>
+              <span class="slk-pill-cap slk-pill-cap--white">Codex</span>
+              <span class="slk-pill-cap slk-pill-cap--white">Pi</span>
+              <span class="slk-pill-cap slk-pill-cap--white">Antigravity</span>
+            </div>
+          </article>
+
+          <!-- Interactive 24 GB Four-Tier Process Attribution Card -->
+          <article class="slk-card slk-card--white">
+            <span class="slk-pill-cap">24 GB 消费级内存守卫</span>
+            <h3 class="slk-h3">四级进程归因 &amp; 一键安全减压</h3>
+            <p>精准区分活跃代理、模型缓存、终端渲染与可回收页，一键防 OOM 且绝不误杀活跃 Agent。</p>
+
+            <div class="slk-oom-meter">
+              <div class="slk-oom-row">
+                <span>L1 活跃 Agent (受保护)</span>
+                <strong id="slk-m1">5.2 GB</strong>
+              </div>
+              <div class="slk-oom-row">
+                <span>L2 PolyStrata 温缓存</span>
+                <strong id="slk-m2">8.4 GB</strong>
+              </div>
+              <div class="slk-oom-row">
+                <span>L3 Herdr-Core WebGL</span>
+                <strong id="slk-m3">2.9 GB</strong>
+              </div>
+              <div class="slk-oom-row">
+                <span>L4 闲置可回收页</span>
+                <strong id="slk-m4" class="slk-err-text">4.9 GB</strong>
+              </div>
+              <div class="slk-oom-total">
+                <span>当前总占用</span>
+                <strong id="slk-mtotal">21.4 / 24.0 GB</strong>
+              </div>
+            </div>
+
+            <button type="button" class="slk-btn slk-btn--secondary slk-btn--full" id="slk-relief-btn">
+              一键安全减压（保留全部活跃 Agent）
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: PRIVACY AIRLOCK ON SOFT LAVENDER BAND -->
+    <section class="slk-section slk-section--lavender slk-reveal" id="airlock">
+      <div class="slk-container">
+        <div class="slk-section__head">
+          <span class="slk-pill-cap slk-pill-cap--white">PRIVACY AIRLOCK · 易失 RAM 双向脱敏</span>
+          <h2 class="slk-h2">敏感词停在内存里，一键锁死 0 B 离线气闸。</h2>
+          <p class="slk-lead">
+            所有云端请求发出前在纯易失内存实时替换密钥、内网 IP 与项目代号，原词永不离机、永不落盘，SSE 流式返回时毫秒级原位还原；开启 Air-Gap 硬锁后四进程纯本地运转。
+          </p>
+        </div>
+
+        <div class="slk-airlock-box" id="slk-airlock-box">
+          <div class="slk-airlock-top">
+            <div class="slk-pill-group" role="tablist" aria-label="选择脱敏演练场景">
+              <button type="button" class="slk-btn slk-btn--secondary is-active" data-sc="key">场景 1 · API Key</button>
+              <button type="button" class="slk-btn slk-btn--secondary" data-sc="ip">场景 2 · 内网 IP 10.24.8.19</button>
+              <button type="button" class="slk-btn slk-btn--secondary" data-sc="proj">场景 3 · 机密项目代号</button>
+            </div>
+            <button type="button" class="slk-btn slk-btn--outline" id="slk-airgap-btn" aria-pressed="false">
+              Air-Gap 0 B 纯本地硬锁：关
+            </button>
+          </div>
+
+          <div class="slk-airlock-status">
+            <span class="slk-status-pill" id="slk-airlock-pill">● 易失 RAM 双向脱敏中 · 公网仅见占位符</span>
+            <strong id="slk-outbound-readout">当前公网出站：1.42 KB（已脱敏）</strong>
+          </div>
+
+          <div class="slk-airlock-flow">
+            <div class="slk-flow-col">
+              <span class="slk-pill-cap">1. 本机原文（仅驻留易失 RAM）</span>
+              <div class="slk-flow-msg" id="slk-raw-msg"></div>
+            </div>
+            <div class="slk-flow-arrow" id="slk-flow-arrow" aria-hidden="true">→</div>
+            <div class="slk-flow-col slk-flow-col--mid">
+              <span class="slk-pill-cap" id="slk-mid-cap">2. 云端出站载荷（原词已剥离）</span>
+              <div class="slk-flow-msg" id="slk-mid-msg"></div>
+            </div>
+            <div class="slk-flow-arrow" aria-hidden="true">→</div>
+            <div class="slk-flow-col">
+              <span class="slk-pill-cap slk-pill-cap--green" id="slk-out-cap">3. SSE 流式毫秒级还原</span>
+              <div class="slk-flow-msg" id="slk-out-msg"></div>
+            </div>
+          </div>
+
+          <div class="slk-trust-row">
+            <div class="slk-trust-item">
+              <strong>Network Activity 五类审计</strong>
+              <span id="slk-net-audit">按进程与目的透明分类审计，零静默遥测</span>
+            </div>
+            <div class="slk-trust-item">
+              <strong>Fill-Not-Reveal 凭据金库</strong>
+              <span>自动代填凭据，明文永不暴露给模型上下文</span>
+            </div>
+            <div class="slk-trust-item">
+              <strong>Browser Open Kitchen</strong>
+              <span>全程旁观浏览器操作，随时一键 Take Over 接管</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: HARDWARE BENCHMARKS & LOCOMO / LINGER BENCH -->
+    <section class="slk-section slk-reveal" id="benchmarks">
+      <div class="slk-container">
+        <div class="slk-section__head">
+          <span class="slk-pill-cap">VERIFIED BENCHMARKS · 6 档真实硬件与长程记忆</span>
+          <h2 class="slk-h2">每一组数字，均来自真实消费级主机实测。</h2>
+          <p class="slk-lead">
+            按硬件平台筛选 Mac 与 NVIDIA 实测吞吐与 SimplexAI 能力对标，同时检视 LoCoMo 95.0% 与 Linger Benchmark 55.6% (20/36) 端到端成绩。
+          </p>
+        </div>
+
+        <div class="slk-filter-bar">
+          <div class="slk-pill-group" role="tablist" aria-label="硬件筛选">
+            <button type="button" class="slk-btn slk-btn--secondary is-active" data-filter="all">全部 6 档</button>
+            <button type="button" class="slk-btn slk-btn--secondary" data-filter="mac">Apple Mac</button>
+            <button type="button" class="slk-btn slk-btn--secondary" data-filter="nvidia">NVIDIA GPU</button>
+          </div>
+          <a href="#install" class="slk-inline-link">查看你的设备推荐安装包 →</a>
+        </div>
+
+        <div class="slk-pricing-hw-grid" id="slk-hw-grid"></div>
+
+        <div class="slk-bench-split">
+          <div class="slk-card slk-card--cream">
+            <div class="slk-bench-head">
+              <span class="slk-pill-cap slk-pill-cap--white">LOCOMO 长程记忆基准</span>
+              <strong class="slk-aub-highlight">95.0% · 排名第一</strong>
+            </div>
+            <h3 class="slk-h3">LingerX Memory Wiki 全面领先云端记忆服务</h3>
+            <div class="slk-bars-list" id="slk-locomo-bars"></div>
+          </div>
+
+          <div class="slk-card slk-card--white">
+            <div class="slk-bench-head">
+              <span class="slk-pill-cap">LINGER BENCHMARK (36 项工作流)</span>
+              <strong class="slk-green-highlight">55.6% (20/36)</strong>
+            </div>
+            <h3 class="slk-h3">RTX 5060 8 GB 本地模型超越闭源云端对手</h3>
+            <p>端到端真实工程与办公工作流核验：本地 8 GB 显存运行 Inkling 2 Mini 大幅领先 GPT-5.6-Sol 与 GPT-5.6-Luna。</p>
+            <div class="slk-bars-list" id="slk-linger-bars"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: SIGNATURE FULL-BLEED AUBERGINE BAND — INSTALL + ED25519 + SHA-256 HASH LOCK -->
+    <section class="slk-aubergine-band slk-reveal" id="install">
+      <div class="slk-container">
+        <div class="slk-band-head">
+          <span class="slk-pill-cap slk-pill-cap--white">NATIVE DOWNLOAD &amp; ED25519 FAIL-CLOSED</span>
+          <h2 class="slk-h2 slk-h2--white">现在就在你的主机上，启动 LingerX v0.13.0。</h2>
+          <p class="slk-lead slk-lead--white">
+            免 sudo、免 UAC、强制 SHA-256 校验、升级完整保留 <code>~/.lingerx</code>。Cloudflare Worker 边缘强制 Ed25519 Fail-Closed 验签，外发操作由 SHA-256 载荷哈希锁守卫。
+          </p>
+        </div>
+
+        <div class="slk-install-split">
+          <!-- Left: 4-Platform Command + Ed25519 Dry-Run Terminal -->
+          <div class="slk-band-panel">
+            <div class="slk-pill-group" role="tablist" aria-label="选择操作系统">
+              <button type="button" class="slk-btn slk-btn--on-aub is-active" data-os="macos">macOS</button>
+              <button type="button" class="slk-btn slk-btn--on-aub" data-os="windows">Windows</button>
+              <button type="button" class="slk-btn slk-btn--on-aub" data-os="linux">Linux</button>
+              <button type="button" class="slk-btn slk-btn--on-aub" data-os="mobile">Mobile</button>
+            </div>
+
+            <div class="slk-cmd-card">
+              <code id="slk-cmd-code">curl -fsSL https://lingerx.oldwinter.top/install.sh | sh</code>
+              <button type="button" class="slk-btn slk-btn--primary" id="slk-copy-btn">复制命令</button>
+            </div>
+
+            <p class="slk-os-note" id="slk-os-note">
+              macOS Apple Silicon 原生 .dmg · 支持 LINGERX_DRY_RUN=1 零副作用预检 · 升级自动保留 ~/.lingerx
+            </p>
+
+            <div class="slk-dryrun-wrap">
+              <div class="slk-dryrun-top">
+                <span>Cloudflare Worker 边缘 Ed25519 Fail-Closed 模拟验签</span>
+                <button type="button" class="slk-btn slk-btn--secondary" id="slk-dryrun-btn">运行 LINGERX_DRY_RUN=1</button>
+              </div>
+              <pre class="slk-dryrun-log" id="slk-dryrun-log"><code>$ LINGERX_DRY_RUN=1 curl -fsSL https://lingerx.oldwinter.top/install.sh | sh
+[pinned-pubkey] a567f3d300e29dcfae274629069c93f36d3f33f96fb941ef67596518fb151f2c
+[status] 点击右侧按钮执行边缘 Ed25519 零副作用模拟验签...</code></pre>
+            </div>
+          </div>
+
+          <!-- Right: Crisp White SHA-256 Payload Hash Lock Approval Card -->
+          <div class="slk-hash-card" id="slk-hash-card">
+            <div class="slk-hash-card__head">
+              <span class="slk-pill-cap">SHA-256 载荷哈希锁审批卡</span>
+              <span class="slk-hash-state" id="slk-hash-state">等待审批</span>
+            </div>
+            <h3 class="slk-h3">外发前一键核验，1 字节篡改即熔断</h3>
+            <p class="slk-hash-desc">
+              模拟代理请求外发周报邮件或执行 Git Push。你可以直接批准放行，或注入 1 字节篡改观察 Fail-Closed 熔断机制。
+            </p>
+
+            <div class="slk-hash-fields">
+              <div class="slk-hash-field">
+                <label>待外发载荷 (Payload)</label>
+                <code id="slk-payload-txt">{"channel":"#release","version":"v0.13.0","airgap":true,"fee":0}</code>
+              </div>
+              <div class="slk-hash-field">
+                <label>审批锁定 SHA-256</label>
+                <code id="slk-hash-exp">4b9d1f6a82e0c3a5d7f291e4c8b0a6f3e2d1c9b8a7f6e5d4c3b2a1908f7e6d5c</code>
+              </div>
+              <div class="slk-hash-field">
+                <label>执行时刻 SHA-256</label>
+                <code id="slk-hash-act">4b9d1f6a82e0c3a5d7f291e4c8b0a6f3e2d1c9b8a7f6e5d4c3b2a1908f7e6d5c</code>
+              </div>
+            </div>
+
+            <div class="slk-hash-banner" id="slk-hash-banner">
+              载荷摘要逐位一致，可安全批准放行。
+            </div>
+
+            <div class="slk-hash-actions">
+              <button type="button" class="slk-btn slk-btn--primary" id="slk-approve-btn">批准放行</button>
+              <button type="button" class="slk-btn slk-btn--secondary" id="slk-tamper-btn">模拟 1-Byte 篡改</button>
+              <button type="button" class="slk-btn slk-btn--outline" id="slk-reset-btn">重置</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER (footer-aubergine) -->
+  <footer class="slk-footer">
+    <div class="slk-container">
+      <div class="slk-footer__grid">
+        <div>
+          <div class="slk-brand slk-brand--white">
+            <span class="slk-brand__word">LingerX v0.13.0</span>
+          </div>
+          <p class="slk-footer__mute">Your agents. Your machine. Your rules.</p>
+          <p class="slk-footer__mute">
+            遵循 <strong>Modified Apache 2.0</strong> 开源协议；完整保留上游 Linger（© 2026 SIMPLEX AI TECHNOLOGIES PTE. LTD.）原始署名。
+          </p>
+        </div>
+
+        <div class="slk-footer__col">
+          <h4>核心模块</h4>
+          <a href="#polystrata">PolyStrata + BasinKV</a>
+          <a href="#pillars">Memory Wiki &amp; Another Me</a>
+          <a href="#airlock">Privacy Airlock 0 B</a>
+          <a href="#benchmarks">6 档硬件与 LoCoMo</a>
+        </div>
+
+        <div class="slk-footer__col">
+          <h4>开源与下载</h4>
+          <a href="https://lingerx.oldwinter.top" target="_blank" rel="noopener noreferrer">lingerx.oldwinter.top</a>
+          <a href="https://github.com/oldwinter/linger" target="_blank" rel="noopener noreferrer">github.com/oldwinter/linger</a>
+          <a href="#install">Ed25519 边缘验签</a>
+          <a href="#install">SHA-256 哈希锁</a>
+        </div>
+
+        <div class="slk-footer__col">
+          <h4>设计规范署名</h4>
+          <p class="slk-footer__mute">
+            设计语言源自 <code>voltagent/awesome-design-md</code> · <code>getdesign.md</code> 收录的 <strong>Slack</strong>（<code>slug: slack</code>）规范。
+          </p>
+        </div>
+      </div>
+
+      <div class="slk-footer__bottom">
+        <span>© 2026 LingerX · Modified Apache 2.0 · Upstream Linger © 2026 SIMPLEX AI TECHNOLOGIES PTE. LTD.</span>
+        <span>DESIGN.MD: voltagent/awesome-design-md · getdesign.md · slug: slack</span>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LingerX v0.13.0 — Sanity Design System Edition</title>
+  <meta name="description" content="你的 AI 团队，跑在你自己的电脑上，按你的规矩办事。LingerX v0.13.0 旗舰本地代理工作台 — Sanity 暗夜结构化视觉演绎。" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b0b0b'/%3E%3Crect x='4' y='4' width='24' height='24' rx='4' fill='none' stroke='%23353535' stroke-width='1.5'/%3E%3Ccircle cx='12' cy='12' r='3' fill='%23f36458'/%3E%3Ccircle cx='20' cy='20' r='3' fill='%230052ef'/%3E%3Cpath d='M12 15v5h5' fill='none' stroke='%2319d600' stroke-width='1.8' stroke-linecap='square'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Sticky Nocturnal Top Navigation -->
+  <header class="san-nav" id="top-nav">
+    <div class="san-container san-nav__inner">
+      <a href="#hero" class="san-brand" aria-label="LingerX Home">
+        <span class="san-brand__dot" aria-hidden="true"></span>
+        <span class="san-brand__name">LingerX</span>
+        <span class="san-mono-tag">v0.13.0 // ED25519</span>
+      </a>
+      <nav class="san-nav__links" aria-label="主导航">
+        <a href="#polystrata" class="san-nav__link">PolyStrata</a>
+        <a href="#memory" class="san-nav__link">Memory Wiki</a>
+        <a href="#airlock" class="san-nav__link">Privacy Airlock</a>
+        <a href="#benchmarks" class="san-nav__link">Benchmarks</a>
+        <a href="#install" class="san-nav__link">部署验签</a>
+      </nav>
+      <div class="san-nav__actions">
+        <a href="https://github.com/oldwinter/linger" target="_blank" rel="noopener noreferrer" class="san-btn san-btn--dark-pill san-nav__gh">GitHub</a>
+        <a href="#install" class="san-btn san-btn--primary-pill">立即部署</a>
+        <button type="button" class="san-mobile-toggle" id="mobile-menu-btn" aria-label="切换导航菜单" aria-expanded="false">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+    <div class="san-mobile-drawer" id="mobile-drawer" hidden>
+      <a href="#polystrata" class="san-mobile-drawer__link">01 // PolyStrata MoE + BasinKV</a>
+      <a href="#memory" class="san-mobile-drawer__link">02 // Memory Wiki &amp; Herdr-Core</a>
+      <a href="#airlock" class="san-mobile-drawer__link">03 // Privacy Airlock 隐私气闸</a>
+      <a href="#benchmarks" class="san-mobile-drawer__link">04 // 硬件实测 &amp; LoCoMo 95%</a>
+      <a href="#install" class="san-mobile-drawer__link">05 // 全端安装 &amp; Ed25519 验签</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO SECTION: Nocturnal Structured Command Center -->
+    <section class="san-hero" id="hero">
+      <div class="san-hero__canvas-wrap" aria-hidden="true">
+        <canvas id="hero-canvas"></canvas>
+      </div>
+      <div class="san-container san-hero__content">
+        <div class="san-hero__meta-row">
+          <span class="san-badge-signal">
+            <span class="san-signal-led san-signal-led--green"></span>
+            MODIFIED APACHE 2.0 · ED25519 SIGNED DESKTOP RELEASE
+          </span>
+          <span class="san-mono-readout" id="hero-telemetry">LOCAL_NODES: 04 // CLOUD_FEE: ¥0.00 // AIRLOCK: ARMED</span>
+        </div>
+
+        <h1 class="san-hero__title">
+          你的 AI 团队，<br />
+          跑在你的主机之上。
+        </h1>
+
+        <div class="san-hero__subgrid">
+          <div class="san-hero__lead-block">
+            <p class="san-hero__en-motto">Your agents. Your machine. Your rules.</p>
+            <p class="san-hero__desc">
+              LingerX v0.13.0 将 125B 级本地旗舰模型、95.0% LoCoMo 个人纯文本记忆图谱、易失内存隐私气闸与永不断电的多代理内核浓缩为一套桌面基础设施——按你的规矩办事，拒绝云端黑盒与算力税。
+            </p>
+            <div class="san-hero__cta-row">
+              <a href="#install" class="san-btn san-btn--primary-pill san-btn--lg">一行命令部署 v0.13.0</a>
+              <a href="#polystrata" class="san-btn san-btn--light-pill san-btn--lg">实时调度演示台</a>
+              <a href="#airlock" class="san-btn san-btn--dark-pill san-btn--lg">进入 Air-Gap 沙盒</a>
+            </div>
+          </div>
+
+          <!-- Structured Spec Matrix Card (No drop shadow, pure colorimetric layering) -->
+          <div class="san-hero__spec-card">
+            <div class="san-spec-card__head">
+              <span class="san-mono-tag">SYSTEM // RUNTIME MATRIX</span>
+              <span class="san-mono-tag san-text-green">ONLINE · 60HZ</span>
+            </div>
+            <div class="san-spec-grid">
+              <div class="san-spec-cell">
+                <span class="san-mono-micro">12 GB VRAM · 125B MOE</span>
+                <strong class="san-spec-num">45.5 <small>tok/s</small></strong>
+                <span class="san-spec-sub">Qwen3.8-Flash-Next @ RTX 3060</span>
+              </div>
+              <div class="san-spec-cell">
+                <span class="san-mono-micro">DFLASH2 SPECULATIVE PEAK</span>
+                <strong class="san-spec-num san-text-green">399 <small>tok/s</small></strong>
+                <span class="san-spec-sub">RTX 4090 D 24 GB @ 256K</span>
+              </div>
+              <div class="san-spec-cell">
+                <span class="san-mono-micro">LOCOMO LONG-TERM MEMORY</span>
+                <strong class="san-spec-num">95.0<small>%</small></strong>
+                <span class="san-spec-sub">Memory Wiki 本机 Markdown #1</span>
+              </div>
+              <div class="san-spec-cell">
+                <span class="san-mono-micro">AIR-GAP HARD LOCK</span>
+                <strong class="san-spec-num san-text-blue">0 B</strong>
+                <span class="san-spec-sub">四进程纯本地 · ¥0.00 云端费</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 1: POLYSTRATA MOE + BASINKV INTERACTIVE CONSOLE -->
+    <section class="san-section san-reveal" id="polystrata">
+      <div class="san-container">
+        <div class="san-section__head">
+          <span class="san-mono-eyebrow">01 // POLYSTRATA + BASINKV · LOCAL INFERENCE ENGINE</span>
+          <h2 class="san-h2">消费级 12 GB 显卡，驱动 125B 旗舰大脑。</h2>
+          <p class="san-lead">
+            PolyStrata 将 MoE 专家按访问热度分层驻留于 GPU VRAM、系统 RAM 与 NVMe，零阻塞动态调度；配合 BasinKV 稀疏长上下文卸载，8 GB 显卡即可流畅吞吐 128K 上下文，全本地推理零云端 Token 费（¥0.00）。
+          </p>
+        </div>
+
+        <div class="san-poly-console">
+          <!-- Hardware Tier Selector Pills -->
+          <div class="san-poly-toolbar">
+            <div class="san-poly-tabs" role="tablist" aria-label="选择硬件档位">
+              <button type="button" class="san-tab-pill is-active" data-tier="rtx-8g" role="tab" aria-selected="true">
+                <span class="san-mono-micro">TIER 01</span>
+                <span>8 GB 显存 · 128K</span>
+              </button>
+              <button type="button" class="san-tab-pill" data-tier="rtx-12g" role="tab" aria-selected="false">
+                <span class="san-mono-micro">TIER 02</span>
+                <span>12 GB 跑 125B · 45.5 tok/s</span>
+              </button>
+              <button type="button" class="san-tab-pill" data-tier="rtx-24g" role="tab" aria-selected="false">
+                <span class="san-mono-micro">TIER 03</span>
+                <span>24 GB 4090 D · 256K</span>
+              </button>
+              <button type="button" class="san-tab-pill" data-tier="m5-ultra" role="tab" aria-selected="false">
+                <span class="san-mono-micro">TIER 04</span>
+                <span>Apple M5 Ultra · 256K</span>
+              </button>
+            </div>
+
+            <div class="san-dflash-wrap">
+              <button type="button" class="san-ghost-btn" id="dflash-toggle" aria-pressed="false">
+                <span class="san-signal-led" id="dflash-led"></span>
+                <span>DFlash2 投机解码</span>
+                <span class="san-mono-micro" id="dflash-state">OFF</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Split Stage: Live Canvas + Structured Readouts -->
+          <div class="san-poly-grid">
+            <div class="san-poly-stage">
+              <div class="san-stage-header">
+                <span class="san-mono-tag" id="poly-stage-label">ROUTING // QWEN4-35B-A3B · BASINKV 128K</span>
+                <span class="san-mono-tag san-text-green" id="poly-stage-cost">CLOUD_COST: ¥0.00</span>
+              </div>
+              <canvas id="poly-canvas" width="840" height="400"></canvas>
+              <div class="san-poly-legend">
+                <span><i class="san-dot san-dot--hot"></i>热专家 · GPU VRAM</span>
+                <span><i class="san-dot san-dot--warm"></i>温专家 · System RAM</span>
+                <span><i class="san-dot san-dot--cold"></i>冷专家 · NVMe 零阻塞按需调入</span>
+                <span><i class="san-dot san-dot--basin"></i>BasinKV 稀疏上下文卸载曲线</span>
+              </div>
+            </div>
+
+            <div class="san-poly-metrics">
+              <div class="san-metric-hero">
+                <span class="san-mono-micro">REALTIME THROUGHPUT</span>
+                <div class="san-metric-hero__val">
+                  <span id="poly-tps">88.0</span>
+                  <span class="san-metric-unit">tok/s</span>
+                </div>
+                <p class="san-metric-range" id="poly-range">实测区间：82–94 tok/s @ 128K Context</p>
+              </div>
+
+              <div class="san-kv-list">
+                <div class="san-kv-row">
+                  <span class="san-mono-micro">ACTIVE MODEL</span>
+                  <span class="san-kv-val" id="poly-model">Qwen4-35B-A3B</span>
+                </div>
+                <div class="san-kv-row">
+                  <span class="san-mono-micro">HARDWARE PROFILE</span>
+                  <span class="san-kv-val" id="poly-hw">消费级 8 GB VRAM + 32 GB RAM</span>
+                </div>
+                <div class="san-kv-row">
+                  <span class="san-mono-micro">CONTEXT WINDOW</span>
+                  <span class="san-kv-val" id="poly-ctx">128K (BasinKV 稀疏卸载)</span>
+                </div>
+                <div class="san-kv-row">
+                  <span class="san-mono-micro">EXPERT TIERING</span>
+                  <span class="san-kv-val" id="poly-tiering">VRAM 42% · RAM 38% · NVMe 20%</span>
+                </div>
+              </div>
+
+              <div class="san-tier-bars">
+                <div class="san-bar-item">
+                  <div class="san-bar-label">
+                    <span class="san-mono-micro">HOT · GPU VRAM</span>
+                    <span class="san-mono-micro" id="bar-vram-txt">42%</span>
+                  </div>
+                  <div class="san-bar-track"><div class="san-bar-fill san-bar-fill--coral" id="bar-vram" style="width:42%"></div></div>
+                </div>
+                <div class="san-bar-item">
+                  <div class="san-bar-label">
+                    <span class="san-mono-micro">WARM · SYSTEM RAM</span>
+                    <span class="san-mono-micro" id="bar-ram-txt">38%</span>
+                  </div>
+                  <div class="san-bar-track"><div class="san-bar-fill san-bar-fill--blue" id="bar-ram" style="width:38%"></div></div>
+                </div>
+                <div class="san-bar-item">
+                  <div class="san-bar-label">
+                    <span class="san-mono-micro">COLD · NVME ZERO-STALL</span>
+                    <span class="san-mono-micro" id="bar-nvme-txt">20%</span>
+                  </div>
+                  <div class="san-bar-track"><div class="san-bar-fill san-bar-fill--silver" id="bar-nvme" style="width:20%"></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: MEMORY WIKI & ANOTHER ME + HERDR-CORE / L1-L2 KERNEL -->
+    <section class="san-section san-section--bordered san-reveal" id="memory">
+      <div class="san-container">
+        <div class="san-section__head">
+          <span class="san-mono-eyebrow">02 // MEMORY WIKI · ANOTHER ME · HERDR-CORE</span>
+          <h2 class="san-h2">告诉一个助手，全员都知道。永不断电的本地内核。</h2>
+          <p class="san-lead">
+            每夜自动将邮件、聊天与会议沉淀为本机纯文本 Markdown 知识图谱——跨 Claude Code、Codex、Pi 与 Antigravity 实时共享，可读、可 grep、可 Git 版本控制，彻底告别云端锁定。
+          </p>
+        </div>
+
+        <div class="san-dual-cards">
+          <!-- Left: Interactive Memory Wiki & Another Me Explorer -->
+          <article class="san-card san-card--structured">
+            <div class="san-card__top">
+              <span class="san-mono-tag">MEMORY WIKI // 95.0% LOCOMO #1</span>
+              <span class="san-pill-micro">PLAIN MARKDOWN · LOCAL GIT</span>
+            </div>
+            <h3 class="san-h3">主动式 Another Me 与夜间 Dreaming</h3>
+            <p class="san-body-sm">
+              夜间 <code>Dreaming</code> 递归自学习规则，配合<strong>安静自动化契约</strong>（无变化 0 Token 零打扰）与 <code>--on</code> 持续事件监听，让数字分身在后台沉默进化。
+            </p>
+
+            <div class="san-wiki-tabs" role="tablist">
+              <button type="button" class="san-ghost-btn is-active" data-wiki="graph">wiki/architecture.md</button>
+              <button type="button" class="san-ghost-btn" data-wiki="dream">dreaming/rules.md</button>
+              <button type="button" class="san-ghost-btn" data-wiki="watch">--on hooks.yaml</button>
+            </div>
+
+            <pre class="san-code-box"><code id="wiki-code-view"># Memory Wiki · Cross-Agent Shared Graph
+synced_agents: [Claude Code, Codex, Pi, Antigravity]
+locomo_score: 95.0%  # Rank #1 (vs Zep 94.7% / Mem0 92.5%)
+
+## 2026-12-25 · 夜间自动沉淀 (0 Cloud Lock-in)
+- [决策] 核心推理切换至 PolyStrata 12GB 协同模式 (45.5 tok/s)
+- [约束] 所有外发 PR 与邮件强制经过 SHA-256 载荷哈希锁
+- [检索] $ rg "BasinKV" ~/.lingerx/memory-wiki/ → 0.4ms</code></pre>
+          </article>
+
+          <!-- Right: L1/L2 Unstoppable Kernel + 24 GB Four-Tier Process Attribution -->
+          <article class="san-card san-card--structured">
+            <div class="san-card__top">
+              <span class="san-mono-tag">HERDR-CORE // L1 &amp; L2 KERNEL</span>
+              <span class="san-mono-tag san-text-green" id="oom-status">24 GB GUARD: NOMINAL</span>
+            </div>
+            <h3 class="san-h3">L1 热升级保活 · L2 断点续跑 · 四级内存归因</h3>
+            <p class="san-body-sm">
+              更新桌面壳不杀正在干活的代理；异常重启自动从检查点续跑；内置 WebGL 分屏终端与结构化代码 Diff 视图，精准透视 24 GB 内存四级归因并支持一键安全减压。
+            </p>
+
+            <div class="san-mem-panel">
+              <div class="san-mem-head">
+                <span class="san-mono-micro">24 GB RAM 四级进程归因监控</span>
+                <span class="san-mono-micro" id="mem-total-readout">USED: 21.4 / 24.0 GB</span>
+              </div>
+              <div class="san-mem-tiers" id="mem-tiers">
+                <div class="san-mem-row">
+                  <span class="san-mono-micro">L1 ACTIVE AGENTS (受保护)</span>
+                  <div class="san-mem-bar-wrap"><div class="san-mem-bar san-mem-bar--green" data-base="5.2" data-relief="5.2" style="width:22%"></div></div>
+                  <span class="san-mono-micro san-mem-val" data-base="5.2 GB" data-relief="5.2 GB">5.2 GB</span>
+                </div>
+                <div class="san-mem-row">
+                  <span class="san-mono-micro">L2 POLYSTRATA WARM CACHE</span>
+                  <div class="san-mem-bar-wrap"><div class="san-mem-bar san-mem-bar--blue" data-base="8.4" data-relief="7.6" style="width:35%"></div></div>
+                  <span class="san-mono-micro san-mem-val" data-base="8.4 GB" data-relief="7.6 GB">8.4 GB</span>
+                </div>
+                <div class="san-mem-row">
+                  <span class="san-mono-micro">L3 WEBGL TERMINAL &amp; DIFF</span>
+                  <div class="san-mem-bar-wrap"><div class="san-mem-bar san-mem-bar--silver" data-base="2.9" data-relief="1.4" style="width:12%"></div></div>
+                  <span class="san-mono-micro san-mem-val" data-base="2.9 GB" data-relief="1.4 GB">2.9 GB</span>
+                </div>
+                <div class="san-mem-row">
+                  <span class="san-mono-micro">L4 RECLAIMABLE IDLE PAGES</span>
+                  <div class="san-mem-bar-wrap"><div class="san-mem-bar san-mem-bar--coral" data-base="4.9" data-relief="0.6" style="width:20%"></div></div>
+                  <span class="san-mono-micro san-mem-val" data-base="4.9 GB" data-relief="0.6 GB">4.9 GB</span>
+                </div>
+              </div>
+              <div class="san-mem-actions">
+                <button type="button" class="san-btn san-btn--primary-pill san-btn--sm" id="mem-relief-btn">一键安全减压 (不杀活跃 Agent)</button>
+                <span class="san-mono-micro" id="mem-relief-note">L1 热升级保活 + L2 断点续跑就绪</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: PRIVACY AIRLOCK INTERACTIVE SANDBOX -->
+    <section class="san-section san-reveal" id="airlock">
+      <div class="san-container">
+        <div class="san-section__head">
+          <span class="san-mono-eyebrow">03 // PRIVACY AIRLOCK · VOLATILE RAM &amp; AIR-GAP 0 B</span>
+          <h2 class="san-h2">原词永不离机，一键切断公网归零 0 B。</h2>
+          <p class="san-lead">
+            云端调用前在纯易失内存（Volatile RAM）实时脱敏密钥、内网 IP 与项目代号，不落盘、不留痕，SSE 流式返回时毫秒级原位还原；开启 Air-Gap 硬锁后四进程纯本地运行，公网出站硬阻断归零。
+          </p>
+        </div>
+
+        <div class="san-airlock-deck" id="airlock-deck">
+          <!-- Controls Bar -->
+          <div class="san-airlock-bar">
+            <div class="san-scenario-group" role="tablist" aria-label="脱敏演练场景">
+              <button type="button" class="san-ghost-btn is-active" data-scenario="apikey">场景 01 · API Key 密钥</button>
+              <button type="button" class="san-ghost-btn" data-scenario="ip">场景 02 · 内网 IP 10.24.8.19</button>
+              <button type="button" class="san-ghost-btn" data-scenario="codename">场景 03 · 机密项目代号</button>
+            </div>
+
+            <div class="san-airlock-controls">
+              <button type="button" class="san-ghost-btn" id="airlock-replay">重放脱敏与 SSE 还原</button>
+              <button type="button" class="san-airgap-switch" id="airgap-toggle" aria-pressed="false">
+                <span class="san-airgap-switch__dot"></span>
+                <span class="san-mono-micro" id="airgap-label">AIR-GAP 0 B 硬锁: OFF</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Network Conduit SVG Visualizer -->
+          <div class="san-conduit-wrap">
+            <svg class="san-conduit-svg" viewBox="0 0 1120 74" preserveAspectRatio="none" aria-hidden="true">
+              <line x1="80" y1="37" x2="540" y2="37" class="san-conduit-line san-conduit-line--local" />
+              <line x1="580" y1="37" x2="1040" y2="37" class="san-conduit-line san-conduit-line--wan" id="wan-conduit-line" />
+              <circle cx="80" cy="37" r="5" fill="#19d600" />
+              <circle cx="560" cy="37" r="7" fill="#0052ef" id="airlock-node-dot" />
+              <circle cx="1040" cy="37" r="5" fill="#b9b9b9" id="wan-end-dot" />
+              <circle cx="220" cy="37" r="3.5" fill="#19d600" class="san-packet san-packet--in" />
+              <circle cx="760" cy="37" r="3.5" fill="#55beff" class="san-packet san-packet--out" id="wan-packet" />
+            </svg>
+            <div class="san-conduit-labels">
+              <span class="san-mono-micro san-text-green">4 LOCAL PROCESSES // ZERO DISK WRITE</span>
+              <span class="san-mono-micro" id="airlock-traffic-badge">OUTBOUND WAN: 1.42 KB (SCRUBBED)</span>
+            </div>
+          </div>
+
+          <!-- 3-Column Volatile RAM Pipeline -->
+          <div class="san-pipeline-grid">
+            <div class="san-pipe-card">
+              <div class="san-pipe-card__head">
+                <span class="san-mono-micro">STAGE 01 // 本地原文 (RAM ONLY)</span>
+                <span class="san-mono-micro san-text-coral">SENSITIVE</span>
+              </div>
+              <div class="san-pipe-body" id="airlock-raw"></div>
+            </div>
+
+            <div class="san-pipe-card san-pipe-card--center">
+              <div class="san-pipe-card__head">
+                <span class="san-mono-micro">STAGE 02 // 气闸出站载荷</span>
+                <span class="san-mono-micro san-text-blue" id="airlock-mid-tag">PLACEHOLDER MASKED</span>
+              </div>
+              <div class="san-pipe-body" id="airlock-scrubbed"></div>
+            </div>
+
+            <div class="san-pipe-card">
+              <div class="san-pipe-card__head">
+                <span class="san-mono-micro">STAGE 03 // SSE 流式毫秒级还原</span>
+                <span class="san-mono-micro san-text-green" id="airlock-out-tag">RESTORED IN 0.8ms</span>
+              </div>
+              <div class="san-pipe-body" id="airlock-restored"></div>
+            </div>
+          </div>
+
+          <!-- 5-Class Network Activity Audit & Security Guarantees -->
+          <div class="san-audit-strip">
+            <div class="san-audit-item">
+              <span class="san-mono-micro">NETWORK ACTIVITY 五类审计</span>
+              <strong id="audit-net-val">本地 IPC · 模型权重 · 脱敏 API · 插件沙盒 · 遥测(0 B)</strong>
+            </div>
+            <div class="san-audit-item">
+              <span class="san-mono-micro">FILL-NOT-REVEAL 凭据金库</span>
+              <strong>自动代填表单，明文绝不暴露给大模型上下文</strong>
+            </div>
+            <div class="san-audit-item">
+              <span class="san-mono-micro">BROWSER OPEN KITCHEN</span>
+              <strong>操作全程透明旁观 · 随时一键 Take Over 人工接管</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: INVERTED LIGHT EDITORIAL BENCHMARKS (Signature Sanity #ededed/#ffffff contrast band) -->
+    <section class="san-section san-section--light san-reveal" id="benchmarks">
+      <div class="san-container">
+        <div class="san-section__head">
+          <span class="san-mono-eyebrow san-mono-eyebrow--light">04 // VERIFIED BENCHMARKS · HARDWARE &amp; LOCOMO 95.0%</span>
+          <h2 class="san-h2 san-h2--dark">实机核验数据，拒绝云端营销水分。</h2>
+          <p class="san-lead san-lead--dark">
+            涵盖 6 档真实消费级 Apple Mac 与 NVIDIA 硬件实测、LoCoMo 长程个人记忆基准第一，以及 36 项真实工作流端到端 Linger Benchmark 成绩。
+          </p>
+        </div>
+
+        <!-- Hardware Filter Bar -->
+        <div class="san-bench-toolbar">
+          <div class="san-filter-pills" role="tablist" aria-label="硬件平台筛选">
+            <button type="button" class="san-light-pill is-active" data-hw-filter="all">全部 6 档硬件</button>
+            <button type="button" class="san-light-pill" data-hw-filter="mac">Apple Mac (16–32 GB)</button>
+            <button type="button" class="san-light-pill" data-hw-filter="nvidia">NVIDIA (8–24 GB VRAM)</button>
+          </div>
+          <span class="san-mono-micro san-text-charcoal">SORTED BY HARDWARE TIER · SIMPLEXAI BENCHMARK</span>
+        </div>
+
+        <!-- Hardware Cards Grid -->
+        <div class="san-hw-grid" id="hw-grid"></div>
+
+        <!-- LoCoMo 95.0% & Linger Benchmark 55.6% Dual Comparison -->
+        <div class="san-compare-grid">
+          <div class="san-light-card">
+            <div class="san-light-card__head">
+              <span class="san-mono-micro san-text-charcoal">LOCOMO LONG-TERM MEMORY BENCHMARK</span>
+              <span class="san-badge-light-dark">#1 · 95.0%</span>
+            </div>
+            <h3 class="san-h3 san-h3--dark">个人长程记忆准确率排名</h3>
+            <div class="san-chart-rows" id="locomo-chart"></div>
+          </div>
+
+          <div class="san-light-card">
+            <div class="san-light-card__head">
+              <span class="san-mono-micro san-text-charcoal">LINGER BENCHMARK · 36 END-TO-END WORKFLOWS</span>
+              <span class="san-badge-light-dark">20 / 36 PASS</span>
+            </div>
+            <h3 class="san-h3 san-h3--dark">8 GB 本地显卡超越云端旗舰模型</h3>
+            <p class="san-body-sm san-text-charcoal">
+              在 RTX 5060 8 GB 本地运行的 <code>Inkling 2 Mini</code> 以 <strong>55.6% (20/36)</strong> 端到端任务通过率领先两款云端闭源参照模型。
+            </p>
+            <div class="san-chart-rows" id="linger-bench-chart"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: ONE-LINE INSTALL + ED25519 DRY-RUN + SHA-256 PAYLOAD HASH LOCK -->
+    <section class="san-section san-reveal" id="install">
+      <div class="san-container">
+        <div class="san-section__head">
+          <span class="san-mono-eyebrow">05 // NATIVE DEPLOYMENT &amp; FAIL-CLOSED CRYPTOGRAPHY</span>
+          <h2 class="san-h2">一行命令部署，边缘 Ed25519 零信任验签。</h2>
+          <p class="san-lead">
+            免 sudo / 免 UAC、强制 SHA-256 校验、升级自动保留 <code>~/.lingerx</code>。Cloudflare Worker 边缘强制 Ed25519 Fail-Closed 验签，外发操作经 SHA-256 载荷哈希锁审批，1 字节篡改即熔断。
+          </p>
+        </div>
+
+        <div class="san-install-grid">
+          <!-- Left: 4-Platform Command Switcher + Dry-Run Verifier -->
+          <div class="san-card san-card--structured">
+            <div class="san-card__top">
+              <span class="san-mono-tag">INSTALLER // ZERO-PRIVILEGE · SHA-256</span>
+              <span class="san-mono-tag san-text-green">FAIL-CLOSED</span>
+            </div>
+
+            <div class="san-platform-tabs" role="tablist" aria-label="选择目标平台">
+              <button type="button" class="san-ghost-btn is-active" data-platform="macos">macOS</button>
+              <button type="button" class="san-ghost-btn" data-platform="windows">Windows</button>
+              <button type="button" class="san-ghost-btn" data-platform="linux">Linux</button>
+              <button type="button" class="san-ghost-btn" data-platform="mobile">Mobile</button>
+            </div>
+
+            <div class="san-cmd-box">
+              <code id="install-cmd-text">curl -fsSL https://lingerx.oldwinter.top/install.sh | sh</code>
+              <button type="button" class="san-btn san-btn--primary-pill san-btn--sm" id="copy-cmd-btn">复制命令</button>
+            </div>
+
+            <p class="san-body-sm" id="install-pkg-note">
+              Apple Silicon 原生 <code>.dmg</code> · 支持 <code>LINGERX_DRY_RUN=1</code> 零副作用预检 · 升级完整保留 <code>~/.lingerx</code>
+            </p>
+
+            <div class="san-dryrun-box">
+              <div class="san-dryrun-head">
+                <span class="san-mono-micro">ED25519 FAIL-CLOSED DRY-RUN TERMINAL</span>
+                <button type="button" class="san-ghost-btn" id="run-dryrun-btn">运行 LINGERX_DRY_RUN=1 验签</button>
+              </div>
+              <pre class="san-terminal-out" id="dryrun-output"><code>$ LINGERX_DRY_RUN=1 curl -fsSL https://lingerx.oldwinter.top/install.sh | sh
+[ready] 点击上方按钮模拟 Cloudflare Worker 边缘 Ed25519 公钥验签流程...
+[pinned-pubkey] a567f3d300e29dcfae274629069c93f36d3f33f96fb941ef67596518fb151f2c</code></pre>
+            </div>
+          </div>
+
+          <!-- Right: Interactive SHA-256 Payload Hash Lock Approval Card -->
+          <div class="san-card san-card--structured san-hashlock-card" id="hashlock-card">
+            <div class="san-card__top">
+              <span class="san-mono-tag">OUTBOUND GATE // SHA-256 HASH LOCK</span>
+              <span class="san-mono-tag" id="hashlock-status-badge">AWAITING APPROVAL</span>
+            </div>
+
+            <h3 class="san-h3">外发操作载荷哈希锁审批卡</h3>
+            <p class="san-body-sm">
+              任何代理触发的外部 Webhook、Git Push 或邮件外发均锁定精确载荷摘要。审批与执行之间哪怕发生 <strong>1-bit 篡改</strong>，内核立即触发熔断拒签。
+            </p>
+
+            <div class="san-payload-box">
+              <div class="san-payload-row">
+                <span class="san-mono-micro">ACTION TARGET</span>
+                <span class="san-mono-code">git push origin release/v0.13.0</span>
+              </div>
+              <div class="san-payload-row">
+                <span class="san-mono-micro">PAYLOAD PREVIEW</span>
+                <span class="san-mono-code" id="payload-preview">{"release":"v0.13.0","airgap_verified":true,"budget_usd":0}</span>
+              </div>
+              <div class="san-payload-row">
+                <span class="san-mono-micro">EXPECTED SHA-256</span>
+                <span class="san-mono-code san-hash-str" id="hash-expected">8f4e2a9c71b0d5e3f9a1c4b2e8d7f6a09c3b1e5d2a7f4c8b6e1d3a9f0c2e4b7a</span>
+              </div>
+              <div class="san-payload-row">
+                <span class="san-mono-micro">RUNTIME SHA-256</span>
+                <span class="san-mono-code san-hash-str" id="hash-actual">8f4e2a9c71b0d5e3f9a1c4b2e8d7f6a09c3b1e5d2a7f4c8b6e1d3a9f0c2e4b7a</span>
+              </div>
+            </div>
+
+            <div class="san-hashlock-verdict" id="hashlock-verdict">
+              <span class="san-mono-micro">STATE:</span>
+              <span>摘要一致 · 等待人工确认放行或点击下方测试 1-Byte 篡改熔断。</span>
+            </div>
+
+            <div class="san-hashlock-actions">
+              <button type="button" class="san-btn san-btn--primary-pill san-btn--sm" id="approve-hash-btn">批准放行</button>
+              <button type="button" class="san-ghost-btn san-btn--danger-hover" id="tamper-hash-btn">模拟 1-Byte 篡改熔断</button>
+              <button type="button" class="san-ghost-btn" id="reset-hash-btn">重置载荷</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER: Sanity Dark Structured Multi-Column Footer -->
+  <footer class="san-footer">
+    <div class="san-container">
+      <div class="san-footer__grid">
+        <div class="san-footer__brand">
+          <div class="san-brand">
+            <span class="san-brand__dot"></span>
+            <span class="san-brand__name">LingerX</span>
+            <span class="san-mono-tag">v0.13.0</span>
+          </div>
+          <p class="san-footer__tagline">Your agents. Your machine. Your rules.</p>
+          <p class="san-footer__legal">
+            LingerX 遵循 <strong>Modified Apache 2.0</strong> 开源协议发布。<br />
+            致敬并保留上游 Linger（© 2026 SIMPLEX AI TECHNOLOGIES PTE. LTD.）原始署名。
+          </p>
+        </div>
+
+        <div class="san-footer__col">
+          <h4 class="san-footer__title">ARCHITECTURE</h4>
+          <a href="#polystrata">PolyStrata + BasinKV</a>
+          <a href="#memory">Memory Wiki &amp; Another Me</a>
+          <a href="#airlock">Privacy Airlock 0 B</a>
+          <a href="#benchmarks">Hardware &amp; LoCoMo</a>
+        </div>
+
+        <div class="san-footer__col">
+          <h4 class="san-footer__title">DISTRIBUTION</h4>
+          <a href="https://lingerx.oldwinter.top" target="_blank" rel="noopener noreferrer">lingerx.oldwinter.top</a>
+          <a href="https://github.com/oldwinter/linger" target="_blank" rel="noopener noreferrer">github.com/oldwinter/linger</a>
+          <a href="#install">Ed25519 Fail-Closed 验签</a>
+          <a href="#install">SHA-256 载荷哈希锁</a>
+        </div>
+
+        <div class="san-footer__col">
+          <h4 class="san-footer__title">DESIGN SYSTEM</h4>
+          <p class="san-footer__meta">
+            本页视觉语言严格依据 <code>voltagent/awesome-design-md</code> · <code>getdesign.md</code> 收录的 <strong>Sanity</strong> (<code>slug: sanity</code>) 规范构建。
+          </p>
+          <span class="san-mono-micro">NOCTURNAL COMMAND // #0B0B0B · #0052EF · #F36458</span>
+        </div>
+      </div>
+
+      <div class="san-footer__bottom">
+        <span class="san-mono-micro">© 2026 LINGERX · MODIFIED APACHE 2.0 · UPSTREAM © 2026 SIMPLEX AI TECHNOLOGIES PTE. LTD.</span>
+        <span class="san-mono-micro">DESIGN.MD SOURCE: VOLTAGENT/AWESOME-DESIGN-MD · GETDESIGN.MD · SLUG: SANITY</span>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>
