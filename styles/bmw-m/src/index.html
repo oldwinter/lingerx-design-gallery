@@ -1,0 +1,632 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LingerX v0.13.0 — Motorsport Engineering Edition (BMW M Design Language)</title>
+    <meta
+      name="description"
+      content="LingerX v0.13.0：你的 AI 团队，跑在你自己的电脑上，按你的规矩办事。PolyStrata 12 GB 跑 125B、BasinKV 256K + DFlash2 399 tok/s、95.0% LoCoMo、Privacy Airlock 0 B 硬锁与 Ed25519 验签。"
+    />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000000'/%3E%3Cpolygon points='5,25 11,7 15,7 9,25' fill='%230066b1'/%3E%3Cpolygon points='12,25 18,7 22,7 16,25' fill='%231c69d4'/%3E%3Cpolygon points='19,25 25,7 29,7 23,25' fill='%23e22718'/%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@300;400;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <!-- Top 64px Pure Black Navigation Bar -->
+    <header class="top-nav" id="top">
+      <div class="container nav-inner">
+        <a href="#top" class="brand-lockup" aria-label="LingerX BMW M 风格首页">
+          <span class="m-stripes-logo" aria-hidden="true">
+            <i class="ms-1"></i>
+            <i class="ms-2"></i>
+            <i class="ms-3"></i>
+          </span>
+          <span class="brand-wordmark">LINGERX</span>
+          <span class="brand-spec-code">V0.13.0</span>
+        </a>
+
+        <nav class="nav-links" aria-label="主导航">
+          <a href="#polystrata" class="nav-link">PolyStrata</a>
+          <a href="#architecture" class="nav-link">Architecture</a>
+          <a href="#airlock" class="nav-link">Privacy Airlock</a>
+          <a href="#benchmarks" class="nav-link">Benchmarks</a>
+          <a href="#install" class="nav-link">Deployment</a>
+        </nav>
+
+        <div class="nav-right">
+          <a href="#install" class="text-link nav-cta-link">INSTALL V0.13.0 →</a>
+          <button
+            type="button"
+            class="button-icon"
+            id="bmwQuickTerminalBtn"
+            aria-label="跳转至 Ed25519 预检终端"
+            title="运行 Ed25519 Fail-Closed 预检"
+          >
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M2.5 4.5L6.5 8L2.5 11.5M8 11.5H13.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" />
+            </svg>
+          </button>
+          <button
+            type="button"
+            class="button-icon mobile-menu-btn"
+            id="bmwMenuBtn"
+            aria-label="展开导航菜单"
+            aria-expanded="false"
+          >
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M2 4H14M2 8H14M2 12H14" stroke="currentColor" stroke-width="1.5" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Full-Width Black Overlay Drawer with M-Stripe Top -->
+      <div class="mobile-overlay" id="bmwMobileOverlay" hidden>
+        <div class="m-stripe-divider" aria-hidden="true"></div>
+        <div class="container mobile-overlay-inner">
+          <a href="#polystrata" class="mobile-nav-item">POLYSTRATA TELEMETRY →</a>
+          <a href="#architecture" class="mobile-nav-item">MEMORY WIKI &amp; KERNEL →</a>
+          <a href="#airlock" class="mobile-nav-item">PRIVACY AIRLOCK 0 B →</a>
+          <a href="#benchmarks" class="mobile-nav-item">HARDWARE BENCHMARKS →</a>
+          <a href="#install" class="mobile-nav-item">INSTALL &amp; SHA-256 LOCK →</a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- Full-Bleed Motorsport Telemetry Hero Photo Band (0px radius, pure #000000) -->
+      <section class="hero-photo-band">
+        <canvas id="bmwHeroCanvas" class="hero-canvas" aria-hidden="true"></canvas>
+        <div class="hero-vignette" aria-hidden="true"></div>
+
+        <div class="container hero-content">
+          <div class="hero-kicker">
+            <span class="m-stripes-mini" aria-hidden="true"><i class="ms-1"></i><i class="ms-2"></i><i class="ms-3"></i></span>
+            <span class="label-uppercase">LINGERX V0.13.0 · ED25519 SIGNED · MODIFIED APACHE 2.0</span>
+          </div>
+
+          <h1 class="display-xl hero-title">
+            YOUR AGENTS.<br />
+            YOUR MACHINE.<br />
+            YOUR RULES.
+          </h1>
+
+          <p class="hero-sub body-md">
+            你的 AI 团队，跑在你自己的电脑上，按你的规矩办事。消费级 12 GB 显卡驱动 125B 旗舰模型、RTX 4090 D + DFlash2 峰值 399 tok/s、95.0% LoCoMo 本机记忆图谱与 Air-Gap 0 B 四进程硬锁。
+          </p>
+
+          <div class="hero-actions">
+            <a href="#install" class="button-primary">DEPLOY V0.13.0</a>
+            <a href="#polystrata" class="button-primary-outline">LAUNCH TELEMETRY</a>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          class="button-icon hero-telemetry-toggle"
+          id="bmwHeroToggleBtn"
+          aria-label="切换首屏遥测动画播放状态"
+          aria-pressed="false"
+        >
+          <span id="bmwHeroToggleIcon" aria-hidden="true">❚❚</span>
+        </button>
+      </section>
+
+      <!-- Signature 4px M Tricolor Divider -->
+      <div class="m-stripe-divider" aria-hidden="true"></div>
+
+      <!-- 4-Up Spec-Cell Performance Bar (#0d0d0d, 0px corners, 1px #3c3c3c) -->
+      <section class="spec-strip-section" aria-label="核心性能参数">
+        <div class="container">
+          <div class="spec-cell-grid">
+            <div class="spec-cell">
+              <div class="display-sm spec-value">399 TOK/S</div>
+              <div class="label-uppercase spec-label">4090 D 24 GB + DFLASH2 峰值</div>
+              <p class="body-sm spec-note">BasinKV 256K 稀疏上下文原生 131–191 tok/s</p>
+            </div>
+            <div class="spec-cell">
+              <div class="display-sm spec-value">45.5 TOK/S</div>
+              <div class="label-uppercase spec-label">12 GB 显存跑 125B 旗舰</div>
+              <p class="body-sm spec-note">RTX 3060 12 GB + 64 GB RAM 三级协同</p>
+            </div>
+            <div class="spec-cell">
+              <div class="display-sm spec-value">95.0% #1</div>
+              <div class="label-uppercase spec-label">LOCOMO 长程记忆第一</div>
+              <p class="body-sm spec-note">纯本机 Markdown 知识图谱，跨全员代理共享</p>
+            </div>
+            <div class="spec-cell">
+              <div class="display-sm spec-value">0 B / ¥0.00</div>
+              <div class="label-uppercase spec-label">AIR-GAP 硬锁 · 零云端费</div>
+              <p class="body-sm spec-note">四进程纯本地离线，所有公网出站硬阻断归零</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MODULE 1: #polystrata — M-Drive Powertrain & BasinKV Cockpit Telemetry -->
+      <section id="polystrata" class="section-band">
+        <div class="container">
+          <div class="section-header-split">
+            <div>
+              <span class="label-uppercase muted-kicker">01 / POLYSTRATA POWERTRAIN &amp; BASINKV</span>
+              <h2 class="display-lg section-title">LOCAL MOE TELEMETRY.</h2>
+            </div>
+            <p class="body-md header-prose">
+              热专家常驻 GPU VRAM、温专家协同系统 RAM、冷专家由 NVMe 零阻塞按需调入。切换下方 4 档实测硬件模式，实时监测三级负载分布与 BasinKV 稀疏上下文曲线。
+            </p>
+          </div>
+
+          <!-- Text-Only Uppercase Category Tabs (2px white underline, NO pill/bg) -->
+          <div class="category-tab-strip" id="bmwPolyTabs" role="tablist" aria-label="选择硬件遥测档位">
+            <button type="button" class="category-tab category-tab-active" role="tab" aria-selected="true" data-mode="8gb">
+              8 GB · 128K (82–94 TOK/S)
+            </button>
+            <button type="button" class="category-tab" role="tab" aria-selected="false" data-mode="12gb">
+              12 GB · 125B (45.5 TOK/S)
+            </button>
+            <button type="button" class="category-tab" role="tab" aria-selected="false" data-mode="24gb">
+              24 GB · 4090 D + DFLASH2 (399 TOK/S)
+            </button>
+            <button type="button" class="category-tab" role="tab" aria-selected="false" data-mode="m5">
+              APPLE M5 ULTRA (105 TOK/S)
+            </button>
+          </div>
+
+          <div class="telemetry-cockpit">
+            <div class="cockpit-canvas-wrap">
+              <div class="cockpit-bar">
+                <span class="caption-mono" id="bmwCockpitTitle">M-TELEMETRY · QWEN4-35B-A3B · 128K BASINKV</span>
+                <button type="button" class="text-link dflash-switch" id="bmwDflashBtn" aria-pressed="true">
+                  <span id="bmwDflashLabel">DFLASH2 BOOST: ON →</span>
+                </button>
+              </div>
+              <canvas
+                id="bmwPolyCanvas"
+                class="cockpit-canvas"
+                aria-label="PolyStrata 赛车仪表盘式吞吐与三级专家热温冷负载遥测图"
+              ></canvas>
+            </div>
+
+            <div class="cockpit-specs">
+              <div class="spec-cell cockpit-speed-cell">
+                <span class="label-uppercase muted-kicker">LIVE OUTPUT</span>
+                <div class="cockpit-speed-num">
+                  <span id="bmwSpeedVal">88.4</span>
+                  <small>TOK/S</small>
+                </div>
+                <p class="body-sm" id="bmwModeDesc">
+                  消费级 8 GB 显存下运行 Qwen4-35B-A3B，BasinKV 稀疏卸载稳跑 128K 上下文（实测 82–94 tok/s）。
+                </p>
+              </div>
+              <div class="spec-cell">
+                <div class="spec-kv-row">
+                  <span class="caption">ENGINE / MODEL</span>
+                  <strong id="bmwModelVal">Qwen4-35B-A3B</strong>
+                </div>
+                <div class="spec-kv-row">
+                  <span class="caption">HARDWARE SPEC</span>
+                  <strong id="bmwHwVal">8 GB VRAM 消费级显卡</strong>
+                </div>
+                <div class="spec-kv-row">
+                  <span class="caption">BASINKV WINDOW</span>
+                  <strong id="bmwCtxVal">128K 稀疏卸载</strong>
+                </div>
+                <div class="spec-kv-row">
+                  <span class="caption">HOT / WARM / COLD</span>
+                  <strong id="bmwSplitVal">62% / 28% / 10%</strong>
+                </div>
+                <div class="spec-kv-row">
+                  <span class="caption">CLOUD API BILL</span>
+                  <strong>¥0.00 (100% LOCAL)</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3-Up Feature Photo Cards (Architecture Pillars — alternating dark studio graphics) -->
+      <section id="architecture" class="section-band">
+        <div class="container">
+          <div class="section-header-split">
+            <div>
+              <span class="label-uppercase muted-kicker">02 / CHASSIS &amp; ENDURANCE ARCHITECTURE</span>
+              <h2 class="display-lg section-title">BUILT FOR CONTINUOUS RUNS.</h2>
+            </div>
+            <p class="body-md header-prose">
+              从每夜自学习的本机知识图谱，到热升级绝不中断会话的 L1/L2 双层保活内核，LingerX 将个人 AI 基础设施按耐力赛工程标准重构。
+            </p>
+          </div>
+
+          <div class="feature-card-grid">
+            <!-- Card 1 -->
+            <article class="feature-photo-card reveal-m">
+              <div class="studio-plate" aria-hidden="true">
+                <svg viewBox="0 0 420 220" class="plate-svg">
+                  <rect width="420" height="220" fill="#0d0d0d" />
+                  <path d="M0 175 L420 175" stroke="#262626" stroke-width="1" />
+                  <path d="M40 140 L150 65 L270 110 L380 42" fill="none" stroke="#ffffff" stroke-width="1.5" />
+                  <circle cx="150" cy="65" r="4" fill="#0066b1" />
+                  <circle cx="270" cy="110" r="4" fill="#1c69d4" />
+                  <circle cx="380" cy="42" r="5" fill="#e22718" />
+                  <rect x="28" y="24" width="120" height="24" fill="#1a1a1a" stroke="#3c3c3c" />
+                  <text x="40" y="40" fill="#ffffff" font-family="JetBrains Mono, monospace" font-size="10">LOCOMO 95.0% #1</text>
+                  <text x="28" y="200" fill="#7e7e7e" font-family="JetBrains Mono, monospace" font-size="10">~/MEMORY-WIKI · PLAIN MARKDOWN · GREP READY</text>
+                </svg>
+              </div>
+              <div class="card-inner">
+                <span class="label-uppercase card-cat">MEMORY WIKI</span>
+                <h3 class="title-lg">告诉一个助手，全员都知道</h3>
+                <p class="body-sm card-copy">
+                  跨 Claude Code / Codex / Pi / Antigravity 实时共享；每夜自动沉淀邮件、聊天与会议为本机纯文本 Markdown 图谱，永不锁定云厂商。
+                </p>
+              </div>
+            </article>
+
+            <!-- Card 2 -->
+            <article class="feature-photo-card reveal-m">
+              <div class="studio-plate" aria-hidden="true">
+                <svg viewBox="0 0 420 220" class="plate-svg">
+                  <rect width="420" height="220" fill="#0d0d0d" />
+                  <rect x="34" y="46" width="352" height="106" fill="#141414" stroke="#3c3c3c" />
+                  <line x1="34" y1="78" x2="386" y2="78" stroke="#262626" />
+                  <rect x="52" y="96" width="144" height="36" fill="#000000" stroke="#ffffff" />
+                  <text x="124" y="118" text-anchor="middle" fill="#ffffff" font-family="JetBrains Mono, monospace" font-size="11">DREAMING 03:00</text>
+                  <rect x="216" y="96" width="152" height="36" fill="#1a1a1a" stroke="#3c3c3c" />
+                  <text x="292" y="118" text-anchor="middle" fill="#bbbbbb" font-family="JetBrains Mono, monospace" font-size="11">0 TOKEN QUIET</text>
+                  <text x="52" y="66" fill="#7e7e7e" font-family="JetBrains Mono, monospace" font-size="10">ANOTHER ME · --ON EVENT WATCHER</text>
+                  <text x="28" y="200" fill="#7e7e7e" font-family="JetBrains Mono, monospace" font-size="10">QUIET AUTOMATION CONTRACT · ZERO NOISE</text>
+                </svg>
+              </div>
+              <div class="card-inner">
+                <span class="label-uppercase card-cat">ANOTHER ME</span>
+                <h3 class="title-lg">夜间 Dreaming 与安静契约</h3>
+                <p class="body-sm card-copy">
+                  夜间递归自学习规则，通过 --on 持续监听事件触发自动化；严格遵守安静契约——无变化时消耗 0 Token、绝不制造噪音打扰。
+                </p>
+              </div>
+            </article>
+
+            <!-- Card 3 -->
+            <article class="feature-photo-card reveal-m">
+              <div class="studio-plate" aria-hidden="true">
+                <svg viewBox="0 0 420 220" class="plate-svg">
+                  <rect width="420" height="220" fill="#0d0d0d" />
+                  <rect x="28" y="34" width="174" height="128" fill="#161616" stroke="#3c3c3c" />
+                  <rect x="216" y="34" width="176" height="58" fill="#262626" />
+                  <rect x="216" y="104" width="176" height="58" fill="#1a1a1a" stroke="#3c3c3c" />
+                  <line x1="42" y1="62" x2="170" y2="62" stroke="#ffffff" stroke-width="1.2" />
+                  <line x1="42" y1="84" x2="152" y2="84" stroke="#0066b1" stroke-width="2" />
+                  <line x1="42" y1="104" x2="164" y2="104" stroke="#1c69d4" stroke-width="2" />
+                  <line x1="42" y1="124" x2="132" y2="124" stroke="#e22718" stroke-width="2" />
+                  <text x="230" y="67" fill="#ffffff" font-family="JetBrains Mono, monospace" font-size="10">L1 HOT-UPGRADE ALIVE</text>
+                  <text x="230" y="137" fill="#bbbbbb" font-family="JetBrains Mono, monospace" font-size="10">24 GB 4-TIER ANTI-OOM</text>
+                  <text x="28" y="200" fill="#7e7e7e" font-family="JetBrains Mono, monospace" font-size="10">HERDR-CORE WEBGL TERMINAL · L2 RESUME</text>
+                </svg>
+              </div>
+              <div class="card-inner">
+                <span class="label-uppercase card-cat">L1/L2 &amp; HERDR-CORE</span>
+                <h3 class="title-lg">永不断电内核与四级归因</h3>
+                <p class="body-sm card-copy">
+                  L1 热升级保活不杀正在干活的代理，L2 意外重启断点续跑；内置 Herdr-Core WebGL 分屏终端与 24 GB 四级进程归因防 OOM。
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- MODULE 2: #airlock — Pit-Wall Firewall & Air-Gap 0 B Kill-Switch -->
+      <section id="airlock" class="section-band">
+        <div class="container">
+          <div class="airlock-banner-header">
+            <div>
+              <span class="label-uppercase muted-kicker">03 / PRIVACY AIRLOCK &amp; AIR-GAP 0 B KILL-SWITCH</span>
+              <h2 class="display-lg section-title">ZERO-DISK VOLATILE FIREWALL.</h2>
+              <p class="body-md header-prose">
+                云端调用前在纯易失 RAM 双向脱敏 API Key、内网 IP（10.24.8.19）与项目代号，SSE 毫秒原位还原；一键启动 Air-Gap 硬锁即可切断全部公网出站至 0 B。
+              </p>
+            </div>
+
+            <div class="killswitch-panel">
+              <div class="killswitch-meta">
+                <span class="caption">EGRESS TELEMETRY</span>
+                <span class="killswitch-readout" id="bmwAirlockMeter">MASKED RELAY · 184 B</span>
+              </div>
+              <button
+                type="button"
+                class="button-primary"
+                id="bmwAirgapBtn"
+                aria-pressed="false"
+              >
+                ENGAGE AIR-GAP 0 B LOCK
+              </button>
+            </div>
+          </div>
+
+          <div class="category-tab-strip" id="bmwAirTabs" role="tablist" aria-label="切换隐私气闸演练场景">
+            <button type="button" class="category-tab category-tab-active" role="tab" aria-selected="true" data-case="key">
+              01 · API KEY 密钥脱敏
+            </button>
+            <button type="button" class="category-tab" role="tab" aria-selected="false" data-case="ip">
+              02 · 内网 IP (10.24.8.19)
+            </button>
+            <button type="button" class="category-tab" role="tab" aria-selected="false" data-case="codename">
+              03 · 机密项目代号
+            </button>
+          </div>
+
+          <div class="airlock-grid">
+            <div class="airlock-cell">
+              <div class="airlock-cell-head">
+                <span class="label-uppercase">01 · VOLATILE RAM INPUT</span>
+                <span class="caption">NEVER WRITTEN TO DISK</span>
+              </div>
+              <pre class="airlock-pre" id="bmwAirRaw"></pre>
+            </div>
+
+            <div class="airlock-cell" id="bmwAirCloudCell">
+              <div class="airlock-cell-head">
+                <span class="label-uppercase" id="bmwAirCloudTitle">02 · REDACTED WIRE PAYLOAD</span>
+                <span class="caption" id="bmwAirCloudStatus">0 RAW SECRETS</span>
+              </div>
+              <pre class="airlock-pre" id="bmwAirMasked"></pre>
+            </div>
+
+            <div class="airlock-cell">
+              <div class="airlock-cell-head">
+                <span class="label-uppercase">03 · LOCAL SSE RESTORED</span>
+                <span class="caption" id="bmwAirRestoreStatus">1.4 MS IN-RAM</span>
+              </div>
+              <pre class="airlock-pre" id="bmwAirRestored"></pre>
+            </div>
+          </div>
+
+          <!-- 4-Process + 5-Class Network Audit Strip -->
+          <div class="airlock-telemetry-strip">
+            <div class="spec-cell">
+              <span class="caption">FILL-NOT-REVEAL VAULT</span>
+              <div class="body-strong-line">代填凭据，永不暴露明文给模型</div>
+            </div>
+            <div class="spec-cell">
+              <span class="caption">BROWSER OPEN KITCHEN</span>
+              <div class="body-strong-line">实时旁观 · 一键 Take Over 接管</div>
+            </div>
+            <div class="spec-cell">
+              <span class="caption">NETWORK ACTIVITY</span>
+              <div class="body-strong-line">五类进程与目的实时透明审计</div>
+            </div>
+            <div class="spec-cell">
+              <span class="caption">FOUR-PROCESS STATUS</span>
+              <div class="body-strong-line" id="bmwFourProcStatus">3 LOCAL + 1 MASKED PROXY (184 B)</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MODULE 3: #benchmarks — Carbon-Fiber Technical Spec Matrix + LoCoMo 95.0% -->
+      <section id="benchmarks" class="section-band">
+        <div class="container">
+          <div class="section-header-split">
+            <div>
+              <span class="label-uppercase muted-kicker">04 / CARBON-SPEC VERIFIED BENCHMARKS</span>
+              <h2 class="display-lg section-title">PROVEN ON CONSUMER SILICON.</h2>
+            </div>
+            <div class="category-tab-strip bench-tab-align" id="bmwBenchTabs" role="tablist" aria-label="筛选硬件平台">
+              <button type="button" class="category-tab category-tab-active" role="tab" aria-selected="true" data-platform="all">
+                ALL (6)
+              </button>
+              <button type="button" class="category-tab" role="tab" aria-selected="false" data-platform="mac">
+                APPLE MAC (3)
+              </button>
+              <button type="button" class="category-tab" role="tab" aria-selected="false" data-platform="nvidia">
+                NVIDIA (3)
+              </button>
+            </div>
+          </div>
+
+          <!-- Carbon-Gray Technical Spec Table (0px corners, 1px #3c3c3c) -->
+          <div class="carbon-table-shell">
+            <div class="carbon-table-head">
+              <span class="label-uppercase">HARDWARE TIER</span>
+              <span class="label-uppercase">MODEL &amp; QUANTIZATION</span>
+              <span class="label-uppercase">THROUGHPUT (TOK/S)</span>
+              <span class="label-uppercase">SIMPLEXAI</span>
+              <span class="label-uppercase">TIER EQUIVALENT</span>
+            </div>
+            <div class="carbon-table-body" id="bmwBenchBody"></div>
+          </div>
+
+          <!-- LoCoMo 95.0% & Linger Benchmark 55.6% Leaderboard -->
+          <div class="leaderboard-grid">
+            <article class="spec-cell leaderboard-card">
+              <div class="leaderboard-top">
+                <div>
+                  <span class="label-uppercase muted-kicker">LONG-TERM MEMORY · LOCOMO</span>
+                  <h3 class="title-lg">LINGERX MEMORY WIKI #1</h3>
+                </div>
+                <div class="display-md">95.0%</div>
+              </div>
+              <div class="m-bar-list" id="bmwLocomoBars"></div>
+            </article>
+
+            <article class="spec-cell leaderboard-card">
+              <div class="leaderboard-top">
+                <div>
+                  <span class="label-uppercase muted-kicker">LINGER BENCHMARK · 36 WORKFLOWS</span>
+                  <h3 class="title-lg">LOCAL RTX 5060 8 GB</h3>
+                </div>
+                <div class="display-md">55.6%</div>
+              </div>
+              <p class="body-sm leaderboard-sub">
+                本地 RTX 5060 8 GB 运行 Inkling 2 Mini 完成 20/36 项真实端到端工作流，显著领先 GPT-5.6-Sol 与 GPT-5.6-Luna。
+              </p>
+              <div class="m-bar-list" id="bmwLingerBars"></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- MODULE 4: #install — Pit-Lane Deployment Bay + Ed25519 + SHA-256 Hash Lock -->
+      <section id="install" class="section-band install-band">
+        <div class="container">
+          <div class="m-stripe-divider" aria-hidden="true"></div>
+
+          <div class="section-header-split install-header-pad">
+            <div>
+              <span class="label-uppercase muted-kicker">05 / FAIL-CLOSED DEPLOYMENT &amp; SHA-256 LOCK</span>
+              <h2 class="display-lg section-title">VERIFY BEFORE IGNITION.</h2>
+            </div>
+            <p class="body-md header-prose">
+              支持 LINGERX_DRY_RUN=1 零副作用预检、免 sudo / 免 UAC 安装并保留 ~/.lingerx；Cloudflare Worker 边缘 Ed25519 Fail-Closed 验签与外发 SHA-256 哈希锁双重护航。
+            </p>
+          </div>
+
+          <div class="category-tab-strip" id="bmwOsTabs" role="tablist" aria-label="选择目标平台">
+            <button type="button" class="category-tab category-tab-active" role="tab" aria-selected="true" data-os="macos">
+              MACOS (APPLE SILICON)
+            </button>
+            <button type="button" class="category-tab" role="tab" aria-selected="false" data-os="windows">
+              WINDOWS (X64)
+            </button>
+            <button type="button" class="category-tab" role="tab" aria-selected="false" data-os="linux">
+              LINUX (X64)
+            </button>
+            <button type="button" class="category-tab" role="tab" aria-selected="false" data-os="mobile">
+              MOBILE (ANDROID / IOS)
+            </button>
+          </div>
+
+          <div class="deploy-grid">
+            <!-- Left: Install Console + Dry-Run Diagnostic -->
+            <div class="deploy-card">
+              <div class="deploy-card-head">
+                <span class="caption-mono" id="bmwOsMeta">NATIVE .DMG · NO SUDO · SHA-256 ENFORCED</span>
+                <button type="button" class="text-link" id="bmwCopyBtn">COPY COMMAND →</button>
+              </div>
+              <pre class="deploy-cmd" id="bmwInstallCmd"></pre>
+              <p class="body-sm deploy-note" id="bmwOsNote"></p>
+
+              <div class="key-strip">
+                <span class="caption">PINNED ED25519 PUBLIC KEY FINGERPRINT</span>
+                <code class="key-mono">a567f3d300e29dcfae274629069c93f36d3f33f96fb941ef67596518fb151f2c</code>
+              </div>
+
+              <div class="dryrun-console">
+                <div class="dryrun-console-head">
+                  <span class="caption-mono">LINGERX_DRY_RUN=1 · ED25519 DIAGNOSTIC</span>
+                  <button type="button" class="button-primary btn-sm-flat" id="bmwDryRunBtn">
+                    RUN DRY-RUN VERIFY
+                  </button>
+                </div>
+                <div class="dryrun-lines" id="bmwDryRunLines" aria-live="polite">
+                  <div>$ LINGERX_DRY_RUN=1 curl -fsSL https://lingerx.oldwinter.top/install.sh | sh</div>
+                  <div class="line-muted">点击 RUN DRY-RUN VERIFY 演练 Cloudflare Worker 边缘 Ed25519 验签与 SHA-256 校验。</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: SHA-256 Payload Hash Lock Approval Card -->
+            <div class="deploy-card" id="bmwApprovalCard">
+              <div class="deploy-card-head">
+                <span class="caption-mono">SHA-256 PAYLOAD HASH LOCK</span>
+                <span class="approval-state-tag" id="bmwApprovalTag" data-state="pending">PENDING</span>
+              </div>
+
+              <h3 class="title-lg">OUTBOUND RELEASE GATE</h3>
+              <p class="body-sm deploy-note">
+                批准放行即锁定载荷 SHA-256 指纹。若发送前发生哪怕 1 字节篡改，内核立即触发 Fail-Closed 熔断截断。
+              </p>
+
+              <div class="hash-field">
+                <span class="caption">LOCKED PAYLOAD</span>
+                <code class="hash-mono" id="bmwPayloadCode">{"target":"release-webhook","version":"v0.13.0","cloud_cost":"0.00 CNY","airlock":"ok"}</code>
+              </div>
+              <div class="hash-field">
+                <span class="caption">APPROVED SHA-256</span>
+                <code class="hash-mono" id="bmwApprovedHash">computing...</code>
+              </div>
+              <div class="hash-field">
+                <span class="caption">LIVE WIRE SHA-256</span>
+                <code class="hash-mono" id="bmwLiveHash">computing...</code>
+              </div>
+
+              <div class="approval-btn-bar">
+                <button type="button" class="button-primary" id="bmwApproveBtn">APPROVE RELEASE</button>
+                <button type="button" class="button-primary-outline" id="bmwTamperBtn">SIMULATE 1-BYTE TAMPER</button>
+                <button type="button" class="text-link" id="bmwResetBtn">RESET</button>
+              </div>
+              <p class="body-sm deploy-note" id="bmwApprovalMsg">
+                操作指引：先点击 APPROVE RELEASE 锁定哈希，再点击 SIMULATE 1-BYTE TAMPER 检验 1 字节熔断。
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Pure Black Motorsport Footer (#000000) -->
+    <footer class="footer">
+      <div class="m-stripe-divider" aria-hidden="true"></div>
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-col">
+            <div class="footer-brand">
+              <span class="m-stripes-logo" aria-hidden="true">
+                <i class="ms-1"></i>
+                <i class="ms-2"></i>
+                <i class="ms-3"></i>
+              </span>
+              <span class="brand-wordmark">LINGERX</span>
+            </div>
+            <p class="body-sm footer-slogan">
+              YOUR AGENTS. YOUR MACHINE. YOUR RULES.<br />
+              你的 AI 团队，跑在你自己的电脑上，按你的规矩办事。
+            </p>
+          </div>
+
+          <div class="footer-col">
+            <h4 class="label-uppercase">POWERTRAIN</h4>
+            <a href="#polystrata" class="body-sm">PolyStrata 12 GB / 125B</a>
+            <a href="#polystrata" class="body-sm">BasinKV 256K &amp; DFlash2 399 tok/s</a>
+            <a href="#benchmarks" class="body-sm">6-Tier Consumer Silicon Matrix</a>
+          </div>
+
+          <div class="footer-col">
+            <h4 class="label-uppercase">MEMORY &amp; AIRLOCK</h4>
+            <a href="#architecture" class="body-sm">95.0% LoCoMo Memory Wiki</a>
+            <a href="#airlock" class="body-sm">Volatile RAM Redaction + SSE</a>
+            <a href="#airlock" class="body-sm">Air-Gap 0 B Four-Process Lock</a>
+          </div>
+
+          <div class="footer-col">
+            <h4 class="label-uppercase">DISTRIBUTION</h4>
+            <a href="https://lingerx.oldwinter.top" target="_blank" rel="noreferrer" class="body-sm">lingerx.oldwinter.top</a>
+            <a href="https://github.com/oldwinter/linger" target="_blank" rel="noreferrer" class="body-sm">github.com/oldwinter/linger</a>
+            <a href="#install" class="body-sm">Ed25519 Fail-Closed Verify</a>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p class="caption">
+            <strong>LingerX v0.13.0</strong> · 开源协议：Modified Apache 2.0 · 上游项目 Linger（© 2026 SIMPLEX AI TECHNOLOGIES PTE. LTD.）。
+          </p>
+          <p class="caption">
+            设计语言来源：<code>voltagent/awesome-design-md</code> · <code>getdesign.md</code>（slug: <code>bmw-m</code>，第三方设计分析，与 BMW 官方无隶属关系）。
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>
