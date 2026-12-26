@@ -1,0 +1,840 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LingerX v0.13.0 — Your agents. Your machine. Your rules. (Jenkins Edition)</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23d33833'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%23ffffff' stroke-width='2.5' stroke-dasharray='6 4'/%3E%3Ctext x='32' y='40' text-anchor='middle' font-family='Georgia,serif' font-size='26' font-weight='700' fill='%23ffffff'%3EL%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <!-- Charcoal Top Bar (59px) -->
+    <header class="jk-topbar" role="banner">
+      <div class="jk-topbar-inner">
+        <div class="jk-brand-group">
+          <a href="#top" class="jk-wordmark" aria-label="LingerX Home">
+            <span class="jk-wordmark-disc" aria-hidden="true">
+              <svg viewBox="0 0 28 28" width="26" height="26">
+                <circle cx="14" cy="14" r="13" fill="#d33833" />
+                <circle cx="14" cy="14" r="9.2" fill="none" stroke="#ffffff" stroke-width="1.4" stroke-dasharray="3 2" />
+                <text x="14" y="18.5" text-anchor="middle" font-family="Georgia,serif" font-size="13" font-weight="700" fill="#ffffff">L</text>
+              </svg>
+            </span>
+            <span class="jk-wordmark-text">LingerX</span>
+          </a>
+          <span class="jk-cdf-badge" title="Modified Apache 2.0 · Ed25519 Signed">v0.13.0 LTS</span>
+        </div>
+
+        <nav class="jk-nav" aria-label="主导航">
+          <a href="#top" class="jk-nav-link is-active" data-nav="top">概览</a>
+          <a href="#polystrata" class="jk-nav-link" data-nav="polystrata">PolyStrata 路由</a>
+          <a href="#airlock" class="jk-nav-link" data-nav="airlock">Privacy Airlock</a>
+          <a href="#benchmarks" class="jk-nav-link" data-nav="benchmarks">基准实测</a>
+          <a href="#architecture" class="jk-nav-link" data-nav="architecture">Herdr-Core</a>
+          <a href="#install" class="jk-nav-link" data-nav="install">下载与验签</a>
+        </nav>
+
+        <div class="jk-topbar-actions">
+          <button type="button" class="jk-search-pill" id="jk-search-trigger" aria-label="快速检索文档与命令">
+            <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <circle cx="7" cy="7" r="4.8" />
+              <path d="M10.8 10.8L14 14" stroke-linecap="round" />
+            </svg>
+            <span class="jk-search-label">Search</span>
+            <span class="jk-keycaps" aria-hidden="true">
+              <kbd>⌘</kbd><kbd>K</kbd>
+            </span>
+          </button>
+          <button type="button" class="jk-nav-toggler" id="jk-mobile-toggle" aria-expanded="false" aria-label="展开导航菜单">
+            <svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M3 5h14M3 10h14M3 15h14" stroke-linecap="round" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Drawer -->
+      <div class="jk-mobile-drawer" id="jk-mobile-drawer" hidden>
+        <a href="#top" class="jk-mobile-link">概览</a>
+        <a href="#polystrata" class="jk-mobile-link">PolyStrata 路由</a>
+        <a href="#airlock" class="jk-mobile-link">Privacy Airlock</a>
+        <a href="#benchmarks" class="jk-mobile-link">基准实测</a>
+        <a href="#architecture" class="jk-mobile-link">Herdr-Core</a>
+        <a href="#install" class="jk-mobile-link">下载与验签</a>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- Hero Band (#f9f9fa + white bottom-right diagonal wedge) -->
+      <section class="jk-hero-band" aria-labelledby="hero-title">
+        <div class="jk-container jk-hero-grid">
+          <div class="jk-hero-visual">
+            <div class="jk-mascot-stage">
+              <canvas id="jk-hero-canvas" width="440" height="440" aria-label="LingerX 本地代理流水线动态核心图"></canvas>
+              <div class="jk-mascot-readout" aria-live="polite">
+                <span class="jk-status-dot"></span>
+                <span id="jk-hero-telemetry">BUILD #0.13.0 · 125B LOCAL · 0 B CLOUD LEAK</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="jk-hero-copy">
+            <h1 id="hero-title" class="jk-display">LingerX</h1>
+            <p class="jk-hero-tagline">你的 AI 团队，跑在你自己的电脑上，按你的规矩办事。</p>
+            <p class="jk-hero-desc">
+              面向工程与个人算力主权的本地 AI 桌面运行平台。借由 <code class="jk-inline-code">PolyStrata</code> 异构分层推理与
+              <code class="jk-inline-code">BasinKV</code> 稀疏长上下文卸载，在消费级 12 GB 显卡上流畅驱动 125B Claude 级模型；搭配
+              <code class="jk-inline-code">Privacy Airlock</code> 易失内存脱敏与 <code class="jk-inline-code">Ed25519</code> Fail-Closed 签名交付，全程零云端 Token 费（¥0.00）。
+            </p>
+            <div class="jk-hero-submeta">
+              <span>Your agents. Your machine. Your rules.</span>
+              <span aria-hidden="true">·</span>
+              <span>Modified Apache 2.0</span>
+              <span aria-hidden="true">·</span>
+              <span>v0.13.0 签名桌面版</span>
+            </div>
+            <div class="jk-btn-row">
+              <a href="#install" class="jk-btn jk-btn-primary">下载 LingerX v0.13.0</a>
+              <a href="#polystrata" class="jk-btn jk-btn-secondary">探索技术架构</a>
+            </div>
+          </div>
+        </div>
+        <!-- Signature white diagonal wedge cutting up from bottom-right -->
+        <div class="jk-hero-wedge" aria-hidden="true"></div>
+      </section>
+
+      <!-- Signature Photographic Orange-Red Carousel Band (432px) -->
+      <section class="jk-carousel-band" aria-label="v0.13.0 核心发布公告轮播">
+        <canvas id="jk-carousel-bg" class="jk-carousel-bg" aria-hidden="true"></canvas>
+        <div class="jk-container jk-carousel-inner">
+          <button type="button" class="jk-carousel-arrow jk-prev" id="jk-slide-prev" aria-label="上一条公告">
+            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M15 5l-7 7 7 7" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+
+          <div class="jk-carousel-viewport">
+            <!-- Slide 0 -->
+            <article class="jk-slide is-active" data-slide="0">
+              <div class="jk-slide-text">
+                <p class="jk-slide-eyebrow">RELEASE HIGHLIGHT · v0.13.0</p>
+                <h2 class="jk-h2-on-photo">12 GB 消费级显卡直跑 125B 旗舰大脑</h2>
+                <p class="jk-slide-body">
+                  <code>Qwen3.8-Flash-Next</code> 在 RTX 3060 12 GB + 64 GB RAM 协同下实测 <strong>45.5 tok/s</strong>；RTX 4090 D 24 GB 开启 <code>DFlash2</code> 投机解码峰值直冲 <strong>399 tok/s @ 256K</strong>。
+                </p>
+                <a href="#polystrata" class="jk-btn jk-btn-on-photo">进入 PolyStrata 路由演练</a>
+              </div>
+              <div class="jk-slide-card">
+                <div class="jk-slide-metric-grid">
+                  <div class="jk-slide-metric">
+                    <span class="jk-sm-val">45.5</span>
+                    <span class="jk-sm-unit">tok/s · 12 GB / 125B</span>
+                  </div>
+                  <div class="jk-slide-metric">
+                    <span class="jk-sm-val">399</span>
+                    <span class="jk-sm-unit">tok/s · 4090 D + DFlash2</span>
+                  </div>
+                  <div class="jk-slide-metric">
+                    <span class="jk-sm-val">105</span>
+                    <span class="jk-sm-unit">tok/s · Apple M5 Ultra</span>
+                  </div>
+                  <div class="jk-slide-metric">
+                    <span class="jk-sm-val">¥0.00</span>
+                    <span class="jk-sm-unit">全本地零云端 Token 费</span>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Slide 1 -->
+            <article class="jk-slide" data-slide="1">
+              <div class="jk-slide-text">
+                <p class="jk-slide-eyebrow">MEMORY WIKI · LOCOMO #1</p>
+                <h2 class="jk-h2-on-photo">95.0% LoCoMo 长程记忆基准第一，告诉一个，全员共享</h2>
+                <p class="jk-slide-body">
+                  每夜自动将邮件、聊天与会议沉淀为本机纯文本 Markdown 知识图谱，跨 Claude Code / Codex / Pi / Antigravity 无缝共享；配合 <code>Another Me</code> 夜间 <code>Dreaming</code> 与安静自动化契约（无变化 0 Token 零打扰）。
+                </p>
+                <a href="#benchmarks" class="jk-btn jk-btn-on-photo">查看 LoCoMo 对比榜单</a>
+              </div>
+              <div class="jk-slide-card">
+                <div class="jk-mini-bars">
+                  <div class="jk-mb-row"><span>LingerX Wiki</span><div class="jk-mb-track"><div class="jk-mb-fill" style="width:95%"></div></div><strong>95.0%</strong></div>
+                  <div class="jk-mb-row"><span>Zep</span><div class="jk-mb-track"><div class="jk-mb-fill is-muted" style="width:94.7%"></div></div><strong>94.7%</strong></div>
+                  <div class="jk-mb-row"><span>Mem0</span><div class="jk-mb-track"><div class="jk-mb-fill is-muted" style="width:92.5%"></div></div><strong>92.5%</strong></div>
+                  <div class="jk-mb-row"><span>GPT-4o-mini</span><div class="jk-mb-track"><div class="jk-mb-fill is-muted" style="width:72.9%"></div></div><strong>72.9%</strong></div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Slide 2 -->
+            <article class="jk-slide" data-slide="2">
+              <div class="jk-slide-text">
+                <p class="jk-slide-eyebrow">RESILIENT CORE · HERDR-CORE</p>
+                <h2 class="jk-h2-on-photo">L1/L2 永不断电内核与 Air-Gap 0 B 纯本地硬锁</h2>
+                <p class="jk-slide-body">
+                  L1 桌面壳热升级不杀正在执行的 Agent；L2 意外重启断点续跑；24 GB 内存四级进程归因防 OOM；一键开启 <code>Air-Gap 0 B</code> 四进程离线硬锁与外发前 <code>SHA-256</code> 载荷哈希审批。
+                </p>
+                <a href="#airlock" class="jk-btn jk-btn-on-photo">体验 Privacy Airlock 沙盒</a>
+              </div>
+              <div class="jk-slide-card">
+                <div class="jk-slide-checklist">
+                  <div><span class="jk-check-dot"></span> L1 热升级保活 Claude Code / Codex / Pi / Antigravity</div>
+                  <div><span class="jk-check-dot"></span> L2 异常崩溃后任务状态机断点无缝续跑</div>
+                  <div><span class="jk-check-dot"></span> Fill-Not-Reveal 凭据金库 + Browser Open Kitchen 人工接管</div>
+                  <div><span class="jk-check-dot"></span> 固定 Ed25519 公钥 Fail-Closed 边缘验签</div>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <button type="button" class="jk-carousel-arrow jk-next" id="jk-slide-next" aria-label="下一条公告">
+            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M9 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="jk-carousel-indicators" role="tablist" aria-label="轮播进度">
+          <button type="button" class="jk-indicator is-active" data-goto="0" aria-label="公告 1"></button>
+          <button type="button" class="jk-indicator" data-goto="1" aria-label="公告 2"></button>
+          <button type="button" class="jk-indicator" data-goto="2" aria-label="公告 3"></button>
+        </div>
+      </section>
+
+      <!-- Six-Item Feature Grid on Pure White (#ffffff) with #168bb9 52px feature-icon discs -->
+      <section class="jk-section jk-features-section" id="architecture" aria-labelledby="features-heading">
+        <div class="jk-container">
+          <div class="jk-section-head">
+            <h2 id="features-heading" class="jk-h1">面向长期运行与本地主权的六大工程支柱</h2>
+            <p class="jk-lead">
+              如同经久考验的持续集成引擎，LingerX 将模型推理、长程记忆、隐私边界与多 Agent 进程治理统一在可观测、可审计的本机运行时内。
+            </p>
+          </div>
+
+          <div class="jk-feature-grid">
+            <article class="jk-feature-item">
+              <div class="jk-feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 28 28" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.9">
+                  <rect x="4" y="4" width="20" height="5" rx="1.2" />
+                  <rect x="4" y="11.5" width="20" height="5" rx="1.2" />
+                  <rect x="4" y="19" width="20" height="5" rx="1.2" />
+                  <circle cx="8" cy="6.5" r="1" fill="currentColor" />
+                  <circle cx="8" cy="14" r="1" fill="currentColor" />
+                  <circle cx="8" cy="21.5" r="1" fill="currentColor" />
+                </svg>
+              </div>
+              <h3 class="jk-feature-title">PolyStrata + BasinKV 异构分层</h3>
+              <p class="jk-feature-body">
+                热专家驻留 GPU VRAM、温专家协同系统 RAM、冷专家零阻塞按需调入 NVMe；8 GB 显存跑 128K 上下文达 82–94 tok/s，12 GB 显卡直跑 125B 旗舰模型。
+              </p>
+            </article>
+
+            <article class="jk-feature-item">
+              <div class="jk-feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 28 28" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.9">
+                  <path d="M6 5h11l5 5v13H6V5z" stroke-linejoin="round" />
+                  <path d="M17 5v5h5M10 14h8M10 18h6" stroke-linecap="round" />
+                </svg>
+              </div>
+              <h3 class="jk-feature-title">95.0% LoCoMo 本机 Memory Wiki</h3>
+              <p class="jk-feature-body">
+                夜间自动将邮件、聊天与会议沉淀为纯文本 Markdown 知识图谱（可读、可 grep、可 Git 版本控制），跨 Claude Code、Codex、Pi、Antigravity 共享。
+              </p>
+            </article>
+
+            <article class="jk-feature-item">
+              <div class="jk-feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 28 28" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.9">
+                  <path d="M14 3l9 4v6.5c0 5.4-3.8 9.9-9 11.5-5.2-1.6-9-6.1-9-11.5V7l9-4z" stroke-linejoin="round" />
+                  <path d="M10.5 14l2.4 2.4 4.8-5" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </div>
+              <h3 class="jk-feature-title">Privacy Airlock 易失内存气闸</h3>
+              <p class="jk-feature-body">
+                云端调用前在纯易失 RAM 实时脱敏 API Key、内网 IP 与项目代号，SSE 返回原位还原；支持 Air-Gap 0 B 四进程纯本地硬锁与五类网络边界审计。
+              </p>
+            </article>
+
+            <article class="jk-feature-item">
+              <div class="jk-feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 28 28" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.9">
+                  <path d="M15.5 3L7 15h6.5L12.5 25 21 13h-6.5L15.5 3z" stroke-linejoin="round" />
+                </svg>
+              </div>
+              <h3 class="jk-feature-title">L1/L2 永不断电热升级内核</h3>
+              <p class="jk-feature-body">
+                L1 桌面壳热更新绝不中断正在干活的 Agent 会话；L2 意外重启后自动从检查点断点续跑，保障长任务跨夜稳定完成。
+              </p>
+            </article>
+
+            <article class="jk-feature-item">
+              <div class="jk-feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 28 28" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.9">
+                  <rect x="3.5" y="5" width="21" height="18" rx="2" />
+                  <path d="M14 5v18M7 10l2.5 2L7 14M10.5 14h2" stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="M17 10h4.5M17 14h4.5M17 18h3" stroke-linecap="round" />
+                </svg>
+              </div>
+              <h3 class="jk-feature-title">Herdr-Core & 四级进程归因</h3>
+              <p class="jk-feature-body">
+                内置 WebGL 分屏终端与结构化代码 Diff 视图；在 24 GB 消费级内存上实现四级进程开销归因，一键安全减压防 OOM 且不杀活跃 Agent。
+              </p>
+            </article>
+
+            <article class="jk-feature-item">
+              <div class="jk-feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 28 28" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.9">
+                  <circle cx="14" cy="14" r="9.5" />
+                  <path d="M14 8.5V14l3.8 2.4" stroke-linecap="round" />
+                </svg>
+              </div>
+              <h3 class="jk-feature-title">主动式 Another Me 与安静契约</h3>
+              <p class="jk-feature-body">
+                夜间 <code class="jk-inline-code">Dreaming</code> 递归自学习个人偏好规则，搭配 <code class="jk-inline-code">--on</code> 持续事件监听与安静自动化契约——无变化消耗 0 Token、零通知打扰。
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Module 1: #polystrata — Jenkins Documentation Workbench Style -->
+      <section class="jk-section jk-doc-band" id="polystrata" aria-labelledby="poly-heading">
+        <div class="jk-container jk-doc-layout">
+          <!-- Left Doc Sidebar with #e5e6e8 right hairline -->
+          <aside class="jk-doc-sidebar" aria-label="架构文档索引">
+            <div class="jk-sidebar-title">Runtime Handbook</div>
+            <ul class="jk-sidebar-list">
+              <li><a href="#polystrata" class="is-current">&rsaquo; PolyStrata MoE 调度</a></li>
+              <li><a href="#polystrata">BasinKV 稀疏上下文卸载</a></li>
+              <li><a href="#airlock">Privacy Airlock 易失脱敏</a></li>
+              <li><a href="#benchmarks">消费级硬件实测基准</a></li>
+              <li><a href="#install">Ed25519 Fail-Closed 交付</a></li>
+            </ul>
+            <div class="jk-doc-toc">
+              <div class="jk-toc-title">硬件档位快速切换</div>
+              <p class="jk-toc-hint">选择目标消费级配置，实时观测热/温/冷专家分配与 BasinKV 曲线。</p>
+              <div class="jk-toc-links" id="poly-tier-sidebar">
+                <button type="button" class="jk-toc-btn is-active" data-tier="tier-8g">1. 8 GB 显存 · 128K 上下文</button>
+                <button type="button" class="jk-toc-btn" data-tier="tier-12g">2. 12 GB + 64 GB · 125B</button>
+                <button type="button" class="jk-toc-btn" data-tier="tier-24g">3. RTX 4090 D 24 GB + DFlash2</button>
+                <button type="button" class="jk-toc-btn" data-tier="tier-m5">4. Apple M5 Ultra · 256K</button>
+              </div>
+            </div>
+          </aside>
+
+          <!-- Main Documentation Article -->
+          <div class="jk-doc-article">
+            <div class="jk-doc-pager">
+              <a href="#architecture">&lArr; 六大支柱</a>
+              <a href="#top">Index</a>
+              <a href="#airlock">Privacy Airlock &rArr;</a>
+            </div>
+
+            <h2 id="poly-heading" class="jk-h1">PolyStrata MoE + BasinKV 实时路由演示台</h2>
+            <p class="jk-body">
+              面对 125B 参数级混合专家模型，传统全量加载在消费级显卡上寸步难行。<code class="jk-inline-code">PolyStrata</code> 按访问频次将专家权重切分为
+              <code class="jk-inline-code">Hot (GPU VRAM)</code>、<code class="jk-inline-code">Warm (System RAM)</code> 与 <code class="jk-inline-code">Cold (NVMe Prefetch)</code> 三级流水线，同时由
+              <code class="jk-inline-code">BasinKV</code> 压缩稀疏注意力键值缓存，令长上下文在 8 GB–24 GB 显存内稳定狂飙。
+            </p>
+
+            <!-- Tinted Pill Switcher (Jenkins signature: never solid primary) -->
+            <div class="jk-tier-tabs" role="tablist" aria-label="硬件档位选择">
+              <button type="button" class="jk-btn jk-btn-primary jk-tier-btn is-active" role="tab" aria-selected="true" data-tier="tier-8g">
+                8 GB · 128K
+              </button>
+              <button type="button" class="jk-btn jk-btn-secondary jk-tier-btn" role="tab" aria-selected="false" data-tier="tier-12g">
+                12 GB · 125B (45.5 tok/s)
+              </button>
+              <button type="button" class="jk-btn jk-btn-secondary jk-tier-btn" role="tab" aria-selected="false" data-tier="tier-24g">
+                24 GB 4090 D · DFlash2
+              </button>
+              <button type="button" class="jk-btn jk-btn-secondary jk-tier-btn" role="tab" aria-selected="false" data-tier="tier-m5">
+                Apple M5 Ultra · 256K
+              </button>
+            </div>
+
+            <!-- Interactive PolyStrata Canvas + Telemetry Readout -->
+            <div class="jk-poly-workbench">
+              <div class="jk-poly-metrics-bar">
+                <div class="jk-metric-box">
+                  <span class="jk-metric-label">当前硬件与模型</span>
+                  <strong class="jk-metric-val-sm" id="poly-model-name">Qwen4-35B-A3B · 消费级 8 GB VRAM</strong>
+                </div>
+                <div class="jk-metric-box">
+                  <span class="jk-metric-label">实时吞吐速率</span>
+                  <strong class="jk-metric-num"><span id="poly-tps">88.4</span> <small>tok/s</small></strong>
+                </div>
+                <div class="jk-metric-box">
+                  <span class="jk-metric-label">BasinKV 上下文</span>
+                  <strong class="jk-metric-num" id="poly-ctx">128K</strong>
+                </div>
+                <div class="jk-metric-box">
+                  <span class="jk-metric-label">云端 Token 费用</span>
+                  <strong class="jk-metric-num jk-cost-zero">¥0.00</strong>
+                </div>
+              </div>
+
+              <div class="jk-canvas-wrap">
+                <canvas id="jk-poly-canvas" width="840" height="320" aria-label="PolyStrata 热温冷专家调度与 BasinKV 稀疏曲线"></canvas>
+              </div>
+
+              <!-- Tier Allocation Bars -->
+              <div class="jk-strata-bars">
+                <div class="jk-strata-item">
+                  <div class="jk-strata-head">
+                    <span><span class="jk-callout-num">1</span> Hot Experts · GPU VRAM 驻留</span>
+                    <strong id="poly-hot-pct">64%</strong>
+                  </div>
+                  <div class="jk-bar-track"><div class="jk-bar-fill is-hot" id="poly-hot-bar" style="width:64%"></div></div>
+                </div>
+                <div class="jk-strata-item">
+                  <div class="jk-strata-head">
+                    <span><span class="jk-callout-num">2</span> Warm Experts · 系统 RAM 协同</span>
+                    <strong id="poly-warm-pct">28%</strong>
+                  </div>
+                  <div class="jk-bar-track"><div class="jk-bar-fill is-warm" id="poly-warm-bar" style="width:28%"></div></div>
+                </div>
+                <div class="jk-strata-item">
+                  <div class="jk-strata-head">
+                    <span><span class="jk-callout-num">3</span> Cold Experts · NVMe 零阻塞预取</span>
+                    <strong id="poly-cold-pct">8%</strong>
+                  </div>
+                  <div class="jk-bar-track"><div class="jk-bar-fill is-cold" id="poly-cold-bar" style="width:8%"></div></div>
+                </div>
+              </div>
+
+              <!-- Signature Jenkins Code Listing with Noto Serif caption & Callout Numbers -->
+              <figure class="jk-code-figure">
+                <figcaption class="jk-listing-caption">Lingerfile (Declarative PolyStrata Routing Profile)</figcaption>
+                <div class="jk-code-listing">
+                  <pre><code id="poly-lingerfile">pipeline {
+  runtime <span class="jk-str">'PolyStrata v0.13.0'</span>  <span class="jk-callout-inline">1</span>
+  model   <span class="jk-str">'Qwen4-35B-A3B'</span>
+  hardware { vram: <span class="jk-str">'8 GB'</span>; context: <span class="jk-str">'128K'</span>; kv: <span class="jk-str">'BasinKV-Sparse'</span> }  <span class="jk-callout-inline">2</span>
+  throughput <span class="jk-str">'82–94 tok/s @ 128K · ¥0.00 cloud fee'</span>  <span class="jk-callout-inline">3</span>
+}</code></pre>
+                </div>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Module 2: #airlock — Privacy Airlock Interactive Sandbox -->
+      <section class="jk-section jk-airlock-section" id="airlock" aria-labelledby="airlock-heading">
+        <div class="jk-container">
+          <div class="jk-airlock-header">
+            <div>
+              <h2 id="airlock-heading" class="jk-h1">Privacy Airlock 隐私气闸与透明流量边界</h2>
+              <p class="jk-lead">
+                云端协作前，敏感密钥、内网 IP 与项目代号在纯易失 RAM 实时脱敏为占位符——<code class="jk-inline-code">原词永不离机、永不落盘</code>；SSE 流式返回瞬间原位还原。需要绝对离线？一键拉下 <strong>Air-Gap 0 B 四进程纯本地硬锁</strong>。
+              </p>
+            </div>
+            <div class="jk-airgap-control">
+              <button type="button" class="jk-airgap-toggle" id="airgap-toggle" aria-pressed="false">
+                <span class="jk-airgap-led" id="airgap-led" aria-hidden="true"></span>
+                <span class="jk-airgap-copy">
+                  <strong id="airgap-title">Air-Gap 0 B 硬锁：已关闭</strong>
+                  <small id="airgap-sub">当前模式：易失 RAM 双向脱敏 + 云端协同</small>
+                </span>
+              </button>
+              <div class="jk-egress-badge" id="airgap-egress">
+                公网出站流量：<strong id="egress-bytes">1.42 KB (已脱敏)</strong>
+              </div>
+            </div>
+          </div>
+
+          <!-- Scenario Switcher -->
+          <div class="jk-scenario-bar" role="tablist" aria-label="脱敏演练场景">
+            <button type="button" class="jk-btn jk-btn-primary jk-scenario-btn is-active" data-scenario="0">
+              场景 A · 生产 API Key 脱敏
+            </button>
+            <button type="button" class="jk-btn jk-btn-secondary jk-scenario-btn" data-scenario="1">
+              场景 B · 内网拓扑 IP (10.24.8.19)
+            </button>
+            <button type="button" class="jk-btn jk-btn-secondary jk-scenario-btn" data-scenario="2">
+              场景 C · 机密代号与财务清单
+            </button>
+            <button type="button" class="jk-btn jk-btn-secondary" id="airlock-replay">
+              重新播放 SSE 还原
+            </button>
+          </div>
+
+          <!-- 3-Stage Volatile RAM Pipeline -->
+          <div class="jk-airlock-pipeline" id="airlock-pipeline">
+            <article class="jk-code-listing jk-stage-box">
+              <div class="jk-stage-head">
+                <span class="jk-callout-num">1</span>
+                <strong>本机输入（纯易失 RAM 截获）</strong>
+                <span class="jk-stage-tag">永不落盘</span>
+              </div>
+              <pre class="jk-stage-code" id="airlock-raw"></pre>
+            </article>
+
+            <div class="jk-stage-arrow" id="airlock-wire-1" aria-hidden="true">
+              <span class="jk-wire-label" id="wire-label-1">RAM 脱敏 →</span>
+            </div>
+
+            <article class="jk-code-listing jk-stage-box" id="airlock-cloud-box">
+              <div class="jk-stage-head">
+                <span class="jk-callout-num">2</span>
+                <strong id="airlock-mid-title">外发云端载荷（占位符隔离）</strong>
+                <span class="jk-stage-tag" id="airlock-mid-tag">零原词泄露</span>
+              </div>
+              <pre class="jk-stage-code" id="airlock-masked"></pre>
+            </article>
+
+            <div class="jk-stage-arrow" id="airlock-wire-2" aria-hidden="true">
+              <span class="jk-wire-label" id="wire-label-2">SSE 还原 →</span>
+            </div>
+
+            <article class="jk-code-listing jk-stage-box">
+              <div class="jk-stage-head">
+                <span class="jk-callout-num">3</span>
+                <strong>本机终端（毫秒级原位还原）</strong>
+                <span class="jk-stage-tag">Fill-Not-Reveal</span>
+              </div>
+              <pre class="jk-stage-code" id="airlock-restored"></pre>
+            </article>
+          </div>
+
+          <!-- 5-Category Network Activity Audit -->
+          <div class="jk-audit-strip" aria-label="Network Activity 五类边界透明审计">
+            <div class="jk-audit-title">
+              <strong>Network Activity · 五类进程边界实时审计</strong>
+              <span>Browser Open Kitchen 实时旁观 · 随时一键 <code>Take Over</code> 人工接管</span>
+            </div>
+            <div class="jk-audit-grid" id="airlock-audit-grid">
+              <div class="jk-audit-cell">
+                <span>1. 本地推理 loopback</span>
+                <strong class="jk-audit-val" data-cat="local">127.0.0.1 · 18.4 MB/s</strong>
+              </div>
+              <div class="jk-audit-cell">
+                <span>2. 脱敏云端代理</span>
+                <strong class="jk-audit-val" data-cat="cloud">1.42 KB (已脱敏)</strong>
+              </div>
+              <div class="jk-audit-cell">
+                <span>3. Memory Wiki 同步</span>
+                <strong class="jk-audit-val" data-cat="wiki">0 B (纯本机 Markdown)</strong>
+              </div>
+              <div class="jk-audit-cell">
+                <span>4. 凭据金库出站</span>
+                <strong class="jk-audit-val" data-cat="vault">0 B (Fill-Not-Reveal)</strong>
+              </div>
+              <div class="jk-audit-cell">
+                <span>5. 遥测 / 埋点上报</span>
+                <strong class="jk-audit-val" data-cat="telemetry">0 B (硬阻断)</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Module 3: #benchmarks — Georgia Blog Title + Post-Card Preview Shadow + 6-Tier Hardware & LoCoMo 95% -->
+      <section class="jk-section jk-benchmarks-section" id="benchmarks" aria-labelledby="bench-heading">
+        <div class="jk-container">
+          <div class="jk-blog-header">
+            <div>
+              <!-- 3rd and final reserved Georgia display use (28.8px weight 800) -->
+              <h2 id="bench-heading" class="jk-blog-title">LingerX 硬件基准与记忆评测实录</h2>
+              <p class="jk-lead">
+                100% 实机消费级硬件测量数据，涵盖 6 档 Mac 与 NVIDIA 显卡组合、LoCoMo 长程记忆基准及 36 项真实工作流 Linger Benchmark。
+              </p>
+            </div>
+            <div class="jk-filter-pills" role="tablist" aria-label="硬件平台筛选">
+              <button type="button" class="jk-btn jk-btn-primary jk-hw-filter is-active" data-vendor="all">全部 (6 档)</button>
+              <button type="button" class="jk-btn jk-btn-secondary jk-hw-filter" data-vendor="apple">Apple Mac (3)</button>
+              <button type="button" class="jk-btn jk-btn-secondary jk-hw-filter" data-vendor="nvidia">NVIDIA (3)</button>
+            </div>
+          </div>
+
+          <!-- 6-Tier Real Consumer Hardware Matrix -->
+          <div class="jk-hw-grid" id="jk-hw-grid">
+            <!-- Populated & animated by main.ts -->
+          </div>
+
+          <!-- Dual Comparison Post-Cards (signature post-card + post-card-preview level-3 shadow) -->
+          <div class="jk-compare-grid">
+            <article class="jk-post-card">
+              <div class="jk-post-card-preview">
+                <div class="jk-preview-head">
+                  <span class="jk-preview-kicker">LoCoMo Long-Term Memory Benchmark</span>
+                  <strong class="jk-preview-hero-num">95.0%</strong>
+                </div>
+                <div class="jk-chart-list" id="locomo-chart">
+                  <!-- Animated horizontal bars -->
+                </div>
+              </div>
+              <h3 class="jk-card-title">LingerX Memory Wiki 登顶 LoCoMo 长程记忆基准</h3>
+              <p class="jk-teaser">
+                纯文本本机 Markdown 知识图谱结合夜间 <code class="jk-inline-code">Dreaming</code> 递归整理，以 95.0% 超越 Zep (94.7%)、Mem0 (92.5%)、Hindsight (92.0%) 与 OpenAI Memory (52.9%)，零云端锁定。
+              </p>
+              <div class="jk-author-chip">
+                <span class="jk-avatar" aria-hidden="true">LW</span>
+                <span class="jk-author-name">LingerX Benchmark Suite</span>
+                <span class="jk-author-date">v0.13.0 核验</span>
+              </div>
+            </article>
+
+            <article class="jk-post-card">
+              <div class="jk-post-card-preview">
+                <div class="jk-preview-head">
+                  <span class="jk-preview-kicker">Linger Benchmark · 36 项真实工作流端到端</span>
+                  <strong class="jk-preview-hero-num">55.6% <small>(20/36)</small></strong>
+                </div>
+                <div class="jk-chart-list" id="linger-bench-chart">
+                  <!-- Animated horizontal bars -->
+                </div>
+              </div>
+              <h3 class="jk-card-title">本地 RTX 5060 8 GB 反超云端闭源模型</h3>
+              <p class="jk-teaser">
+                在 36 项真实多步骤工程任务中，本地 8 GB 显卡运行 <code class="jk-inline-code">Inkling 2 Mini</code> 取得 <strong>55.6% (20/36)</strong> 通过率，显著领先 GPT-5.6-Sol (41.7%) 与 GPT-5.6-Luna (22.2%)。
+              </p>
+              <div class="jk-author-chip">
+                <span class="jk-avatar" aria-hidden="true">SB</span>
+                <span class="jk-author-name">SimplexAI Eval Lab</span>
+                <span class="jk-author-date">36 Tasks E2E</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Module 4: #install — Signature Jenkins Download Page + Ed25519 Dry-Run + SHA-256 Approval Card -->
+      <section class="jk-section jk-download-section" id="install" aria-labelledby="install-heading">
+        <div class="jk-container">
+          <div class="jk-section-head">
+            <h2 id="install-heading" class="jk-h1">下载与部署 · Ed25519 Fail-Closed 可验真供应链</h2>
+            <p class="jk-lead">
+              免 <code class="jk-inline-code">sudo</code> / 免 UAC 权限，一行命令全自动部署并强制校验 SHA-256 与 Cloudflare Worker 边缘 Ed25519 签名；升级完整保留 <code class="jk-inline-code">~/.lingerx</code> 本地记忆库。
+            </p>
+          </div>
+
+          <div class="jk-download-two-col">
+            <!-- Left Column: One-Liner + Jenkins Stacked Download Rows (2px gap, no borders!) -->
+            <div class="jk-download-col">
+              <div class="jk-col-title-row">
+                <h3 class="jk-h4">稳定正式版 (v0.13.0 LTS)</h3>
+                <div class="jk-os-tabs" role="tablist" aria-label="安装平台切换">
+                  <button type="button" class="jk-btn jk-btn-primary jk-os-btn is-active" data-os="macos">macOS</button>
+                  <button type="button" class="jk-btn jk-btn-secondary jk-os-btn" data-os="windows">Windows</button>
+                  <button type="button" class="jk-btn jk-btn-secondary jk-os-btn" data-os="linux">Linux</button>
+                  <button type="button" class="jk-btn jk-btn-secondary jk-os-btn" data-os="mobile">Mobile</button>
+                </div>
+              </div>
+
+              <!-- download-row-lead (88px, rounded.md top, 4px bottom) -->
+              <div class="jk-download-stack">
+                <div class="jk-download-row-lead">
+                  <div class="jk-dl-lead-main">
+                    <div class="jk-dl-lead-title" id="os-install-title">macOS Apple Silicon · 一行安装脚本</div>
+                    <code class="jk-dl-cmd" id="os-install-cmd">curl -fsSL https://lingerx.oldwinter.top/install.sh | sh</code>
+                    <div class="jk-dl-checksum" id="os-install-meta">
+                      Ed25519 指纹: a567f3d300e29dcfae274629069c93f36d3f33f96fb941ef67596518fb151f2c
+                    </div>
+                  </div>
+                  <button type="button" class="jk-btn-copy" id="copy-install-btn" title="复制安装命令" aria-label="复制安装命令">
+                    <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6">
+                      <rect x="5" y="5" width="8.5" height="8.5" rx="1.5" />
+                      <path d="M3.5 11H3a1.5 1.5 0 0 1-1.5-1.5V3A1.5 1.5 0 0 1 3 1.5h6.5A1.5 1.5 0 0 1 11 3v.5" />
+                    </svg>
+                  </button>
+                </div>
+
+                <!-- Stacked download-rows with 2px gap and NO borders -->
+                <div class="jk-download-row" data-os-row="macos">
+                  <span class="jk-dl-pkg">macOS Apple Silicon (<code>.dmg</code> 原生签名包)</span>
+                  <span class="jk-dl-note">免 sudo · 保留 ~/.lingerx</span>
+                </div>
+                <div class="jk-download-row" data-os-row="windows">
+                  <span class="jk-dl-pkg">Windows x64 (<code>setup.exe</code> / <code>portable.zip</code>)</span>
+                  <span class="jk-dl-note">内置 PowerShell &amp; Git Bash · 无需 WSL</span>
+                </div>
+                <div class="jk-download-row" data-os-row="linux">
+                  <span class="jk-dl-pkg">Linux x64 (<code>.tar.gz</code> / Docker Compose)</span>
+                  <span class="jk-dl-note">SHA-256 强制校验</span>
+                </div>
+                <div class="jk-download-row" data-os-row="mobile">
+                  <span class="jk-dl-pkg">Android (<code>.apk</code>) + iOS TestFlight</span>
+                  <span class="jk-dl-note">局域网配对伴侣端</span>
+                </div>
+              </div>
+
+              <div class="jk-dryrun-actions">
+                <button type="button" class="jk-btn jk-btn-primary" id="run-dryrun-btn">
+                  运行 LINGERX_DRY_RUN=1 预检验签
+                </button>
+                <span class="jk-copy-toast" id="copy-toast" role="status" aria-live="polite"></span>
+              </div>
+
+              <!-- Dry-Run Terminal Console in Jenkins code-listing frame -->
+              <figure class="jk-code-figure">
+                <figcaption class="jk-listing-caption">Cloudflare Worker Edge Ed25519 Fail-Closed Verification</figcaption>
+                <div class="jk-code-listing jk-dryrun-console">
+                  <pre><code id="dryrun-output">$ LINGERX_DRY_RUN=1 curl -fsSL https://lingerx.oldwinter.top/install.sh | sh
+[dry-run] 点击上方按钮启动零副作用 Ed25519 公钥指纹核验演示…</code></pre>
+                </div>
+              </figure>
+            </div>
+
+            <!-- Right Column: SHA-256 Payload Hash Lock Interactive Approval Card -->
+            <div class="jk-download-col">
+              <div class="jk-col-title-row">
+                <h3 class="jk-h4">外发前 SHA-256 载荷哈希锁审批卡</h3>
+                <span class="jk-badge-inline" id="hash-status-pill">待审批 · SEALED</span>
+              </div>
+
+              <div class="jk-approval-card" id="approval-card">
+                <div class="jk-approval-meta">
+                  <div>
+                    <span class="jk-caption-label">发起进程</span>
+                    <strong>Herdr-Core · Agent #04 (Codex)</strong>
+                  </div>
+                  <div>
+                    <span class="jk-caption-label">目标动作</span>
+                    <strong>外发构建报告至外部 Webhook</strong>
+                  </div>
+                </div>
+
+                <div class="jk-payload-block">
+                  <div class="jk-payload-label">
+                    <span>待签发外发载荷（防 TOCTOU 锁定）</span>
+                    <span id="tamper-indicator" class="jk-tamper-ok">完整未篡改 (0-bit diff)</span>
+                  </div>
+                  <pre class="jk-payload-pre" id="approval-payload">{
+  "action": "publish_release_notes",
+  "version": "v0.13.0",
+  "target": "https://hooks.team.example/release",
+  "secrets_scrubbed": true,
+  "amount_usd": 0
+}</pre>
+                </div>
+
+                <div class="jk-hash-compare">
+                  <div class="jk-hash-line">
+                    <span class="jk-caption-label">锁定基准 SHA-256</span>
+                    <code id="hash-expected">9f4b2c8e7a10d53c1b84e629d7a3f01c4b2e8d9a6f1c3e5b7d9a2c4f6e8b1a3d</code>
+                  </div>
+                  <div class="jk-hash-line">
+                    <span class="jk-caption-label">实时校验 SHA-256</span>
+                    <code id="hash-actual">9f4b2c8e7a10d53c1b84e629d7a3f01c4b2e8d9a6f1c3e5b7d9a2c4f6e8b1a3d</code>
+                  </div>
+                </div>
+
+                <div class="jk-approval-actions">
+                  <button type="button" class="jk-btn jk-btn-primary" id="btn-approve-payload">
+                    校验并批准放行
+                  </button>
+                  <button type="button" class="jk-btn jk-btn-secondary" id="btn-tamper-payload">
+                    模拟 1 字节篡改熔断
+                  </button>
+                  <button type="button" class="jk-btn jk-btn-secondary" id="btn-reset-payload">
+                    重置载荷
+                  </button>
+                </div>
+
+                <div class="jk-approval-log" id="approval-log" role="status" aria-live="polite">
+                  等待操作员确认：批准瞬间将重算载荷 SHA-256，任何 1-bit 变动都会触发 Fail-Closed 硬熔断。
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Sponsor / Ecosystem Band (#f2f3f3) + Contributor Thanks Card (#f4f1ee) -->
+      <section class="jk-sponsor-band" aria-label="多 Agent 生态协同与开源致谢">
+        <div class="jk-container jk-sponsor-inner">
+          <p class="jk-sponsor-intro">跨端协同与本机记忆图谱已原生兼容主流编码代理与开源标准：</p>
+          <div class="jk-vendor-grid">
+            <div class="jk-vendor-card"><strong>Claude Code</strong><span>L1 热保活 · Memory Wiki 互通</span></div>
+            <div class="jk-vendor-card"><strong>Codex CLI</strong><span>Herdr-Core 结构化 Diff 视图</span></div>
+            <div class="jk-vendor-card"><strong>Pi &amp; Antigravity</strong><span>共享 Markdown 图谱与气闸</span></div>
+          </div>
+
+          <div class="jk-thanks-card">
+            <div class="jk-thanks-avatar" aria-hidden="true">LX</div>
+            <div class="jk-thanks-body">
+              <p>
+                致谢开源社区与上游 <a href="https://github.com/oldwinter/linger" target="_blank" rel="noreferrer">oldwinter/linger</a>
+                及 <a href="https://lingerx.oldwinter.top" target="_blank" rel="noreferrer">LingerX v0.13.0</a> 贡献者，让消费级个人硬件拥有企业级 AI 算力主权。
+              </p>
+              <span class="jk-thanks-meta">Modified Apache 2.0 · Ed25519 Signed Desktop Release</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Cerulean Footer (#1077ad) -->
+    <footer class="jk-footer" role="contentinfo">
+      <div class="jk-container jk-footer-grid">
+        <div class="jk-footer-brand">
+          <div class="jk-footer-license">
+            <p class="jk-footer-title-line">LingerX v0.13.0 · Modified Apache 2.0</p>
+            <p>
+              上游项目 Linger 版权声明：&copy; 2026 SIMPLEX AI TECHNOLOGIES PTE. LTD. 保留所有合法合规署名与 Modified Apache 2.0 开源许可。
+            </p>
+            <p>
+              设计系统规范来源：<code>voltagent/awesome-design-md</code> · <code>getdesign.md</code> · 风格 <code>jenkins</code>。本页面为 LingerX 设计系统画廊展示，与 Jenkins 项目无官方隶属关系。
+            </p>
+          </div>
+        </div>
+
+        <div class="jk-footer-col">
+          <h4>Resources</h4>
+          <ul>
+            <li><a href="#install">下载 v0.13.0</a></li>
+            <li><a href="#polystrata">PolyStrata 路由台</a></li>
+            <li><a href="#airlock">Privacy Airlock</a></li>
+            <li><a href="#benchmarks">硬件实测基准</a></li>
+          </ul>
+        </div>
+
+        <div class="jk-footer-col">
+          <h4>Project</h4>
+          <ul>
+            <li><a href="https://lingerx.oldwinter.top" target="_blank" rel="noreferrer">LingerX 官网</a></li>
+            <li><a href="https://github.com/oldwinter/linger" target="_blank" rel="noreferrer">GitHub 仓库</a></li>
+            <li><a href="#install">Ed25519 公钥验签</a></li>
+            <li><a href="#architecture">Herdr-Core 内核</a></li>
+          </ul>
+        </div>
+
+        <div class="jk-footer-col">
+          <h4>Security</h4>
+          <ul>
+            <li><a href="#airlock">Air-Gap 0 B 硬锁</a></li>
+            <li><a href="#airlock">Fill-Not-Reveal 金库</a></li>
+            <li><a href="#install">SHA-256 载荷审批</a></li>
+            <li><a href="#benchmarks">LoCoMo 95.0% 评测</a></li>
+          </ul>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Quick Search Modal (⌘K) -->
+    <div class="jk-modal-backdrop" id="jk-search-modal" hidden role="dialog" aria-modal="true" aria-labelledby="search-modal-title">
+      <div class="jk-modal">
+        <div class="jk-modal-head">
+          <strong id="search-modal-title">快速跳转到 LingerX 模块</strong>
+          <button type="button" class="jk-btn jk-btn-secondary jk-modal-close" id="jk-search-close">ESC 关闭</button>
+        </div>
+        <input type="search" id="jk-search-input" class="jk-modal-input" placeholder="输入关键词：PolyStrata、BasinKV、Air-Gap、LoCoMo、Ed25519…" />
+        <div class="jk-modal-results" id="jk-search-results"></div>
+      </div>
+    </div>
+
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

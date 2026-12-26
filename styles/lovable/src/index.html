@@ -1,0 +1,557 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LingerX v0.13.0 — Your agents. Your machine. Your rules. (Lovable Edition)</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23f7f4ed'/%3E%3Cpath d='M32 49s-15-9.4-15-21.2C17 21 22.3 16 28.4 16c3.2 0 5.6 1.5 3.6 4.2 2-2.7 4.4-4.2 7.6-4.2C45.7 16 51 21 51 27.8 51 39.6 32 49 32 49z' fill='%231c1c1c'/%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <!-- Fixed Warm Parchment Nav -->
+    <header class="lv-nav" role="banner">
+      <div class="lv-nav-inner">
+        <a href="#top" class="lv-brand" aria-label="LingerX Home">
+          <span class="lv-brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none">
+              <defs>
+                <linearGradient id="lvHeart" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#f2795e" />
+                  <stop offset="52%" stop-color="#d96b96" />
+                  <stop offset="100%" stop-color="#5d84e8" />
+                </linearGradient>
+              </defs>
+              <rect x="2" y="2" width="20" height="20" rx="6" fill="url(#lvHeart)" />
+              <path d="M8.5 8v8h7" stroke="#fcfbf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </span>
+          <span class="lv-brand-name">LingerX</span>
+          <span class="lv-brand-ver">v0.13.0</span>
+        </a>
+
+        <nav class="lv-nav-links" aria-label="主导航">
+          <a href="#polystrata">PolyStrata</a>
+          <a href="#airlock">Privacy Airlock</a>
+          <a href="#benchmarks">实测基准</a>
+          <a href="#pillars">核心架构</a>
+          <a href="#install">安装与验签</a>
+        </nav>
+
+        <div class="lv-nav-actions">
+          <a href="https://github.com/oldwinter/linger" target="_blank" rel="noreferrer" class="lv-btn lv-btn-ghost lv-btn-sm">
+            GitHub
+          </a>
+          <a href="#install" class="lv-btn lv-btn-dark lv-btn-sm">下载 v0.13.0</a>
+          <button type="button" class="lv-menu-btn" id="lv-menu-toggle" aria-expanded="false" aria-label="展开菜单">
+            <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6">
+              <path d="M3 6h14M3 10h14M3 14h14" stroke-linecap="round" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="lv-mobile-menu" id="lv-mobile-menu" hidden>
+        <a href="#polystrata">PolyStrata 路由</a>
+        <a href="#airlock">Privacy Airlock</a>
+        <a href="#benchmarks">实测基准</a>
+        <a href="#pillars">核心架构</a>
+        <a href="#install">安装与验签</a>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- Centered Editorial Hero with Soft Warm Atmospheric Canvas Wash + Signature AI Prompt Composer -->
+      <section class="lv-hero" aria-labelledby="lv-hero-title">
+        <canvas id="lv-aura-canvas" class="lv-aura-canvas" aria-hidden="true"></canvas>
+
+        <div class="lv-container lv-hero-inner">
+          <div class="lv-hero-eyebrow">
+            <span class="lv-eyebrow-dot" aria-hidden="true"></span>
+            <span>LingerX v0.13.0 · Ed25519 签名桌面正式版 · Modified Apache 2.0</span>
+          </div>
+
+          <h1 id="lv-hero-title" class="lv-display-hero">
+            你的 AI 团队，<br />跑在你自己的电脑上。
+          </h1>
+
+          <p class="lv-hero-subtitle">
+            按你的规矩办事 — Your agents. Your machine. Your rules. 用消费级 12 GB 显卡驱动 125B 旗舰模型、95.0% LoCoMo 本机纯文本记忆库，以及零云端泄露的易失内存气闸。
+          </p>
+
+          <!-- Signature Lovable Interactive AI Command Prompt Box -->
+          <div class="lv-composer" id="lv-composer">
+            <div class="lv-composer-top">
+              <label for="lv-prompt-input" class="lv-sr-only">向本机 LingerX 代理团队下达指令</label>
+              <textarea
+                id="lv-prompt-input"
+                class="lv-composer-textarea"
+                rows="2"
+                placeholder="给你的本机 AI 团队下达任务，或点击下方快捷场景体验实时编排…"
+              >在 RTX 3060 12 GB + 64 GB RAM 上以 PolyStrata 启动 Qwen3.8-Flash-Next (125B)，并开启易失 RAM 脱敏守护。</textarea>
+            </div>
+
+            <div class="lv-composer-toolbar">
+              <div class="lv-composer-pills">
+                <button type="button" class="lv-pill-toggle is-on" id="lv-pill-plan" aria-pressed="true">
+                  <span class="lv-pill-dot"></span>
+                  <span>PolyStrata 分层</span>
+                </button>
+                <button type="button" class="lv-pill-toggle" id="lv-pill-airgap" aria-pressed="false">
+                  <span class="lv-pill-dot"></span>
+                  <span>Air-Gap 0 B</span>
+                </button>
+                <button type="button" class="lv-pill-toggle is-on" id="lv-pill-wiki" aria-pressed="true">
+                  <span class="lv-pill-dot"></span>
+                  <span>Memory Wiki 95%</span>
+                </button>
+              </div>
+              <button type="button" class="lv-btn lv-btn-dark lv-run-prompt-btn" id="lv-run-prompt">
+                <span>执行本机编排</span>
+                <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <path d="M3 8h10M9 4l4 4-4 4" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+            </div>
+
+            <!-- Live Response Strip inside Composer -->
+            <div class="lv-composer-output" id="lv-composer-output" aria-live="polite">
+              <span class="lv-out-badge">Herdr-Core · LIVE</span>
+              <span id="lv-composer-msg">
+                就绪：Hot 专家已驻留 VRAM · Qwen3.8-Flash-Next 实测 45.5 tok/s · 云端 Token 费 ¥0.00
+              </span>
+            </div>
+          </div>
+
+          <!-- Suggestion Pills (9999px) -->
+          <div class="lv-suggestions" aria-label="快捷指令建议">
+            <button type="button" class="lv-suggest-chip" data-preset="poly">12 GB 跑 125B (45.5 tok/s)</button>
+            <button type="button" class="lv-suggest-chip" data-preset="dflash">4090 D + DFlash2 飙至 399 tok/s</button>
+            <button type="button" class="lv-suggest-chip" data-preset="airgap">切换 Air-Gap 0 B 纯本地硬锁</button>
+            <button type="button" class="lv-suggest-chip" data-preset="wiki">同步 95.0% LoCoMo 本机 Wiki</button>
+          </div>
+
+          <div class="lv-hero-ctas">
+            <a href="#install" class="lv-btn lv-btn-dark">立即部署 LingerX v0.13.0</a>
+            <a href="#polystrata" class="lv-btn lv-btn-ghost">查看实时架构演示</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Lovable Signature Editorial Stats Bar -->
+      <section class="lv-stats-section" aria-label="核心实测指标">
+        <div class="lv-container">
+          <div class="lv-stats-bar">
+            <div class="lv-stat-item">
+              <div class="lv-stat-num">125B</div>
+              <div class="lv-stat-label">12 GB 显卡直跑 Claude 级模型 · 45.5 tok/s</div>
+            </div>
+            <div class="lv-stat-item">
+              <div class="lv-stat-num">399</div>
+              <div class="lv-stat-label">RTX 4090 D + DFlash2 峰值 tok/s @ 256K</div>
+            </div>
+            <div class="lv-stat-item">
+              <div class="lv-stat-num">95.0%</div>
+              <div class="lv-stat-label">LoCoMo 长程记忆基准第一 · 本机纯文本</div>
+            </div>
+            <div class="lv-stat-item">
+              <div class="lv-stat-num">¥0.00</div>
+              <div class="lv-stat-label">全本地推理零云端 Token 费 · 0 B 硬锁</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Module 1: #polystrata — Warm Notebook PolyStrata MoE + BasinKV Workbench -->
+      <section class="lv-section" id="polystrata" aria-labelledby="lv-poly-heading">
+        <div class="lv-container">
+          <div class="lv-section-head">
+            <span class="lv-section-tag">01 · PolyStrata + BasinKV</span>
+            <h2 id="lv-poly-heading" class="lv-h2">消费级硬件的旗舰本地大脑</h2>
+            <p class="lv-body-lg">
+              热专家驻留 GPU VRAM、温专家协同系统 RAM、冷专家零阻塞调入 NVMe；搭配 BasinKV 稀疏长上下文卸载，让 8 GB 到 Apple M5 Ultra 都能安稳跑出旗舰级吞吐。
+            </p>
+          </div>
+
+          <div class="lv-workbench-card">
+            <div class="lv-workbench-head">
+              <div class="lv-tier-selector" role="tablist" aria-label="硬件档位选择">
+                <button type="button" class="lv-pill-btn is-active" role="tab" aria-selected="true" data-tier="8g">8 GB · 128K</button>
+                <button type="button" class="lv-pill-btn" role="tab" aria-selected="false" data-tier="12g">12 GB · 125B (45.5 tok/s)</button>
+                <button type="button" class="lv-pill-btn" role="tab" aria-selected="false" data-tier="24g">24 GB 4090 D · DFlash2</button>
+                <button type="button" class="lv-pill-btn" role="tab" aria-selected="false" data-tier="m5">Apple M5 Ultra · 256K</button>
+              </div>
+              <div class="lv-workbench-cost">云端 Token 成本：<span>¥0.00</span></div>
+            </div>
+
+            <div class="lv-poly-body">
+              <div class="lv-poly-canvas-box">
+                <canvas id="lv-poly-canvas" width="760" height="330" aria-label="PolyStrata 专家路由与 BasinKV 曲线画布"></canvas>
+              </div>
+
+              <div class="lv-poly-specs">
+                <div class="lv-spec-hero">
+                  <span class="lv-caption">实时吞吐速率</span>
+                  <div class="lv-spec-big">
+                    <span id="lv-poly-tps">88.4</span>
+                    <small>tok/s</small>
+                  </div>
+                  <p class="lv-spec-desc" id="lv-poly-desc">
+                    Qwen4-35B-A3B 在消费级 8 GB 显存下稳定达到 82–94 tok/s @ 128K 上下文。
+                  </p>
+                </div>
+
+                <div class="lv-spec-meta-grid">
+                  <div class="lv-meta-cell">
+                    <span>实测模型</span>
+                    <strong id="lv-poly-model">Qwen4-35B-A3B</strong>
+                  </div>
+                  <div class="lv-meta-cell">
+                    <span>BasinKV 窗口</span>
+                    <strong id="lv-poly-ctx">128K Sparse</strong>
+                  </div>
+                </div>
+
+                <div class="lv-tier-meters">
+                  <div class="lv-meter-row">
+                    <div class="lv-meter-labels"><span>Hot · GPU VRAM</span><span id="lv-hot-val">64%</span></div>
+                    <div class="lv-meter-track"><div class="lv-meter-fill is-charcoal" id="lv-hot-bar" style="width:64%"></div></div>
+                  </div>
+                  <div class="lv-meter-row">
+                    <div class="lv-meter-labels"><span>Warm · System RAM</span><span id="lv-warm-val">28%</span></div>
+                    <div class="lv-meter-track"><div class="lv-meter-fill is-mid" id="lv-warm-bar" style="width:28%"></div></div>
+                  </div>
+                  <div class="lv-meter-row">
+                    <div class="lv-meter-labels"><span>Cold · NVMe Prefetch</span><span id="lv-cold-val">8%</span></div>
+                    <div class="lv-meter-track"><div class="lv-meter-fill is-soft" id="lv-cold-bar" style="width:8%"></div></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Module 2: #airlock — Warm Editorial Privacy Airlock Notebook Sandbox -->
+      <section class="lv-section" id="airlock" aria-labelledby="lv-airlock-heading">
+        <div class="lv-container">
+          <div class="lv-section-head lv-head-split">
+            <div>
+              <span class="lv-section-tag">02 · Privacy Airlock</span>
+              <h2 id="lv-airlock-heading" class="lv-h2">纯易失内存脱敏，原词永不离机</h2>
+              <p class="lv-body-lg">
+                云端调用前自动替换密钥、内网 IP 与项目代号，SSE 流式返回瞬间原位还原。拉起 Air-Gap 硬锁后，四进程全本地运行，公网出站硬阻断归零。
+              </p>
+            </div>
+
+            <div class="lv-airgap-box">
+              <button type="button" class="lv-pill-toggle lv-airgap-pill" id="lv-airgap-btn" aria-pressed="false">
+                <span class="lv-pill-dot"></span>
+                <span id="lv-airgap-label">Air-Gap 0 B 纯本地硬锁：关闭</span>
+              </button>
+              <div class="lv-egress-line">
+                当前公网出站：<strong id="lv-egress-readout">1.42 KB · 已脱敏</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="lv-workbench-card">
+            <div class="lv-airlock-controls">
+              <div class="lv-tier-selector" role="tablist" aria-label="脱敏演练场景">
+                <button type="button" class="lv-pill-btn is-active lv-sc-btn" data-sc="0">场景 1 · API Key 密钥</button>
+                <button type="button" class="lv-pill-btn lv-sc-btn" data-sc="1">场景 2 · 内网 IP (10.24.8.19)</button>
+                <button type="button" class="lv-pill-btn lv-sc-btn" data-sc="2">场景 3 · 机密项目代号</button>
+              </div>
+              <button type="button" class="lv-btn lv-btn-ghost lv-btn-sm" id="lv-airlock-replay">重放 SSE 还原</button>
+            </div>
+
+            <div class="lv-airlock-columns" id="lv-airlock-columns">
+              <article class="lv-notebook-pane">
+                <div class="lv-pane-head">
+                  <span>01 · 本机输入（易失 RAM）</span>
+                  <span class="lv-pane-chip">永不落盘</span>
+                </div>
+                <pre class="lv-mono-pane" id="lv-al-raw"></pre>
+              </article>
+
+              <article class="lv-notebook-pane" id="lv-al-mid-pane">
+                <div class="lv-pane-head">
+                  <span id="lv-al-mid-title">02 · 外发载荷（占位符隔离）</span>
+                  <span class="lv-pane-chip" id="lv-al-mid-chip">零原词泄露</span>
+                </div>
+                <pre class="lv-mono-pane" id="lv-al-masked"></pre>
+              </article>
+
+              <article class="lv-notebook-pane">
+                <div class="lv-pane-head">
+                  <span>03 · SSE 流式原位还原</span>
+                  <span class="lv-pane-chip">Fill-Not-Reveal</span>
+                </div>
+                <pre class="lv-mono-pane" id="lv-al-restored"></pre>
+              </article>
+            </div>
+
+            <!-- 5-Category Network Activity Ledger -->
+            <div class="lv-audit-ledger">
+              <div class="lv-ledger-head">
+                <span>Network Activity · 五类边界实时审计</span>
+                <span>Browser Open Kitchen 实时旁观 · 随时一键 <u>Take Over</u> 人工接管</span>
+              </div>
+              <div class="lv-ledger-grid">
+                <div class="lv-ledger-item">
+                  <span>1. 本地推理回环</span>
+                  <strong>127.0.0.1 · 18.4 MB/s</strong>
+                </div>
+                <div class="lv-ledger-item">
+                  <span>2. 脱敏云端代理</span>
+                  <strong id="lv-ledger-cloud">1.42 KB (已脱敏)</strong>
+                </div>
+                <div class="lv-ledger-item">
+                  <span>3. Memory Wiki</span>
+                  <strong>0 B (本机 Markdown)</strong>
+                </div>
+                <div class="lv-ledger-item">
+                  <span>4. 凭据金库</span>
+                  <strong>0 B (Fill-Not-Reveal)</strong>
+                </div>
+                <div class="lv-ledger-item">
+                  <span>5. 遥测统计</span>
+                  <strong>0 B (硬阻断)</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Module 3: #benchmarks — Lovable Template Gallery 6-Tier Hardware + LoCoMo 95% -->
+      <section class="lv-section" id="benchmarks" aria-labelledby="lv-bench-heading">
+        <div class="lv-container">
+          <div class="lv-section-head lv-head-split">
+            <div>
+              <span class="lv-section-tag">03 · Hardware &amp; Memory Benchmarks</span>
+              <h2 id="lv-bench-heading" class="lv-h2">6 档真实消费级硬件与记忆基准</h2>
+              <p class="lv-body-lg">
+                没有云端 A100 跑分幻觉。每一组吞吐速度、SimplexAI 评分、LoCoMo 95.0% 与 Linger Benchmark 55.6% (20/36) 均在真实桌面设备上实测核验。
+              </p>
+            </div>
+
+            <div class="lv-tier-selector" role="tablist" aria-label="硬件筛选">
+              <button type="button" class="lv-pill-btn is-active lv-hw-btn" data-vendor="all">全部 (6)</button>
+              <button type="button" class="lv-pill-btn lv-hw-btn" data-vendor="apple">Apple Mac (3)</button>
+              <button type="button" class="lv-pill-btn lv-hw-btn" data-vendor="nvidia">NVIDIA (3)</button>
+            </div>
+          </div>
+
+          <div class="lv-gallery-grid" id="lv-hw-gallery">
+            <!-- Populated by main.ts -->
+          </div>
+
+          <!-- Dual Opacity-Driven Comparison Cards -->
+          <div class="lv-bench-split">
+            <article class="lv-bench-card">
+              <div class="lv-bench-top">
+                <div>
+                  <h3 class="lv-card-title">LoCoMo 长程记忆基准</h3>
+                  <p class="lv-caption">告诉一个助手，跨 Claude Code / Codex / Pi / Antigravity 全员共享</p>
+                </div>
+                <div class="lv-bench-big">95.0%</div>
+              </div>
+              <div class="lv-bars-list" id="lv-locomo-bars"></div>
+            </article>
+
+            <article class="lv-bench-card">
+              <div class="lv-bench-top">
+                <div>
+                  <h3 class="lv-card-title">Linger Benchmark (36 项端到端工作流)</h3>
+                  <p class="lv-caption">Inkling 2 Mini 运行于本地 RTX 5060 8 GB</p>
+                </div>
+                <div class="lv-bench-big">55.6% <span>(20/36)</span></div>
+              </div>
+              <div class="lv-bars-list" id="lv-linger-bars"></div>
+              <p class="lv-bench-note">
+                夜间 <u>Dreaming</u> 递归自学习规则 + 安静自动化契约（无变化 0 Token 零打扰）+ <code>--on</code> 持续事件监听。
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Core Architecture Pillars (L1/L2, Herdr-Core, Another Me) -->
+      <section class="lv-section lv-pillars-section" id="pillars" aria-labelledby="lv-pillars-heading">
+        <div class="lv-container">
+          <div class="lv-section-head">
+            <span class="lv-section-tag">04 · Resilient Local Runtime</span>
+            <h2 id="lv-pillars-heading" class="lv-h2">为跨夜运行打造的永不断电内核</h2>
+          </div>
+
+          <div class="lv-pillars-grid">
+            <article class="lv-card">
+              <span class="lv-card-index">L1 / L2</span>
+              <h3 class="lv-card-title">桌面热升级保活 &amp; 断点续跑</h3>
+              <p class="lv-card-copy">
+                L1 更新桌面壳绝不杀掉正在干活的 Claude Code、Codex、Pi 与 Antigravity；L2 意外重启后自动从检查点无缝恢复长程任务。
+              </p>
+            </article>
+
+            <article class="lv-card">
+              <span class="lv-card-index">Herdr-Core</span>
+              <h3 class="lv-card-title">WebGL 分屏终端与结构化 Diff</h3>
+              <p class="lv-card-copy">
+                在单一流畅画布内并行观测多 Agent 终端输出与代码变更审阅，兼顾终端效率与人类直觉。
+              </p>
+            </article>
+
+            <article class="lv-card">
+              <span class="lv-card-index">24 GB RAM</span>
+              <h3 class="lv-card-title">四级进程归因 &amp; 安全减压防 OOM</h3>
+              <p class="lv-card-copy">
+                精准透视消费级 24 GB 内存的每一层开销，一键安全释放冷缓存并严格保护活跃 Agent 进程。
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Module 4: #install — One-Liner Studio + Ed25519 Dry-Run + SHA-256 Approval Sheet -->
+      <section class="lv-section" id="install" aria-labelledby="lv-install-heading">
+        <div class="lv-container">
+          <div class="lv-section-head">
+            <span class="lv-section-tag">05 · Verified Supply Chain</span>
+            <h2 id="lv-install-heading" class="lv-h2">一行命令部署，Ed25519 Fail-Closed 可验真</h2>
+            <p class="lv-body-lg">
+              免 sudo、免 UAC、升级完整保留 <code>~/.lingerx</code>。每一次下载都经 Cloudflare Worker 边缘 Ed25519 验签，每一次外发都经 SHA-256 载荷哈希锁把关。
+            </p>
+          </div>
+
+          <div class="lv-install-grid">
+            <!-- Left: 4-Platform Installer + Dry-Run Verification -->
+            <div class="lv-workbench-card lv-install-panel">
+              <div class="lv-install-top">
+                <div class="lv-tier-selector" role="tablist" aria-label="安装平台">
+                  <button type="button" class="lv-pill-btn is-active lv-os-btn" data-os="macos">macOS</button>
+                  <button type="button" class="lv-pill-btn lv-os-btn" data-os="windows">Windows</button>
+                  <button type="button" class="lv-pill-btn lv-os-btn" data-os="linux">Linux</button>
+                  <button type="button" class="lv-pill-btn lv-os-btn" data-os="mobile">Mobile</button>
+                </div>
+                <span class="lv-caption" id="lv-os-pkg">Apple Silicon (.dmg)</span>
+              </div>
+
+              <div class="lv-cmd-box">
+                <code id="lv-os-cmd">curl -fsSL https://lingerx.oldwinter.top/install.sh | sh</code>
+                <button type="button" class="lv-btn lv-btn-dark lv-btn-sm" id="lv-copy-btn">复制命令</button>
+              </div>
+              <div class="lv-os-footnote">
+                <span id="lv-os-note">免 sudo · 强制 SHA-256 校验 · 升级保留 ~/.lingerx</span>
+                <span class="lv-copy-feedback" id="lv-copy-feedback" aria-live="polite"></span>
+              </div>
+
+              <div class="lv-dryrun-bar">
+                <button type="button" class="lv-btn lv-btn-ghost lv-btn-sm" id="lv-dryrun-btn">
+                  运行 LINGERX_DRY_RUN=1 模拟验签
+                </button>
+                <span class="lv-caption">零副作用预检</span>
+              </div>
+
+              <pre class="lv-mono-pane lv-dryrun-log" id="lv-dryrun-log">$ LINGERX_DRY_RUN=1 curl -fsSL https://lingerx.oldwinter.top/install.sh | sh
+固定公钥指纹: a567f3d300e29dcfae274629069c93f36d3f33f96fb941ef67596518fb151f2c
+点击上方按钮播放 Ed25519 Fail-Closed 边缘验签流程…</pre>
+            </div>
+
+            <!-- Right: Interactive SHA-256 Payload Hash Lock Approval Card -->
+            <div class="lv-workbench-card lv-approval-panel">
+              <div class="lv-approval-head">
+                <div>
+                  <h3 class="lv-card-title">SHA-256 载荷哈希锁审批卡</h3>
+                  <p class="lv-caption">外发前锁定原始字节流 · 1 字节篡改即熔断</p>
+                </div>
+                <span class="lv-seal-pill" id="lv-seal-pill">SEALED · 待审批</span>
+              </div>
+
+              <div class="lv-payload-sheet">
+                <div class="lv-payload-bar">
+                  <span>Agent #04 (Codex) → 外部发布 Webhook</span>
+                  <span id="lv-diff-badge">0-bit diff</span>
+                </div>
+                <pre class="lv-mono-pane lv-payload-code" id="lv-payload-code"></pre>
+              </div>
+
+              <div class="lv-hash-rows">
+                <div class="lv-hash-box">
+                  <span>基准锁定 SHA-256</span>
+                  <code id="lv-hash-base"></code>
+                </div>
+                <div class="lv-hash-box" id="lv-hash-live-box">
+                  <span>实时重算 SHA-256</span>
+                  <code id="lv-hash-live"></code>
+                </div>
+              </div>
+
+              <div class="lv-approval-btns">
+                <button type="button" class="lv-btn lv-btn-dark lv-btn-sm" id="lv-btn-approve">批准放行</button>
+                <button type="button" class="lv-btn lv-btn-ghost lv-btn-sm" id="lv-btn-tamper">模拟 1 字节篡改熔断</button>
+                <button type="button" class="lv-btn lv-btn-cream lv-btn-sm" id="lv-btn-reset">重置</button>
+              </div>
+
+              <div class="lv-approval-status" id="lv-approval-status" role="status" aria-live="polite">
+                当前载荷完整未篡改，可点击“批准放行”或先体验“1 字节篡改”触发 Fail-Closed 熔断。
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Editorial 16px Bordered Footer with Warm Atmospheric Bottom Wash -->
+    <footer class="lv-footer-wrap" role="contentinfo">
+      <div class="lv-container">
+        <div class="lv-footer-card">
+          <div class="lv-footer-grid">
+            <div class="lv-footer-brand-col">
+              <div class="lv-footer-logo">LingerX <span>v0.13.0</span></div>
+              <p class="lv-footer-copy">
+                Your agents. Your machine. Your rules. 开源协议采用 Modified Apache 2.0，严格保留上游 Linger（&copy; 2026 SIMPLEX AI TECHNOLOGIES PTE. LTD.）合规署名。
+              </p>
+              <p class="lv-footer-copy">
+                设计系统灵感来源：<code>voltagent/awesome-design-md</code> · <code>lovable</code>（暖羊皮纸与透明度墨阶系统）。
+              </p>
+            </div>
+
+            <div class="lv-footer-col">
+              <h4>产品模块</h4>
+              <a href="#polystrata">PolyStrata 路由</a>
+              <a href="#airlock">Privacy Airlock</a>
+              <a href="#benchmarks">硬件与 LoCoMo 基准</a>
+              <a href="#pillars">Herdr-Core 内核</a>
+            </div>
+
+            <div class="lv-footer-col">
+              <h4>交付与安全</h4>
+              <a href="#install">全端一行安装</a>
+              <a href="#install">Ed25519 Fail-Closed</a>
+              <a href="#install">SHA-256 哈希锁</a>
+              <a href="#airlock">Air-Gap 0 B 硬锁</a>
+            </div>
+
+            <div class="lv-footer-col">
+              <h4>官方入口</h4>
+              <a href="https://lingerx.oldwinter.top" target="_blank" rel="noreferrer">lingerx.oldwinter.top</a>
+              <a href="https://github.com/oldwinter/linger" target="_blank" rel="noreferrer">github.com/oldwinter/linger</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>
