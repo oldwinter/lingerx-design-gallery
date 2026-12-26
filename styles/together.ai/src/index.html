@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LingerX v0.13.0 — Together AI 设计语言演绎 · 本地 AI 基础设施</title>
+  <meta name="description" content="LingerX v0.13.0：你的 AI 团队，跑在你自己的电脑上，按你的规矩办事。PolyStrata 12 GB 跑 125B，95.0% LoCoMo 个人记忆 Wiki，Privacy Airlock 0 B 离线气闸。" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23010120'/%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23fc4c02'/%3E%3Cstop offset='52%25' stop-color='%23ef2cc1'/%3E%3Cstop offset='100%25' stop-color='%23bdbbff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M7 22C11 10 21 10 25 22' stroke='url(%23g)' stroke-width='3.5' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='10' r='2.5' fill='%23c8f6f9'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Sticky Navigation (flips from #010120 dark over hero to #ffffff light on scroll) -->
+  <header class="tg-nav" id="tgNav" data-theme="dark">
+    <div class="tg-container tg-nav__inner">
+      <a href="#top" class="tg-brand" aria-label="LingerX 首页">
+        <span class="tg-brand__mark" aria-hidden="true"></span>
+        <span class="tg-brand__text">lingerx.local</span>
+        <span class="tg-brand__ver">V0.13.0</span>
+      </a>
+
+      <nav class="tg-nav__links" aria-label="主导航">
+        <a href="#polystrata" class="tg-nav__link">PolyStrata 推理</a>
+        <a href="#airlock" class="tg-nav__link">Privacy Airlock</a>
+        <a href="#benchmarks" class="tg-nav__link">实测基准</a>
+        <a href="#install" class="tg-nav__link">Ed25519 安装</a>
+      </nav>
+
+      <div class="tg-nav__actions">
+        <a href="https://github.com/oldwinter/linger" target="_blank" rel="noopener noreferrer" class="tg-btn tg-btn--nav-ghost">GITHUB</a>
+        <a href="#install" class="tg-btn tg-btn--nav-primary">GET LINGERX</a>
+        <button type="button" class="tg-menu-btn" id="tgMenuBtn" aria-label="打开导航菜单" aria-expanded="false">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+    <div class="tg-mobile-drawer" id="tgMobileDrawer" hidden>
+      <a href="#polystrata" class="tg-mobile-drawer__link">PolyStrata 推理</a>
+      <a href="#airlock" class="tg-mobile-drawer__link">Privacy Airlock 气闸</a>
+      <a href="#benchmarks" class="tg-mobile-drawer__link">消费级硬件与 LoCoMo 基准</a>
+      <a href="#install" class="tg-mobile-drawer__link">一键安装与 SHA-256 审批</a>
+      <div class="tg-mobile-drawer__ctas">
+        <a href="#install" class="tg-btn tg-btn--primary">INSTALL V0.13.0</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO BAND DARK (#010120) · 50/50 Split with 3-Stop Spectral Ribbon Canvas -->
+    <section class="tg-band tg-band--dark tg-hero" id="hero">
+      <div class="tg-container tg-hero__grid">
+        <div class="tg-hero__copy">
+          <div class="tg-hero__eyebrow-row">
+            <span class="tg-eyebrow tg-eyebrow--on-dark">LINGERX V0.13.0 · ED25519 SIGNED DESKTOP RELEASE</span>
+            <span class="tg-badge tg-badge--dark">APACHE 2.0</span>
+          </div>
+
+          <h1 class="tg-display-xxl tg-hero__title">
+            你的 AI 团队，跑在你自己的电脑上，按你的规矩办事。
+          </h1>
+
+          <p class="tg-body-lg tg-hero__lead">
+            Your agents. Your machine. Your rules. 用 12 GB 消费级显卡原生驱动 125B Claude 级模型，以 95.0% LoCoMo 纯文本知识图谱统一所有 Agent 记忆，在易失 RAM 气闸与 0 B 离线硬锁下交付零云端 Token 费用的本地 AI 基础设施。
+          </p>
+
+          <div class="tg-hero__ctas">
+            <a href="#install" class="tg-btn tg-btn--mint">START LOCAL INSTALL</a>
+            <a href="#polystrata" class="tg-btn tg-btn--white">EXPLORE POLYSTRATA</a>
+          </div>
+
+          <div class="tg-hero__telemetry" aria-label="核心实测指标">
+            <div class="tg-hero__stat">
+              <span class="tg-eyebrow tg-eyebrow--on-dark">12 GB GPU · 125B MOE</span>
+              <strong class="tg-hero__stat-val">45.5 tok/s</strong>
+              <span class="tg-hero__stat-sub">Qwen3.8-Flash-Next · RTX 3060</span>
+            </div>
+            <div class="tg-hero__stat">
+              <span class="tg-eyebrow tg-eyebrow--on-dark">LOCOMO MEMORY #1</span>
+              <strong class="tg-hero__stat-val">95.0%</strong>
+              <span class="tg-hero__stat-sub">纯文本 Markdown 知识图谱</span>
+            </div>
+            <div class="tg-hero__stat">
+              <span class="tg-eyebrow tg-eyebrow--on-dark">AIR-GAP HARD LOCK</span>
+              <strong class="tg-hero__stat-val">0 B</strong>
+              <span class="tg-hero__stat-sub">四进程纯本地零外发</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="tg-hero__visual" aria-label="Together AI 三色光谱流形与本地推理遥测主视觉">
+          <div class="tg-ribbon-stage">
+            <canvas id="heroRibbonCanvas" class="tg-ribbon-canvas"></canvas>
+            <div class="tg-ribbon-hud tg-ribbon-hud--top">
+              <span class="tg-mono-tag">SPECTRAL PIPELINE · LOCAL INFERENCE</span>
+              <span class="tg-mono-live"><span class="tg-live-dot"></span>LIVE 60FPS</span>
+            </div>
+            <div class="tg-ribbon-hud tg-ribbon-hud--bottom">
+              <div class="tg-hud-cell">
+                <span class="tg-mono-micro">HOT VRAM</span>
+                <span class="tg-mono-val" id="heroVramVal">11.4 GB</span>
+              </div>
+              <div class="tg-hud-cell">
+                <span class="tg-mono-micro">BASINKV CTX</span>
+                <span class="tg-mono-val" id="heroCtxVal">256K SPARSE</span>
+              </div>
+              <div class="tg-hud-cell">
+                <span class="tg-mono-micro">CLOUD COST</span>
+                <span class="tg-mono-val">¥0.00 / 1M</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LIGHT BAND 1A: PASTEL TINTED STATS -->
+    <section class="tg-band tg-band--light" style="padding-bottom: 16px;">
+      <div class="tg-container">
+        <div class="tg-stats-grid tg-reveal" style="margin-bottom: 0;">
+          <article class="tg-stat-tile tg-stat-tile--mint">
+            <span class="tg-eyebrow">12 GB CONSUMER GPU · 125B MODEL</span>
+            <div class="tg-display-xl tg-stat-tile__num">45.5 tok/s</div>
+            <p class="tg-body-md tg-stat-tile__desc">RTX 3060 12 GB + 64 GB RAM 协同驱动 Qwen3.8-Flash-Next，热专家驻留显存、温专家常驻内存、冷专家零阻塞直读 NVMe。</p>
+          </article>
+          <article class="tg-stat-tile tg-stat-tile--periwinkle">
+            <span class="tg-eyebrow">BASINKV 256K + DFLASH2 SPECULATIVE</span>
+            <div class="tg-display-xl tg-stat-tile__num">399 tok/s</div>
+            <p class="tg-body-md tg-stat-tile__desc">RTX 4090 D 24 GB 开启 BasinKV 稀疏长上下文卸载稳跑 131–191 tok/s @ 256K，叠加 DFlash2 投机解码峰值飙升至 399 tok/s。</p>
+          </article>
+          <article class="tg-stat-tile tg-stat-tile--plain">
+            <span class="tg-eyebrow">ZERO CLOUD TOKEN TAX</span>
+            <div class="tg-display-xl tg-stat-tile__num">¥0.00</div>
+            <p class="tg-body-md tg-stat-tile__desc">全本地推理引擎告别按量计费与限速排队；8 GB 显存即可 82–94 tok/s @ 128K 流畅运行 Qwen4-35B-A3B。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- LIGHT BAND 1B: POLYSTRATA MOE & BASINKV ROUTER -->
+    <section class="tg-band tg-band--light" id="polystrata" style="padding-top: 48px;">
+      <div class="tg-container">
+
+        <div class="tg-section-head tg-reveal">
+          <span class="tg-eyebrow">PILLAR 01 · POLYSTRATA + BASINKV ENGINE</span>
+          <h2 class="tg-display-xl">消费级显卡跑出旗舰级 MoE 吞吐</h2>
+          <p class="tg-body-lg tg-section-lead">
+            切换 4 档真实消费级硬件配置，实时观测 PolyStrata 三级专家调度（VRAM / RAM / NVMe）与 BasinKV 稀疏长上下文显存卸载曲线。
+          </p>
+        </div>
+
+        <!-- Hardware Tier Selector (Together AI feature-tab-pill on #ebebeb rail) -->
+        <div class="tg-tab-rail tg-reveal" role="tablist" aria-label="PolyStrata 硬件档位切换">
+          <button type="button" class="tg-tab-pill is-active" role="tab" aria-selected="true" data-tier="8gb">
+            <span class="tg-tab-pill__name">8 GB · 128K</span>
+            <span class="tg-tab-pill__meta">QWEN4-35B-A3B</span>
+          </button>
+          <button type="button" class="tg-tab-pill" role="tab" aria-selected="false" data-tier="12gb">
+            <span class="tg-tab-pill__name">12 GB · 125B</span>
+            <span class="tg-tab-pill__meta">RTX 3060 + 64G</span>
+          </button>
+          <button type="button" class="tg-tab-pill" role="tab" aria-selected="false" data-tier="24gb">
+            <span class="tg-tab-pill__name">24 GB · 4090 D</span>
+            <span class="tg-tab-pill__meta">256K + DFLASH2</span>
+          </button>
+          <button type="button" class="tg-tab-pill" role="tab" aria-selected="false" data-tier="m5">
+            <span class="tg-tab-pill__name">Apple M5 Ultra</span>
+            <span class="tg-tab-pill__meta">UNIFIED 256K</span>
+          </button>
+        </div>
+
+        <!-- PolyStrata Dark Code-Editor Mockup Console (no traffic-light dots per DESIGN.md) -->
+        <div class="tg-poly-workbench tg-reveal">
+          <div class="tg-poly-stage">
+            <div class="tg-poly-stage__bar">
+              <span class="tg-mono-tag" id="polyModelLabel">MODEL: QWEN4-35B-A3B · BASINKV 128K SPARSE</span>
+              <div class="tg-poly-stage__controls">
+                <label class="tg-dflash-toggle" id="dflashWrap">
+                  <input type="checkbox" id="dflashToggle" />
+                  <span class="tg-dflash-toggle__box"></span>
+                  <span class="tg-mono-tag">DFLASH2 SPECULATIVE</span>
+                </label>
+                <span class="tg-badge tg-badge--dark" id="polyTierBadge">8 GB VRAM</span>
+              </div>
+            </div>
+
+            <canvas id="polyCanvas" class="tg-poly-canvas"></canvas>
+
+            <div class="tg-poly-legend">
+              <span><i class="tg-dot tg-dot--hot"></i>HOT EXPERTS · GPU VRAM</span>
+              <span><i class="tg-dot tg-dot--warm"></i>WARM EXPERTS · SYSTEM RAM</span>
+              <span><i class="tg-dot tg-dot--cold"></i>COLD EXPERTS · NVME ZERO-STALL</span>
+              <span><i class="tg-dot tg-dot--basin"></i>BASINKV SPARSE RETENTION</span>
+            </div>
+          </div>
+
+          <aside class="tg-poly-metrics">
+            <div class="tg-poly-readout">
+              <span class="tg-eyebrow tg-eyebrow--on-dark">REAL-TIME THROUGHPUT</span>
+              <div class="tg-poly-speed">
+                <span class="tg-poly-speed__num" id="polyTokVal">88.4</span>
+                <span class="tg-poly-speed__unit">tok/s</span>
+              </div>
+              <p class="tg-poly-range" id="polyRangeDesc">实测区间：82–94 tok/s @ 128K 上下文</p>
+            </div>
+
+            <div class="tg-tier-bars">
+              <div class="tg-tier-bar">
+                <div class="tg-tier-bar__head">
+                  <span class="tg-mono-micro">HOT · GPU VRAM</span>
+                  <span class="tg-mono-micro" id="polyVramText">6.8 GB / 8 GB (72%)</span>
+                </div>
+                <div class="tg-tier-bar__track"><div class="tg-tier-bar__fill tg-tier-bar__fill--hot" id="polyVramBar" style="width: 72%"></div></div>
+              </div>
+              <div class="tg-tier-bar">
+                <div class="tg-tier-bar__head">
+                  <span class="tg-mono-micro">WARM · SYSTEM RAM</span>
+                  <span class="tg-mono-micro" id="polyRamText">18.2 GB · PCIe 协同 (22%)</span>
+                </div>
+                <div class="tg-tier-bar__track"><div class="tg-tier-bar__fill tg-tier-bar__fill--warm" id="polyRamBar" style="width: 22%"></div></div>
+              </div>
+              <div class="tg-tier-bar">
+                <div class="tg-tier-bar__head">
+                  <span class="tg-mono-micro">COLD · NVME DEMAND</span>
+                  <span class="tg-mono-micro" id="polyNvmeText">预取命中 99.4% (6%)</span>
+                </div>
+                <div class="tg-tier-bar__track"><div class="tg-tier-bar__fill tg-tier-bar__fill--cold" id="polyNvmeBar" style="width: 6%"></div></div>
+              </div>
+            </div>
+
+            <div class="tg-poly-spec-list">
+              <div class="tg-poly-spec-row">
+                <span class="tg-mono-micro">HARDWARE PROFILE</span>
+                <span class="tg-poly-spec-val" id="polyHwSpec">消费级 8 GB 显卡 + 32 GB RAM</span>
+              </div>
+              <div class="tg-poly-spec-row">
+                <span class="tg-mono-micro">CONTEXT WINDOW</span>
+                <span class="tg-poly-spec-val" id="polyCtxSpec">128K (BasinKV 稀疏卸载)</span>
+              </div>
+              <div class="tg-poly-spec-row">
+                <span class="tg-mono-micro">API TOKEN COST</span>
+                <span class="tg-poly-spec-val">¥0.00 · 完全离线可运行</span>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- DARK RESEARCH BAND (#010120): PRIVACY AIRLOCK SANDBOX + 4-UP ARCHITECTURE CARDS -->
+    <section class="tg-band tg-band--dark" id="airlock">
+      <div class="tg-container">
+        <div class="tg-section-head tg-section-head--split tg-reveal">
+          <div>
+            <span class="tg-eyebrow tg-eyebrow--on-dark">PILLAR 03 · PRIVACY AIRLOCK & ZERO-TRUST BOUNDARY</span>
+            <h2 class="tg-display-xl">原词永不离机，一键切入 0 B 纯本地硬锁</h2>
+            <p class="tg-body-lg tg-section-lead tg-section-lead--dark">
+              在需要调用云端模型时，Privacy Airlock 在纯易失 RAM 内实时脱敏密钥、内网 IP 与项目代号，SSE 流式返回时毫秒级原位还原；开启 Air-Gap 硬锁后，四进程纯本地运行，公网出站流量硬归零。
+            </p>
+          </div>
+          <div class="tg-airgap-control">
+            <button type="button" class="tg-airgap-btn" id="airgapBtn" aria-pressed="false">
+              <span class="tg-airgap-btn__led" id="airgapLed"></span>
+              <span class="tg-airgap-btn__label" id="airgapLabel">ENABLE AIR-GAP 0 B LOCK</span>
+            </button>
+            <div class="tg-airgap-meter">
+              <span class="tg-mono-micro">OUTBOUND TRAFFIC</span>
+              <strong class="tg-mono-val" id="outboundBytes">1.42 KB (REDACTED ONLY)</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3-Scenario Selector -->
+        <div class="tg-scenario-bar tg-reveal" role="tablist" aria-label="Privacy Airlock 敏感场景切换">
+          <button type="button" class="tg-scenario-tab is-active" role="tab" aria-selected="true" data-scenario="apikey">
+            01 · 生产 API KEY 密钥
+          </button>
+          <button type="button" class="tg-scenario-tab" role="tab" aria-selected="false" data-scenario="ip">
+            02 · 内网拓扑 10.24.8.19
+          </button>
+          <button type="button" class="tg-scenario-tab" role="tab" aria-selected="false" data-scenario="codename">
+            03 · 未公开机密项目代号
+          </button>
+        </div>
+
+        <!-- Interactive 3-Stage Airlock Pipeline -->
+        <div class="tg-airlock-grid tg-reveal" id="airlockPipeline" data-airgap="false">
+          <div class="tg-airlock-card">
+            <div class="tg-airlock-card__head">
+              <span class="tg-mono-micro">STAGE 01 · LOCAL VOLATILE RAM</span>
+              <span class="tg-badge tg-badge--dark">NEVER WRITES TO DISK</span>
+            </div>
+            <p class="tg-airlock-prompt" id="airlockRaw"></p>
+            <div class="tg-airlock-vault">
+              <span class="tg-mono-micro">VOLATILE RAM TOKEN MAP (0 MS PERSISTENCE)</span>
+              <div class="tg-vault-pairs" id="airlockVaultPairs"></div>
+            </div>
+          </div>
+
+          <div class="tg-airlock-bridge" aria-hidden="true">
+            <div class="tg-bridge-line" id="bridgeLineTop"></div>
+            <div class="tg-bridge-node" id="bridgeNode">
+              <span class="tg-mono-micro" id="bridgeStatus">RAM SCRUBBING · ACTIVE</span>
+              <span class="tg-bridge-arrow" id="bridgeArrow">⇄</span>
+            </div>
+            <div class="tg-bridge-line" id="bridgeLineBottom"></div>
+          </div>
+
+          <div class="tg-airlock-card tg-airlock-card--cloud" id="airlockCloudCard">
+            <div class="tg-airlock-card__head">
+              <span class="tg-mono-micro" id="cloudCardTitle">STAGE 02 · CLOUD WIRE PAYLOAD</span>
+              <span class="tg-badge tg-badge--dark" id="cloudCardBadge">ZERO SECRET EXPOSURE</span>
+            </div>
+            <p class="tg-airlock-prompt tg-airlock-prompt--mono" id="airlockMasked"></p>
+            <div class="tg-airlock-restore">
+              <div class="tg-airlock-card__head">
+                <span class="tg-mono-micro" id="restoreTitle">STAGE 03 · SSE STREAM MILLISECOND RESTORE</span>
+                <button type="button" class="tg-replay-btn" id="replaySseBtn">REPLAY SSE STREAM</button>
+              </div>
+              <p class="tg-airlock-sse" id="airlockSse"></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4 Local Processes + 5-Category Audit Bar -->
+        <div class="tg-process-strip tg-reveal" id="processStrip">
+          <div class="tg-process-strip__head">
+            <span class="tg-mono-micro">FOUR-PROCESS LOCAL RUNTIME & FIVE-CATEGORY NETWORK ACTIVITY AUDIT</span>
+            <span class="tg-mono-micro" id="processModeTag">MODE: HYBRID AIRLOCK · FILL-NOT-REVEAL ACTIVE</span>
+          </div>
+          <div class="tg-process-grid">
+            <div class="tg-proc-item">
+              <span class="tg-mono-micro">01 · POLYSTRATA-D</span>
+              <strong>本地推理核心</strong>
+              <span class="tg-proc-net" data-proc-net>127.0.0.1 · 0 B 公网</span>
+            </div>
+            <div class="tg-proc-item">
+              <span class="tg-mono-micro">02 · MEMORY-WIKI-D</span>
+              <strong>纯文本图谱索引</strong>
+              <span class="tg-proc-net" data-proc-net>本地 Markdown · 0 B 公网</span>
+            </div>
+            <div class="tg-proc-item">
+              <span class="tg-mono-micro">03 · AIRLOCK-PROXY</span>
+              <strong>易失 RAM 气闸代理</strong>
+              <span class="tg-proc-net" id="airlockProxyNet">脱敏占位符 · 1.42 KB</span>
+            </div>
+            <div class="tg-proc-item">
+              <span class="tg-mono-micro">04 · HERDR-CORE</span>
+              <strong>WebGL 分屏与审计</strong>
+              <span class="tg-proc-net" data-proc-net>Browser Open Kitchen · Take Over</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4-Up Research/Architecture Cards (authentic Together AI dark band 4-up grid) -->
+        <div class="tg-research-head tg-reveal">
+          <span class="tg-eyebrow tg-eyebrow--on-dark">CORE ARCHITECTURE · GROUNDED IN SYSTEMS ENGINEERING</span>
+          <h3 class="tg-display-lg">四项底层工程护城河</h3>
+        </div>
+        <div class="tg-research-grid tg-reveal">
+          <article class="tg-research-card">
+            <span class="tg-mono-micro">MEMORY WIKI · 95.0% LOCOMO</span>
+            <h4 class="tg-display-md">告诉一个助手，全员都知道</h4>
+            <p class="tg-body-md">每夜将邮件、聊天与会议沉淀为本机纯文本 Markdown 知识图谱，跨 Claude Code / Codex / Pi / Antigravity 实时共享，可读可 grep 永不锁定云厂商。</p>
+          </article>
+          <article class="tg-research-card">
+            <span class="tg-mono-micro">ANOTHER ME · QUIET AUTOMATION</span>
+            <h4 class="tg-display-md">夜间 Dreaming 递归自学习</h4>
+            <p class="tg-body-md">遵守安静自动化契约（无变化 0 Token 零打扰），通过 <code>--on</code> 持续事件监听沉淀你的专属工作习惯与审批边界。</p>
+          </article>
+          <article class="tg-research-card">
+            <span class="tg-mono-micro">L1 / L2 RESILIENCE · HERDR-CORE</span>
+            <h4 class="tg-display-md">永不断电内核与分屏终端</h4>
+            <p class="tg-body-md">L1 桌面壳热升级不杀活跃 Agent，L2 意外重启断点续跑；内置 Herdr-Core WebGL 分屏终端与结构化代码 Diff 对话视图。</p>
+          </article>
+          <article class="tg-research-card">
+            <span class="tg-mono-micro">24 GB MEMORY · 4-TIER ATTRIBUTION</span>
+            <h4 class="tg-display-md">四级进程归因防 OOM</h4>
+            <p class="tg-body-md">精准透视消费级 24 GB 内存四级归因开销，支持一键安全减压释放冷缓存而不中断正在执行的 Agent 会话。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- LIGHT BAND 2: HARDWARE BENCHMARKS DATA TABLE + LOCOMO 95.0% & LINGER BENCHMARK -->
+    <section class="tg-band tg-band--light" id="benchmarks">
+      <div class="tg-container">
+        <div class="tg-section-head tg-reveal">
+          <span class="tg-eyebrow">VERIFIED HARDWARE & MEMORY BENCHMARKS</span>
+          <h2 class="tg-display-xl">6 档真实消费级硬件与记忆基准</h2>
+          <p class="tg-body-lg tg-section-lead">
+            全部数据来自实机端到端测得。筛选硬件平台，对比本地量化吞吐、SimplexAI 评分、LoCoMo 长程记忆与 Linger Benchmark 真实工作流通过率。
+          </p>
+        </div>
+
+        <!-- Together AI pricing-sub-tab (3.25px radius) -->
+        <div class="tg-subtab-row tg-reveal" role="tablist" aria-label="硬件平台筛选">
+          <button type="button" class="tg-subtab is-active" role="tab" aria-selected="true" data-filter="all">ALL HARDWARE (6)</button>
+          <button type="button" class="tg-subtab" role="tab" aria-selected="false" data-filter="mac">APPLE MAC (3)</button>
+          <button type="button" class="tg-subtab" role="tab" aria-selected="false" data-filter="nvidia">NVIDIA GPU (3)</button>
+        </div>
+
+        <!-- Pricing-Sheet Style Data Table -->
+        <div class="tg-table-wrap tg-reveal">
+          <table class="tg-table" aria-label="消费级硬件实测基准表">
+            <thead>
+              <tr>
+                <th>HARDWARE TIER</th>
+                <th>VERIFIED MODEL &amp; QUANT</th>
+                <th>THROUGHPUT</th>
+                <th>SIMPLEXAI SCORE</th>
+                <th>CAPABILITY EQUIVALENT</th>
+              </tr>
+            </thead>
+            <tbody id="benchTableBody">
+              <!-- Populated by main.ts -->
+            </tbody>
+          </table>
+        </div>
+
+        <!-- LoCoMo 95.0% & Linger Benchmark 55.6% Side-by-Side Comparison -->
+        <div class="tg-compare-grid tg-reveal">
+          <article class="tg-compare-card">
+            <div class="tg-compare-card__head">
+              <div>
+                <span class="tg-eyebrow">LONG-TERM MEMORY · LOCOMO BENCHMARK</span>
+                <h3 class="tg-display-lg">LingerX Memory Wiki 95.0% 第一</h3>
+              </div>
+              <span class="tg-badge tg-badge--mint">#1 RANKED</span>
+            </div>
+            <div class="tg-bars" id="locomoBars">
+              <!-- Populated by main.ts -->
+            </div>
+          </article>
+
+          <article class="tg-compare-card">
+            <div class="tg-compare-card__head">
+              <div>
+                <span class="tg-eyebrow">36 REAL WORKFLOWS · LINGER BENCHMARK</span>
+                <h3 class="tg-display-lg">本地 8 GB 显卡胜过云端对照组</h3>
+              </div>
+              <span class="tg-badge tg-badge--neutral">RTX 5060 8 GB</span>
+            </div>
+            <p class="tg-body-md tg-compare-note">
+              36 项端到端真实工程与办公工作流测试中，本地运行的 <strong>Inkling 2 Mini (RTX 5060 8 GB)</strong> 达成 <strong>55.6% (20/36)</strong>，领先对照云端模型。
+            </p>
+            <div class="tg-bars" id="lingerBenchBars">
+              <!-- Populated by main.ts -->
+            </div>
+            <div class="tg-bench-foot">
+              <span class="tg-mono-micro">LOCAL END-TO-END · ZERO RATE LIMIT · 100% VERIFIABLE</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- LIGHT BAND 3: ONE-LINE INSTALL CONSOLE + DRY-RUN ED25519 + SHA-256 APPROVAL CARD -->
+    <section class="tg-band tg-band--light tg-band--bordered" id="install">
+      <div class="tg-container">
+        <div class="tg-section-head tg-reveal">
+          <span class="tg-eyebrow">PILLAR 05 · ED25519 FAIL-CLOSED SUPPLY CHAIN</span>
+          <h2 class="tg-display-xl">一行命令原生部署，全链路密码学可验真</h2>
+          <p class="tg-body-lg tg-section-lead">
+            免 sudo / 免 UAC 安装，强制 SHA-256 校验与 Cloudflare Worker 边缘 Ed25519 Fail-Closed 验签，升级完整保留 <code>~/.lingerx</code>。
+          </p>
+        </div>
+
+        <div class="tg-install-grid tg-reveal">
+          <!-- Left: 4-Platform One-Line Installer + Dry-Run Ed25519 Verification Terminal -->
+          <div class="tg-install-panel">
+            <div class="tg-platform-rail" role="tablist" aria-label="选择操作系统平台">
+              <button type="button" class="tg-plat-btn is-active" role="tab" aria-selected="true" data-platform="macos">MACOS</button>
+              <button type="button" class="tg-plat-btn" role="tab" aria-selected="false" data-platform="windows">WINDOWS</button>
+              <button type="button" class="tg-plat-btn" role="tab" aria-selected="false" data-platform="linux">LINUX</button>
+              <button type="button" class="tg-plat-btn" role="tab" aria-selected="false" data-platform="mobile">MOBILE</button>
+            </div>
+
+            <div class="tg-cmd-box">
+              <div class="tg-cmd-box__meta">
+                <span class="tg-mono-micro" id="platPackageInfo">APPLE SILICON (.DMG) · NO SUDO · PRESERVES ~/.LINGERX</span>
+                <button type="button" class="tg-btn tg-btn--primary tg-btn--sm" id="copyCmdBtn">COPY COMMAND</button>
+              </div>
+              <pre class="tg-cmd-code"><code id="installCmdText">curl -fsSL https://lingerx.oldwinter.top/install.sh | sh</code></pre>
+            </div>
+
+            <!-- Dark code-editor-mockup for LINGERX_DRY_RUN=1 Ed25519 Simulation -->
+            <div class="tg-terminal">
+              <div class="tg-terminal__bar">
+                <span class="tg-mono-micro">ED25519 FAIL-CLOSED PREFLIGHT · LINGERX_DRY_RUN=1</span>
+                <button type="button" class="tg-btn tg-btn--mint tg-btn--xs" id="runDryRunBtn">RUN DRY-RUN VERIFY</button>
+              </div>
+              <div class="tg-terminal__key">
+                <span class="tg-mono-micro">PINNED PUBKEY:</span>
+                <code>a567f3d300e29dcfae274629069c93f36d3f33f96fb941ef67596518fb151f2c</code>
+              </div>
+              <pre class="tg-terminal__output" id="dryRunOutput" aria-live="polite"></pre>
+            </div>
+          </div>
+
+          <!-- Right: Interactive SHA-256 Payload Hash-Lock Approval Card -->
+          <article class="tg-approval-card" id="approvalCard" data-state="pending">
+            <div class="tg-approval-card__top">
+              <div>
+                <span class="tg-eyebrow">OUTBOUND EXECUTION GATE · LIVE CENTER</span>
+                <h3 class="tg-display-md">SHA-256 载荷哈希锁审批卡</h3>
+              </div>
+              <span class="tg-approval-pill" id="approvalStatusPill">AWAITING APPROVAL</span>
+            </div>
+
+            <p class="tg-body-md tg-approval-desc">
+              Agent 请求向外部通道发送已脱敏周报摘要。执行前强制锁定载荷字节级 SHA-256 哈希；哪怕 1 字节被篡改立即 Fail-Closed 熔断。
+            </p>
+
+            <div class="tg-payload-box">
+              <div class="tg-payload-row">
+                <span class="tg-mono-micro">ACTION</span>
+                <span class="tg-mono-dark">POST https://hooks.internal/release-digest</span>
+              </div>
+              <div class="tg-payload-row">
+                <span class="tg-mono-micro">CREDENTIAL</span>
+                <span class="tg-mono-dark">Fill-Not-Reveal Vault (密钥对模型不可见)</span>
+              </div>
+              <div class="tg-payload-row">
+                <span class="tg-mono-micro">PAYLOAD PREVIEW</span>
+                <code class="tg-payload-preview" id="payloadPreviewText">{"release":"v0.13.0","locomo":"95.0%","airgap":"verified"}</code>
+              </div>
+            </div>
+
+            <div class="tg-hash-compare">
+              <div class="tg-hash-line">
+                <span class="tg-mono-micro">LOCKED SHA-256</span>
+                <code class="tg-hash-val" id="lockedHash">9f84c2a17b3e0d54f8c12e6a40b719d3e5f8a21c6b4d90e1f2a384c7d5e90b12</code>
+              </div>
+              <div class="tg-hash-line">
+                <span class="tg-mono-micro">LIVE RECOMPUTED</span>
+                <code class="tg-hash-val" id="currentHash">9f84c2a17b3e0d54f8c12e6a40b719d3e5f8a21c6b4d90e1f2a384c7d5e90b12</code>
+              </div>
+            </div>
+
+            <div class="tg-approval-feedback" id="approvalFeedback" aria-live="polite">
+              哈希一致 · 等待人工点击批准放行，或点击右侧模拟 1 字节篡改触发熔断。
+            </div>
+
+            <div class="tg-approval-actions">
+              <button type="button" class="tg-btn tg-btn--primary" id="approveBtn">APPROVE &amp; DISPATCH</button>
+              <button type="button" class="tg-btn tg-btn--outline" id="tamperBtn">SIMULATE 1-BYTE TAMPER</button>
+              <button type="button" class="tg-btn tg-btn--outline" id="resetApprovalBtn">RESET</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER + GIANT STENCIL WORDMARK BANNER (Signature Together AI Sign-off) -->
+  <footer class="tg-footer">
+    <div class="tg-container">
+      <div class="tg-footer__grid">
+        <div class="tg-footer__col tg-footer__col--wide">
+          <div class="tg-brand tg-brand--footer">
+            <span class="tg-brand__mark tg-brand__mark--dark" aria-hidden="true"></span>
+            <span class="tg-brand__text">LingerX v0.13.0</span>
+          </div>
+          <p class="tg-caption tg-footer__tagline">
+            Your agents. Your machine. Your rules.<br />
+            开源协议：Modified Apache 2.0 · 上游项目 Linger（© 2026 SIMPLEX AI TECHNOLOGIES PTE. LTD.）。
+          </p>
+          <p class="tg-caption tg-footer__attribution">
+            设计语言来源：<code>voltagent/awesome-design-md</code> · <code>getdesign.md</code> · 风格 <code>together.ai</code>。
+          </p>
+        </div>
+
+        <div class="tg-footer__col">
+          <span class="tg-eyebrow">PLATFORM</span>
+          <a href="#polystrata" class="tg-footer__link">PolyStrata + BasinKV</a>
+          <a href="#airlock" class="tg-footer__link">Privacy Airlock 气闸</a>
+          <a href="#benchmarks" class="tg-footer__link">Memory Wiki (95.0%)</a>
+          <a href="#install" class="tg-footer__link">Herdr-Core 终端</a>
+        </div>
+
+        <div class="tg-footer__col">
+          <span class="tg-eyebrow">RESOURCES</span>
+          <a href="https://lingerx.oldwinter.top" target="_blank" rel="noopener noreferrer" class="tg-footer__link">官方网站 lingerx.oldwinter.top</a>
+          <a href="https://github.com/oldwinter/linger" target="_blank" rel="noopener noreferrer" class="tg-footer__link">GitHub 源码仓库</a>
+          <a href="#benchmarks" class="tg-footer__link">Linger Benchmark (20/36)</a>
+          <a href="#install" class="tg-footer__link">Ed25519 公钥指纹</a>
+        </div>
+
+        <div class="tg-footer__col">
+          <span class="tg-eyebrow">GET STARTED</span>
+          <a href="#install" class="tg-btn tg-btn--primary tg-footer__cta">DOWNLOAD V0.13.0</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Signature Giant Edge-to-Edge Stencil Wordmark Banner -->
+    <div class="tg-wordmark-banner" aria-hidden="true">
+      <span>lingerx.local</span>
+    </div>
+  </footer>
+
+  <!-- Single Floating Circular Icon Button (only 9999px element in Together AI system) -->
+  <a href="#install" class="tg-fab" aria-label="直达安装与验签控制台" title="直达安装与验签">
+    <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+      <path d="M9 3V13M9 13L4.5 8.5M9 13L13.5 8.5M3 15.5H15" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/>
+    </svg>
+  </a>
+
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LingerX v0.13.0 — Webflow 设计语言演绎 · 本地 AI 视觉工作台</title>
+  <meta name="description" content="LingerX v0.13.0：你的 AI 团队，跑在你自己的电脑上，按你的规矩办事。PolyStrata 12 GB 跑 125B，95.0% LoCoMo 个人记忆 Wiki，Privacy Airlock 0 B 离线硬锁。" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23080808'/%3E%3Crect x='6' y='6' width='9' height='9' rx='2' fill='%237a3dff'/%3E%3Crect x='17' y='6' width='9' height='9' rx='2' fill='%23ed52cb'/%3E%3Crect x='6' y='17' width='9' height='9' rx='2' fill='%233b89ff'/%3E%3Crect x='17' y='17' width='9' height='9' rx='2' fill='%2300d722'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Sticky White Webflow Nav -->
+  <header class="wf-nav">
+    <div class="wf-container wf-nav__inner">
+      <a href="#top" class="wf-brand" aria-label="LingerX 首页">
+        <span class="wf-brand__logo" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <rect width="24" height="24" rx="4" fill="#080808"/>
+            <path d="M5.5 7.5L8.2 16.5L11.2 10.6L13.8 16.5L18.5 7.5" stroke="#ffffff" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"/>
+          </svg>
+        </span>
+        <span class="wf-brand__name">LingerX</span>
+        <span class="wf-badge-info">v0.13.0</span>
+      </a>
+
+      <nav class="wf-nav__links" aria-label="主导航">
+        <a href="#pillars" class="wf-nav__link">五大支柱</a>
+        <a href="#polystrata" class="wf-nav__link">PolyStrata 推理</a>
+        <a href="#airlock" class="wf-nav__link">Privacy Airlock</a>
+        <a href="#benchmarks" class="wf-nav__link">硬件与记忆基准</a>
+        <a href="#install" class="wf-nav__link">原生安装</a>
+      </nav>
+
+      <div class="wf-nav__actions">
+        <a href="https://github.com/oldwinter/linger" target="_blank" rel="noopener noreferrer" class="wf-btn wf-btn--secondary wf-btn--nav">GitHub 源码</a>
+        <a href="#install" class="wf-btn wf-btn--primary wf-btn--nav">立即部署 v0.13.0</a>
+        <button type="button" class="wf-menu-btn" id="wfMenuBtn" aria-label="展开导航" aria-expanded="false">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="wf-mobile-menu" id="wfMobileMenu" hidden>
+      <a href="#pillars" class="wf-mobile-menu__link">五大产品支柱</a>
+      <a href="#polystrata" class="wf-mobile-menu__link">PolyStrata + BasinKV 调度台</a>
+      <a href="#airlock" class="wf-mobile-menu__link">Privacy Airlock 隐私气闸</a>
+      <a href="#benchmarks" class="wf-mobile-menu__link">6 档硬件与 LoCoMo 基准</a>
+      <a href="#install" class="wf-mobile-menu__link">Ed25519 验签与 SHA-256 审批</a>
+      <a href="#install" class="wf-btn wf-btn--primary">立即部署 v0.13.0</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- WHITE HERO BAND + WEBFLOW DESIGNER-CANVAS INTERACTIVE STAGE -->
+    <section class="wf-hero" id="hero">
+      <div class="wf-container">
+        <div class="wf-hero__top">
+          <div class="wf-hero__badges">
+            <span class="wf-badge-info">ED25519 SIGNED RELEASE</span>
+            <span class="wf-badge-info-soft">Modified Apache 2.0 · 零云端 Token 费</span>
+          </div>
+
+          <h1 class="wf-display-xxl wf-hero__title">
+            你的 AI 团队，跑在你自己的电脑上，按你的规矩办事。
+          </h1>
+
+          <p class="wf-body-lg wf-hero__lead">
+            Your agents. Your machine. Your rules. 把 125B Claude 级推理、95.0% LoCoMo 本机纯文本知识图谱与 0 B 隐私气闸，装进你桌面的每一块消费级显卡。
+          </p>
+
+          <div class="wf-hero__ctas">
+            <a href="#install" class="wf-btn wf-btn--primary">获取 LingerX v0.13.0</a>
+            <a href="#polystrata" class="wf-btn wf-btn--secondary">试玩 PolyStrata 路由台</a>
+            <a href="#benchmarks" class="wf-btn-arrow">查看 6 档实机基准 <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+
+        <!-- Elevated Level-2 Layered-Shadow Designer Canvas Stage -->
+        <div class="wf-stage-shell" aria-label="Webflow 视觉画板风格 LingerX 五大支柱交互架构图">
+          <div class="wf-stage-topbar">
+            <div class="wf-stage-topbar__left">
+              <span class="wf-mono-caption">LINGERX CANVAS · 1440 PX · LOCAL RUNTIME</span>
+              <span class="wf-badge-info-soft" id="stageStatusPill">4 LOCAL PROCESSES · 0 B TELEMETRY</span>
+            </div>
+            <div class="wf-stage-topbar__nodes" role="tablist" aria-label="选择架构画板节点">
+              <button type="button" class="wf-node-chip is-active" data-node="poly">PolyStrata</button>
+              <button type="button" class="wf-node-chip" data-node="wiki">Memory Wiki</button>
+              <button type="button" class="wf-node-chip" data-node="airlock">Airlock</button>
+              <button type="button" class="wf-node-chip" data-node="herdr">Herdr-Core</button>
+              <button type="button" class="wf-node-chip" data-node="supply">Ed25519</button>
+            </div>
+          </div>
+
+          <div class="wf-stage-body">
+            <div class="wf-stage-canvas-wrap">
+              <canvas id="wfDesignerCanvas" class="wf-stage-canvas"></canvas>
+            </div>
+
+            <aside class="wf-inspector">
+              <div class="wf-inspector__head">
+                <span class="wf-eyebrow-sm">LIVE INSPECTOR</span>
+                <span class="wf-inspector__swatch" id="inspectorSwatch"></span>
+              </div>
+              <h2 class="wf-display-sm" id="inspectorTitle">PolyStrata + BasinKV 本地大脑</h2>
+              <p class="wf-body-sm wf-inspector__desc" id="inspectorDesc">
+                RTX 3060 12 GB + 64 GB RAM 协同驱动 125B Qwen3.8-Flash-Next 达 45.5 tok/s；RTX 4090 D 开启 DFlash2 峰值 399 tok/s @ 256K。
+              </p>
+
+              <div class="wf-inspector__props">
+                <div class="wf-prop-row">
+                  <span class="wf-mono-caption">PRIMARY METRIC</span>
+                  <strong class="wf-prop-val" id="inspectorMetric">45.5 — 399 tok/s</strong>
+                </div>
+                <div class="wf-prop-row">
+                  <span class="wf-mono-caption">MEMORY TIER</span>
+                  <strong class="wf-prop-val" id="inspectorTier">VRAM + RAM + NVMe</strong>
+                </div>
+                <div class="wf-prop-row">
+                  <span class="wf-mono-caption">CLOUD COST</span>
+                  <strong class="wf-prop-val" id="inspectorCost">¥0.00 / Token</strong>
+                </div>
+              </div>
+
+              <a href="#polystrata" class="wf-btn wf-btn--primary wf-inspector__btn" id="inspectorCta">深入对应交互模块</a>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SIGNATURE 5-STOP CHROMATIC CATEGORY BENTO GRID (Purple / Pink / Blue / Orange / Green) -->
+    <section class="wf-band" id="pillars">
+      <div class="wf-container">
+        <div class="wf-section-head wf-reveal">
+          <span class="wf-eyebrow">FIVE PRODUCT SURFACES · CHROMATIC ARCHITECTURE</span>
+          <h2 class="wf-display-xl">五个原生能力面，统一于同一台本机</h2>
+          <p class="wf-body-md wf-section-sub">
+            从消费级显卡大模型推理到纯文本记忆图谱、易失 RAM 气闸、永不断电内核与 Ed25519 供应链，每一块都在本地闭环运行。
+          </p>
+        </div>
+
+        <div class="wf-chromatic-grid wf-reveal">
+          <!-- Purple: PolyStrata -->
+          <article class="wf-cat-card wf-cat-card--purple wf-cat-card--wide">
+            <span class="wf-eyebrow-sm wf-cat-eyebrow">01 · LOCAL INFERENCE ENGINE</span>
+            <h3 class="wf-display-md">PolyStrata + BasinKV 旗舰本地大脑</h3>
+            <p class="wf-body-md wf-cat-body">
+              12 GB 消费级显卡协同 64 GB RAM 稳跑 125B Qwen3.8-Flash-Next（45.5 tok/s）；8 GB 显存跑 Qwen4-35B-A3B 达 82–94 tok/s @ 128K；4090 D 24 GB + DFlash2 峰值 399 tok/s。
+            </p>
+            <div class="wf-cat-foot">
+              <span class="wf-mono-caption">¥0.00 CLOUD TOKEN FEE</span>
+              <a href="#polystrata" class="wf-cat-link">打开调度台 →</a>
+            </div>
+          </article>
+
+          <!-- Pink: Memory Wiki & Another Me -->
+          <article class="wf-cat-card wf-cat-card--pink">
+            <span class="wf-eyebrow-sm wf-cat-eyebrow">02 · 95.0% LOCOMO #1</span>
+            <h3 class="wf-display-md">个人记忆 Wiki &amp; Another Me</h3>
+            <p class="wf-body-md wf-cat-body">
+              告诉一个助手，全员都知道（跨 Claude Code / Codex / Pi / Antigravity 共享）。每夜 Dreaming 沉淀本机纯文本 Markdown 图谱，遵循无变化 0 Token 安静自动化契约与 <code>--on</code> 事件监听。
+            </p>
+            <div class="wf-cat-foot">
+              <span class="wf-mono-caption">PLAIN MARKDOWN · GREPABLE</span>
+              <a href="#benchmarks" class="wf-cat-link">查看 LoCoMo 对比 →</a>
+            </div>
+          </article>
+
+          <!-- Blue: Privacy Airlock -->
+          <article class="wf-cat-card wf-cat-card--blue">
+            <span class="wf-eyebrow-sm wf-cat-eyebrow">03 · ZERO-TRUST AIRLOCK</span>
+            <h3 class="wf-display-md">Privacy Airlock 隐私气闸</h3>
+            <p class="wf-body-md wf-cat-body">
+              纯易失 RAM 实时脱敏密钥、内网 IP 与项目代号，SSE 毫秒还原；一键 Air-Gap 0 B 纯本地硬锁 + Fill-Not-Reveal 凭据金库 + Browser Open Kitchen 实时旁观与 Take Over 接管。
+            </p>
+            <div class="wf-cat-foot">
+              <span class="wf-mono-caption">0 B AIR-GAP HARD LOCK</span>
+              <a href="#airlock" class="wf-cat-link">体验气闸沙盒 →</a>
+            </div>
+          </article>
+
+          <!-- Orange: Herdr-Core & L1/L2 -->
+          <article class="wf-cat-card wf-cat-card--orange">
+            <span class="wf-eyebrow-sm wf-cat-eyebrow">04 · ALWAYS-ON KERNEL</span>
+            <h3 class="wf-display-md">L1/L2 永不断电 &amp; Herdr-Core</h3>
+            <p class="wf-body-md wf-cat-body">
+              L1 桌面壳热升级不杀活跃 Agent，L2 意外重启断点续跑；内置 WebGL 分屏终端与结构化 Diff 对话，配 24 GB 内存四级进程归因与一键安全减压防 OOM。
+            </p>
+            <div class="wf-cat-foot">
+              <span class="wf-mono-caption">ZERO-DOWNTIME HOT UPGRADE</span>
+              <a href="#install" class="wf-cat-link">查看运行态 →</a>
+            </div>
+          </article>
+
+          <!-- Green: Ed25519 Supply Chain (INK #080808 TEXT per DESIGN.md!) -->
+          <article class="wf-cat-card wf-cat-card--green wf-cat-card--wide">
+            <span class="wf-eyebrow-sm wf-cat-eyebrow--ink">05 · CRYPTOGRAPHIC SUPPLY CHAIN</span>
+            <h3 class="wf-display-md">全端原生包 &amp; Ed25519 Fail-Closed 验签</h3>
+            <p class="wf-body-md wf-cat-body--ink">
+              覆盖 macOS Apple Silicon、Windows x64（内置 PowerShell &amp; Git Bash，无需 WSL）、Linux、Android APK 与 iOS TestFlight；支持 LINGERX_DRY_RUN=1 预检、免 sudo/UAC 与 SHA-256 载荷哈希锁审批。
+            </p>
+            <div class="wf-cat-foot">
+              <span class="wf-mono-caption wf-cat-eyebrow--ink">CLOUDFLARE WORKER EDGE ED25519</span>
+              <a href="#install" class="wf-cat-link wf-cat-link--ink">直达安装与验签 →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODULE 1: POLYSTRATA MOE + BASINKV WORKBENCH (Elevated Card with Layered Drop Shadow) -->
+    <section class="wf-band wf-band--sep" id="polystrata">
+      <div class="wf-container">
+        <div class="wf-section-head wf-reveal">
+          <span class="wf-eyebrow">INTERACTIVE WORKBENCH 01 · POLYSTRATA + BASINKV</span>
+          <h2 class="wf-display-lg">四档消费级硬件 · 实时 MoE 路由与稀疏显存观测</h2>
+          <p class="wf-body-md wf-section-sub">
+            切换硬件档位，观察热专家（GPU VRAM）、温专家（System RAM）、冷专家（NVMe）实时吞吐占比与 BasinKV 128K–256K 稀疏保留曲线。
+          </p>
+        </div>
+
+        <div class="wf-poly-card wf-reveal">
+          <div class="wf-poly-tabs" role="tablist" aria-label="选择 PolyStrata 硬件档位">
+            <button type="button" class="wf-poly-tab is-active" role="tab" aria-selected="true" data-poly-tier="8gb">
+              <strong>8 GB · 128K</strong>
+              <span>Qwen4-35B-A3B · 82–94 tok/s</span>
+            </button>
+            <button type="button" class="wf-poly-tab" role="tab" aria-selected="false" data-poly-tier="12gb">
+              <strong>12 GB · 125B</strong>
+              <span>RTX 3060 + 64G · 45.5 tok/s</span>
+            </button>
+            <button type="button" class="wf-poly-tab" role="tab" aria-selected="false" data-poly-tier="24gb">
+              <strong>24 GB · 4090 D</strong>
+              <span>256K + DFlash2 · 399 tok/s</span>
+            </button>
+            <button type="button" class="wf-poly-tab" role="tab" aria-selected="false" data-poly-tier="m5">
+              <strong>Apple M5 Ultra</strong>
+              <span>统一内存 256K · 105 tok/s</span>
+            </button>
+          </div>
+
+          <div class="wf-poly-layout">
+            <div class="wf-poly-visual">
+              <div class="wf-poly-visual__head">
+                <div>
+                  <span class="wf-mono-caption" id="wfPolyModel">QWEN4-35B-A3B · BASINKV 128K SPARSE</span>
+                </div>
+                <label class="wf-switch" id="wfDflashWrap">
+                  <input type="checkbox" id="wfDflashToggle" />
+                  <span class="wf-switch__track"></span>
+                  <span class="wf-mono-caption">DFlash2 投机解码</span>
+                </label>
+              </div>
+              <canvas id="wfPolyCanvas" class="wf-poly-canvas"></canvas>
+              <div class="wf-poly-legend">
+                <span><i class="wf-swatch wf-swatch--purple"></i>热专家 GPU VRAM</span>
+                <span><i class="wf-swatch wf-swatch--pink"></i>温专家 System RAM</span>
+                <span><i class="wf-swatch wf-swatch--blue"></i>冷专家 NVMe 零阻塞</span>
+                <span><i class="wf-swatch wf-swatch--green"></i>BasinKV 稀疏曲线</span>
+              </div>
+            </div>
+
+            <div class="wf-poly-stats">
+              <div class="wf-poly-kpi">
+                <span class="wf-eyebrow-sm">MEASURED THROUGHPUT</span>
+                <div class="wf-poly-kpi__num">
+                  <span id="wfTokNum">88.0</span>
+                  <span class="wf-poly-kpi__unit">tok/s</span>
+                </div>
+                <p class="wf-body-sm" id="wfTokCaption">8 GB 显存下 82–94 tok/s @ 128K 稳定输出，零云端 API 费用。</p>
+              </div>
+
+              <div class="wf-alloc-list">
+                <div class="wf-alloc-item">
+                  <div class="wf-alloc-item__head">
+                    <span>热专家 · GPU VRAM</span>
+                    <span class="wf-mono-caption" id="wfVramTxt">72% · 6.8 GB</span>
+                  </div>
+                  <div class="wf-alloc-bar"><div class="wf-alloc-fill wf-alloc-fill--purple" id="wfVramFill" style="width:72%"></div></div>
+                </div>
+                <div class="wf-alloc-item">
+                  <div class="wf-alloc-item__head">
+                    <span>温专家 · System RAM</span>
+                    <span class="wf-mono-caption" id="wfRamTxt">22% · 14.4 GB</span>
+                  </div>
+                  <div class="wf-alloc-bar"><div class="wf-alloc-fill wf-alloc-fill--pink" id="wfRamFill" style="width:22%"></div></div>
+                </div>
+                <div class="wf-alloc-item">
+                  <div class="wf-alloc-item__head">
+                    <span>冷专家 · NVMe 按需调入</span>
+                    <span class="wf-mono-caption" id="wfNvmeTxt">6% · 零阻塞</span>
+                  </div>
+                  <div class="wf-alloc-bar"><div class="wf-alloc-fill wf-alloc-fill--blue" id="wfNvmeFill" style="width:6%"></div></div>
+                </div>
+              </div>
+
+              <div class="wf-poly-meta-grid">
+                <div>
+                  <span class="wf-mono-caption">CONTEXT</span>
+                  <strong id="wfCtxVal">128K BasinKV</strong>
+                </div>
+                <div>
+                  <span class="wf-mono-caption">TOKEN FEE</span>
+                  <strong>¥0.00 / 1M</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODULE 2: PRIVACY AIRLOCK IN POLARITY-FLIPPED #080808 FEATURED DARK CARD -->
+    <section class="wf-band" id="airlock">
+      <div class="wf-container">
+        <div class="wf-dark-panel wf-reveal" id="wfAirlockPanel" data-airgap="false">
+          <div class="wf-dark-panel__top">
+            <div>
+              <span class="wf-eyebrow wf-eyebrow--on-dark">INTERACTIVE WORKBENCH 02 · PRIVACY AIRLOCK</span>
+              <h2 class="wf-display-lg wf-on-dark">易失 RAM 双向实时脱敏 &amp; Air-Gap&nbsp;0&nbsp;B 硬锁</h2>
+              <p class="wf-body-md wf-on-dark-muted">
+                云端调用前在纯易失内存中拦截密钥、内网 IP 与项目代号，原词永不离机、永不落盘，SSE 返回时毫秒级还原；或一键开启四进程纯本地 Air-Gap 0 B 硬锁。
+              </p>
+            </div>
+            <div class="wf-airgap-box">
+              <button type="button" class="wf-airgap-switch" id="wfAirgapBtn" aria-pressed="false">
+                <span class="wf-airgap-dot"></span>
+                <span id="wfAirgapBtnText">开启 Air-Gap 0 B 硬锁</span>
+              </button>
+              <span class="wf-mono-caption wf-on-dark-muted" id="wfOutboundStat">OUTBOUND: 1.42 KB (REDACTED ONLY)</span>
+            </div>
+          </div>
+
+          <div class="wf-scenario-pills" role="tablist" aria-label="选择脱敏测试场景">
+            <button type="button" class="wf-scen-btn is-active" role="tab" aria-selected="true" data-wf-scen="apikey">场景 1 · 生产 API Key</button>
+            <button type="button" class="wf-scen-btn" role="tab" aria-selected="false" data-wf-scen="ip">场景 2 · 内网 IP 10.24.8.19</button>
+            <button type="button" class="wf-scen-btn" role="tab" aria-selected="false" data-wf-scen="codename">场景 3 · 机密项目代号</button>
+          </div>
+
+          <div class="wf-airlock-lanes">
+            <div class="wf-lane-card">
+              <div class="wf-lane-head">
+                <span class="wf-mono-caption">01 · LOCAL VOLATILE RAM (永不落盘)</span>
+                <span class="wf-status-tag wf-status-tag--blue">RAM ONLY</span>
+              </div>
+              <p class="wf-lane-text" id="wfRawText"></p>
+              <div class="wf-token-map" id="wfTokenMap"></div>
+            </div>
+
+            <div class="wf-lane-gate" id="wfLaneGate">
+              <span class="wf-mono-caption" id="wfGateTitle">AIRLOCK ACTIVE</span>
+              <div class="wf-gate-icon" id="wfGateIcon">⇄</div>
+              <span class="wf-mono-caption" id="wfGateSub">REDACT / RESTORE</span>
+            </div>
+
+            <div class="wf-lane-card wf-lane-card--egress" id="wfEgressCard">
+              <div class="wf-lane-head">
+                <span class="wf-mono-caption" id="wfEgressTitle">02 · CLOUD WIRE (仅占位符)</span>
+                <span class="wf-status-tag wf-status-tag--green" id="wfEgressTag">ZERO LEAK</span>
+              </div>
+              <p class="wf-lane-text wf-lane-text--mono" id="wfMaskedText"></p>
+
+              <div class="wf-sse-block">
+                <div class="wf-lane-head">
+                  <span class="wf-mono-caption" id="wfSseLabel">03 · SSE STREAM 毫秒级原位还原</span>
+                  <button type="button" class="wf-mini-btn" id="wfReplaySse">重播 SSE 还原</button>
+                </div>
+                <p class="wf-sse-text" id="wfSseText"></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="wf-proc-bar">
+            <div class="wf-proc-chip">
+              <span class="wf-mono-caption">PROC 01 · POLYSTRATA</span>
+              <strong>本地模型推理 · 0 B 公网</strong>
+            </div>
+            <div class="wf-proc-chip">
+              <span class="wf-mono-caption">PROC 02 · MEMORY WIKI</span>
+              <strong>纯文本图谱 · 0 B 公网</strong>
+            </div>
+            <div class="wf-proc-chip">
+              <span class="wf-mono-caption">PROC 03 · AIRLOCK PROXY</span>
+              <strong id="wfProxyStat">易失脱敏代理 · 1.42 KB</strong>
+            </div>
+            <div class="wf-proc-chip">
+              <span class="wf-mono-caption">PROC 04 · HERDR-CORE</span>
+              <strong>五类透明审计 · Take Over</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODULE 3: HARDWARE BENCHMARKS + LOCOMO 95.0% + LINGER BENCHMARK 55.6% -->
+    <section class="wf-band wf-band--sep" id="benchmarks">
+      <div class="wf-container">
+        <div class="wf-section-head wf-reveal">
+          <span class="wf-eyebrow">INTERACTIVE WORKBENCH 03 · VERIFIED BENCHMARKS</span>
+          <h2 class="wf-display-lg">6 档真实消费级硬件 · LoCoMo 95.0% · 端到端基准</h2>
+          <p class="wf-body-md wf-section-sub">
+            筛选 Apple Mac 与 NVIDIA 显卡档位，查看实机吞吐与 SimplexAI 能力对标，以及个人记忆与 36 项真实工作流实测排名。
+          </p>
+        </div>
+
+        <div class="wf-bench-card wf-reveal">
+          <div class="wf-bench-controls">
+            <div class="wf-filter-group" role="tablist" aria-label="硬件筛选">
+              <button type="button" class="wf-filter-btn is-active" role="tab" aria-selected="true" data-wf-filter="all">全部硬件 (6)</button>
+              <button type="button" class="wf-filter-btn" role="tab" aria-selected="false" data-wf-filter="mac">Apple Mac (3)</button>
+              <button type="button" class="wf-filter-btn" role="tab" aria-selected="false" data-wf-filter="nvidia">NVIDIA GPU (3)</button>
+            </div>
+            <span class="wf-badge-info-soft">100% 消费级实机核验数据</span>
+          </div>
+
+          <div class="wf-table-scroll">
+            <table class="wf-table" aria-label="LingerX 消费级硬件基准">
+              <thead>
+                <tr>
+                  <th>硬件档位</th>
+                  <th>实测模型与量化</th>
+                  <th>实测吞吐速度</th>
+                  <th>SimplexAI 评分</th>
+                  <th>能力对标层级</th>
+                </tr>
+              </thead>
+              <tbody id="wfBenchBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="wf-dual-charts wf-reveal">
+          <article class="wf-chart-card">
+            <div class="wf-chart-card__head">
+              <div>
+                <span class="wf-eyebrow-sm">LOCOMO LONG-TERM MEMORY</span>
+                <h3 class="wf-display-sm">LingerX Memory Wiki 95.0% 行业第一</h3>
+              </div>
+              <span class="wf-badge-info">95.0% #1</span>
+            </div>
+            <div class="wf-chart-bars" id="wfLocomoBars"></div>
+          </article>
+
+          <article class="wf-chart-card">
+            <div class="wf-chart-card__head">
+              <div>
+                <span class="wf-eyebrow-sm">LINGER BENCHMARK · 36 END-TO-END WORKFLOWS</span>
+                <h3 class="wf-display-sm">本地 8 GB 显卡达成 55.6% (20/36)</h3>
+              </div>
+              <span class="wf-badge-info-soft">RTX 5060 8 GB</span>
+            </div>
+            <p class="wf-body-sm wf-chart-note">
+              在 36 项真实工作流端到端评测中，消费级 8 GB 本地模型 <strong>Inkling 2 Mini</strong> 明显领先云端对照模型，且无需支付任何云端 Token 费用。
+            </p>
+            <div class="wf-chart-bars" id="wfLingerBars"></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODULE 4: ONE-LINE INSTALL COMMANDER + ED25519 DRY-RUN + SHA-256 HASH-LOCK APPROVAL -->
+    <section class="wf-band wf-band--sep" id="install">
+      <div class="wf-container">
+        <div class="wf-section-head wf-reveal">
+          <span class="wf-eyebrow">INTERACTIVE WORKBENCH 04 · INSTALL &amp; SHA-256 GATE</span>
+          <h2 class="wf-display-lg">四平台原生部署 · Ed25519 验签 · SHA-256 外发锁</h2>
+          <p class="wf-body-md wf-section-sub">
+            一行命令免 sudo / 免 UAC 安装，保留 <code>~/.lingerx</code> 本地数据；通过 Cloudflare Worker 边缘 Ed25519 Fail-Closed 验签与外发载荷哈希锁守护每次执行。
+          </p>
+        </div>
+
+        <div class="wf-install-grid wf-reveal">
+          <!-- Left Card: Platform Installer + Dry-Run Verification -->
+          <article class="wf-card-elevated">
+            <div class="wf-plat-tabs" role="tablist" aria-label="选择安装平台">
+              <button type="button" class="wf-plat-tab is-active" role="tab" aria-selected="true" data-wf-plat="macos">macOS</button>
+              <button type="button" class="wf-plat-tab" role="tab" aria-selected="false" data-wf-plat="windows">Windows</button>
+              <button type="button" class="wf-plat-tab" role="tab" aria-selected="false" data-wf-plat="linux">Linux</button>
+              <button type="button" class="wf-plat-tab" role="tab" aria-selected="false" data-wf-plat="mobile">Mobile</button>
+            </div>
+
+            <div class="wf-cmd-panel">
+              <div class="wf-cmd-panel__top">
+                <span class="wf-mono-caption" id="wfPlatDesc">macOS Apple Silicon (.dmg) · 免 sudo · 强制 SHA-256</span>
+                <button type="button" class="wf-btn wf-btn--primary wf-btn--sm" id="wfCopyBtn">复制命令</button>
+              </div>
+              <pre class="wf-cmd-pre"><code id="wfCmdCode">curl -fsSL https://lingerx.oldwinter.top/install.sh | sh</code></pre>
+            </div>
+
+            <div class="wf-dryrun-box">
+              <div class="wf-dryrun-box__head">
+                <span class="wf-mono-caption">LINGERX_DRY_RUN=1 · ED25519 FAIL-CLOSED</span>
+                <button type="button" class="wf-btn wf-btn--secondary wf-btn--sm" id="wfDryRunBtn">运行模拟验签</button>
+              </div>
+              <div class="wf-pubkey-line">
+                <span class="wf-mono-caption">固定公钥指纹</span>
+                <code>a567f3d300e29dcfae274629069c93f36d3f33f96fb941ef67596518fb151f2c</code>
+              </div>
+              <pre class="wf-dryrun-term" id="wfDryRunOut" aria-live="polite"></pre>
+            </div>
+          </article>
+
+          <!-- Right Card: Interactive SHA-256 Payload Hash-Lock Approval Card -->
+          <article class="wf-card-elevated wf-approval" id="wfApprovalCard" data-state="pending">
+            <div class="wf-approval__head">
+              <div>
+                <span class="wf-eyebrow-sm">LIVE CENTER · OUTBOUND GATE</span>
+                <h3 class="wf-display-sm">SHA-256 载荷哈希锁审批卡</h3>
+              </div>
+              <span class="wf-approval-badge" id="wfApprovalBadge">待人工审批</span>
+            </div>
+
+            <p class="wf-body-sm wf-approval__copy">
+              外发动作执行前锁定字节级 SHA-256 摘要，并由 <strong>Fill-Not-Reveal</strong> 金库代填凭据。点击批准放行，或模拟 1 字节篡改验证 Fail-Closed 瞬时熔断。
+            </p>
+
+            <div class="wf-payload-card">
+              <div class="wf-payload-item">
+                <span class="wf-mono-caption">TARGET ENDPOINT</span>
+                <strong>POST https://hooks.company.internal/weekly-sync</strong>
+              </div>
+              <div class="wf-payload-item">
+                <span class="wf-mono-caption">LOCKED PAYLOAD BYTES</span>
+                <code id="wfPayloadBytes">{"agent":"another-me","version":"v0.13.0","airlock":"0B"}</code>
+              </div>
+            </div>
+
+            <div class="wf-hash-box">
+              <div class="wf-hash-row">
+                <span class="wf-mono-caption">APPROVED SHA-256</span>
+                <code id="wfHashExpected">7c41b9e02f8a61d34c90e1b2f7a58d31e6c2409f8b1a7d3e50c2f1a894d6b301</code>
+              </div>
+              <div class="wf-hash-row">
+                <span class="wf-mono-caption">RUNTIME SHA-256</span>
+                <code id="wfHashActual">7c41b9e02f8a61d34c90e1b2f7a58d31e6c2409f8b1a7d3e50c2f1a894d6b301</code>
+              </div>
+            </div>
+
+            <div class="wf-approval-msg" id="wfApprovalMsg" aria-live="polite">
+              SHA-256 校验一致，等待你的确认指令。
+            </div>
+
+            <div class="wf-approval-actions">
+              <button type="button" class="wf-btn wf-btn--primary" id="wfApproveBtn">批准并放行</button>
+              <button type="button" class="wf-btn wf-btn--secondary" id="wfTamperBtn">模拟 1 字节篡改</button>
+              <button type="button" class="wf-btn wf-btn--secondary" id="wfResetBtn">重置</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- WEBFLOW FOOTER -->
+  <footer class="wf-footer">
+    <div class="wf-container wf-footer__grid">
+      <div class="wf-footer__brand">
+        <div class="wf-brand">
+          <span class="wf-brand__logo" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+              <rect width="24" height="24" rx="4" fill="#080808"/>
+              <path d="M5.5 7.5L8.2 16.5L11.2 10.6L13.8 16.5L18.5 7.5" stroke="#ffffff" stroke-width="2" stroke-linecap="square"/>
+            </svg>
+          </span>
+          <span class="wf-brand__name">LingerX v0.13.0</span>
+        </div>
+        <p class="wf-body-sm wf-footer__copy">
+          Your agents. Your machine. Your rules.<br />
+          Modified Apache 2.0 开源协议 · 上游项目 Linger（© 2026 SIMPLEX AI TECHNOLOGIES PTE. LTD.）。
+        </p>
+        <p class="wf-body-sm wf-footer__copy">
+          设计规范来源：<code>voltagent/awesome-design-md</code> · <code>getdesign.md</code> · 风格 <code>webflow</code>。
+        </p>
+      </div>
+
+      <div class="wf-footer__col">
+        <span class="wf-eyebrow-sm">PRODUCT</span>
+        <a href="#polystrata">PolyStrata + BasinKV</a>
+        <a href="#pillars">Memory Wiki &amp; Another Me</a>
+        <a href="#airlock">Privacy Airlock 0 B</a>
+        <a href="#pillars">Herdr-Core &amp; L1/L2 内核</a>
+      </div>
+
+      <div class="wf-footer__col">
+        <span class="wf-eyebrow-sm">VERIFICATION</span>
+        <a href="#benchmarks">6 档硬件实机基准</a>
+        <a href="#benchmarks">LoCoMo 95.0% 排行</a>
+        <a href="#benchmarks">Linger Benchmark 55.6%</a>
+        <a href="#install">Ed25519 Fail-Closed 验签</a>
+      </div>
+
+      <div class="wf-footer__col">
+        <span class="wf-eyebrow-sm">LINKS</span>
+        <a href="https://lingerx.oldwinter.top" target="_blank" rel="noopener noreferrer">官方网站 lingerx.oldwinter.top</a>
+        <a href="https://github.com/oldwinter/linger" target="_blank" rel="noopener noreferrer">GitHub 仓库</a>
+        <a href="#install" class="wf-btn wf-btn--primary wf-btn--sm wf-footer__btn">下载 v0.13.0</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>
