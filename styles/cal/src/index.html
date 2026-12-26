@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LingerX v0.13.0 — Your agents. Your machine. Your rules. (Cal.com Edition)</title>
+  <meta name="description" content="LingerX v0.13.0 现代 SaaS 精密排程与产品实景落地页：PolyStrata MoE、BasinKV、95.0% LoCoMo Memory Wiki 与 Privacy Airlock。" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111111'/%3E%3Crect x='7' y='9' width='18' height='16' rx='3' fill='none' stroke='%23ffffff' stroke-width='2.2'/%3E%3Cpath d='M7 14h18M12 6v4M20 6v4' stroke='%23ffffff' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cal+Sans&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Top Navigation (top-nav: white 64px bar, monochrome black CTA 8px) -->
+  <header class="cal-nav" id="top-nav">
+    <div class="cal-container cal-nav-inner">
+      <a href="#hero" class="cal-brand" aria-label="LingerX 首页">
+        <span class="cal-wordmark">LingerX</span>
+        <span class="cal-brand-pill">v0.13.0</span>
+      </a>
+
+      <nav class="cal-nav-links" aria-label="主导航">
+        <a href="#features" class="cal-nav-link">核心能力</a>
+        <a href="#polystrata" class="cal-nav-link">PolyStrata</a>
+        <a href="#airlock" class="cal-nav-link">隐私气闸</a>
+        <a href="#benchmarks" class="cal-nav-link">硬件基准</a>
+        <a href="#install" class="cal-nav-link">Ed25519 部署</a>
+      </nav>
+
+      <div class="cal-nav-actions">
+        <a href="https://github.com/oldwinter/linger" target="_blank" rel="noopener noreferrer" class="cal-text-btn cal-hide-sm">GitHub</a>
+        <a href="#install" class="cal-btn-primary">立即安装</a>
+        <button type="button" class="cal-icon-btn cal-mobile-btn" id="cal-menu-toggle" aria-label="打开菜单" aria-expanded="false">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="cal-mobile-sheet" id="cal-mobile-sheet" hidden>
+      <div class="cal-container cal-mobile-sheet-inner">
+        <a href="#features" class="cal-mobile-link">核心能力与永不断电内核</a>
+        <a href="#polystrata" class="cal-mobile-link">PolyStrata + BasinKV 路由台</a>
+        <a href="#airlock" class="cal-mobile-link">Privacy Airlock 隐私气闸</a>
+        <a href="#benchmarks" class="cal-mobile-link">6 档硬件实测与 LoCoMo 95.0%</a>
+        <a href="#install" class="cal-mobile-link">一键部署与 SHA-256 哈希锁</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO BAND: 7/5 Grid with Cal Sans 600 Display Left + Interactive Live Center Booking/Schedule Chrome Right -->
+    <section class="cal-hero" id="hero">
+      <div class="cal-container cal-hero-grid">
+        <div class="cal-hero-left">
+          <div class="cal-badge-row">
+            <span class="cal-badge-pill">v0.13.0 Ed25519 签名正式版</span>
+            <span class="cal-badge-accent">Modified Apache 2.0</span>
+          </div>
+
+          <h1 class="cal-display-xl">你的 AI 团队，跑在自己电脑上，按你的规矩办事。</h1>
+
+          <p class="cal-body-lg">
+            Your agents. Your machine. Your rules. 用消费级 12 GB 显卡驱动 125B Claude 级本地模型，跨 Claude Code / Codex / Pi / Antigravity 共享 95.0% LoCoMo 个人记忆 Wiki，并由纯易失 RAM Privacy Airlock 守住每一字节边界。
+          </p>
+
+          <div class="cal-hero-cta">
+            <a href="#install" class="cal-btn-primary cal-btn-lg">一行命令部署</a>
+            <a href="#polystrata" class="cal-btn-secondary cal-btn-lg">体验 PolyStrata 路由</a>
+          </div>
+
+          <!-- Cal.com Signature Pastel Avatar Cluster + Rating Stars -->
+          <div class="cal-social-proof">
+            <div class="cal-avatar-stack" aria-label="共享 Memory Wiki 的 4 个本机 Agent">
+              <span class="cal-avatar av-orange" title="Claude Code">CC</span>
+              <span class="cal-avatar av-pink" title="Codex">CX</span>
+              <span class="cal-avatar av-violet" title="Pi">Pi</span>
+              <span class="cal-avatar av-emerald" title="Antigravity">AG</span>
+            </div>
+            <div class="cal-proof-text">
+              <div class="cal-stars" aria-label="LoCoMo 记忆第一">★★★★★ <span>95.0% LoCoMo #1</span></div>
+              <p class="cal-caption">告诉一个助手，全员同步 · 45.5–399 tok/s · 云端 Token 费 ¥0.00</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cal.com Signature Hero App Mockup Card (16px radius, real product scheduling chrome) -->
+        <div class="cal-hero-right">
+          <div class="hero-app-mockup-card">
+            <div class="mockup-topbar">
+              <div class="mockup-user">
+                <span class="cal-avatar av-emerald">LX</span>
+                <div>
+                  <strong>LingerX Live Center</strong>
+                  <span class="cal-caption">127.0.0.1 · 安静自动化契约 (空闲 0 Token)</span>
+                </div>
+              </div>
+              <span class="mockup-live-pill"><i class="live-dot"></i>L1/L2 在线</span>
+            </div>
+
+            <!-- Interactive Mini Agent Schedule Grid (Cal.com product DNA) -->
+            <div class="mockup-workspace">
+              <div class="mockup-cal-col">
+                <div class="mockup-cal-head">
+                  <strong>2026 年 12 月</strong>
+                  <span class="cal-caption">点击日期切换排程</span>
+                </div>
+                <div class="mockup-weekdays">
+                  <span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span>
+                </div>
+                <div class="mockup-days" id="cal-hero-days">
+                  <button type="button" class="day-cell is-muted" data-day="21">21</button>
+                  <button type="button" class="day-cell" data-day="22">22</button>
+                  <button type="button" class="day-cell" data-day="23">23</button>
+                  <button type="button" class="day-cell" data-day="24">24</button>
+                  <button type="button" class="day-cell" data-day="25">25</button>
+                  <button type="button" class="day-cell is-active" data-day="26">26</button>
+                  <button type="button" class="day-cell" data-day="27">27</button>
+                  <button type="button" class="day-cell" data-day="28">28</button>
+                  <button type="button" class="day-cell" data-day="29">29</button>
+                  <button type="button" class="day-cell" data-day="30">30</button>
+                  <button type="button" class="day-cell" data-day="31">31</button>
+                  <button type="button" class="day-cell is-muted" data-day="1">1</button>
+                  <button type="button" class="day-cell is-muted" data-day="2">2</button>
+                  <button type="button" class="day-cell is-muted" data-day="3">3</button>
+                </div>
+
+                <!-- 60fps Live Local Throughput Sparkline Canvas inside Product Chrome -->
+                <div class="mockup-spark-box">
+                  <div class="mockup-spark-head">
+                    <span class="cal-caption">本机实时解码脉冲</span>
+                    <strong class="mono" id="cal-hero-toks">45.5 tok/s</strong>
+                  </div>
+                  <canvas id="cal-hero-canvas" class="mockup-spark-canvas"></canvas>
+                </div>
+              </div>
+
+              <div class="mockup-slots-col">
+                <div class="mockup-slots-head">
+                  <strong id="cal-selected-date">12 月 26 日 · 本机任务</strong>
+                  <span class="cal-caption">点击切换执行槽</span>
+                </div>
+                <div class="mockup-slot-list" id="cal-slot-list">
+                  <button type="button" class="slot-btn is-active" data-slot="dream">
+                    <span class="slot-time mono">03:00</span>
+                    <span class="slot-name">Dreaming 蒸馏</span>
+                    <span class="slot-tag">95.0%</span>
+                  </button>
+                  <button type="button" class="slot-btn" data-slot="moe">
+                    <span class="slot-time mono">09:30</span>
+                    <span class="slot-name">125B 本地推理</span>
+                    <span class="slot-tag">45.5 t/s</span>
+                  </button>
+                  <button type="button" class="slot-btn" data-slot="dflash">
+                    <span class="slot-time mono">14:00</span>
+                    <span class="slot-name">DFlash2 256K</span>
+                    <span class="slot-tag">399 t/s</span>
+                  </button>
+                  <button type="button" class="slot-btn" data-slot="airgap">
+                    <span class="slot-time mono">22:00</span>
+                    <span class="slot-name">Air-Gap 巡检</span>
+                    <span class="slot-tag">0 B</span>
+                  </button>
+                </div>
+                <div class="mockup-slot-status" id="cal-slot-status">
+                  <strong>已选中：夜间 Dreaming 递归自学习</strong>
+                  <span>无新增事件时 0 Token 零打扰 · 纯文本 Markdown 写入 ~/.lingerx/wiki</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LIGHT-GRAY FEATURE CARDS BAND (#f5f5f5 alternating rhythm per DESIGN.md) -->
+    <section class="cal-band cal-band-soft" id="features">
+      <div class="cal-container">
+        <div class="cal-section-head">
+          <span class="cal-badge-pill">核心工程底座</span>
+          <h2 class="cal-display-lg">把你的电脑变成永不断电的多 Agent 工作站</h2>
+          <p class="cal-body-md">以简洁、透明、可审计的本机界面掌控记忆图谱、分屏终端与内存归因。</p>
+        </div>
+
+        <div class="cal-feature-grid">
+          <article class="cal-feature-card cal-reveal">
+            <div class="cal-feat-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+            </div>
+            <h3 class="cal-title-md">95.0% LoCoMo 纯文本 Memory Wiki</h3>
+            <p class="cal-body-sm">每夜自动沉淀邮件、聊天与会议为本机纯文本 Markdown 知识图谱——可读、可 grep、可 Git 版本控制；跨 Claude Code / Codex / Pi / Antigravity 实时共享，永不锁定云厂商。</p>
+          </article>
+
+          <article class="cal-feature-card cal-reveal">
+            <div class="cal-feat-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M13 10l2.5 2.5L13 15"/></svg>
+            </div>
+            <h3 class="cal-title-md">L1/L2 永不断电内核 · Herdr-Core</h3>
+            <p class="cal-body-sm">L1 桌面壳热升级不杀正在干活的 Agent，L2 意外重启断点续跑；内置 WebGL 分屏终端与结构化代码 Diff 对话视图，配合 `--on` 持续监听与安静自动化契约（无变化 0 Token）。</p>
+          </article>
+
+          <article class="cal-feature-card cal-reveal">
+            <div class="cal-feat-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2 4 6v6c0 5 3.4 9.4 8 10 4.6-.6 8-5 8-10V6l-8-4Z"/><path d="m9 12 2 2 4-4"/></svg>
+            </div>
+            <h3 class="cal-title-md">24 GB 四级归因 · Open Kitchen</h3>
+            <p class="cal-body-sm">消费级 24 GB 内存四级进程归因与一键安全减压防 OOM（不杀活跃 Agent）；Browser Open Kitchen 实时旁观 + 一键 Take Over 人工接管，搭配 Fill-Not-Reveal 凭据金库。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODULE 1: WHITE BAND — PolyStrata MoE + BasinKV Product-Mockup Workbench -->
+    <section class="cal-band" id="polystrata">
+      <div class="cal-container">
+        <div class="cal-section-head cal-head-split">
+          <div>
+            <span class="cal-badge-pill">模块 01 · PolyStrata + BasinKV</span>
+            <h2 class="cal-display-lg">消费级 12 GB 显卡，稳跑 125B Claude 级本地大脑</h2>
+          </div>
+          <p class="cal-body-md">热专家驻留 GPU VRAM、温专家协同系统 RAM、冷专家按需零阻塞调入 NVMe；叠加 BasinKV 稀疏长上下文卸载，全程零云端 Token 费（¥0.00）。</p>
+        </div>
+
+        <!-- Cal.com Signature nav-pill-group (pill-in-pill switcher) -->
+        <div class="cal-controls-row">
+          <div class="nav-pill-group" role="tablist" aria-label="选择硬件档位">
+            <button type="button" class="category-tab" role="tab" aria-selected="false" data-cal-poly="8gb">8 GB · 128K</button>
+            <button type="button" class="category-tab is-active" role="tab" aria-selected="true" data-cal-poly="12gb">12 GB · 125B</button>
+            <button type="button" class="category-tab" role="tab" aria-selected="false" data-cal-poly="24gb">24 GB · 4090 D</button>
+            <button type="button" class="category-tab" role="tab" aria-selected="false" data-cal-poly="m5">Apple M5 Ultra</button>
+          </div>
+
+          <label class="cal-switch-control" id="cal-dflash-wrap">
+            <input type="checkbox" id="cal-dflash-toggle" />
+            <span class="cal-switch-track"><span class="cal-switch-knob"></span></span>
+            <span class="cal-switch-text">DFlash2 投机解码 <strong class="mono">399 tok/s</strong></span>
+          </label>
+        </div>
+
+        <!-- White Product Mockup Card with 1px hairline border -->
+        <div class="product-mockup-card cal-poly-grid">
+          <div class="cal-poly-chart-col">
+            <div class="cal-chrome-header">
+              <strong id="cal-poly-title">RTX 3060 12 GB + 64 GB RAM · Qwen3.8-Flash-Next (125B)</strong>
+              <span class="cal-status-chip is-success" id="cal-poly-badge">BasinKV 128K</span>
+            </div>
+            <div class="cal-poly-canvas-box">
+              <canvas id="cal-poly-canvas" class="cal-poly-canvas"></canvas>
+            </div>
+            <div class="cal-poly-legend">
+              <span><i class="dot-ink"></i>Hot VRAM 专家</span>
+              <span><i class="dot-blue"></i>Warm RAM 协同</span>
+              <span><i class="dot-violet"></i>Cold NVMe 预取</span>
+              <span><i class="dot-green"></i>BasinKV 稀疏曲线</span>
+            </div>
+          </div>
+
+          <div class="cal-poly-metrics-col">
+            <div class="cal-kpi-box">
+              <span class="cal-caption">实测本地解码速度</span>
+              <div class="cal-kpi-num">
+                <span id="cal-poly-speed">45.5</span>
+                <small class="mono">tok/s</small>
+              </div>
+              <p class="cal-body-sm" id="cal-poly-desc">消费级 RTX 3060 12 GB 显卡协同 64 GB 系统 RAM 跑 125B Claude 级模型，零阻塞冷热调度。</p>
+            </div>
+
+            <div class="cal-tier-list">
+              <div class="cal-tier-row">
+                <div class="cal-tier-meta"><span>热专家 (GPU VRAM)</span><strong class="mono" id="cal-vram-txt">11.2 / 12 GB (62%)</strong></div>
+                <div class="cal-bar-rail"><div class="cal-bar-fill fill-ink" id="cal-vram-bar" style="width: 62%"></div></div>
+              </div>
+              <div class="cal-tier-row">
+                <div class="cal-tier-meta"><span>温专家 (System RAM)</span><strong class="mono" id="cal-ram-txt">44.6 / 64 GB (31%)</strong></div>
+                <div class="cal-bar-rail"><div class="cal-bar-fill fill-blue" id="cal-ram-bar" style="width: 31%"></div></div>
+              </div>
+              <div class="cal-tier-row">
+                <div class="cal-tier-meta"><span>冷专家 (NVMe 零阻塞)</span><strong class="mono" id="cal-nvme-txt">按需预取 (7%)</strong></div>
+                <div class="cal-bar-rail"><div class="cal-bar-fill fill-violet" id="cal-nvme-bar" style="width: 7%"></div></div>
+              </div>
+            </div>
+
+            <div class="cal-stat-duo">
+              <div class="cal-mini-card">
+                <span class="cal-caption">BasinKV 上下文</span>
+                <strong class="mono" id="cal-ctx-txt">128K Tokens</strong>
+              </div>
+              <div class="cal-mini-card">
+                <span class="cal-caption">云端 Token 费</span>
+                <strong class="mono text-success">¥0.00</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODULE 2: LIGHT-GRAY BAND — Privacy Airlock Workflow Chrome -->
+    <section class="cal-band cal-band-soft" id="airlock">
+      <div class="cal-container">
+        <div class="cal-section-head cal-head-split">
+          <div>
+            <span class="cal-badge-pill">模块 02 · Privacy Airlock 隐私气闸</span>
+            <h2 class="cal-display-lg">易失 RAM 实时脱敏，或一键切换 Air-Gap 0 B 纯本地硬锁</h2>
+          </div>
+          <p class="cal-body-md">原词永不离机、永不落盘，SSE 流式返回毫秒级原位还原；开启 Air-Gap 硬锁后四进程公网出站即刻归零 0 B。</p>
+        </div>
+
+        <div class="cal-controls-row">
+          <div class="nav-pill-group" role="tablist" aria-label="选择隐私测试场景">
+            <button type="button" class="category-tab is-active" role="tab" aria-selected="true" data-cal-scene="apikey">场景 1 · API Key</button>
+            <button type="button" class="category-tab" role="tab" aria-selected="false" data-cal-scene="intranet">场景 2 · 10.24.8.19</button>
+            <button type="button" class="category-tab" role="tab" aria-selected="false" data-cal-scene="codename">场景 3 · 机密代号</button>
+          </div>
+
+          <button type="button" class="cal-airgap-btn" id="cal-airgap-btn" aria-pressed="false">
+            <span class="airgap-dot" id="cal-airgap-dot"></span>
+            <span id="cal-airgap-txt">Air-Gap 0 B 四进程硬锁：关闭</span>
+          </button>
+        </div>
+
+        <div class="product-mockup-card cal-airlock-card" id="cal-airlock-card">
+          <div class="cal-airlock-grid">
+            <article class="cal-flow-step">
+              <div class="cal-flow-head">
+                <span class="flow-index mono">01</span>
+                <strong>本地原始指令（纯易失 RAM）</strong>
+                <span class="cal-status-chip">0 落盘</span>
+              </div>
+              <div class="cal-flow-code mono" id="cal-al-raw"></div>
+              <p class="cal-caption" id="cal-al-raw-foot">敏感词已锁定至纯易失 RAM 映射表，永不写入磁盘。</p>
+            </article>
+
+            <article class="cal-flow-step" id="cal-al-mid-card">
+              <div class="cal-flow-head">
+                <span class="flow-index mono">02</span>
+                <strong id="cal-al-mid-title">云端出站脱敏载荷</strong>
+                <span class="cal-status-chip" id="cal-al-mid-badge">已脱敏</span>
+              </div>
+              <div class="cal-flow-code mono" id="cal-al-out"></div>
+              <p class="cal-caption" id="cal-al-out-foot">出站仅含无害占位符 · 184 B · 明文泄露 0 B</p>
+            </article>
+
+            <article class="cal-flow-step">
+              <div class="cal-flow-head">
+                <span class="flow-index mono">03</span>
+                <strong id="cal-al-res-title">SSE 流式原位还原</strong>
+                <span class="cal-status-chip is-success" id="cal-al-res-badge">1.4 ms</span>
+              </div>
+              <div class="cal-flow-code mono" id="cal-al-res"></div>
+              <p class="cal-caption" id="cal-al-res-foot">本地终端即时还原上下文，会话结束即清空易失内存。</p>
+            </article>
+          </div>
+
+          <!-- 5-Class Network Activity Audit Table -->
+          <div class="cal-audit-table">
+            <div class="cal-audit-head">
+              <strong>Network Activity · 五类流量边界实时审计</strong>
+              <span class="mono cal-audit-summary" id="cal-audit-summary">公网出站累计：184 B（已脱敏）</span>
+            </div>
+            <div class="cal-audit-rows">
+              <div class="cal-audit-row">
+                <span>01 · 云端推理 API</span>
+                <span class="cal-caption">TLS 1.3 出站代理</span>
+                <strong class="mono cal-audit-val" data-normal="184 B · 脱敏" data-locked="0 B · 硬阻断">184 B · 脱敏</strong>
+              </div>
+              <div class="cal-audit-row">
+                <span>02 · PolyStrata 本地环回</span>
+                <span class="cal-caption">127.0.0.1 本机引擎</span>
+                <strong class="mono cal-audit-val is-local text-success" data-normal="127.0.0.1 活跃" data-locked="127.0.0.1 接管">127.0.0.1 活跃</strong>
+              </div>
+              <div class="cal-audit-row">
+                <span>03 · MCP / 工具子进程</span>
+                <span class="cal-caption">按进程细粒度审计</span>
+                <strong class="mono cal-audit-val" data-normal="白名单已审" data-locked="0 B · 离线">白名单已审</strong>
+              </div>
+              <div class="cal-audit-row">
+                <span>04 · Browser Open Kitchen</span>
+                <span class="cal-caption">实时旁观 + Take Over</span>
+                <strong class="mono cal-audit-val" data-normal="可人工接管" data-locked="0 B · 断网">可人工接管</strong>
+              </div>
+              <div class="cal-audit-row">
+                <span>05 · Ed25519 边缘验签</span>
+                <span class="cal-caption">Fail-Closed 供应链</span>
+                <strong class="mono cal-audit-val" data-normal="已验真" data-locked="0 B · 离线验签">已验真</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODULE 3: WHITE BAND — 6-Tier Hardware Matrix (Featured Dark #101010 Card for 24 GB Opus Tier!) + LoCoMo 95.0% -->
+    <section class="cal-band" id="benchmarks">
+      <div class="cal-container">
+        <div class="cal-section-head cal-head-split">
+          <div>
+            <span class="cal-badge-pill">模块 03 · 消费级硬件与记忆基准</span>
+            <h2 class="cal-display-lg">6 档真实硬件实测，LoCoMo 95.0% 与工作流双领先</h2>
+          </div>
+          <div class="cal-bench-controls">
+            <div class="nav-pill-group" role="group" aria-label="按平台筛选硬件">
+              <button type="button" class="category-tab is-active" data-cal-hw="all">全部 (6)</button>
+              <button type="button" class="category-tab" data-cal-hw="mac">Apple Mac (3)</button>
+              <button type="button" class="category-tab" data-cal-hw="nvidia">NVIDIA (3)</button>
+            </div>
+            <div class="nav-pill-group" role="group" aria-label="排序方式">
+              <button type="button" class="category-tab is-active" data-cal-sort="default">默认</button>
+              <button type="button" class="category-tab" data-cal-sort="speed">吞吐优先</button>
+              <button type="button" class="category-tab" data-cal-sort="score">SimplexAI</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6 Pricing-Tier Style Hardware Cards (Flagship 24 GB is the ONLY dark #101010 card per DESIGN.md) -->
+        <div class="cal-hw-grid" id="cal-hw-grid" aria-live="polite"></div>
+
+        <!-- LoCoMo 95.0% & Linger Benchmark 55.6% Side-by-Side -->
+        <div class="cal-compare-grid">
+          <article class="product-mockup-card cal-compare-card">
+            <div class="cal-compare-head">
+              <div>
+                <span class="cal-badge-pill">LoCoMo 长程记忆基准</span>
+                <h3 class="cal-title-lg">LingerX Memory Wiki 排名第一</h3>
+              </div>
+              <strong class="cal-display-sm mono">95.0%</strong>
+            </div>
+            <div class="cal-bars" id="cal-locomo-bars">
+              <div class="cal-bar-item is-top">
+                <div class="cal-bar-label"><span>LingerX Memory Wiki</span><strong class="mono">95.0%</strong></div>
+                <div class="cal-bar-rail"><div class="cal-bar-fill fill-ink" style="width: 95%"></div></div>
+              </div>
+              <div class="cal-bar-item">
+                <div class="cal-bar-label"><span>Zep</span><strong class="mono">94.7%</strong></div>
+                <div class="cal-bar-rail"><div class="cal-bar-fill fill-muted" style="width: 94.7%"></div></div>
+              </div>
+              <div class="cal-bar-item">
+                <div class="cal-bar-label"><span>Mem0</span><strong class="mono">92.5%</strong></div>
+                <div class="cal-bar-rail"><div class="cal-bar-fill fill-muted" style="width: 92.5%"></div></div>
+              </div>
+              <div class="cal-bar-item">
+                <div class="cal-bar-label"><span>Hindsight</span><strong class="mono">92.0%</strong></div>
+                <div class="cal-bar-rail"><div class="cal-bar-fill fill-muted" style="width: 92%"></div></div>
+              </div>
+              <div class="cal-bar-item">
+                <div class="cal-bar-label"><span>GPT-4o-mini</span><strong class="mono">72.9%</strong></div>
+                <div class="cal-bar-rail"><div class="cal-bar-fill fill-muted" style="width: 72.9%"></div></div>
+              </div>
+              <div class="cal-bar-item">
+                <div class="cal-bar-label"><span>OpenAI Memory</span><strong class="mono">52.9%</strong></div>
+                <div class="cal-bar-rail"><div class="cal-bar-fill fill-muted" style="width: 52.9%"></div></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-mockup-card cal-compare-card">
+            <div class="cal-compare-head">
+              <div>
+                <span class="cal-badge-pill">Linger Benchmark · 36 项工作流</span>
+                <h3 class="cal-title-lg">本地 RTX 5060 8 GB 反超云端对手</h3>
+              </div>
+              <strong class="cal-display-sm mono">55.6%</strong>
+            </div>
+            <div class="cal-bars" id="cal-linger-bars">
+              <div class="cal-bar-item is-top">
+                <div class="cal-bar-label"><span>Inkling 2 Mini (本地 RTX 5060 8 GB)</span><strong class="mono">55.6% (20/36)</strong></div>
+                <div class="cal-bar-rail"><div class="cal-bar-fill fill-blue" style="width: 55.6%"></div></div>
+              </div>
+              <div class="cal-bar-item">
+                <div class="cal-bar-label"><span>GPT-5.6-Sol</span><strong class="mono">41.7%</strong></div>
+                <div class="cal-bar-rail"><div class="cal-bar-fill fill-muted" style="width: 41.7%"></div></div>
+              </div>
+              <div class="cal-bar-item">
+                <div class="cal-bar-label"><span>GPT-5.6-Luna</span><strong class="mono">22.2%</strong></div>
+                <div class="cal-bar-rail"><div class="cal-bar-fill fill-muted" style="width: 22.2%"></div></div>
+              </div>
+            </div>
+            <div class="cal-compare-foot">
+              <span class="cal-caption">36 项真实端到端工作流测试 · 本地 8 GB 显卡零云费通过 20 项</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODULE 4: LIGHT-GRAY BAND — Full-Platform Install + Ed25519 Dry-Run + SHA-256 Approval Sheet -->
+    <section class="cal-band cal-band-soft" id="install">
+      <div class="cal-container">
+        <div class="cal-section-head cal-head-split">
+          <div>
+            <span class="cal-badge-pill">模块 04 · 可验真供应链与哈希锁</span>
+            <h2 class="cal-display-lg">全端原生一键安装，Ed25519 Fail-Closed 与 SHA-256 审批</h2>
+          </div>
+          <p class="cal-body-md">免 sudo、免 UAC、强制 SHA-256 校验且升级保留 ~/.lingerx；所有高危外发前均由 SHA-256 载荷哈希锁保护。</p>
+        </div>
+
+        <div class="cal-install-grid">
+          <!-- Left: 4-Platform Installer + Dry-Run -->
+          <div class="product-mockup-card cal-install-card">
+            <div class="cal-install-top">
+              <div class="nav-pill-group" role="tablist" aria-label="选择平台">
+                <button type="button" class="category-tab is-active" role="tab" aria-selected="true" data-cal-os="macos">macOS</button>
+                <button type="button" class="category-tab" role="tab" aria-selected="false" data-cal-os="windows">Windows</button>
+                <button type="button" class="category-tab" role="tab" aria-selected="false" data-cal-os="linux">Linux</button>
+                <button type="button" class="category-tab" role="tab" aria-selected="false" data-cal-os="mobile">Mobile</button>
+              </div>
+              <button type="button" class="cal-btn-secondary cal-btn-sm" id="cal-copy-btn">复制命令</button>
+            </div>
+
+            <div class="cal-pkg-note mono" id="cal-os-pkg">macOS Apple Silicon (.dmg) · 免 sudo · 保留 ~/.lingerx</div>
+            <pre class="cal-code-block mono"><code id="cal-os-cmd">curl -fsSL https://lingerx.oldwinter.top/install.sh | sh</code></pre>
+            <p class="cal-body-sm" id="cal-os-desc">支持 LINGERX_DRY_RUN=1 零副作用预检，Cloudflare Worker 边缘强制 Ed25519 验签（Fail-Closed）。</p>
+
+            <div class="cal-dryrun-box">
+              <div class="cal-dryrun-head">
+                <span class="mono">LINGERX_DRY_RUN=1 · Ed25519 模拟验签</span>
+                <button type="button" class="cal-btn-primary cal-btn-sm" id="cal-dryrun-btn">运行预检</button>
+              </div>
+              <pre class="cal-dryrun-pre mono" id="cal-dryrun-pre"><code>公钥指纹: a567f3d300e29dcfae274629069c93f36d3f33f96fb941ef67596518fb151f2c
+验签策略: Fail-Closed（签名失配即中止）
+点击「运行预检」演练 4 步零副作用校验。</code></pre>
+            </div>
+          </div>
+
+          <!-- Right: SHA-256 Payload Hash Lock Booking-Style Confirmation Card -->
+          <div class="product-mockup-card cal-hash-card" id="cal-hash-card">
+            <div class="cal-hash-head">
+              <div>
+                <span class="cal-badge-pill">Fill-Not-Reveal · 载荷哈希锁</span>
+                <h3 class="cal-title-lg">外发操作 SHA-256 审批卡</h3>
+              </div>
+              <span class="cal-status-chip" id="cal-hash-badge">待审批</span>
+            </div>
+
+            <div class="cal-hash-meta">
+              <div><span class="cal-caption">发起 Agent</span><strong class="mono">claude-code-01</strong></div>
+              <div><span class="cal-caption">凭据金库</span><strong>Fill-Not-Reveal</strong></div>
+              <div><span class="cal-caption">动作目标</span><strong class="mono">POST /api/release</strong></div>
+            </div>
+
+            <pre class="cal-code-block mono" id="cal-hash-payload"><code>{
+  "app": "lingerx-v0.13.0",
+  "channel": "ed25519-signed",
+  "outbound_secret": false,
+  "budget_cap": 0
+}</code></pre>
+
+            <div class="cal-hash-digests mono">
+              <div>
+                <span>预期 SHA-256</span>
+                <code id="cal-hash-expected">4a9f12c8e3d706b5192f8a4c0e7d631b5a90c42e8f17d3b6a2049e5c1f8b7d31</code>
+              </div>
+              <div>
+                <span>实测 SHA-256</span>
+                <code id="cal-hash-actual">4a9f12c8e3d706b5192f8a4c0e7d631b5a90c42e8f17d3b6a2049e5c1f8b7d31</code>
+              </div>
+            </div>
+
+            <p class="cal-hash-feedback cal-body-sm" id="cal-hash-feedback">
+              哈希一致。可点击「批准放行」签署放行令牌，或点击「模拟 1-bit 篡改熔断」测试 Fail-Closed 保护。
+            </p>
+
+            <div class="cal-hash-actions">
+              <button type="button" class="cal-btn-primary" id="cal-approve-btn">批准放行</button>
+              <button type="button" class="cal-btn-danger" id="cal-tamper-btn">模拟 1-bit 篡改熔断</button>
+              <button type="button" class="cal-btn-secondary" id="cal-reset-btn">重置载荷</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pre-Footer CTA Band (cta-band-light on white floor) -->
+    <section class="cal-band">
+      <div class="cal-container">
+        <div class="cta-band-light">
+          <span class="cal-badge-pill">Your agents. Your machine. Your rules.</span>
+          <h2 class="cal-display-md">更聪明、更克制、完全属于你的本机 AI 团队</h2>
+          <p class="cal-body-md">开源 Modified Apache 2.0 · Ed25519 签名桌面正式版 · 零云端锁定。</p>
+          <div class="cal-hero-cta">
+            <a href="#install" class="cal-btn-primary cal-btn-lg">立即下载 LingerX v0.13.0</a>
+            <a href="https://lingerx.oldwinter.top" target="_blank" rel="noopener noreferrer" class="cal-btn-secondary cal-btn-lg">访问官网</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- DARK FOOTER (#101010 — deliberate light-to-dark closure per DESIGN.md) -->
+  <footer class="cal-footer">
+    <div class="cal-container">
+      <div class="cal-footer-grid">
+        <div class="cal-footer-brand">
+          <div class="cal-footer-logo">LingerX</div>
+          <p class="cal-footer-sub">Your agents. Your machine. Your rules.</p>
+          <p class="cal-footer-fp mono">Ed25519: a567f3d3...fb151f2c</p>
+        </div>
+
+        <div class="cal-footer-col">
+          <h4>本地推理</h4>
+          <a href="#polystrata">PolyStrata MoE 路由</a>
+          <a href="#polystrata">BasinKV 稀疏卸载</a>
+          <a href="#polystrata">DFlash2 399 tok/s</a>
+          <a href="#benchmarks">6 档硬件实测成绩</a>
+        </div>
+
+        <div class="cal-footer-col">
+          <h4>记忆与内核</h4>
+          <a href="#features">Memory Wiki (95.0%)</a>
+          <a href="#features">夜间 Dreaming 自学习</a>
+          <a href="#features">Herdr-Core WebGL 终端</a>
+          <a href="#features">L1/L2 永不断电保活</a>
+        </div>
+
+        <div class="cal-footer-col">
+          <h4>安全与资源</h4>
+          <a href="#airlock">Privacy Airlock 气闸</a>
+          <a href="#airlock">Air-Gap 0 B 纯本地硬锁</a>
+          <a href="https://lingerx.oldwinter.top" target="_blank" rel="noopener noreferrer">lingerx.oldwinter.top</a>
+          <a href="https://github.com/oldwinter/linger" target="_blank" rel="noopener noreferrer">GitHub · oldwinter/linger</a>
+        </div>
+      </div>
+
+      <div class="cal-footer-bottom">
+        <p>LingerX v0.13.0 · Modified Apache 2.0 开源协议 · 上游项目 Linger（© 2026 SIMPLEX AI TECHNOLOGIES PTE. LTD.）。</p>
+        <p>视觉规范溯源：voltagent/awesome-design-md · getdesign.md · 风格 cal（Cal Sans 几何排印、白灰交替节律、产品实景 Chrome 与深黑页脚）。</p>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>
