@@ -798,6 +798,30 @@ export async function rebuildCatalog() {
         }
       : null;
 
+    const HUE_ALIAS = {
+      blue: 'blue',
+      'orange-red': 'orange-red',
+      'green-teal': 'green-teal',
+      purple: 'purple',
+      neutral: 'neutral',
+      'amber-gold': 'amber-gold',
+      red: 'orange-red',
+      orange: 'orange-red',
+      coral: 'orange-red',
+      pink: 'purple',
+      magenta: 'purple',
+      green: 'green-teal',
+      'green-lime': 'green-teal',
+      teal: 'green-teal',
+      cyan: 'green-teal',
+      amber: 'amber-gold',
+      yellow: 'amber-gold',
+      gold: 'amber-gold',
+      warm: 'amber-gold',
+    };
+    const normalizedHue =
+      HUE_ALIAS[String(merged.hue || '').toLowerCase()] || parsed.hue || 'neutral';
+
     items.push({
       slug: merged.slug,
       title: merged.title,
@@ -809,7 +833,7 @@ export async function rebuildCatalog() {
       radius: merged.radius,
       fonts: merged.fonts,
       category: merged.category,
-      hue: merged.hue,
+      hue: normalizedHue,
       status: isReady ? 'ready' : 'queued',
       order: typeof merged.order === 'number' ? merged.order : null,
       indexUrl: isReady ? `styles/${slug}/index.html` : null,
