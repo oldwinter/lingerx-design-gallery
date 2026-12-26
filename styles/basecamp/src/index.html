@@ -1,0 +1,680 @@
+<!doctype html>
+<html lang="zh-CN" data-paper="mint" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LingerX v0.13.0 — Basecamp Edition | 你的 AI 团队，跑在自己电脑上</title>
+    <meta
+      name="description"
+      content="LingerX v0.13.0 官方产品页（Basecamp 纸面备忘录风格）：PolyStrata 12 GB 跑 125B、BasinKV 256K、95% LoCoMo 个人记忆图谱、Privacy Airlock 隐私气闸与 Ed25519 验真分发。"
+    />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23f5faf6'/%3E%3Crect x='5' y='19' width='22' height='7' fill='%23ffdc74'/%3E%3Cpath d='M7 22L16 8L25 22' fill='none' stroke='%232377d2' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <!-- Basecamp Top Nav: Scrolls naturally with the document (not fixed) -->
+    <header class="bc-nav" id="top">
+      <div class="bc-shell bc-nav-inner">
+        <a href="#top" class="bc-wordmark" aria-label="LingerX 首页">
+          <svg width="26" height="26" viewBox="0 0 28 28" aria-hidden="true">
+            <path d="M3 21C6 12 10.5 6 14 6C17.5 6 22 12 25 21" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
+            <path d="M8 21C10.5 15 12.2 12.5 14 12.5C15.8 12.5 17.5 15 20 21" fill="none" stroke="#2377d2" stroke-width="2.4" stroke-linecap="round" />
+          </svg>
+          <span>LingerX</span>
+          <span class="bc-mono-tag">V0.13.0</span>
+        </a>
+
+        <div class="bc-nav-right">
+          <div class="bc-paper-picker" role="group" aria-label="切换纸张底色与深色模式">
+            <button type="button" class="bc-swatch-btn is-active" data-paper-btn="mint" title="薄荷纸面 (#f5faf6)" aria-label="薄荷纸面"></button>
+            <button type="button" class="bc-swatch-btn" data-paper-btn="lilac" title="丁香纸面 (#fcf7ff)" aria-label="丁香纸面"></button>
+            <button type="button" class="bc-swatch-btn" data-paper-btn="peach" title="暖桃纸面 (#fff9f5)" aria-label="暖桃纸面"></button>
+            <button type="button" class="bc-swatch-btn" data-paper-btn="sky" title="晴空纸面 (#f5f9ff)" aria-label="晴空纸面"></button>
+            <button type="button" class="bc-swatch-btn" data-paper-btn="rose" title="淡玫纸面 (#fef3f3)" aria-label="淡玫纸面"></button>
+            <button type="button" class="bc-theme-btn" id="darkModeToggle" aria-pressed="false" title="切换暗色模式（荧光黄翻转为荧光紫 #5d4186）">
+              深色
+            </button>
+          </div>
+
+          <a href="https://github.com/oldwinter/linger" target="_blank" rel="noopener noreferrer" class="bc-btn bc-btn-text">
+            GitHub
+          </a>
+          <a href="#install" class="bc-btn bc-btn-primary">安装 v0.13.0</a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- HERO: Plain-Spoken Memo + Date Badge + Link-Intro List + Stacked Paper Sheaf Canvas -->
+      <section class="bc-hero">
+        <div class="bc-shell">
+          <div class="bc-hero-top">
+            <div class="bc-hero-memo">
+              <div class="bc-release-strip">
+                <div class="bc-date-badge" aria-label="发布版本 v0.13.0">
+                  <div class="bc-date-head">RELEASE</div>
+                  <div class="bc-date-num">0.13</div>
+                </div>
+                <div class="bc-release-note">
+                  <span class="bc-mono-caps">ED25519 SIGNED DESKTOP RELEASE · MODIFIED APACHE 2.0</span>
+                  <p class="bc-body-sm">Your agents. Your machine. Your rules. 零云端 Token 费（¥0.00）。</p>
+                </div>
+              </div>
+
+              <h1 class="bc-display">
+                你的 AI 团队，跑在你自己的电脑上，按你的规矩办事。
+              </h1>
+
+              <p class="bc-body-lg bc-hero-lead">
+                不需要把密钥、内网代码和私人笔记交到别人服务器上。LingerX 把消费级显卡变成 125B 本地旗舰大脑，让所有助手共享一份纯文本知识图谱，并在纯易失内存里守住你的隐私边界。
+              </p>
+
+              <!-- Basecamp signature link-intro: ink-colored underlined links + em-dash gloss -->
+              <ul class="bc-link-intro">
+                <li>
+                  <a href="#polystrata">PolyStrata + BasinKV 推理引擎</a> — 12 GB 显卡实测跑 125B 达 45.5 tok/s，4090 D 开 DFlash2 飙至 399 tok/s。
+                </li>
+                <li>
+                  <a href="#airlock">Privacy Airlock 隐私气闸</a> — 易失 RAM 实时脱敏与 SSE 毫秒还原，一键 Air-Gap 0 B 四进程离线硬锁。
+                </li>
+                <li>
+                  <a href="#memo-pillars">Memory Wiki 与永不断电内核</a> — LoCoMo 95.0% 全球第一，L1 热升级不杀正在干活的 Agent。
+                </li>
+                <li>
+                  <a href="#install">Ed25519 Fail-Closed 验真安装</a> — 一行命令免 sudo 部署，支持 DRY_RUN 预检与 SHA-256 载荷锁审批。
+                </li>
+              </ul>
+
+              <div class="bc-hero-actions">
+                <a href="#install" class="bc-btn bc-btn-signup">
+                  <span class="bc-signup-icon" aria-hidden="true">↓</span>
+                  立即获取 LingerX v0.13.0
+                </a>
+                <a href="#benchmarks" class="bc-link-inline">查看 6 档硬件实测表 →</a>
+              </div>
+            </div>
+
+            <!-- Basecamp Stacked Paper Sheaf Canvas (Offset White Sheets + Live Dotted Meander Diagram) -->
+            <div class="bc-hero-sheaf-wrap" aria-label="LingerX 本地代理工作流纸叠动态示意图">
+              <div class="bc-sheaf-back bc-sheaf-back-2" aria-hidden="true"></div>
+              <div class="bc-sheaf-back bc-sheaf-back-1" aria-hidden="true"></div>
+              <div class="bc-path-sheet bc-hero-sheet">
+                <div class="bc-sheet-head">
+                  <span class="bc-mono-caps">LOCAL AGENT ROUTING MAP · 127.0.0.1</span>
+                  <span class="bc-sheet-chip">¥0.00 / TOKEN</span>
+                </div>
+                <canvas id="meanderCanvas" class="bc-meander-canvas" width="520" height="390"></canvas>
+                <div class="bc-sheet-foot">
+                  <span class="bc-mono-sm">CLAUDE CODE · CODEX · PI · ANTIGRAVITY</span>
+                  <span class="bc-mono-sm">SHARED WIKI · 95.0% LOCOMO</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- OPEN TESTIMONIAL-STYLE PROOF GRID (Zero borders/shadows + Yellow Marker Highlights + Blue CTA Panel) -->
+      <section class="bc-section bc-proof-section" id="proof">
+        <div class="bc-shell">
+          <div class="bc-proof-grid">
+            <article class="bc-testimonial-cell">
+              <p class="bc-body">
+                “在普通 RTX 3060 12 GB + 64 GB 内存的工作站上，
+                <mark class="bc-highlight">Qwen3.8-Flash-Next 125B 实测稳定跑出 45.5 tok/s</mark>，
+                热专家常驻显存、温专家协同内存、冷专家零阻塞调入 NVMe。”
+              </p>
+              <div class="bc-attribution">
+                <span class="bc-caption">PolyStrata 分层调度</span>
+                <span class="bc-mono-sm">LOCAL 125B · ¥0.00 CLOUD COST</span>
+              </div>
+            </article>
+
+            <article class="bc-testimonial-cell">
+              <p class="bc-body">
+                “每夜把邮件、聊天与会议自动沉淀为本机纯文本 Markdown 图谱，
+                <mark class="bc-highlight">LoCoMo 长程记忆拿到 95.0% 全球第一</mark>，
+                告诉一个助手，全员都知道，永不锁定云厂商。”
+              </p>
+              <div class="bc-attribution">
+                <span class="bc-caption">Memory Wiki &amp; Another Me</span>
+                <span class="bc-mono-sm">PLAIN TEXT · GREPPABLE · GIT-READY</span>
+              </div>
+            </article>
+
+            <article class="bc-testimonial-cell">
+              <p class="bc-body">
+                “云端调用前在纯易失 RAM 里即时替换为占位符，原词永不离机也不落盘；
+                <mark class="bc-highlight">一键开启 Air-Gap 后四进程公网出站硬锁归零 0 B</mark>。”
+              </p>
+              <div class="bc-attribution">
+                <span class="bc-caption">Privacy Airlock 隐私气闸</span>
+                <span class="bc-mono-sm">FILL-NOT-REVEAL · SHA-256 LOCK</span>
+              </div>
+            </article>
+
+            <!-- Basecamp Signature Solid Blue CTA Panel occupying one grid cell -->
+            <a href="#polystrata" class="bc-cta-panel">
+              <span class="bc-cta-panel-title">亲自切换 4 档消费级硬件实测曲线 →</span>
+              <span class="bc-cta-panel-sub">8 GB · 12 GB 125B · 4090 D 399 tok/s · M5 Ultra</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- MODULE 1: POLYSTRATA (Basecamp Split Selector: Left Radio plan-row + Right Fused plan-panel) -->
+      <section class="bc-section" id="polystrata">
+        <div class="bc-shell">
+          <div class="bc-two-col-intro">
+            <h2 class="bc-heading">12 GB 消费级显卡，为什么能跑 125B 大模型？</h2>
+            <div class="bc-prose">
+              <p class="bc-body">
+                传统本地推理要求把整块权重和全量 KV Cache 硬塞进显存，稍微拉长上下文就 OOM。PolyStrata 把 MoE 专家分成热 / 温 / 冷三层按需协同，BasinKV 则对 128K–256K 长上下文执行稀疏卸载。
+              </p>
+              <p class="bc-body">
+                在下方选择一台你手头有的机器，右侧实时查看它的显存路由状态与 <mark class="bc-highlight">真实核验 tok/s 吞吐</mark>。
+              </p>
+            </div>
+          </div>
+
+          <!-- Unified Split Sheet (Left plan-row list + Right fused plan-panel with right-only rounding) -->
+          <div class="bc-split-selector">
+            <div class="bc-plan-list" role="radiogroup" aria-label="选择消费级硬件档位">
+              <label class="bc-plan-row" data-poly-tier="rtx8">
+                <input type="radio" name="polyTier" value="rtx8" />
+                <div class="bc-plan-row-top">
+                  <span class="bc-plan-title">8 GB 消费级显存 · 128K</span>
+                  <span class="bc-plan-badge bc-badge-dim">入门首选</span>
+                </div>
+                <span class="bc-plan-meta">Qwen4-35B-A3B · BasinKV 实测 82–94 tok/s</span>
+              </label>
+
+              <label class="bc-plan-row is-selected" data-poly-tier="rtx12">
+                <input type="radio" name="polyTier" value="rtx12" checked />
+                <div class="bc-plan-row-top">
+                  <span class="bc-plan-title">12 GB 跑 125B 旗舰大脑</span>
+                  <span class="bc-plan-badge bc-badge-orange">推荐主力</span>
+                </div>
+                <span class="bc-plan-meta">RTX 3060 12 GB + 64 GB RAM · 45.5 tok/s</span>
+              </label>
+
+              <label class="bc-plan-row" data-poly-tier="rtx24">
+                <input type="radio" name="polyTier" value="rtx24" />
+                <div class="bc-plan-row-top">
+                  <span class="bc-plan-title">24 GB RTX 4090 D · 256K</span>
+                  <span class="bc-plan-badge bc-badge-dim">DFlash2 399 tok/s</span>
+                </div>
+                <span class="bc-plan-meta">131–191 tok/s 基础 · 投机解码峰值 399 tok/s</span>
+              </label>
+
+              <label class="bc-plan-row" data-poly-tier="m5ultra">
+                <input type="radio" name="polyTier" value="m5ultra" />
+                <div class="bc-plan-row-top">
+                  <span class="bc-plan-title">Apple M5 Ultra 统一内存</span>
+                  <span class="bc-plan-badge bc-badge-dim">静音桌面</span>
+                </div>
+                <span class="bc-plan-meta">256K 超长上下文 · 全程稳定 105 tok/s</span>
+              </label>
+            </div>
+
+            <div class="bc-plan-panel">
+              <div class="bc-panel-head">
+                <div>
+                  <span class="bc-mono-caps" id="bcPolyHw">RTX 3060 12 GB + 64 GB RAM</span>
+                  <h3 class="bc-subheading" id="bcPolyModel">Qwen3.8-Flash-Next (125B MoE)</h3>
+                </div>
+                <div class="bc-speed-box">
+                  <span class="bc-speed-num" id="bcPolySpeed">45.5</span>
+                  <span class="bc-speed-unit">tok/s</span>
+                </div>
+              </div>
+
+              <div class="bc-dflash-bar">
+                <span class="bc-body-sm" id="bcPolyNote">Claude 级 125B 协同吞吐 · 零云端 Token 费（¥0.00）</span>
+                <label class="bc-dflash-check" id="bcDflashWrap">
+                  <input type="checkbox" id="bcDflashInput" />
+                  <span>开启 DFlash2 投机解码（4090 D 专属 399 tok/s）</span>
+                </label>
+              </div>
+
+              <div class="bc-poly-canvas-card">
+                <canvas id="bcPolyCanvas" width="600" height="250"></canvas>
+              </div>
+
+              <div class="bc-strata-summary">
+                <div class="bc-strata-cell">
+                  <span class="bc-mono-sm">HOT · VRAM</span>
+                  <strong id="bcHotVal">64%</strong>
+                  <div class="bc-mini-track"><div class="bc-mini-fill bc-mf-blue" id="bcHotBar" style="width: 64%"></div></div>
+                </div>
+                <div class="bc-strata-cell">
+                  <span class="bc-mono-sm">WARM · RAM</span>
+                  <strong id="bcWarmVal">28%</strong>
+                  <div class="bc-mini-track"><div class="bc-mini-fill bc-mf-ink" id="bcWarmBar" style="width: 28%"></div></div>
+                </div>
+                <div class="bc-strata-cell">
+                  <span class="bc-mono-sm">COLD · NVME</span>
+                  <strong id="bcColdVal">8%</strong>
+                  <div class="bc-mini-track"><div class="bc-mini-fill bc-mf-muted" id="bcColdBar" style="width: 8%"></div></div>
+                </div>
+                <div class="bc-strata-cell">
+                  <span class="bc-mono-sm">BASINKV 上下文</span>
+                  <strong id="bcCtxVal">128K</strong>
+                  <span class="bc-mono-sm" id="bcKvSave">稀疏卸载 −74%</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MODULE 2: PRIVACY AIRLOCK (Basecamp Stacked Paper Sheet + Carousel Controls) -->
+      <section class="bc-section" id="airlock">
+        <div class="bc-shell">
+          <div class="bc-two-col-intro">
+            <h2 class="bc-heading">隐私气闸：原词留在内存，云端只见占位符。</h2>
+            <div class="bc-prose">
+              <p class="bc-body">
+                就算你偶尔需要调用云端大模型，Privacy Airlock 也会在纯易失 RAM 中实时把生产密钥、内网 IP（如 10.24.8.19）和机密项目代号脱敏，并在 SSE 流式返回时毫秒级原位还原。需要彻底断网？一键切换 Air-Gap 0 B 四进程纯本地硬锁。
+              </p>
+            </div>
+          </div>
+
+          <!-- Basecamp Path Thumb Selector with Berkeley Mono ← / → Carousel Controls -->
+          <div class="bc-airlock-controls">
+            <div class="bc-carousel-nav">
+              <button type="button" class="bc-carousel-control" id="bcPrevScenario" aria-label="上一个场景">←</button>
+              <div class="bc-thumb-row" role="tablist" aria-label="选择脱敏场景">
+                <button type="button" class="bc-path-thumb is-active" data-bc-sc="0" role="tab" aria-selected="true">
+                  <span class="bc-thumb-frame">SCENARIO 01</span>
+                  <span class="bc-mono-caps">API KEY 凭据脱敏</span>
+                  <span class="bc-mono-sm">FILL-NOT-REVEAL</span>
+                </button>
+                <button type="button" class="bc-path-thumb" data-bc-sc="1" role="tab" aria-selected="false">
+                  <span class="bc-thumb-frame">SCENARIO 02</span>
+                  <span class="bc-mono-caps">内网 IP 10.24.8.19</span>
+                  <span class="bc-mono-sm">TOPOLOGY GUARD</span>
+                </button>
+                <button type="button" class="bc-path-thumb" data-bc-sc="2" role="tab" aria-selected="false">
+                  <span class="bc-thumb-frame">SCENARIO 03</span>
+                  <span class="bc-mono-caps">机密代号与财务</span>
+                  <span class="bc-mono-sm">ZERO DISK WRITE</span>
+                </button>
+              </div>
+              <button type="button" class="bc-carousel-control" id="bcNextScenario" aria-label="下一个场景">→</button>
+            </div>
+
+            <div class="bc-airgap-box" id="bcAirgapBox">
+              <div class="bc-airgap-meta">
+                <span class="bc-mono-caps" id="bcAirgapTag">HYBRID AIRLOCK · RAM 脱敏中</span>
+                <strong class="bc-airgap-bytes" id="bcAirgapBytes">出站：1.38 KB（0 明文）</strong>
+              </div>
+              <button type="button" class="bc-btn bc-btn-page" id="bcAirgapToggle" aria-pressed="false">
+                开启 Air-Gap 0 B 四进程硬锁
+              </button>
+            </div>
+          </div>
+
+          <!-- Stacked White Document Sheet (stays light island per DESIGN.md) -->
+          <div class="bc-airlock-stack">
+            <div class="bc-sheaf-back bc-sheaf-back-1" aria-hidden="true"></div>
+            <div class="bc-path-sheet bc-airlock-sheet" id="bcAirlockSheet">
+              <div class="bc-airlock-cols">
+                <div class="bc-airlock-col">
+                  <div class="bc-col-label">
+                    <span class="bc-mono-caps">1. 本机原文（仅驻留易失 RAM）</span>
+                    <span class="bc-mono-sm">DISK WRITE: 0 B</span>
+                  </div>
+                  <div class="bc-memo-text" id="bcRawText"></div>
+                </div>
+
+                <div class="bc-airlock-col bc-col-wire" id="bcWireCol">
+                  <div class="bc-col-label">
+                    <span class="bc-mono-caps" id="bcWireTitle">2. 外发脱敏载荷（云端所见）</span>
+                    <span class="bc-mono-sm" id="bcWireTag">NETWORK ACTIVITY · 5 CLASS AUDIT</span>
+                  </div>
+                  <div class="bc-memo-text" id="bcWireText"></div>
+                </div>
+
+                <div class="bc-airlock-col">
+                  <div class="bc-col-label">
+                    <span class="bc-mono-caps">3. SSE 流式返回本机还原</span>
+                    <span class="bc-mono-sm">LATENCY &lt; 0.4 MS</span>
+                  </div>
+                  <div class="bc-memo-text" id="bcRestoredText"></div>
+                </div>
+              </div>
+
+              <div class="bc-proc-strip" id="bcProcStrip">
+                <div class="bc-proc-pill">
+                  <span class="bc-mono-caps">lingerx-core</span>
+                  <span class="bc-mono-sm" data-bc-proc>RAM 脱敏代理</span>
+                </div>
+                <div class="bc-proc-pill">
+                  <span class="bc-mono-caps">polystrata-d</span>
+                  <span class="bc-mono-sm" data-bc-proc>127.0.0.1 本地推理</span>
+                </div>
+                <div class="bc-proc-pill">
+                  <span class="bc-mono-caps">memory-wiki</span>
+                  <span class="bc-mono-sm" data-bc-proc>本地 Markdown 图谱</span>
+                </div>
+                <div class="bc-proc-pill">
+                  <span class="bc-mono-caps">herdr-browser</span>
+                  <span class="bc-mono-sm" data-bc-proc>Open Kitchen · 一键 Take Over</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TWO-COLUMN MEMO PILLARS + FAQ HAIRLINE ROWS (Memory Wiki + L1/L2 Kernel) -->
+      <section class="bc-section" id="memo-pillars">
+        <div class="bc-shell">
+          <div class="bc-two-col-intro">
+            <h2 class="bc-heading">一套不吵闹、不断电、永远属于你的个人 AI 操作系统。</h2>
+            <div class="bc-prose">
+              <p class="bc-body">
+                <strong>Memory Wiki 与主动式 Another Me：</strong>
+                无论你今天用 Claude Code 写模块、明天用 Codex 跑测试、还是用 Pi 和 Antigravity 做研究，告诉一个助手，全员都知道。每夜后台 Dreaming 递归沉淀为本机纯文本 Markdown 图谱，配合 <mark class="bc-highlight">安静自动化契约（无变化 0 Token 零打扰）</mark> 与 <code>--on</code> 事件监听。
+              </p>
+              <p class="bc-body">
+                <strong>L1/L2 永不断电内核与 Herdr-Core：</strong>
+                桌面端热升级（L1）绝不中断正在干活的后台代理，意外重启也能 L2 断点续跑。内置 WebGL 分屏终端与结构化代码 Diff，并在 24 GB 消费级内存上提供四级进程归因与一键安全减压防 OOM。
+              </p>
+
+              <!-- Interactive 24 GB OOM Relief Paper Strip -->
+              <div class="bc-quote-card bc-oom-card">
+                <div class="bc-oom-head">
+                  <div>
+                    <span class="bc-mono-caps">24 GB 四级进程归因实时监视</span>
+                    <p class="bc-body-strong" id="bcOomSummary">当前内存占用：23.2 / 24.0 GB（可安全回收 5.1 GB 闲置缓存）</p>
+                  </div>
+                  <button type="button" class="bc-btn bc-btn-primary" id="bcOomBtn">一键安全减压</button>
+                </div>
+                <div class="bc-oom-bars">
+                  <div class="bc-oom-row">
+                    <span>L1 活跃 Agent（绝不终止）</span>
+                    <div class="bc-mini-track"><div class="bc-mini-fill bc-mf-blue" style="width: 34%"></div></div>
+                    <span class="bc-mono-sm">8.2 GB</span>
+                  </div>
+                  <div class="bc-oom-row">
+                    <span>L2 PolyStrata KV Cache</span>
+                    <div class="bc-mini-track"><div class="bc-mini-fill bc-mf-ink" style="width: 36%"></div></div>
+                    <span class="bc-mono-sm">8.6 GB</span>
+                  </div>
+                  <div class="bc-oom-row">
+                    <span>L3 闲置浏览器沙箱</span>
+                    <div class="bc-mini-track"><div class="bc-mini-fill bc-mf-muted" id="bcOomBar3" style="width: 18%"></div></div>
+                    <span class="bc-mono-sm" id="bcOomVal3">4.3 GB</span>
+                  </div>
+                  <div class="bc-oom-row">
+                    <span>L4 可回收页缓存</span>
+                    <div class="bc-mini-track"><div class="bc-mini-fill bc-mf-muted" id="bcOomBar4" style="width: 9%"></div></div>
+                    <span class="bc-mono-sm" id="bcOomVal4">2.1 GB</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Basecamp FAQ Rows (the ONLY 1px hairline border in the entire system!) -->
+              <div class="bc-faq-list">
+                <details class="bc-faq-row" open>
+                  <summary>为什么坚持本机纯文本 Markdown 而不是云端向量黑盒？</summary>
+                  <p class="bc-body">
+                    因为记忆属于你本人。纯文本 Markdown 随时可用任何编辑器打开、用 grep 检索、用 Git 回滚版本，哪怕十年后停止使用软件，你的全部知识资产依然完好无损。
+                  </p>
+                </details>
+                <details class="bc-faq-row">
+                  <summary>Browser Open Kitchen 如何保证浏览器自动化不失控？</summary>
+                  <p class="bc-body">
+                    所有网页操作在可视化的“开放厨房”里实时呈现，涉及密码和会话由 Fill-Not-Reveal 凭据金库代填（不把明文喂给模型），你随时可点一次 Take Over 接管鼠标与键盘。
+                  </p>
+                </details>
+                <details class="bc-faq-row">
+                  <summary>Windows 用户需要折腾 WSL 吗？</summary>
+                  <p class="bc-body">
+                    不需要。LingerX Windows x64 原生包（setup.exe / portable.zip）内置 PowerShell 与 Git Bash 执行环境，免 UAC 即可安装运行。
+                  </p>
+                </details>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MODULE 3: BENCHMARKS (6 Hardware Tiers + LoCoMo 95.0% + Linger Benchmark 55.6%) -->
+      <section class="bc-section" id="benchmarks">
+        <div class="bc-shell">
+          <div class="bc-bench-header">
+            <div>
+              <span class="bc-mono-caps">MEASURED ON REAL CONSUMER HARDWARE</span>
+              <h2 class="bc-heading">不写虚标参数，直接看 6 档真实电脑跑分</h2>
+            </div>
+            <div class="bc-filter-pills" role="tablist" aria-label="硬件平台筛选">
+              <button type="button" class="bc-filter-btn is-active" data-bc-hw="all" role="tab" aria-selected="true">全部 (6)</button>
+              <button type="button" class="bc-filter-btn" data-bc-hw="mac" role="tab" aria-selected="false">Apple Mac (3)</button>
+              <button type="button" class="bc-filter-btn" data-bc-hw="nvidia" role="tab" aria-selected="false">NVIDIA (3)</button>
+            </div>
+          </div>
+
+          <!-- White Sheet Table (ex-data-table-cell chrome) -->
+          <div class="bc-sheet-card bc-table-card">
+            <table class="bc-table">
+              <thead>
+                <tr>
+                  <th>硬件档位</th>
+                  <th>实测模型与量化</th>
+                  <th>吞吐速度</th>
+                  <th>SimplexAI 评分</th>
+                  <th>能力对标层级</th>
+                </tr>
+              </thead>
+              <tbody id="bcBenchBody"></tbody>
+            </table>
+          </div>
+
+          <div class="bc-dual-bench">
+            <div class="bc-sheet-card">
+              <div class="bc-card-top">
+                <div>
+                  <span class="bc-mono-caps">LOCOMO LONG-TERM MEMORY</span>
+                  <h3 class="bc-title">个人记忆图谱基准：LingerX 95.0% 第一</h3>
+                </div>
+                <mark class="bc-highlight bc-kpi-mark">95.0%</mark>
+              </div>
+              <div class="bc-bars">
+                <div class="bc-bar-item is-top">
+                  <div class="bc-bar-meta"><strong>LingerX Memory Wiki</strong><strong>95.0%</strong></div>
+                  <div class="bc-bar-track"><div class="bc-bar-fill bc-bf-blue" data-bc-bar="95.0" style="width: 95%"></div></div>
+                </div>
+                <div class="bc-bar-item">
+                  <div class="bc-bar-meta"><span>Zep</span><span>94.7%</span></div>
+                  <div class="bc-bar-track"><div class="bc-bar-fill" data-bc-bar="94.7" style="width: 94.7%"></div></div>
+                </div>
+                <div class="bc-bar-item">
+                  <div class="bc-bar-meta"><span>Mem0</span><span>92.5%</span></div>
+                  <div class="bc-bar-track"><div class="bc-bar-fill" data-bc-bar="92.5" style="width: 92.5%"></div></div>
+                </div>
+                <div class="bc-bar-item">
+                  <div class="bc-bar-meta"><span>Hindsight</span><span>92.0%</span></div>
+                  <div class="bc-bar-track"><div class="bc-bar-fill" data-bc-bar="92.0" style="width: 92%"></div></div>
+                </div>
+                <div class="bc-bar-item">
+                  <div class="bc-bar-meta"><span>GPT-4o-mini</span><span>72.9%</span></div>
+                  <div class="bc-bar-track"><div class="bc-bar-fill" data-bc-bar="72.9" style="width: 72.9%"></div></div>
+                </div>
+                <div class="bc-bar-item">
+                  <div class="bc-bar-meta"><span>OpenAI Memory</span><span>52.9%</span></div>
+                  <div class="bc-bar-track"><div class="bc-bar-fill" data-bc-bar="52.9" style="width: 52.9%"></div></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="bc-sheet-card">
+              <div class="bc-card-top">
+                <div>
+                  <span class="bc-mono-caps">LINGER BENCHMARK · 36 WORKFLOWS</span>
+                  <h3 class="bc-title">本地 8 GB 显卡端到端通过率：55.6% (20/36)</h3>
+                </div>
+                <mark class="bc-highlight bc-kpi-mark">20/36</mark>
+              </div>
+              <p class="bc-body-sm bc-muted-p">
+                36 项真实工程与日常自动化端到端任务：在普通 RTX 5060 8 GB 上本地运行 Inkling 2 Mini 明显领先对比云端方案。
+              </p>
+              <div class="bc-bars">
+                <div class="bc-bar-item is-top">
+                  <div class="bc-bar-meta"><strong>Inkling 2 Mini (本地 RTX 5060 8 GB)</strong><strong>55.6% (20/36)</strong></div>
+                  <div class="bc-bar-track"><div class="bc-bar-fill bc-bf-blue" data-bc-bar="55.6" style="width: 55.6%"></div></div>
+                </div>
+                <div class="bc-bar-item">
+                  <div class="bc-bar-meta"><span>GPT-5.6-Sol</span><span>41.7%</span></div>
+                  <div class="bc-bar-track"><div class="bc-bar-fill" data-bc-bar="41.7" style="width: 41.7%"></div></div>
+                </div>
+                <div class="bc-bar-item">
+                  <div class="bc-bar-meta"><span>GPT-5.6-Luna</span><span>22.2%</span></div>
+                  <div class="bc-bar-track"><div class="bc-bar-fill" data-bc-bar="22.2" style="width: 22.2%"></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MODULE 4: ONE-LINE INSTALL + ED25519 DRY_RUN + SHA-256 PAYLOAD HASH-LOCK APPROVAL -->
+      <section class="bc-section" id="install">
+        <div class="bc-shell">
+          <div class="bc-two-col-intro">
+            <h2 class="bc-heading">一行命令装好，每一字节都能自己验签。</h2>
+            <div class="bc-prose">
+              <p class="bc-body">
+                全端原生包免 sudo、免 UAC、升级完整保留 <code>~/.lingerx</code>。Cloudflare Worker 边缘分发采用 Ed25519 Fail-Closed 固定公钥验签，执行前你可以先用 <code>LINGERX_DRY_RUN=1</code> 零副作用预检。
+              </p>
+            </div>
+          </div>
+
+          <div class="bc-install-grid">
+            <!-- Left Sheet: 4-Platform Installer + DRY_RUN Tape -->
+            <div class="bc-sheet-card bc-install-sheet">
+              <div class="bc-os-bar" role="tablist" aria-label="选择操作系统">
+                <button type="button" class="bc-os-btn is-active" data-bc-os="macos" role="tab" aria-selected="true">macOS</button>
+                <button type="button" class="bc-os-btn" data-bc-os="windows" role="tab" aria-selected="false">Windows</button>
+                <button type="button" class="bc-os-btn" data-bc-os="linux" role="tab" aria-selected="false">Linux</button>
+                <button type="button" class="bc-os-btn" data-bc-os="mobile" role="tab" aria-selected="false">Mobile</button>
+              </div>
+
+              <p class="bc-body-sm bc-muted-p" id="bcOsDesc">
+                macOS Apple Silicon (.dmg) · 免 sudo · 强制 SHA-256 校验 · 保留 ~/.lingerx
+              </p>
+
+              <div class="bc-cmd-strip">
+                <code class="bc-cmd-text" id="bcCmdText">curl -fsSL https://lingerx.oldwinter.top/install.sh | sh</code>
+                <button type="button" class="bc-btn bc-btn-primary" id="bcCopyBtn">复制</button>
+              </div>
+
+              <div class="bc-key-strip">
+                <span class="bc-mono-caps">ED25519 PINNED PUBLIC KEY</span>
+                <code class="bc-key-hex">a567f3d300e29dcfae274629069c93f36d3f33f96fb941ef67596518fb151f2c</code>
+              </div>
+
+              <div class="bc-dryrun-panel">
+                <div class="bc-dryrun-top">
+                  <span class="bc-mono-caps">LINGERX_DRY_RUN=1 FAIL-CLOSED 模拟验签</span>
+                  <button type="button" class="bc-btn bc-btn-page bc-btn-compact" id="bcDryRunBtn">运行预检 ▸</button>
+                </div>
+                <div class="bc-dryrun-tape" id="bcDryRunTape" aria-live="polite">
+                  <div>$ LINGERX_DRY_RUN=1 curl -fsSL https://lingerx.oldwinter.top/install.sh | sh</div>
+                  <div class="bc-tape-muted">点击“运行预检”模拟核对 Cloudflare Worker 边缘 Ed25519 签名与 SHA-256。</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Sheet: Interactive SHA-256 Payload Hash-Lock Approval Card -->
+            <div class="bc-sheet-card bc-approval-sheet" id="bcApprovalCard">
+              <div class="bc-approval-top">
+                <div>
+                  <span class="bc-mono-caps">SHA-256 PAYLOAD HASH-LOCK</span>
+                  <h3 class="bc-title">外发动作哈希锁审批卡</h3>
+                </div>
+                <span class="bc-approval-flag" id="bcApprovalBadge">待确认</span>
+              </div>
+
+              <p class="bc-body-sm bc-muted-p">
+                外发邮件、API 写入或工单提交前，LingerX 会冻结审阅时刻的字节流 SHA-256。哪怕在批准瞬间发生 1 字节篡改，也会立即 Fail-Closed 熔断。
+              </p>
+
+              <div class="bc-memo-payload">
+                <div><span class="bc-mono-sm">TARGET</span> <code>POST https://hooks.internal.team/v1/release</code></div>
+                <div><span class="bc-mono-sm">PAYLOAD</span> <code id="bcPayloadCode">{"release":"v0.13.0","notify_all":false,"budget_usd":0}</code></div>
+              </div>
+
+              <div class="bc-hash-box">
+                <div class="bc-hash-line">
+                  <span class="bc-mono-sm">LOCKED SHA-256</span>
+                  <code id="bcLockedHash">3a7bd3e2360a3d29eea436fcfb7e44c735d117c42d1c1835420b6b9942dd4f1b</code>
+                </div>
+                <div class="bc-hash-line">
+                  <span class="bc-mono-sm">LIVE VERIFY SHA-256</span>
+                  <code id="bcLiveHash">3a7bd3e2360a3d29eea436fcfb7e44c735d117c42d1c1835420b6b9942dd4f1b</code>
+                </div>
+              </div>
+
+              <div class="bc-approval-msg" id="bcApprovalMsg">
+                校验一致 · 载荷已锁定，等待你确认放行。
+              </div>
+
+              <div class="bc-approval-actions">
+                <button type="button" class="bc-btn bc-btn-primary" id="bcApproveBtn">批准放行</button>
+                <button type="button" class="bc-btn bc-btn-danger" id="bcTamperBtn">模拟 1 字节篡改</button>
+                <button type="button" class="bc-btn bc-btn-text" id="bcResetBtn">重置载荷</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Basecamp Footer: Dense mesh of underlined blue title links separated by middots + 8px Status Green dot -->
+    <footer class="bc-footer">
+      <div class="bc-shell">
+        <nav class="bc-footer-mesh" aria-label="页脚索引">
+          <a href="#polystrata" class="bc-link-inline">PolyStrata 12 GB 跑 125B</a>
+          <span aria-hidden="true">·</span>
+          <a href="#airlock" class="bc-link-inline">Privacy Airlock 隐私气闸</a>
+          <span aria-hidden="true">·</span>
+          <a href="#memo-pillars" class="bc-link-inline">Memory Wiki 95.0%</a>
+          <span aria-hidden="true">·</span>
+          <a href="#memo-pillars" class="bc-link-inline">L1/L2 永不断电内核</a>
+          <span aria-hidden="true">·</span>
+          <a href="#benchmarks" class="bc-link-inline">6 档硬件实测基准</a>
+          <span aria-hidden="true">·</span>
+          <a href="#install" class="bc-link-inline">Ed25519 验签安装</a>
+          <span aria-hidden="true">·</span>
+          <a href="https://lingerx.oldwinter.top" target="_blank" rel="noopener noreferrer" class="bc-link-inline">lingerx.oldwinter.top</a>
+          <span aria-hidden="true">·</span>
+          <a href="https://github.com/oldwinter/linger" target="_blank" rel="noopener noreferrer" class="bc-link-inline">GitHub 仓库</a>
+        </nav>
+
+        <div class="bc-footer-status">
+          <span class="bc-status-dot" aria-hidden="true"></span>
+          <span class="bc-body-sm">
+            LingerX v0.13.0 Ed25519 边缘分发在线 · 开源协议 Modified Apache 2.0 · 上游项目 Linger（© 2026 SIMPLEX AI TECHNOLOGIES PTE. LTD.）
+          </span>
+        </div>
+        <p class="bc-footer-design-note">
+          设计规范来源：voltagent/awesome-design-md · getdesign.md（slug: basecamp）。
+        </p>
+      </div>
+    </footer>
+
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

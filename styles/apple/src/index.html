@@ -1,0 +1,579 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LingerX v0.13.0 — Apple Edition | 本地旗舰 AI 工作台</title>
+    <meta
+      name="description"
+      content="LingerX v0.13.0（Apple 馆藏级产品陈列风格）：PolyStrata 12 GB 跑 125B、BasinKV 256K、95% LoCoMo 个人记忆图谱、Privacy Airlock 隐私气闸与 Ed25519 Fail-Closed 验签。"
+    />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231d1d1f'/%3E%3Ccircle cx='16' cy='16' r='7' fill='none' stroke='%232997ff' stroke-width='2.4'/%3E%3Ccircle cx='16' cy='16' r='2.5' fill='%23ffffff'/%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Noto+Sans+SC:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <!-- Apple Global Nav (44px, pure black #000000) -->
+    <nav class="ap-global-nav" aria-label="全局导航">
+      <div class="ap-nav-wrap ap-global-inner">
+        <a href="#top" class="ap-global-brand" aria-label="LingerX">
+          <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2" />
+            <circle cx="12" cy="12" r="3" fill="currentColor" />
+          </svg>
+          <span>LingerX</span>
+        </a>
+
+        <div class="ap-global-links">
+          <a href="#polystrata">PolyStrata</a>
+          <a href="#airlock">Privacy Airlock</a>
+          <a href="#memory">Memory Wiki</a>
+          <a href="#kernel">Herdr-Core</a>
+          <a href="#benchmarks">实测基准</a>
+          <a href="#install">Ed25519 分发</a>
+        </div>
+
+        <div class="ap-global-right">
+          <a href="https://github.com/oldwinter/linger" target="_blank" rel="noopener noreferrer" class="ap-global-link-util">
+            GitHub
+          </a>
+          <button
+            type="button"
+            class="ap-mobile-menu-btn"
+            id="apMobileBtn"
+            aria-label="展开导航"
+            aria-expanded="false"
+            aria-controls="apMobileTray"
+          >
+            <span></span><span></span>
+          </button>
+        </div>
+      </div>
+
+      <div class="ap-mobile-tray" id="apMobileTray">
+        <a href="#polystrata">PolyStrata 本地大脑</a>
+        <a href="#airlock">Privacy Airlock 隐私气闸</a>
+        <a href="#memory">Memory Wiki 95%</a>
+        <a href="#kernel">L1/L2 永不断电内核</a>
+        <a href="#benchmarks">6 档硬件实测基准</a>
+        <a href="#install">Ed25519 一行安装</a>
+      </div>
+    </nav>
+
+    <!-- Apple Sub-Nav Frosted (52px, translucent parchment + backdrop blur) -->
+    <div class="ap-sub-nav">
+      <div class="ap-nav-wrap ap-sub-inner">
+        <a href="#top" class="ap-sub-title">LingerX v0.13.0</a>
+        <div class="ap-sub-actions">
+          <a href="#polystrata" class="ap-sub-link">算力路由</a>
+          <a href="#airlock" class="ap-sub-link">隐私气闸</a>
+          <a href="#benchmarks" class="ap-sub-link">跑分规格</a>
+          <a href="#install" class="ap-btn-pill-sm">立即安装</a>
+        </div>
+      </div>
+    </div>
+
+    <main id="top">
+      <!-- TILE 1: LIGHT HERO (Pure White #ffffff, 0px tile radius, museum pedestal render with THE ONE drop-shadow) -->
+      <section class="ap-tile ap-tile-light ap-hero">
+        <div class="ap-center-wrap">
+          <p class="ap-hero-eyebrow">v0.13.0 Ed25519 签名桌面正式版 · Modified Apache 2.0</p>
+          <h1 class="ap-hero-display">
+            你的 AI 团队，<br />
+            跑在你自己的电脑上。
+          </h1>
+          <p class="ap-lead ap-hero-sub">
+            Your agents. Your machine. Your rules. 12 GB 显卡驱动 125B 旗舰大脑，零云端 Token 费（¥0.00）。
+          </p>
+          <div class="ap-cta-row">
+            <a href="#install" class="ap-btn ap-btn-primary">立即获取 v0.13.0</a>
+            <a href="#polystrata" class="ap-btn ap-btn-secondary-pill">进一步了解 PolyStrata</a>
+          </div>
+
+          <!-- Studio Hardware Pedestal Canvas (Carries the ONLY drop-shadow in the entire design system) -->
+          <div class="ap-pedestal-stage">
+            <canvas id="apHeroCanvas" class="ap-hero-canvas" width="960" height="400" aria-label="LingerX 本地计算引擎精密硬件渲染"></canvas>
+          </div>
+
+          <div class="ap-hero-specs">
+            <div class="ap-spec-item">
+              <strong data-ap-count="45.5" data-ap-dec="1" data-ap-suf=" tok/s">45.5 tok/s</strong>
+              <span>12 GB RTX 3060 实测 125B 模型</span>
+            </div>
+            <div class="ap-spec-item">
+              <strong data-ap-count="95.0" data-ap-dec="1" data-ap-suf="%">95.0%</strong>
+              <span>LoCoMo 个人记忆基准全球第一</span>
+            </div>
+            <div class="ap-spec-item">
+              <strong data-ap-count="399" data-ap-dec="0" data-ap-suf=" tok/s">399 tok/s</strong>
+              <span>4090 D 256K + DFlash2 峰值</span>
+            </div>
+            <div class="ap-spec-item">
+              <strong>0 B</strong>
+              <span>Air-Gap 四进程纯本地硬锁出站</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TILE 2: MODULE 1 — POLYSTRATA (Near-Black Tile 1 #272729, alternating dark canvas) -->
+      <section class="ap-tile ap-tile-dark" id="polystrata">
+        <div class="ap-wide-wrap">
+          <div class="ap-tile-header">
+            <p class="ap-tile-kicker ap-kicker-dark">PolyStrata MoE + BasinKV</p>
+            <h2 class="ap-display-lg">消费级显存，旗舰级吞吐。</h2>
+            <p class="ap-lead ap-muted-dark ap-lead-limit">
+              热专家驻留 GPU VRAM、温专家协同系统 RAM、冷专家零阻塞按需调入 NVMe；BasinKV 把 128K–256K 长上下文稳稳放进你桌上的显卡。
+            </p>
+          </div>
+
+          <!-- Apple Configurator Pill Option Chips -->
+          <div class="ap-chip-grid" role="tablist" aria-label="选择硬件档位">
+            <button type="button" class="ap-config-chip ap-chip-dark" data-ap-tier="rtx8" role="tab" aria-selected="false">
+              <span class="ap-chip-title">8 GB 显存 · 128K</span>
+              <span class="ap-chip-sub">Qwen4-35B-A3B · 82–94 tok/s</span>
+            </button>
+            <button type="button" class="ap-config-chip ap-chip-dark is-selected" data-ap-tier="rtx12" role="tab" aria-selected="true">
+              <span class="ap-chip-title">12 GB 跑 125B</span>
+              <span class="ap-chip-sub">RTX 3060 + 64 GB · 45.5 tok/s</span>
+            </button>
+            <button type="button" class="ap-config-chip ap-chip-dark" data-ap-tier="rtx24" role="tab" aria-selected="false">
+              <span class="ap-chip-title">24 GB 4090 D · 256K</span>
+              <span class="ap-chip-sub">DFlash2 峰值 399 tok/s</span>
+            </button>
+            <button type="button" class="ap-config-chip ap-chip-dark" data-ap-tier="m5ultra" role="tab" aria-selected="false">
+              <span class="ap-chip-title">Apple M5 Ultra</span>
+              <span class="ap-chip-sub">256K 稳定 105 tok/s</span>
+            </button>
+          </div>
+
+          <div class="ap-poly-stage">
+            <div class="ap-poly-visual">
+              <div class="ap-poly-topbar">
+                <span class="ap-poly-model" id="apPolyModel">Qwen3.8-Flash-Next · 125B MoE</span>
+                <label class="ap-pill-switch" id="apDflashLabel">
+                  <input type="checkbox" id="apDflashCheck" />
+                  <span class="ap-switch-ui"></span>
+                  <span>DFlash2 投机解码 (399 tok/s)</span>
+                </label>
+              </div>
+              <canvas id="apPolyCanvas" class="ap-poly-canvas" width="760" height="310"></canvas>
+            </div>
+
+            <div class="ap-poly-readout">
+              <div class="ap-readout-hero">
+                <span class="ap-caption-dark">实时实测吞吐</span>
+                <div class="ap-speed-line">
+                  <span id="apSpeedNum">45.5</span>
+                  <span class="ap-speed-unit">tok/s</span>
+                </div>
+                <p class="ap-caption-dark" id="apSpeedNote">RTX 3060 12 GB + 64 GB RAM · Claude 级 125B 协同</p>
+              </div>
+
+              <div class="ap-strata-list">
+                <div class="ap-strata-row">
+                  <div class="ap-strata-labels"><span>Hot · GPU VRAM</span><strong id="apHotPct">64%</strong></div>
+                  <div class="ap-bar-bg-dark"><div class="ap-bar-fg-blue" id="apHotBar" style="width: 64%"></div></div>
+                </div>
+                <div class="ap-strata-row">
+                  <div class="ap-strata-labels"><span>Warm · System RAM</span><strong id="apWarmPct">28%</strong></div>
+                  <div class="ap-bar-bg-dark"><div class="ap-bar-fg-light" id="apWarmBar" style="width: 28%"></div></div>
+                </div>
+                <div class="ap-strata-row">
+                  <div class="ap-strata-labels"><span>Cold · NVMe 零阻塞</span><strong id="apColdPct">8%</strong></div>
+                  <div class="ap-bar-bg-dark"><div class="ap-bar-fg-muted" id="apColdBar" style="width: 8%"></div></div>
+                </div>
+              </div>
+
+              <div class="ap-mini-specs">
+                <div><span>上下文窗口</span><strong id="apCtxVal">128K</strong></div>
+                <div><span>BasinKV 卸载</span><strong id="apKvVal">−74% 显存</strong></div>
+                <div><span>云端 Token 费</span><strong>¥0.00</strong></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TILE 3: MODULE 2 — PRIVACY AIRLOCK (Parchment #f5f5f7, light tile) -->
+      <section class="ap-tile ap-tile-parchment" id="airlock">
+        <div class="ap-wide-wrap">
+          <div class="ap-tile-header">
+            <p class="ap-tile-kicker">Privacy Airlock</p>
+            <h2 class="ap-display-lg">隐私，原封不动留在你的内存里。</h2>
+            <p class="ap-lead-airy ap-lead-limit">
+              在纯易失 RAM 中实时完成双向脱敏，原词永不离机、永不落盘，SSE 流式返回毫秒级原位还原。开启 Air-Gap 后，四进程公网出站硬锁归零 0 B。
+            </p>
+          </div>
+
+          <div class="ap-airlock-toolbar">
+            <div class="ap-chip-row" role="tablist" aria-label="脱敏演示场景">
+              <button type="button" class="ap-config-chip is-selected" data-ap-sc="0" role="tab" aria-selected="true">
+                场景一 · 生产 API Key
+              </button>
+              <button type="button" class="ap-config-chip" data-ap-sc="1" role="tab" aria-selected="false">
+                场景二 · 内网 IP 10.24.8.19
+              </button>
+              <button type="button" class="ap-config-chip" data-ap-sc="2" role="tab" aria-selected="false">
+                场景三 · 机密项目代号
+              </button>
+            </div>
+
+            <div class="ap-airgap-cluster" id="apAirgapCluster">
+              <span class="ap-airgap-readout" id="apAirgapReadout">外发载荷：1.42 KB（0 明文）</span>
+              <button type="button" class="ap-btn ap-btn-primary" id="apAirgapBtn" aria-pressed="false">
+                开启 Air-Gap 0 B 纯本地硬锁
+              </button>
+            </div>
+          </div>
+
+          <!-- 3 Store-Utility Cards (18px radius, 1px #e0e0e0 hairline, ZERO card shadow) -->
+          <div class="ap-utility-grid ap-airlock-cards">
+            <article class="ap-utility-card">
+              <div class="ap-card-head">
+                <span class="ap-card-tag">01 · 本机原指令</span>
+                <span class="ap-card-meta">纯易失 RAM · 0 B 落盘</span>
+              </div>
+              <p class="ap-body ap-airlock-copy" id="apRawCopy"></p>
+            </article>
+
+            <article class="ap-utility-card" id="apWireCard">
+              <div class="ap-card-head">
+                <span class="ap-card-tag" id="apWireTag">02 · 外发脱敏载荷</span>
+                <span class="ap-card-meta" id="apWireMeta">Network Activity 五类审计</span>
+              </div>
+              <p class="ap-body ap-airlock-copy" id="apWireCopy"></p>
+            </article>
+
+            <article class="ap-utility-card">
+              <div class="ap-card-head">
+                <span class="ap-card-tag">03 · 本机 SSE 还原</span>
+                <span class="ap-card-meta">毫秒级原位恢复 · Fill-Not-Reveal</span>
+              </div>
+              <p class="ap-body ap-airlock-copy" id="apRestoredCopy"></p>
+            </article>
+          </div>
+
+          <!-- Four-Process Local Boundary Strip -->
+          <div class="ap-proc-grid" id="apProcGrid">
+            <div class="ap-proc-card">
+              <strong>lingerx-core</strong>
+              <span data-ap-proc>易失 RAM 双向脱敏</span>
+            </div>
+            <div class="ap-proc-card">
+              <strong>polystrata-d</strong>
+              <span data-ap-proc>127.0.0.1 本地推理</span>
+            </div>
+            <div class="ap-proc-card">
+              <strong>memory-wiki</strong>
+              <span data-ap-proc>本机纯文本 Markdown</span>
+            </div>
+            <div class="ap-proc-card">
+              <strong>herdr-browser</strong>
+              <span data-ap-proc>Open Kitchen · 一键 Take Over</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TILE 4A: MEMORY WIKI & ANOTHER ME (Near-Black Tile 2 #2a2a2c) -->
+      <section class="ap-tile ap-tile-dark-2" id="memory">
+        <div class="ap-wide-wrap">
+          <div class="ap-tile-header">
+            <p class="ap-tile-kicker ap-kicker-dark">Memory Wiki · Another Me</p>
+            <h2 class="ap-display-lg">告诉一个助手，全员都知道。</h2>
+            <p class="ap-lead ap-muted-dark ap-lead-limit">
+              Claude Code、Codex、Pi 与 Antigravity 共享同一份本机纯文本 Markdown 知识图谱。LoCoMo 长程记忆评测 95.0% 全球第一，可读、可 grep、永不锁定云厂商。
+            </p>
+          </div>
+
+          <div class="ap-dark-cards">
+            <article class="ap-dark-card">
+              <span class="ap-dark-metric">95.0%</span>
+              <h3>LoCoMo 个人记忆第一</h3>
+              <p>每夜自动沉淀邮件、聊天与会议纪要为结构化纯文本图谱，领先 Zep (94.7%) 与 Mem0 (92.5%)。</p>
+            </article>
+            <article class="ap-dark-card">
+              <span class="ap-dark-metric">Dreaming</span>
+              <h3>夜间递归自学习规则</h3>
+              <p>主动式 Another Me 在你休息时归纳编码偏好与决策边界，生成可审阅的本地规则文件。</p>
+            </article>
+            <article class="ap-dark-card">
+              <span class="ap-dark-metric">0 Token</span>
+              <h3>安静自动化契约 + --on</h3>
+              <p>通过 --on 持续监听事件源；无实质变更消耗 0 Token、零弹窗噪音，只在关键时刻出现。</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- TILE 4B: L1/L2 ALWAYS-ON KERNEL (Near-Black Tile 3 #252527 — micro-step separation!) -->
+      <section class="ap-tile ap-tile-dark-3" id="kernel">
+        <div class="ap-wide-wrap">
+          <div class="ap-kernel-split">
+            <div>
+              <p class="ap-tile-kicker ap-kicker-dark">L1/L2 Always-On Kernel · Herdr-Core</p>
+              <h2 class="ap-display-lg">热升级不杀进程。<br />24 GB 内存从容不迫。</h2>
+              <p class="ap-body ap-muted-dark ap-kernel-copy">
+                L1 桌面壳热升级保活正在干活的 Claude Code / Codex / Pi / Antigravity；L2 意外重启断点续跑。内置 Herdr-Core WebGL 分屏终端与结构化代码 Diff，并通过四级进程归因防 OOM。
+              </p>
+              <div class="ap-kernel-cta">
+                <button type="button" class="ap-btn ap-btn-primary" id="apOomBtn">执行一键安全减压</button>
+                <span class="ap-caption-dark" id="apOomNote">当前 23.2 / 24.0 GB · 仅回收 L3/L4，不杀活跃 Agent</span>
+              </div>
+            </div>
+
+            <div class="ap-oom-panel">
+              <div class="ap-strata-row">
+                <div class="ap-strata-labels"><span>L1 · Active Agents（受保护）</span><strong>8.2 GB</strong></div>
+                <div class="ap-bar-bg-dark"><div class="ap-bar-fg-blue" style="width: 34%"></div></div>
+              </div>
+              <div class="ap-strata-row">
+                <div class="ap-strata-labels"><span>L2 · PolyStrata KV Cache</span><strong>8.6 GB</strong></div>
+                <div class="ap-bar-bg-dark"><div class="ap-bar-fg-light" style="width: 36%"></div></div>
+              </div>
+              <div class="ap-strata-row">
+                <div class="ap-strata-labels"><span>L3 · Idle Browser Sandboxes</span><strong id="apOomV3">4.3 GB</strong></div>
+                <div class="ap-bar-bg-dark"><div class="ap-bar-fg-muted" id="apOomB3" style="width: 18%"></div></div>
+              </div>
+              <div class="ap-strata-row">
+                <div class="ap-strata-labels"><span>L4 · Reclaimable Page Cache</span><strong id="apOomV4">2.1 GB</strong></div>
+                <div class="ap-bar-bg-dark"><div class="ap-bar-fg-muted" id="apOomB4" style="width: 9%"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TILE 5: MODULE 3 — BENCHMARKS (Pure White #ffffff, Store Utility Cards) -->
+      <section class="ap-tile ap-tile-light" id="benchmarks">
+        <div class="ap-wide-wrap">
+          <div class="ap-tile-header">
+            <p class="ap-tile-kicker">实测性能基准</p>
+            <h2 class="ap-display-lg">6 档真实消费级硬件，实力一目了然。</h2>
+            <p class="ap-lead-airy ap-lead-limit">
+              按平台筛选 Apple Silicon 与 NVIDIA 消费级实测表现，同步对照 LoCoMo 95.0% 与 Linger Benchmark 55.6% (20/36)。
+            </p>
+          </div>
+
+          <div class="ap-filter-row" role="tablist" aria-label="硬件平台筛选">
+            <button type="button" class="ap-config-chip is-selected" data-ap-hw="all" role="tab" aria-selected="true">全部硬件 (6)</button>
+            <button type="button" class="ap-config-chip" data-ap-hw="mac" role="tab" aria-selected="false">Apple Mac (3)</button>
+            <button type="button" class="ap-config-chip" data-ap-hw="nvidia" role="tab" aria-selected="false">NVIDIA (3)</button>
+          </div>
+
+          <div class="ap-hw-cards" id="apHwGrid"></div>
+
+          <div class="ap-bench-dual">
+            <div class="ap-utility-card ap-bench-card">
+              <div class="ap-bench-head">
+                <div>
+                  <span class="ap-card-tag">LoCoMo 长程记忆基准</span>
+                  <h3 class="ap-tagline">LingerX Memory Wiki 95.0% 榜首</h3>
+                </div>
+                <span class="ap-bench-big">95.0%</span>
+              </div>
+              <div class="ap-bar-stack">
+                <div class="ap-b-row is-top">
+                  <div class="ap-b-meta"><strong>LingerX Memory Wiki</strong><strong>95.0%</strong></div>
+                  <div class="ap-b-track"><div class="ap-b-fill ap-bf-primary" data-ap-bar="95.0" style="width: 95%"></div></div>
+                </div>
+                <div class="ap-b-row">
+                  <div class="ap-b-meta"><span>Zep</span><span>94.7%</span></div>
+                  <div class="ap-b-track"><div class="ap-b-fill" data-ap-bar="94.7" style="width: 94.7%"></div></div>
+                </div>
+                <div class="ap-b-row">
+                  <div class="ap-b-meta"><span>Mem0</span><span>92.5%</span></div>
+                  <div class="ap-b-track"><div class="ap-b-fill" data-ap-bar="92.5" style="width: 92.5%"></div></div>
+                </div>
+                <div class="ap-b-row">
+                  <div class="ap-b-meta"><span>Hindsight</span><span>92.0%</span></div>
+                  <div class="ap-b-track"><div class="ap-b-fill" data-ap-bar="92.0" style="width: 92%"></div></div>
+                </div>
+                <div class="ap-b-row">
+                  <div class="ap-b-meta"><span>GPT-4o-mini</span><span>72.9%</span></div>
+                  <div class="ap-b-track"><div class="ap-b-fill" data-ap-bar="72.9" style="width: 72.9%"></div></div>
+                </div>
+                <div class="ap-b-row">
+                  <div class="ap-b-meta"><span>OpenAI Memory</span><span>52.9%</span></div>
+                  <div class="ap-b-track"><div class="ap-b-fill" data-ap-bar="52.9" style="width: 52.9%"></div></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="ap-utility-card ap-bench-card">
+              <div class="ap-bench-head">
+                <div>
+                  <span class="ap-card-tag">Linger Benchmark · 36 项真实工作流</span>
+                  <h3 class="ap-tagline">本地 8 GB 显卡实测 55.6% (20/36)</h3>
+                </div>
+                <span class="ap-bench-big">20/36</span>
+              </div>
+              <p class="ap-caption ap-bench-sub">
+                基于 RTX 5060 8 GB 本地端到端完成 36 项真实多步工程与办公任务，SimplexAI 评分 53.9。
+              </p>
+              <div class="ap-bar-stack">
+                <div class="ap-b-row is-top">
+                  <div class="ap-b-meta"><strong>Inkling 2 Mini (本地 RTX 5060 8 GB)</strong><strong>55.6% (20/36)</strong></div>
+                  <div class="ap-b-track"><div class="ap-b-fill ap-bf-primary" data-ap-bar="55.6" style="width: 55.6%"></div></div>
+                </div>
+                <div class="ap-b-row">
+                  <div class="ap-b-meta"><span>GPT-5.6-Sol</span><span>41.7%</span></div>
+                  <div class="ap-b-track"><div class="ap-b-fill" data-ap-bar="41.7" style="width: 41.7%"></div></div>
+                </div>
+                <div class="ap-b-row">
+                  <div class="ap-b-meta"><span>GPT-5.6-Luna</span><span>22.2%</span></div>
+                  <div class="ap-b-track"><div class="ap-b-fill" data-ap-bar="22.2" style="width: 22.2%"></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TILE 6: MODULE 4 — INSTALL + ED25519 DRY_RUN + SHA-256 APPROVAL (Dark Tile 1 #272729) -->
+      <section class="ap-tile ap-tile-dark" id="install">
+        <div class="ap-wide-wrap">
+          <div class="ap-tile-header">
+            <p class="ap-tile-kicker ap-kicker-dark">Ed25519 Fail-Closed 可验真供应链</p>
+            <h2 class="ap-display-lg">一行命令即刻启程。</h2>
+            <p class="ap-lead ap-muted-dark ap-lead-limit">
+              全端原生包免 sudo / 免 UAC，升级完整保留 ~/.lingerx。支持 LINGERX_DRY_RUN=1 预检与 SHA-256 外发载荷哈希锁。
+            </p>
+          </div>
+
+          <div class="ap-install-grid">
+            <!-- Left: 4-Platform Install + DRY_RUN Simulator -->
+            <div class="ap-dark-panel">
+              <div class="ap-os-pills" role="tablist" aria-label="选择平台">
+                <button type="button" class="ap-config-chip ap-chip-dark is-selected" data-ap-os="macos" role="tab" aria-selected="true">macOS</button>
+                <button type="button" class="ap-config-chip ap-chip-dark" data-ap-os="windows" role="tab" aria-selected="false">Windows</button>
+                <button type="button" class="ap-config-chip ap-chip-dark" data-ap-os="linux" role="tab" aria-selected="false">Linux</button>
+                <button type="button" class="ap-config-chip ap-chip-dark" data-ap-os="mobile" role="tab" aria-selected="false">Mobile</button>
+              </div>
+
+              <p class="ap-caption-dark" id="apOsLabel">macOS Apple Silicon (.dmg) · 免 sudo · 强制 SHA-256 · 保留 ~/.lingerx</p>
+
+              <div class="ap-cmd-pill-box">
+                <code id="apCmdCode">curl -fsSL https://lingerx.oldwinter.top/install.sh | sh</code>
+                <button type="button" class="ap-btn ap-btn-primary ap-btn-sm" id="apCopyBtn">复制命令</button>
+              </div>
+
+              <div class="ap-key-card">
+                <span class="ap-caption-dark">Cloudflare Worker 固定 Ed25519 公钥指纹</span>
+                <code class="ap-sky-code">a567f3d300e29dcfae274629069c93f36d3f33f96fb941ef67596518fb151f2c</code>
+              </div>
+
+              <div class="ap-dryrun-area">
+                <div class="ap-dryrun-bar">
+                  <span class="ap-caption-dark">LINGERX_DRY_RUN=1 边缘验签预检</span>
+                  <button type="button" class="ap-btn ap-btn-store-hero" id="apDryRunBtn">运行 DRY_RUN 验签</button>
+                </div>
+                <div class="ap-dryrun-out" id="apDryRunOut" aria-live="polite">
+                  <div>$ LINGERX_DRY_RUN=1 curl -fsSL https://lingerx.oldwinter.top/install.sh | sh</div>
+                  <div class="ap-out-muted">点击右侧按钮模拟 Cloudflare Worker Fail-Closed Ed25519 公钥校验。</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: SHA-256 Payload Hash-Lock Approval Card -->
+            <div class="ap-dark-panel ap-approval-panel" id="apApprovalPanel">
+              <div class="ap-app-top">
+                <div>
+                  <span class="ap-caption-dark">外发前原子锁</span>
+                  <h3 class="ap-tagline ap-white">SHA-256 载荷哈希锁审批卡</h3>
+                </div>
+                <span class="ap-status-pill" id="apAppBadge">待批准</span>
+              </div>
+
+              <p class="ap-caption-dark">
+                外发动作锁定审阅时刻的完整字节流 SHA-256。任意 1 字节变动将即刻触发 Fail-Closed 熔断，拒绝执行。
+              </p>
+
+              <div class="ap-payload-card">
+                <span class="ap-caption-dark">TARGET ACTION</span>
+                <code class="ap-white-code">POST https://edge.ops.local/v0.13/publish</code>
+                <span class="ap-caption-dark">LOCKED PAYLOAD</span>
+                <code class="ap-white-code" id="apPayloadStr">{"channel":"stable","verify_ed25519":true,"outbound_bytes":0}</code>
+              </div>
+
+              <div class="ap-hash-stack">
+                <div>
+                  <span class="ap-caption-dark">锁定 SHA-256</span>
+                  <code class="ap-hash-hex" id="apLockedHex">7d2e9b4a1c8f0356e2b4d9a1f7c30e85a6b2d4f1c9e7a3b5d8f0c2e4a6b8d109</code>
+                </div>
+                <div>
+                  <span class="ap-caption-dark">实时校验 SHA-256</span>
+                  <code class="ap-hash-hex" id="apLiveHex">7d2e9b4a1c8f0356e2b4d9a1f7c30e85a6b2d4f1c9e7a3b5d8f0c2e4a6b8d109</code>
+                </div>
+              </div>
+
+              <div class="ap-app-feedback" id="apAppMsg">
+                哈希锁匹配 · 载荷完整未变动，等待操作员批准。
+              </div>
+
+              <div class="ap-app-btns">
+                <button type="button" class="ap-btn ap-btn-primary" id="apApproveBtn">批准放行</button>
+                <button type="button" class="ap-btn ap-btn-pearl" id="apTamperBtn">模拟 1 字节篡改</button>
+                <button type="button" class="ap-btn ap-btn-dark-util" id="apResetBtn">重置</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Apple Parchment Footer (#f5f5f7, dense-link 2.41 leading + 12px fine-print legal) -->
+    <footer class="ap-footer">
+      <div class="ap-wide-wrap">
+        <div class="ap-footer-cols">
+          <div>
+            <h4>探索 LingerX</h4>
+            <a href="#polystrata">PolyStrata + BasinKV</a>
+            <a href="#airlock">Privacy Airlock 气闸</a>
+            <a href="#memory">Memory Wiki 95.0%</a>
+            <a href="#kernel">Herdr-Core 永不断电内核</a>
+          </div>
+          <div>
+            <h4>实测与基准</h4>
+            <a href="#benchmarks">Apple Mac 16–32 GB</a>
+            <a href="#benchmarks">NVIDIA 8–24 GB</a>
+            <a href="#benchmarks">LoCoMo 长程记忆评测</a>
+            <a href="#benchmarks">Linger Benchmark (20/36)</a>
+          </div>
+          <div>
+            <h4>获取与验真</h4>
+            <a href="#install">macOS Apple Silicon (.dmg)</a>
+            <a href="#install">Windows x64 原生免 WSL</a>
+            <a href="#install">Linux (.tar.gz / Docker)</a>
+            <a href="#install">Android .apk &amp; iOS TestFlight</a>
+          </div>
+          <div>
+            <h4>开放项目</h4>
+            <a href="https://lingerx.oldwinter.top" target="_blank" rel="noopener noreferrer">lingerx.oldwinter.top</a>
+            <a href="https://github.com/oldwinter/linger" target="_blank" rel="noopener noreferrer">GitHub 源码仓库</a>
+          </div>
+        </div>
+
+        <div class="ap-footer-legal">
+          <p>
+            LingerX v0.13.0 采用 Modified Apache 2.0 开源协议发布。致谢上游项目 Linger（© 2026 SIMPLEX AI TECHNOLOGIES PTE. LTD.）。
+          </p>
+          <p>
+            设计语言参考自 voltagent/awesome-design-md · getdesign.md（slug: apple）。
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>
