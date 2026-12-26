@@ -1,0 +1,1355 @@
+/* Design System Inspired by Tesla for LingerX v0.13.0
+   Radical subtraction: Pure White (#FFFFFF), Light Ash (#F4F4F4), Carbon Dark (#171A20),
+   single Electric Blue (#3E6AE1) primary CTA, ONLY 400 & 500 weights, 4px buttons, 0.33s transitions, zero shadows */
+
+:root {
+  --blue: #3e6ae1;
+  --blue-hover: #3457b1;
+  --white: #ffffff;
+  --ash: #f4f4f4;
+  --carbon: #171a20;
+  --graphite: #393c41;
+  --pewter: #5c5e62;
+  --silver-fog: #8e8e8e;
+  --cloud: #eeeeee;
+  --pale-silver: #d0d1d2;
+  --frost: rgba(255, 255, 255, 0.78);
+
+  --r-btn: 4px;
+  --r-card: 12px;
+  --ease: 0.33s cubic-bezier(0.5, 0, 0, 0.75);
+
+  --font-display: 'Plus Jakarta Sans', 'Inter', 'PingFang SC', 'Microsoft YaHei', -apple-system, Arial, sans-serif;
+  --font-text: 'Inter', 'Plus Jakarta Sans', 'PingFang SC', 'Microsoft YaHei', -apple-system, Arial, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+  background: var(--white);
+}
+
+body {
+  margin: 0;
+  padding-bottom: 58px; /* Space for persistent bottom bar */
+  font-family: var(--font-text);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+  color: var(--graphite);
+  background: var(--white);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+img,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input {
+  font-family: inherit;
+}
+
+code,
+pre {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+}
+
+.gallery-container {
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+/* ==================== FLOATING / FROSTED TOP NAV ==================== */
+.tds-site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 60;
+  background: transparent;
+  color: var(--white);
+  transition: background-color var(--ease), color var(--ease);
+}
+
+.tds-site-header.is-frosted {
+  background: var(--frost);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: var(--carbon);
+}
+
+.tds-header-inner {
+  height: 56px;
+  max-width: 1383px;
+  margin: 0 auto;
+  padding: 0 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.tds-wordmark {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 3px;
+  white-space: nowrap;
+}
+
+.tds-nav-center {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.tds-nav-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 4px 16px;
+  border-radius: var(--r-btn);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 16.8px;
+  transition: background-color var(--ease), color var(--ease);
+}
+
+.tds-nav-btn:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.tds-site-header.is-frosted .tds-nav-btn:hover {
+  background: rgba(23, 26, 32, 0.06);
+}
+
+.tds-nav-icons {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tds-icon-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--r-btn);
+  display: inline-grid;
+  place-items: center;
+  transition: background-color var(--ease);
+}
+
+.tds-icon-btn:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.tds-site-header.is-frosted .tds-icon-btn:hover {
+  background: rgba(23, 26, 32, 0.06);
+}
+
+.tds-mobile-menu-btn {
+  display: none;
+  min-height: 32px;
+  padding: 4px 14px;
+  border-radius: var(--r-btn);
+  border: none;
+  background: rgba(255, 255, 255, 0.16);
+  color: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.tds-site-header.is-frosted .tds-mobile-menu-btn {
+  background: var(--ash);
+  color: var(--carbon);
+}
+
+.tds-mobile-drawer {
+  background: var(--white);
+  color: var(--carbon);
+  padding: 16px 24px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border-bottom: 1px solid var(--cloud);
+}
+
+.tds-mobile-drawer[hidden] {
+  display: none;
+}
+
+.tds-mobile-drawer a {
+  padding: 10px 8px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--carbon);
+  border-radius: var(--r-btn);
+}
+
+/* ==================== 100vh FULL-VIEWPORT STUDIO CAROUSEL HERO ==================== */
+.hero-showroom {
+  position: relative;
+  width: 100%;
+  height: calc(100vh - 58px);
+  min-height: 640px;
+  max-height: 920px;
+  background: var(--carbon);
+  overflow: hidden;
+}
+
+.hero-studio-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.hero-overlay-layout {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  padding: 104px 32px 48px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  text-align: center;
+}
+
+.hero-title-group {
+  max-width: 720px;
+}
+
+/* Strictly 40px / 500 / normal letter-spacing per Tesla DESIGN.md */
+.tds-hero-title {
+  margin: 0 0 8px;
+  font-family: var(--font-display);
+  font-size: 40px;
+  font-weight: 500;
+  line-height: 48px;
+  letter-spacing: normal;
+  color: var(--white);
+}
+
+.tds-hero-promo {
+  margin: 0 0 8px;
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 28px;
+  color: var(--white);
+}
+
+.tds-hero-sub {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.hero-bottom-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  width: 100%;
+}
+
+.hero-cta-pair {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+}
+
+/* Tesla Signature 4px-Radius Precision Buttons (200px x 40px) */
+.tds-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 200px;
+  min-height: 40px;
+  padding: 4px 24px;
+  border-radius: var(--r-btn);
+  border: 3px solid transparent;
+  background: var(--blue);
+  color: var(--white);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 16.8px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color var(--ease), background-color var(--ease), color var(--ease);
+}
+
+.tds-btn-primary:hover {
+  background: var(--blue-hover);
+}
+
+.tds-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 200px;
+  min-height: 40px;
+  padding: 4px 24px;
+  border-radius: var(--r-btn);
+  border: 3px solid transparent;
+  background: var(--white);
+  color: var(--graphite);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 16.8px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color var(--ease), background-color var(--ease), color var(--ease);
+}
+
+.tds-btn-secondary:hover {
+  background: var(--ash);
+}
+
+.bg-white .tds-btn-secondary {
+  background: var(--ash);
+}
+
+.bg-white .tds-btn-secondary:hover {
+  background: var(--cloud);
+}
+
+.btn-auto {
+  min-width: 132px;
+}
+
+.hero-carousel-dots {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.carousel-dot {
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.4);
+  cursor: pointer;
+  transition: background-color var(--ease);
+}
+
+.carousel-dot.is-active {
+  background: var(--white);
+}
+
+.carousel-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 4;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--r-btn);
+  border: none;
+  background: rgba(255, 255, 255, 0.72);
+  color: var(--carbon);
+  font-size: 24px;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background-color var(--ease);
+}
+
+.carousel-arrow:hover {
+  background: var(--white);
+}
+
+.arrow-left { left: 24px; }
+.arrow-right { right: 24px; }
+
+/* ==================== GALLERY SECTIONS (Pure White ↔ Light Ash) ==================== */
+.gallery-section {
+  padding: 72px 0;
+}
+
+.bg-white {
+  background: var(--white);
+}
+
+.bg-ash {
+  background: var(--ash);
+}
+
+.gallery-head-center {
+  max-width: 720px;
+  margin: 0 auto 40px;
+  text-align: center;
+}
+
+/* Capped at 40px, weight 500, normal tracking */
+.tds-section-title {
+  margin: 0 0 12px;
+  font-family: var(--font-display);
+  font-size: clamp(28px, 3vw, 40px);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: normal;
+  color: var(--carbon);
+}
+
+.tds-section-lead {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 22px;
+  color: var(--graphite);
+}
+
+/* Spec Selector Tabs (no borders, quiet underline) */
+.tds-spec-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 24px;
+  margin-bottom: 32px;
+}
+
+.tabs-left {
+  justify-content: flex-start;
+  margin-bottom: 16px;
+}
+
+.tds-spec-tab {
+  padding: 8px 4px;
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--pewter);
+  cursor: pointer;
+  transition: color var(--ease), border-color var(--ease);
+}
+
+.tds-spec-tab:hover {
+  color: var(--carbon);
+}
+
+.tds-spec-tab.is-active {
+  color: var(--carbon);
+  border-bottom-color: var(--carbon);
+}
+
+/* ==================== SECTION 1: POLYSTRATA STUDIO FRAME ==================== */
+.studio-frame-12 {
+  border-radius: var(--r-card);
+  background: var(--carbon);
+  overflow: hidden;
+  margin-bottom: 24px;
+}
+
+.studio-frame-bar {
+  padding: 20px 28px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.studio-frame-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.studio-model-name {
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 20px;
+  color: var(--white);
+}
+
+.studio-model-sub {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.68);
+}
+
+.tds-dflash-btn {
+  min-height: 36px;
+  padding: 6px 16px;
+  border-radius: var(--r-btn);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: transparent;
+  color: var(--white);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color var(--ease), border-color var(--ease);
+}
+
+.tds-dflash-btn.is-active {
+  background: var(--blue);
+  border-color: var(--blue);
+}
+
+#tds-poly-canvas {
+  width: 100%;
+  height: 270px;
+}
+
+.spec-metrics-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+  text-align: center;
+}
+
+.spec-val {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 30px;
+  color: var(--carbon);
+  font-variant-numeric: tabular-nums;
+  margin-bottom: 4px;
+}
+
+.spec-label {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--pewter);
+}
+
+/* ==================== SECTION 2: PRIVACY AIRLOCK (Light Ash #F4F4F4) ==================== */
+.airlock-controls-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.airlock-scene-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+.tds-text-tab {
+  padding: 6px 2px;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid transparent;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--pewter);
+  cursor: pointer;
+  transition: color var(--ease), border-color var(--ease);
+}
+
+.tds-text-tab:hover,
+.tds-text-tab.is-active {
+  color: var(--carbon);
+  font-weight: 500;
+  border-bottom-color: var(--carbon);
+}
+
+.airgap-action-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+}
+
+.airgap-readout {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--carbon);
+}
+
+.airgap-readout.is-zero {
+  color: var(--blue);
+}
+
+.airlock-three-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.airlock-surface {
+  background: var(--white);
+  border-radius: var(--r-card);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+  transition: background-color var(--ease), color var(--ease);
+}
+
+.airlock-surface.is-locked {
+  background: var(--carbon);
+  color: var(--white);
+}
+
+.surface-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.surface-title {
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 22px;
+  color: var(--carbon);
+}
+
+.airlock-surface.is-locked .surface-title {
+  color: var(--white);
+}
+
+.surface-meta {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--pewter);
+}
+
+.airlock-surface.is-locked .surface-meta {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.surface-code {
+  margin: 0;
+  font-size: 13px;
+  line-height: 21px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: var(--graphite);
+}
+
+.airlock-surface.is-locked .surface-code {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.t-hl-sec {
+  background: var(--ash);
+  color: var(--carbon);
+  padding: 1px 5px;
+  border-radius: 3px;
+  font-weight: 500;
+}
+
+.t-hl-blue {
+  background: rgba(62, 106, 225, 0.12);
+  color: var(--blue);
+  padding: 1px 5px;
+  border-radius: 3px;
+  font-weight: 500;
+}
+
+.audit-surface {
+  background: var(--white);
+  border-radius: var(--r-card);
+  padding: 24px;
+}
+
+.audit-surface-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.audit-rows {
+  display: flex;
+  flex-direction: column;
+}
+
+.tds-audit-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) auto;
+  gap: 12px;
+  padding: 12px 0;
+  border-top: 1px solid var(--cloud);
+  font-size: 14px;
+}
+
+.ar-name {
+  font-weight: 500;
+  color: var(--carbon);
+}
+
+.ar-proc {
+  color: var(--pewter);
+}
+
+.ar-val {
+  font-weight: 500;
+  color: var(--graphite);
+  text-align: right;
+}
+
+.tds-audit-row.is-severed .ar-val {
+  color: var(--blue);
+}
+
+/* ==================== SECTION 3: TESLA 2-UP 12px CATEGORY SHOWCASE ==================== */
+.category-two-up {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.category-card {
+  position: relative;
+  border-radius: var(--r-card);
+  background: var(--carbon);
+  color: var(--white);
+  padding: 28px;
+  min-height: 360px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.cat-studio-right {
+  background: #22262e;
+}
+
+.cat-top-label {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--white);
+}
+
+.cat-visual-lines svg {
+  width: 100%;
+  height: auto;
+}
+
+.cat-bottom-copy h3 {
+  margin: 0 0 8px;
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 26px;
+  color: var(--white);
+}
+
+.cat-bottom-copy p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 21px;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.memory-spec-panel {
+  background: var(--ash);
+  border-radius: var(--r-card);
+  padding: 28px;
+}
+
+.memory-spec-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.memory-spec-sub {
+  margin: 4px 0 0;
+  color: var(--pewter);
+}
+
+.tds-mem-rows {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 32px;
+}
+
+.tds-mem-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 60px;
+  gap: 6px 12px;
+  align-items: center;
+}
+
+.tds-mem-track {
+  grid-column: 1 / -1;
+  height: 4px;
+  background: var(--cloud);
+  overflow: hidden;
+}
+
+.tds-mem-fill {
+  height: 100%;
+  transition: width var(--ease);
+}
+
+.fill-blue { background: var(--blue); }
+.fill-carbon { background: var(--carbon); }
+.fill-pewter { background: var(--pewter); }
+.fill-silver { background: var(--silver-fog); }
+
+.tds-mem-val {
+  text-align: right;
+  font-weight: 500;
+  color: var(--carbon);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==================== SECTION 4: BENCHMARKS SPEC SHEET ==================== */
+.spec-sheet-surface {
+  background: var(--white);
+  border-radius: var(--r-card);
+  padding: 8px 24px 16px;
+  margin-bottom: 20px;
+}
+
+.spec-sheet-table-wrap {
+  overflow-x: auto;
+}
+
+.tds-spec-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 660px;
+}
+
+.tds-spec-table th {
+  text-align: left;
+  padding: 14px 12px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--pewter);
+  border-bottom: 1px solid var(--cloud);
+}
+
+.tds-spec-table td {
+  padding: 16px 12px;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--graphite);
+  border-bottom: 1px solid var(--cloud);
+  vertical-align: middle;
+}
+
+.tds-spec-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.td-carbon {
+  font-weight: 500;
+  color: var(--carbon);
+}
+
+.tds-speed-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.tds-speed-val {
+  min-width: 78px;
+  font-weight: 500;
+  color: var(--carbon);
+  font-variant-numeric: tabular-nums;
+}
+
+.tds-speed-line {
+  flex: 1;
+  min-width: 80px;
+  height: 4px;
+  background: var(--cloud);
+}
+
+.tds-speed-fill {
+  height: 100%;
+  background: var(--blue);
+  width: 0;
+}
+
+.bench-charts-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.chart-surface {
+  background: var(--white);
+  border-radius: var(--r-card);
+  padding: 28px;
+}
+
+.chart-surface-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.chart-highlight {
+  font-size: 17px;
+  font-weight: 500;
+  color: var(--blue);
+}
+
+.chart-note {
+  margin: 0 0 16px;
+  color: var(--pewter);
+}
+
+.tds-bar-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.tds-bar-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.tds-bar-name {
+  color: var(--carbon);
+  font-weight: 500;
+}
+
+.tds-bar-num {
+  color: var(--pewter);
+  font-variant-numeric: tabular-nums;
+}
+
+.tds-bar-num.is-lead {
+  color: var(--blue);
+  font-weight: 500;
+}
+
+.tds-bar-track {
+  height: 4px;
+  background: var(--cloud);
+}
+
+.tds-bar-fill {
+  height: 100%;
+  background: var(--graphite);
+}
+
+.tds-bar-fill.is-lead {
+  background: var(--blue);
+}
+
+/* ==================== SECTION 5: INSTALL & SHA-256 APPROVAL ==================== */
+.install-studio-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.install-col-card {
+  background: var(--ash);
+  border-radius: var(--r-card);
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.install-plat-note {
+  margin: 0;
+  color: var(--pewter);
+}
+
+.install-cmd-strip {
+  background: var(--white);
+  border-radius: var(--r-btn);
+  padding: 12px 14px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.install-cmd-strip code {
+  font-size: 13px;
+  color: var(--carbon);
+  overflow-wrap: anywhere;
+  flex: 1 1 220px;
+}
+
+.dryrun-surface {
+  background: var(--white);
+  border-radius: var(--r-btn);
+  padding: 18px;
+}
+
+.dryrun-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.dryrun-output {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+  line-height: 20px;
+  color: var(--graphite);
+  overflow-wrap: anywhere;
+  min-height: 104px;
+}
+
+.out-pass {
+  color: var(--blue);
+  font-weight: 500;
+  margin-top: 4px;
+}
+
+.sha-top-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.sha-state-tag {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--pewter);
+}
+
+.install-col-card.is-approved .sha-state-tag {
+  color: var(--blue);
+}
+
+.install-col-card.is-tripped .sha-state-tag {
+  color: var(--carbon);
+  text-decoration: underline;
+}
+
+.sha-code-block {
+  margin: 0;
+  background: var(--white);
+  border-radius: var(--r-btn);
+  padding: 14px;
+  font-size: 12px;
+  line-height: 19px;
+  color: var(--carbon);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.sha-digest-pair {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.digest-label {
+  display: block;
+  font-size: 12px;
+  color: var(--pewter);
+}
+
+.digest-hex {
+  display: block;
+  font-size: 11px;
+  color: var(--carbon);
+  overflow-wrap: anywhere;
+}
+
+.install-col-card.is-tripped #tds-sha-actual {
+  color: var(--blue);
+  text-decoration: line-through;
+}
+
+.sha-banner {
+  background: var(--white);
+  border-radius: var(--r-btn);
+  padding: 12px 14px;
+  font-size: 13px;
+  color: var(--graphite);
+}
+
+.install-col-card.is-tripped .sha-banner {
+  background: var(--carbon);
+  color: var(--white);
+}
+
+.sha-btn-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+/* ==================== ULTRA-MINIMAL FOOTER ==================== */
+.tds-footer {
+  background: var(--white);
+  padding: 36px 0 44px;
+  border-top: 1px solid var(--cloud);
+}
+
+.footer-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px 24px;
+  font-size: 12px;
+  color: var(--pewter);
+  text-align: center;
+}
+
+.footer-row a:hover {
+  color: var(--carbon);
+}
+
+/* ==================== PERSISTENT BOTTOM CHAT BAR (Signature Tesla) ==================== */
+.tds-bottom-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 55;
+  height: 58px;
+  background: var(--white);
+  border-top: 1px solid var(--cloud);
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+}
+
+.bottom-bar-form {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  max-width: 460px;
+  height: 38px;
+  padding: 0 12px;
+  background: var(--ash);
+  border-radius: var(--r-btn);
+}
+
+.bottom-bar-input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  color: var(--carbon);
+  font-size: 14px;
+  outline: none;
+}
+
+.bottom-bar-input::placeholder {
+  color: var(--silver-fog);
+}
+
+.bottom-bar-send {
+  border: none;
+  background: transparent;
+  color: var(--carbon);
+  font-size: 16px;
+  cursor: pointer;
+  padding: 2px 6px;
+}
+
+.bottom-bar-schedule {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 38px;
+  padding: 0 16px;
+  border-radius: var(--r-btn);
+  background: var(--ash);
+  color: var(--carbon);
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: background-color var(--ease);
+}
+
+.bottom-bar-schedule:hover {
+  background: var(--cloud);
+}
+
+.schedule-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--blue);
+}
+
+.tds-chat-drawer {
+  position: fixed;
+  left: 50%;
+  bottom: 66px;
+  transform: translateX(-50%);
+  z-index: 58;
+  width: calc(100% - 32px);
+  max-width: 560px;
+  background: var(--white);
+  border: 1px solid var(--pale-silver);
+  border-radius: var(--r-card);
+  padding: 18px 20px;
+}
+
+.tds-chat-drawer[hidden] {
+  display: none;
+}
+
+.chat-drawer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: 500;
+  color: var(--carbon);
+  margin-bottom: 10px;
+}
+
+.chat-drawer-body {
+  font-size: 14px;
+  line-height: 21px;
+  color: var(--graphite);
+  margin-bottom: 12px;
+}
+
+.chat-quick-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+/* ==================== RESPONSIVE ==================== */
+@media (max-width: 1024px) {
+  .airlock-three-grid,
+  .category-two-up,
+  .bench-charts-grid,
+  .install-studio-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .spec-metrics-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .gallery-container,
+  .tds-header-inner {
+    padding: 0 18px;
+  }
+
+  .tds-nav-center,
+  .tds-icon-btn,
+  .bottom-bar-schedule,
+  .carousel-arrow {
+    display: none;
+  }
+
+  .tds-mobile-menu-btn {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .tds-hero-title {
+    font-size: 28px;
+    line-height: 36px;
+  }
+
+  .tds-hero-promo {
+    font-size: 16px;
+    line-height: 24px;
+  }
+
+  .hero-cta-pair {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .tds-btn-primary,
+  .tds-btn-secondary {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .gallery-section {
+    padding: 64px 0;
+  }
+
+  .tds-mem-rows {
+    grid-template-columns: 1fr;
+  }
+
+  .tds-audit-row {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+
+  .ar-val {
+    text-align: left;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}

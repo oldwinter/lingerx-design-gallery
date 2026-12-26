@@ -1,0 +1,562 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LingerX v0.13.0 — Your agents. Your machine. Your rules. (Tesla Design)</title>
+    <meta
+      name="description"
+      content="LingerX v0.13.0：你的 AI 团队，跑在你自己的电脑上，按你的规矩办事。12 GB 显卡 45.5 tok/s 运行 125B 旗舰模型，95.0% LoCoMo 本机记忆 Wiki，Privacy Airlock 0 B 硬锁。"
+    />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23171a20'/%3E%3Cpath d='M9 9h14v2.6H17.3V24h-2.6V11.6H9V9z' fill='%23ffffff'/%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <!-- Floating Translucent / Frosted-Glass Navigation -->
+    <header class="tds-site-header" id="tds-header">
+      <div class="tds-header-inner">
+        <a href="#top" class="tds-wordmark" aria-label="LingerX 首页">L I N G E R X</a>
+
+        <nav class="tds-nav-center" aria-label="主导航">
+          <a href="#polystrata" class="tds-nav-btn">PolyStrata</a>
+          <a href="#airlock" class="tds-nav-btn">Airlock</a>
+          <a href="#architecture" class="tds-nav-btn">Memory Wiki</a>
+          <a href="#benchmarks" class="tds-nav-btn">硬件基准</a>
+          <a href="#install" class="tds-nav-btn">部署验签</a>
+        </nav>
+
+        <div class="tds-nav-icons">
+          <a href="#install" class="tds-icon-btn" aria-label="Ed25519 验签预检" title="Ed25519 验签预检">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M9.5 9.5a2.5 2.5 0 014.3 1.7c0 1.6-1.8 2-1.8 3.3M12 17.5h.01" />
+            </svg>
+          </a>
+          <a href="https://github.com/oldwinter/linger" target="_blank" rel="noopener noreferrer" class="tds-icon-btn" aria-label="GitHub 仓库" title="GitHub 仓库">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18" />
+            </svg>
+          </a>
+          <button type="button" class="tds-mobile-menu-btn" id="tds-menu-toggle" aria-expanded="false">
+            菜单
+          </button>
+        </div>
+      </div>
+
+      <div class="tds-mobile-drawer" id="tds-mobile-drawer" hidden>
+        <a href="#polystrata">PolyStrata 推理引擎</a>
+        <a href="#airlock">Privacy Airlock 隐私气闸</a>
+        <a href="#architecture">Memory Wiki &amp; 内核</a>
+        <a href="#benchmarks">6 档硬件基准</a>
+        <a href="#install">全平台安装与 SHA-256 审批</a>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- 100vh FULL-VIEWPORT STUDIO CAROUSEL HERO -->
+      <section class="hero-showroom" aria-label="LingerX 展厅轮播">
+        <canvas
+          id="tds-hero-canvas"
+          class="hero-studio-canvas"
+          width="1440"
+          height="900"
+          aria-hidden="true"
+        ></canvas>
+
+        <div class="hero-overlay-layout">
+          <div class="hero-title-group">
+            <h1 class="tds-hero-title" id="hero-slide-title">LingerX v0.13.0</h1>
+            <p class="tds-hero-promo" id="hero-slide-promo">
+              你的 AI 团队，跑在你自己的电脑上，按你的规矩办事。
+            </p>
+            <p class="tds-hero-sub" id="hero-slide-sub">
+              Your agents. Your machine. Your rules. · Modified Apache 2.0 · Ed25519 签名桌面正式版
+            </p>
+          </div>
+
+          <div class="hero-bottom-controls">
+            <div class="hero-cta-pair">
+              <a href="#install" class="tds-btn-primary" id="hero-primary-cta">立即部署</a>
+              <a href="#polystrata" class="tds-btn-secondary" id="hero-secondary-cta">探索 PolyStrata</a>
+            </div>
+
+            <div class="hero-carousel-dots" role="tablist" aria-label="切换展厅视角">
+              <button type="button" class="carousel-dot is-active" data-slide="0" role="tab" aria-selected="true" aria-label="LingerX v0.13.0 总览"></button>
+              <button type="button" class="carousel-dot" data-slide="1" role="tab" aria-selected="false" aria-label="PolyStrata + BasinKV"></button>
+              <button type="button" class="carousel-dot" data-slide="2" role="tab" aria-selected="false" aria-label="Privacy Airlock 0 B"></button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Edge Carousel Arrows -->
+        <button type="button" class="carousel-arrow arrow-left" id="hero-prev" aria-label="上一幕">‹</button>
+        <button type="button" class="carousel-arrow arrow-right" id="hero-next" aria-label="下一幕">›</button>
+      </section>
+
+      <!-- SECTION 1: #polystrata (Pure White #FFFFFF Gallery Showroom) -->
+      <section class="gallery-section bg-white" id="polystrata">
+        <div class="gallery-container">
+          <div class="gallery-head-center">
+            <h2 class="tds-section-title">PolyStrata 与 BasinKV 本地算力总成</h2>
+            <p class="tds-section-lead">
+              热专家驻留 GPU VRAM、温专家协同系统 RAM、冷专家零阻塞调入 NVMe。消费级 12 GB 显卡即可 45.5 tok/s 驱动 125B 旗舰模型，全本地推理零云端 Token 费（¥0.00）。
+            </p>
+          </div>
+
+          <!-- 4 Minimalist Hardware Spec Tabs -->
+          <div class="tds-spec-tabs" role="tablist" aria-label="选择硬件总成规格">
+            <button type="button" class="tds-spec-tab" data-tds-tier="gpu8" role="tab" aria-selected="false">
+              8 GB · 128K
+            </button>
+            <button type="button" class="tds-spec-tab is-active" data-tds-tier="gpu12" role="tab" aria-selected="true">
+              12 GB · 125B 旗舰
+            </button>
+            <button type="button" class="tds-spec-tab" data-tds-tier="gpu24" role="tab" aria-selected="false">
+              24 GB 4090 D · DFlash2
+            </button>
+            <button type="button" class="tds-spec-tab" data-tds-tier="m5" role="tab" aria-selected="false">
+              Apple M5 Ultra
+            </button>
+          </div>
+
+          <!-- 12px-Radius Studio Canvas Frame -->
+          <div class="studio-frame-12">
+            <div class="studio-frame-bar">
+              <div class="studio-frame-info">
+                <span class="studio-model-name" id="tds-poly-model">Qwen3.8-Flash-Next (125B MoE)</span>
+                <span class="studio-model-sub" id="tds-poly-desc">RTX 3060 12 GB + 64 GB RAM 协同路由</span>
+              </div>
+              <button type="button" class="tds-dflash-btn" id="tds-dflash-toggle" aria-pressed="false">
+                DFlash2 投机解码：24 GB 档位可用
+              </button>
+            </div>
+            <canvas
+              id="tds-poly-canvas"
+              width="1240"
+              height="330"
+              aria-label="PolyStrata 三级专家算力总成与 BasinKV 稀疏曲线"
+            ></canvas>
+          </div>
+
+          <!-- 4 Borderless Gallery Spec Metrics -->
+          <div class="spec-metrics-row">
+            <div class="spec-metric">
+              <div class="spec-val" id="tds-poly-toks">45.5 tok/s</div>
+              <div class="spec-label">实测本地吞吐速率</div>
+            </div>
+            <div class="spec-metric">
+              <div class="spec-val" id="tds-poly-ctx">128K BasinKV</div>
+              <div class="spec-label">稀疏长程上下文窗口</div>
+            </div>
+            <div class="spec-metric">
+              <div class="spec-val" id="tds-poly-split">18% / 58% / 24%</div>
+              <div class="spec-label">热 VRAM / 温 RAM / 冷 NVMe</div>
+            </div>
+            <div class="spec-metric">
+              <div class="spec-val">¥0.00</div>
+              <div class="spec-label">云端 Token 调用费用</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 2: #airlock (Light Ash #F4F4F4 Quiet Privacy Engineering) -->
+      <section class="gallery-section bg-ash" id="airlock">
+        <div class="gallery-container">
+          <div class="gallery-head-center">
+            <h2 class="tds-section-title">Privacy Airlock 隐私气闸</h2>
+            <p class="tds-section-lead">
+              云端调用前于纯易失 RAM 实时脱敏 API Key、内网 IP 与项目代号——原词永不离机、永不落盘，SSE 返回毫秒级原位还原；或一键开启 Air-Gap 0 B 四进程纯本地硬锁。
+            </p>
+          </div>
+
+          <!-- Clean Controls Bar -->
+          <div class="airlock-controls-strip">
+            <div class="airlock-scene-links" role="tablist" aria-label="选择脱敏测试样本">
+              <button type="button" class="tds-text-tab is-active" data-tds-scene="apikey" role="tab" aria-selected="true">
+                生产 API Key 密钥
+              </button>
+              <button type="button" class="tds-text-tab" data-tds-scene="intranet" role="tab" aria-selected="false">
+                内网节点 10.24.8.19
+              </button>
+              <button type="button" class="tds-text-tab" data-tds-scene="codename" role="tab" aria-selected="false">
+                机密研发代号
+              </button>
+              <button type="button" class="tds-text-tab" id="tds-sse-replay">
+                重放 SSE 还原
+              </button>
+            </div>
+
+            <div class="airgap-action-wrap">
+              <span class="airgap-readout" id="tds-airgap-readout">公网出站：1.42 KB（已脱敏）</span>
+              <button type="button" class="tds-btn-primary btn-auto" id="tds-airgap-btn" aria-pressed="false">
+                开启 Air-Gap 0 B 硬锁
+              </button>
+            </div>
+          </div>
+
+          <!-- 3 Borderless Pure White Inspection Surfaces (12px radius, zero shadow) -->
+          <div class="airlock-three-grid">
+            <div class="airlock-surface">
+              <div class="surface-head">
+                <span class="surface-title">01 本机输入（纯易失内存）</span>
+                <span class="surface-meta">含敏感字段</span>
+              </div>
+              <pre class="surface-code" id="tds-al-raw"></pre>
+            </div>
+
+            <div class="airlock-surface" id="tds-al-mid-surface">
+              <div class="surface-head">
+                <span class="surface-title" id="tds-al-mid-title">02 脱敏出站载荷</span>
+                <span class="surface-meta" id="tds-al-mid-meta">原词零离机</span>
+              </div>
+              <pre class="surface-code" id="tds-al-redacted"></pre>
+            </div>
+
+            <div class="airlock-surface">
+              <div class="surface-head">
+                <span class="surface-title">03 SSE 原位还原输出</span>
+                <span class="surface-meta">毫秒级映射</span>
+              </div>
+              <pre class="surface-code" id="tds-al-restored"></pre>
+            </div>
+          </div>
+
+          <!-- 5-Category Network Activity Spec List -->
+          <div class="audit-surface">
+            <div class="audit-surface-head">
+              <span class="surface-title">Network Activity · 五类流量边界透明审计</span>
+              <span class="surface-meta">Fill-Not-Reveal 凭据金库 · Browser Open Kitchen 一键 Take Over</span>
+            </div>
+            <div class="audit-rows" id="tds-audit-rows">
+              <div class="tds-audit-row" data-cloud="true">
+                <span class="ar-name">云端推理通道</span>
+                <span class="ar-proc">lingerx-airlock-proxy</span>
+                <span class="ar-val" data-open="已脱敏 · 840 B" data-lock="已切断 · 0 B">已脱敏 · 840 B</span>
+              </div>
+              <div class="tds-audit-row" data-cloud="false">
+                <span class="ar-name">PolyStrata 本地环回</span>
+                <span class="ar-proc">127.0.0.1 · VRAM/RAM</span>
+                <span class="ar-val" data-open="本地就绪 · 0 B 公网" data-lock="主算力接管 · 0 B 公网">本地就绪 · 0 B 公网</span>
+              </div>
+              <div class="tds-audit-row" data-cloud="true">
+                <span class="ar-name">Browser Open Kitchen</span>
+                <span class="ar-proc">实时旁观 / Take Over</span>
+                <span class="ar-val" data-open="审计放行 · 580 B" data-lock="已切断 · 0 B">审计放行 · 580 B</span>
+              </div>
+              <div class="tds-audit-row" data-cloud="false">
+                <span class="ar-name">Fill-Not-Reveal 凭据金库</span>
+                <span class="ar-proc">代填不暴露明文给模型</span>
+                <span class="ar-val" data-open="纯内存隔离 · 0 B" data-lock="纯内存隔离 · 0 B">纯内存隔离 · 0 B</span>
+              </div>
+              <div class="tds-audit-row" data-cloud="true">
+                <span class="ar-name">Ed25519 边缘签名校验</span>
+                <span class="ar-proc">Cloudflare Worker Fail-Closed</span>
+                <span class="ar-val" data-open="待命校验 · 0 B" data-lock="离线硬锁 · 0 B">待命校验 · 0 B</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 3: #architecture (Pure White #FFFFFF — Tesla 2-Up 12px Category Showroom Cards) -->
+      <section class="gallery-section bg-white" id="architecture">
+        <div class="gallery-container">
+          <div class="gallery-head-center">
+            <h2 class="tds-section-title">Memory Wiki、Another Me 与永不断电内核</h2>
+            <p class="tds-section-lead">
+              告诉一个助手，全员都知道。本机纯文本知识图谱跨 Claude Code / Codex / Pi / Antigravity 实时同步；L1 热升级保活与 L2 断点续跑让桌面端升级绝不打断活跃任务。
+            </p>
+          </div>
+
+          <!-- Signature Tesla 2-Up Category Showcase Cards (12px radius, top-left white label) -->
+          <div class="category-two-up">
+            <article class="category-card cat-studio-left">
+              <div class="cat-top-label">Memory Wiki · Another Me</div>
+              <div class="cat-visual-lines" aria-hidden="true">
+                <svg viewBox="0 0 600 220" fill="none">
+                  <line x1="40" y1="180" x2="560" y2="180" stroke="rgba(255,255,255,0.16)" />
+                  <circle cx="300" cy="110" r="56" stroke="rgba(255,255,255,0.45)" stroke-width="1.2" />
+                  <circle cx="300" cy="110" r="96" stroke="rgba(255,255,255,0.18)" stroke-width="1" />
+                  <circle cx="300" cy="110" r="6" fill="#3e6ae1" />
+                  <line x1="300" y1="110" x2="150" y2="70" stroke="rgba(255,255,255,0.3)" />
+                  <line x1="300" y1="110" x2="450" y2="68" stroke="rgba(255,255,255,0.3)" />
+                  <line x1="300" y1="110" x2="170" y2="155" stroke="rgba(255,255,255,0.3)" />
+                  <line x1="300" y1="110" x2="440" y2="155" stroke="rgba(255,255,255,0.3)" />
+                  <circle cx="150" cy="70" r="4" fill="#ffffff" />
+                  <circle cx="450" cy="68" r="4" fill="#ffffff" />
+                  <circle cx="170" cy="155" r="4" fill="#ffffff" />
+                  <circle cx="440" cy="155" r="4" fill="#ffffff" />
+                </svg>
+              </div>
+              <div class="cat-bottom-copy">
+                <h3>95.0% LoCoMo 本机纯文本记忆图谱</h3>
+                <p>
+                  每夜自动将邮件、聊天与会议沉淀为可读、可 grep、可版本控制的 Markdown 文件；夜间 Dreaming 递归自学习，安静自动化契约保证无变化 0 Token 零打扰，支持 --on 持续事件监听。
+                </p>
+              </div>
+            </article>
+
+            <article class="category-card cat-studio-right">
+              <div class="cat-top-label">L1/L2 永不断电 · Herdr-Core</div>
+              <div class="cat-visual-lines" aria-hidden="true">
+                <svg viewBox="0 0 600 220" fill="none">
+                  <rect x="64" y="40" width="220" height="136" rx="6" stroke="rgba(255,255,255,0.32)" />
+                  <rect x="316" y="40" width="220" height="136" rx="6" stroke="rgba(255,255,255,0.32)" />
+                  <line x1="84" y1="74" x2="244" y2="74" stroke="rgba(255,255,255,0.55)" stroke-width="2" />
+                  <line x1="84" y1="98" x2="210" y2="98" stroke="rgba(255,255,255,0.28)" stroke-width="2" />
+                  <line x1="84" y1="122" x2="232" y2="122" stroke="#3e6ae1" stroke-width="2" />
+                  <line x1="336" y1="74" x2="496" y2="74" stroke="rgba(255,255,255,0.55)" stroke-width="2" />
+                  <line x1="336" y1="98" x2="462" y2="98" stroke="#3e6ae1" stroke-width="2" />
+                  <line x1="336" y1="122" x2="504" y2="122" stroke="rgba(255,255,255,0.28)" stroke-width="2" />
+                </svg>
+              </div>
+              <div class="cat-bottom-copy">
+                <h3>L1 热升级保活 · L2 断点续跑 · WebGL 分屏终端</h3>
+                <p>
+                  升级桌面客户端绝不杀正在运行的 Claude Code / Codex / Pi / Antigravity；意外重启自动断点续跑；内置 Herdr-Core WebGL 分屏终端与结构化代码 Diff 对话视图。
+                </p>
+              </div>
+            </article>
+          </div>
+
+          <!-- 24 GB 4-Tier Memory Attribution Interactive Spec Bar -->
+          <div class="memory-spec-panel">
+            <div class="memory-spec-head">
+              <div>
+                <div class="surface-title">24 GB 消费级内存四级进程归因</div>
+                <p class="memory-spec-sub" id="tds-mem-note">精准透视四级开销，一键安全减压防止 OOM，绝不终止活跃 Agent 会话。</p>
+              </div>
+              <button type="button" class="tds-btn-secondary btn-auto" id="tds-mem-btn">
+                执行安全减压
+              </button>
+            </div>
+            <div class="tds-mem-rows" id="tds-mem-rows">
+              <div class="tds-mem-row">
+                <span>T1 · 活跃 Agent 会话（受保护）</span>
+                <div class="tds-mem-track"><div class="tds-mem-fill fill-blue" data-b="34" data-r="34" style="width:34%"></div></div>
+                <span class="tds-mem-val" data-b="8.2 GB" data-r="8.2 GB">8.2 GB</span>
+              </div>
+              <div class="tds-mem-row">
+                <span>T2 · PolyStrata 温专家共享池</span>
+                <div class="tds-mem-track"><div class="tds-mem-fill fill-carbon" data-b="30" data-r="26" style="width:30%"></div></div>
+                <span class="tds-mem-val" data-b="7.2 GB" data-r="6.2 GB">7.2 GB</span>
+              </div>
+              <div class="tds-mem-row">
+                <span>T3 · 闲置渲染与冷索引缓存</span>
+                <div class="tds-mem-track"><div class="tds-mem-fill fill-pewter" data-b="22" data-r="6" style="width:22%"></div></div>
+                <span class="tds-mem-val" data-b="5.3 GB" data-r="1.4 GB">5.3 GB</span>
+              </div>
+              <div class="tds-mem-row">
+                <span>T4 · 系统可用安全余量</span>
+                <div class="tds-mem-track"><div class="tds-mem-fill fill-silver" data-b="14" data-r="34" style="width:14%"></div></div>
+                <span class="tds-mem-val" data-b="3.3 GB" data-r="8.2 GB">3.3 GB</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 4: #benchmarks (Light Ash #F4F4F4 — 6 Hardware Tiers + LoCoMo 95.0% + Linger Benchmark 55.6%) -->
+      <section class="gallery-section bg-ash" id="benchmarks">
+        <div class="gallery-container">
+          <div class="gallery-head-center">
+            <h2 class="tds-section-title">实测硬件规格与权威基准</h2>
+            <p class="tds-section-lead">
+              全部 6 档消费级硬件吞吐与 SimplexAI 评分经真实环境核验；LoCoMo 95.0% 稳居第一，Linger Benchmark 端到端测试本地 8 GB 显卡达 55.6% (20/36)。
+            </p>
+          </div>
+
+          <div class="tds-spec-tabs" role="tablist" aria-label="按硬件平台筛选">
+            <button type="button" class="tds-spec-tab is-active" data-tds-hw="all" role="tab" aria-selected="true">全部硬件 (6)</button>
+            <button type="button" class="tds-spec-tab" data-tds-hw="mac" role="tab" aria-selected="false">Apple Mac (3)</button>
+            <button type="button" class="tds-spec-tab" data-tds-hw="nvidia" role="tab" aria-selected="false">NVIDIA (3)</button>
+          </div>
+
+          <div class="spec-sheet-surface">
+            <div class="spec-sheet-table-wrap">
+              <table class="tds-spec-table">
+                <thead>
+                  <tr>
+                    <th>硬件档位</th>
+                    <th>实测模型与量化</th>
+                    <th>吞吐速度</th>
+                    <th>SimplexAI 评分</th>
+                    <th>能力对标层级</th>
+                  </tr>
+                </thead>
+                <tbody id="tds-hw-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="bench-charts-grid">
+            <div class="chart-surface">
+              <div class="chart-surface-head">
+                <span class="surface-title">LoCoMo 长程记忆基准</span>
+                <span class="chart-highlight">LingerX 95.0%</span>
+              </div>
+              <div class="tds-bar-list" id="tds-locomo-list"></div>
+            </div>
+
+            <div class="chart-surface">
+              <div class="chart-surface-head">
+                <span class="surface-title">Linger Benchmark（36 项真实工作流）</span>
+                <span class="chart-highlight">55.6% (20/36)</span>
+              </div>
+              <p class="chart-note">
+                Inkling 2 Mini 运行于本机 RTX 5060 8 GB，在端到端任务闭环中领先参照云端模型。
+              </p>
+              <div class="tds-bar-list" id="tds-linger-list"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 5: #install (Pure White #FFFFFF — 4-Platform Install + Ed25519 Dry-Run + SHA-256 Approval Card) -->
+      <section class="gallery-section bg-white" id="install">
+        <div class="gallery-container">
+          <div class="gallery-head-center">
+            <h2 class="tds-section-title">部署与可验真供应链</h2>
+            <p class="tds-section-lead">
+              一行命令跨平台安装，免 sudo / 免 UAC、强制 SHA-256 校验、升级保留 ~/.lingerx；Cloudflare Worker 边缘固定 Ed25519 公钥指纹 Fail-Closed 验签。
+            </p>
+          </div>
+
+          <div class="install-studio-grid">
+            <!-- Left: 4-Platform Switcher + Dry-Run Console -->
+            <div class="install-col-card">
+              <div class="tds-spec-tabs tabs-left" role="tablist" aria-label="选择操作系统平台">
+                <button type="button" class="tds-spec-tab is-active" data-tds-plat="macos" role="tab" aria-selected="true">macOS</button>
+                <button type="button" class="tds-spec-tab" data-tds-plat="windows" role="tab" aria-selected="false">Windows</button>
+                <button type="button" class="tds-spec-tab" data-tds-plat="linux" role="tab" aria-selected="false">Linux</button>
+                <button type="button" class="tds-spec-tab" data-tds-plat="mobile" role="tab" aria-selected="false">Mobile</button>
+              </div>
+
+              <p class="install-plat-note" id="tds-plat-note">
+                macOS Apple Silicon (.dmg) · 支持 LINGERX_DRY_RUN=1 零副作用预检 · 免 sudo
+              </p>
+
+              <div class="install-cmd-strip">
+                <code id="tds-cmd-text">curl -fsSL https://lingerx.oldwinter.top/install.sh | sh</code>
+                <button type="button" class="tds-btn-primary btn-auto" id="tds-copy-btn">复制命令</button>
+              </div>
+
+              <div class="dryrun-surface">
+                <div class="dryrun-bar">
+                  <span class="surface-title">LINGERX_DRY_RUN=1 · Ed25519 Fail-Closed 模拟验签</span>
+                  <button type="button" class="tds-text-tab" id="tds-dryrun-btn">运行预检</button>
+                </div>
+                <div class="dryrun-output" id="tds-dryrun-output" aria-live="polite">
+                  <div>$ LINGERX_DRY_RUN=1 curl -fsSL https://lingerx.oldwinter.top/install.sh | sh</div>
+                  <div>[ed25519] 固定公钥指纹：a567f3d300e29dcfae274629069c93f36d3f33f96fb941ef67596518fb151f2c</div>
+                  <div class="out-pass">[PASS] Cloudflare Worker 边缘 Fail-Closed 验签通过 · 零磁盘写入</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: SHA-256 Payload Hash-Lock Approval Card -->
+            <div class="install-col-card" id="tds-sha-card">
+              <div class="sha-top-line">
+                <span class="surface-title">外发载荷 SHA-256 哈希锁审批卡</span>
+                <span class="sha-state-tag" id="tds-sha-state">待人工审批</span>
+              </div>
+              <p class="install-plat-note">
+                任何敏感外发操作前须锁定完整载荷 SHA-256 摘要；遭遇哪怕 1 字节篡改即刻熔断阻断。
+              </p>
+
+              <pre class="sha-code-block" id="tds-sha-payload">{
+  "action": "artifact.deploy.notify",
+  "release": "LingerX v0.13.0",
+  "airlock_redacted": true,
+  "leaked_tokens": 0
+}</pre>
+
+              <div class="sha-digest-pair">
+                <div>
+                  <span class="digest-label">批准锁定 SHA-256</span>
+                  <code class="digest-hex" id="tds-sha-expected">3a9f72e1c4b80d65a2e71f4098cb3d1e65a04b82f9d1c3e70a56b289d4e1f30c</code>
+                </div>
+                <div>
+                  <span class="digest-label">发送前实测 SHA-256</span>
+                  <code class="digest-hex" id="tds-sha-actual">3a9f72e1c4b80d65a2e71f4098cb3d1e65a04b82f9d1c3e70a56b289d4e1f30c</code>
+                </div>
+              </div>
+
+              <div class="sha-banner" id="tds-sha-banner">
+                哈希比对一致：点击「批准放行」或「模拟 1 字节篡改」测试熔断保护。
+              </div>
+
+              <div class="sha-btn-group">
+                <button type="button" class="tds-btn-primary btn-auto" id="tds-sha-approve">批准放行</button>
+                <button type="button" class="tds-btn-secondary btn-auto" id="tds-sha-tamper">模拟 1 字节篡改</button>
+                <button type="button" class="tds-text-tab" id="tds-sha-reset">重置</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ULTRA-MINIMAL CENTERED FOOTER -->
+    <footer class="tds-footer">
+      <div class="gallery-container footer-row">
+        <span>LingerX v0.13.0 · Modified Apache 2.0</span>
+        <span>上游致敬 Linger（© 2026 SIMPLEX AI TECHNOLOGIES PTE. LTD.）</span>
+        <a href="https://lingerx.oldwinter.top" target="_blank" rel="noopener noreferrer">lingerx.oldwinter.top</a>
+        <a href="https://github.com/oldwinter/linger" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <span>设计规范源自 voltagent/awesome-design-md（slug: tesla，非 Tesla 官方附属站点）</span>
+      </div>
+    </footer>
+
+    <!-- SIGNATURE TESLA PERSISTENT BOTTOM CHAT BAR -->
+    <div class="tds-chat-drawer" id="tds-chat-drawer" hidden>
+      <div class="chat-drawer-head">
+        <span>LingerX 本地架构问答</span>
+        <button type="button" class="tds-text-tab" id="tds-chat-close">关闭</button>
+      </div>
+      <div class="chat-drawer-body" id="tds-chat-answer">
+        输入或选择问题，立即查看 LingerX v0.13.0 核验规格解答。
+      </div>
+      <div class="chat-quick-chips">
+        <button type="button" class="tds-text-tab" data-qa="12gb">12 GB 显卡如何跑 125B？</button>
+        <button type="button" class="tds-text-tab" data-qa="airgap">Air-Gap 如何保证 0 B？</button>
+        <button type="button" class="tds-text-tab" data-qa="locomo">LoCoMo 95.0% 原理？</button>
+      </div>
+    </div>
+
+    <div class="tds-bottom-bar" role="region" aria-label="快捷提问栏">
+      <form class="bottom-bar-form" id="tds-chat-form">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5c5e62" stroke-width="1.8" aria-hidden="true">
+          <path d="M21 12a8 8 0 01-8 8H5l-2 2V12a8 8 0 1118 0z" />
+        </svg>
+        <label for="tds-chat-input" class="sr-only">向 LingerX 提问</label>
+        <input
+          id="tds-chat-input"
+          type="text"
+          class="bottom-bar-input"
+          placeholder="向 LingerX 提问（例如：12 GB 显卡如何跑 125B？）"
+          autocomplete="off"
+        />
+        <button type="submit" class="bottom-bar-send" aria-label="发送提问">→</button>
+      </form>
+      <a href="#install" class="bottom-bar-schedule">
+        <span class="schedule-dot" aria-hidden="true"></span>
+        <span>立即运行 Ed25519 预检</span>
+      </a>
+    </div>
+
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>
