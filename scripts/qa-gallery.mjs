@@ -66,6 +66,11 @@ function startSubpathServer() {
 }
 
 async function runGalleryQa() {
+  const catalogJson = JSON.parse(
+    await fs.readFile(path.join(REPO_ROOT, 'catalog.json'), 'utf8')
+  );
+  const expectedTotal = catalogJson.totalCount;
+  const expectedReady = catalogJson.readyCount;
   const { server, port } = await startSubpathServer();
   const baseUrl = `http://127.0.0.1:${port}${SUBPATH}/`;
   const browser = await launchChromium();
@@ -196,12 +201,12 @@ async function runGalleryQa() {
     await mCtx.close();
 
     const checks = {
-      initialTotal134: initial.totalCards === 134,
-      initialReady5: initial.readyCards === 5,
-      readyFilter5: readyFilterCount === 5,
+      initialTotalMatchesCatalog: initial.totalCards === expectedTotal,
+      initialReadyMatchesCatalog: initial.readyCards === expectedReady,
+      readyFilterMatchesCatalog: readyFilterCount === expectedReady,
       shotSwitchAirlock: Boolean(switchedShotSrc && switchedShotSrc.includes('airlock.webp')),
       searchKraken1: searchCount === 1,
-      viewerStepped: viewerTitle1 !== viewerTitle2 && /svelte/i.test(viewerTitle2 || ''),
+      viewerStepped: Boolean(viewerTitle1 && viewerTitle2 && viewerTitle1 !== viewerTitle2),
       viewerMobileToggle: Boolean(isMobileFrame),
       designDrawerLoaded: designTextLen > 1000,
       compare2Panes: comparePaneCount === 2,

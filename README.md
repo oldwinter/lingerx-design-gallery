@@ -1,6 +1,6 @@
 # LingerX Design Gallery — 134 × `DESIGN.md` 全量视觉实验画廊
 
-![Progress](https://img.shields.io/badge/Progress-5%20%2F%20134%20(3.7%25)-2251ff?style=flat-square)
+![Progress](https://img.shields.io/badge/Progress-23%20%2F%20134%20(17.2%25)-2251ff?style=flat-square)
 ![LingerX](https://img.shields.io/badge/LingerX-v0.13.0-051c2c?style=flat-square)
 ![License](https://img.shields.io/badge/License-Modified%20Apache%202.0-149e61?style=flat-square)
 
@@ -13,7 +13,7 @@
 
 ![LingerX Design Gallery Preview](./gallery-preview.webp)
 
-## 已上线成品清单（5 / 134）
+## 已上线成品清单（23 / 134）
 
 | # | 风格 | 极性 / 圆角 | 核心色板 | 字体 | QA 状态 | 链接 |
 |---|---|---|---|---|---|---|
@@ -22,6 +22,24 @@
 | 03 | **Mintlify** (`mintlify`) | `dual` / `pill` | `#87a8c8` `#f5e9d8` `#00d4a4` `#0a0a0a` `#f55a3c` | Inter, Geist Mono | PASS (0 err / 0 overflow) | [在线体验](https://oldwinter.github.io/lingerx-design-gallery/styles/mintlify/) · [DESIGN.md](./styles/mintlify/DESIGN.md) |
 | 04 | **Warp** (`warp`) | `dark` / `tight` | `#2b2622` `#383330` `#f7f5f0` `#c9c0ad` `#3f3a36` | Inter, Instrument Serif | PASS (0 err / 0 overflow) | [在线体验](https://oldwinter.github.io/lingerx-design-gallery/styles/warp/) · [DESIGN.md](./styles/warp/DESIGN.md) |
 | 05 | **Kraken** (`kraken`) | `light` / `rounded` | `#ffffff` `#101114` `#7132f5` `#149e61` `#dedee5` | Plus Jakarta Sans, IBM Plex Sans | PASS (0 err / 0 overflow) | [在线体验](https://oldwinter.github.io/lingerx-design-gallery/styles/kraken/) · [DESIGN.md](./styles/kraken/DESIGN.md) |
+| 06 | **ElevenLabs** (`elevenlabs`) | `dual` / `pill` | `#f5f5f5` `#292524` `#0c0a09` `#ffffff` `#a7e5d3` | EB Garamond, Inter | PASS (0 err / 0 overflow) | [在线体验](https://oldwinter.github.io/lingerx-design-gallery/styles/elevenlabs/) · [DESIGN.md](./styles/elevenlabs/DESIGN.md) |
+| 07 | **Dribbble** (`dribbble`) | `light` / `rounded` | `#ffffff` `#0d0c22` `#ea4c89` `#f3f3f6` `#fdedf3` | Mona Sans, JetBrains Mono | PASS (0 err / 0 overflow) | [在线体验](https://oldwinter.github.io/lingerx-design-gallery/styles/dribbble/) · [DESIGN.md](./styles/dribbble/DESIGN.md) |
+| 08 | **Bugatti** (`bugatti`) | `dark` / `rounded` | `#000000` `#ffffff` `#0d0d0d` `#141414` `#c3d9f3` | Saira Condensed, Cormorant Garamond | PASS (0 err / 0 overflow) | [在线体验](https://oldwinter.github.io/lingerx-design-gallery/styles/bugatti/) · [DESIGN.md](./styles/bugatti/DESIGN.md) |
+| 09 | **Algolia** (`algolia`) | `light` / `rounded` | `#f6f6f6` `#000033` `#1e59ff` `#457aff` `#e2ff66` | Sora, Inter | PASS (0 err / 0 overflow) | [在线体验](https://oldwinter.github.io/lingerx-design-gallery/styles/algolia/) · [DESIGN.md](./styles/algolia/DESIGN.md) |
+| 10 | **Airtable** (`airtable`) | `dual` / `pill` | `#ffffff` `#181d26` `#aa2d00` `#0a2e0e` `#f5e9d4` | Inter, JetBrains Mono | PASS (0 err / 0 overflow) | [在线体验](https://oldwinter.github.io/lingerx-design-gallery/styles/airtable/) · [DESIGN.md](./styles/airtable/DESIGN.md) |
+| 11 | **1win** (`1win`) | `dark` / `pill` | `#141415` `#2e3035` `#00b24b` `#0075ff` `#f0f2f5` | Inter, JetBrains Mono | PASS (0 err / 0 overflow) | [在线体验](https://oldwinter.github.io/lingerx-design-gallery/styles/1win/) · [DESIGN.md](./styles/1win/DESIGN.md) |
+| 12 | **Claude** (`claude`) | `dual` / `rounded` | `#faf9f5` `#cc785c` `#a9583e` `#efe9de` `#181715` | Cormorant Garamond, Inter | PASS (0 err / 0 overflow) | [在线体验](https://oldwinter.github.io/lingerx-design-gallery/styles/claude/) · [DESIGN.md](./styles/claude/DESIGN.md) |
+| 13 | **Al Jazeera** (`aljazeera`) | `light` / `pill` | `#ffffff` `#fa9000` `#c31833` `#000000` `#272967` | Roboto, Noto Sans SC | PASS (0 err / 0 overflow) | [在线体验](https://oldwinter.github.io/lingerx-design-gallery/styles/aljazeera/) · [DESIGN.md](./styles/aljazeera/DESIGN.md) |
+| 14 | **Shopify** (`shopify`) | `dark` / `pill` | `#000000` `#1e2c31` `#ffffff` `#c1fbd4` `#d4f9e0` | Inter, Noto Sans SC | PASS (0 err / 0 overflow) | [在线体验](https://oldwinter.github.io/lingerx-design-gallery/styles/shopify/) · [DESIGN.md](./styles/shopify/DESIGN.md) |
+| 15 | **Anthropic** (`anthropic`) | `light` / `rounded` | `#faf9f5` `#141413` `#30302e` `#262624` `#e8e6dc` | Inter, Source Serif 4 | PASS (0 err / 0 overflow) | [在线体验](https://oldwinter.github.io/lingerx-design-gallery/styles/anthropic/) · [DESIGN.md](./styles/anthropic/DESIGN.md) |
+| 16 | **BMW M** (`bmw-m`) | `dark` / `rounded` | `#000000` `#ffffff` `#1a1a1a` `#262626` `#e22718` | Inter, JetBrains Mono | PASS (0 err / 0 overflow) | [在线体验](https://oldwinter.github.io/lingerx-design-gallery/styles/bmw-m/) · [DESIGN.md](./styles/bmw-m/DESIGN.md) |
+| 17 | **Cal.com** (`cal`) | `dual` / `rounded` | `#ffffff` `#111111` `#242424` `#e5e7eb` `#101010` | Cal Sans, Inter | PASS (0 err / 0 overflow) | [在线体验](https://oldwinter.github.io/lingerx-design-gallery/styles/cal/) · [DESIGN.md](./styles/cal/DESIGN.md) |
+| 18 | **Clay** (`clay`) | `dual` / `rounded` | `#fffaf0` `#0a0a0a` `#ff4d8b` `#1a3a3a` `#b8a4ed` | Outfit, Inter | PASS (0 err / 0 overflow) | [在线体验](https://oldwinter.github.io/lingerx-design-gallery/styles/clay/) · [DESIGN.md](./styles/clay/DESIGN.md) |
+| 19 | **ClickHouse** (`clickhouse`) | `dark` / `rounded` | `#0a0a0a` `#faff69` `#e6eb52` `#1a1a1a` `#3a3a1f` | Inter, JetBrains Mono | PASS (0 err / 0 overflow) | [在线体验](https://oldwinter.github.io/lingerx-design-gallery/styles/clickhouse/) · [DESIGN.md](./styles/clickhouse/DESIGN.md) |
+| 20 | **Coinbase** (`coinbase`) | `dual` / `pill` | `#ffffff` `#0052ff` `#0a0b0d` `#003ecc` `#a8b8cc` | Inter, JetBrains Mono | PASS (0 err / 0 overflow) | [在线体验](https://oldwinter.github.io/lingerx-design-gallery/styles/coinbase/) · [DESIGN.md](./styles/coinbase/DESIGN.md) |
+| 21 | **Composio** (`composio`) | `dark` / `rounded` | `#0f0f0f` `#0007cd` `#0005a3` `#1a26ff` `#181818` | Inter, JetBrains Mono | PASS (0 err / 0 overflow) | [在线体验](https://oldwinter.github.io/lingerx-design-gallery/styles/composio/) · [DESIGN.md](./styles/composio/DESIGN.md) |
+| 22 | **DJI** (`dji`) | `light` / `pill` | `#ffffff` `#0070d5` `#0060ef` `#deeafd` `#272727` | Open Sans, JetBrains Mono | PASS (0 err / 0 overflow) | [在线体验](https://oldwinter.github.io/lingerx-design-gallery/styles/dji/) · [DESIGN.md](./styles/dji/DESIGN.md) |
+| 23 | **Mastercard** (`mastercard`) | `light` / `pill` | `#f3f0ee` `#141413` `#f37338` `#cf4500` `#fcfbfa` | Sofia Sans | PASS (0 err / 0 overflow) | [在线体验](https://oldwinter.github.io/lingerx-design-gallery/styles/mastercard/) · [DESIGN.md](./styles/mastercard/DESIGN.md) |
 
 ## 本地开发与批量构建指令
 
