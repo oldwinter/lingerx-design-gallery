@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LingerX v0.13.0 — Oracle Edition · 企业级温润中性本地多智能体平台</title>
+  <meta name="description" content="LingerX v0.13.0 Oracle 企业设计语言演绎：温润六阶中性色阶、Georgia 衬线展示排版、PolyStrata + BasinKV、95.0% LoCoMo 与 Privacy Airlock。" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23f1efed'/%3E%3Crect x='5' y='10' width='22' height='12' rx='6' fill='none' stroke='%23c74634' stroke-width='3'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <a class="o-skip" href="#main">跳至正文</a>
+
+  <!-- MASTHEAD (85px white, single Oracle Red wordmark) -->
+  <header class="o-masthead" role="banner">
+    <div class="o-wrap o-masthead__inner">
+      <a class="o-wordmark" href="#hero" aria-label="LingerX Oracle Edition">
+        <span class="o-wordmark__text">LINGERX</span>
+        <span class="o-wordmark__sub">v0.13.0 Desktop</span>
+      </a>
+
+      <form class="o-search" role="search" onsubmit="return false;">
+        <svg class="o-search__icon" width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <circle cx="9" cy="9" r="6" stroke="#161513" stroke-width="1.6" />
+          <path d="M13.5 13.5L17.5 17.5" stroke="#161513" stroke-width="1.6" stroke-linecap="round" />
+        </svg>
+        <input id="o-quick-jump" class="o-input" type="search" placeholder="检索 PolyStrata、BasinKV、Air-Gap 0 B 或 Ed25519..." aria-label="快速检索本页技术模块" />
+      </form>
+
+      <div class="o-masthead__actions">
+        <a class="o-link-inline o-masthead__repo" href="https://github.com/oldwinter/linger" target="_blank" rel="noopener">GitHub 源码</a>
+        <a class="o-btn o-btn--primary" href="#install">获取 v0.13.0</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- STICKY DARK PRODUCT SUB-NAVIGATION (64px #211e1c + 5px #f7e0a1 active bar) -->
+  <nav class="o-subnav" aria-label="产品章节导航">
+    <div class="o-wrap o-subnav__inner">
+      <a class="o-subnav__item is-active" href="#hero" data-subnav="hero">概览</a>
+      <a class="o-subnav__item" href="#polystrata" data-subnav="polystrata">PolyStrata 推理引擎</a>
+      <a class="o-subnav__item" href="#airlock" data-subnav="airlock">Privacy Airlock 气闸</a>
+      <a class="o-subnav__item" href="#benchmarks" data-subnav="benchmarks">硬件与记忆基准</a>
+      <a class="o-subnav__item" href="#kernel" data-subnav="kernel">L1/L2 内核架构</a>
+      <a class="o-subnav__item" href="#install" data-subnav="install">安装与 Ed25519 验签</a>
+    </div>
+  </nav>
+
+  <main id="main">
+    <!-- HERO BAND (#f1efed canvas-warm + low-contrast topographic contour canvas + diagonal cut) -->
+    <section id="hero" class="o-band o-band--warm o-hero" aria-label="产品首屏">
+      <canvas id="o-topo-canvas" class="o-hero__canvas" aria-hidden="true"></canvas>
+      <div class="o-wrap o-hero__grid">
+        <div class="o-hero__copy">
+          <h1 class="o-serif-xl o-hero__title">你的 AI 团队，跑在你自己的电脑上，<br />按你的规矩办事。</h1>
+          <!-- THE ONLY GOLD RULE ORNAMENT IN THE SYSTEM (40x4px #f0cc71) -->
+          <div class="o-gold-rule" aria-hidden="true"></div>
+          <p class="o-lead o-hero__slogan">Your agents. Your machine. Your rules.</p>
+          <p class="o-body o-hero__desc">
+            LingerX v0.13.0 是经过 Ed25519 签名的本地多智能体桌面平台。以消费级 12 GB 显卡运行 125B Claude 级大模型，沉淀 95.0% LoCoMo 本机纯文本记忆，并以易失内存隐私气闸与四进程 Air-Gap 0 B 硬锁守护企业级数据边界。
+          </p>
+          <div class="o-btn-group">
+            <a class="o-btn o-btn--primary" href="#install">一行命令安装 v0.13.0</a>
+            <a class="o-btn o-btn--secondary" href="#polystrata">检视 PolyStrata 架构</a>
+          </div>
+        </div>
+
+        <aside class="o-card o-card--white o-hero__summary" aria-label="关键实测规格摘要">
+          <h2 class="o-h-sm">v0.13.0 核验运行指标</h2>
+          <p class="o-body o-hero__summary-note">全部数据来自本机真实消费级硬件实测，零云端 Token 计费。</p>
+          <dl class="o-spec-grid">
+            <div class="o-spec-cell">
+              <dt class="o-caption">12 GB 显存 · 125B MoE</dt>
+              <dd class="o-h-xl">45.5 tok/s</dd>
+            </div>
+            <div class="o-spec-cell">
+              <dt class="o-caption">RTX 4090 D · DFlash2</dt>
+              <dd class="o-h-xl">399 tok/s</dd>
+            </div>
+            <div class="o-spec-cell">
+              <dt class="o-caption">LoCoMo 记忆第一</dt>
+              <dd class="o-h-xl">95.0%</dd>
+            </div>
+            <div class="o-spec-cell">
+              <dt class="o-caption">Air-Gap 出站流量</dt>
+              <dd class="o-h-xl">0 B · ¥0.00</dd>
+            </div>
+          </dl>
+          <div class="o-hero__summary-foot">
+            <span class="o-caption">跨引擎协同：Claude Code · Codex · Pi · Antigravity</span>
+            <a class="o-link-inline" href="#benchmarks">查看全部 6 档硬件实测</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- MODULE 1: POLYSTRATA + BASINKV (section-band-white #ffffff) -->
+    <section id="polystrata" class="o-band o-band--white" aria-labelledby="o-poly-title">
+      <div class="o-wrap">
+        <div class="o-sec-header">
+          <h2 id="o-poly-title" class="o-serif-lg">PolyStrata + BasinKV 本地旗舰推理引擎</h2>
+          <p class="o-body o-sec-sub">
+            热专家常驻 GPU VRAM、温专家协同系统 RAM、冷专家按需零阻塞调入 NVMe；配合 BasinKV 稀疏长上下文卸载，将 128K–256K 推理完全锚定在本地设备，零云端 Token 费（¥0.00）。
+          </p>
+        </div>
+
+        <div class="o-controls-row" role="tablist" aria-label="选择硬件档位">
+          <button type="button" class="o-btn o-btn--primary" role="tab" aria-selected="true" data-poly="vram8">8 GB · 128K</button>
+          <button type="button" class="o-btn o-btn--secondary" role="tab" aria-selected="false" data-poly="vram12">12 GB · 125B (45.5 tok/s)</button>
+          <button type="button" class="o-btn o-btn--secondary" role="tab" aria-selected="false" data-poly="vram24">24 GB · 4090 D (256K)</button>
+          <button type="button" class="o-btn o-btn--secondary" role="tab" aria-selected="false" data-poly="m5ultra">Apple M5 Ultra (105 tok/s)</button>
+          <button type="button" class="o-btn o-btn--tertiary" id="o-dflash-btn" aria-pressed="true" hidden>DFlash2 投机解码：已开启</button>
+        </div>
+
+        <div class="o-poly-layout">
+          <div class="o-card o-card--warm o-poly-visual">
+            <div class="o-poly-visual__head">
+              <h3 class="o-h-md" id="o-poly-chart-title">三层专家剖面与 BasinKV 稀疏显存曲线</h3>
+              <span class="o-caption" id="o-poly-cost">云端 Token 费：¥0.00</span>
+            </div>
+            <canvas id="o-poly-canvas" class="o-poly-canvas" width="760" height="340" aria-label="PolyStrata 专家分层调度与 BasinKV 曲线图"></canvas>
+            <div class="o-poly-legend">
+              <span><i class="o-dot o-dot--hot"></i>热专家 GPU VRAM</span>
+              <span><i class="o-dot o-dot--warm"></i>温专家系统 RAM</span>
+              <span><i class="o-dot o-dot--cold"></i>冷专家 NVMe 零阻塞</span>
+              <span><i class="o-dot o-dot--kv"></i>BasinKV 稀疏上下文</span>
+            </div>
+          </div>
+
+          <div class="o-poly-sidebar">
+            <div class="o-card o-card--warm o-poly-kpi">
+              <span class="o-caption">当前档位实测吞吐</span>
+              <div class="o-poly-kpi__num">
+                <strong id="o-poly-speed">88.0</strong>
+                <span>tok/s</span>
+              </div>
+              <p class="o-body" id="o-poly-range">Qwen4-35B-A3B 在 8 GB 显存下实测 82–94 tok/s @ 128K</p>
+            </div>
+
+            <div class="o-card o-card--white o-bordered">
+              <h3 class="o-h-sm">调度拓扑明细</h3>
+              <dl class="o-kv-list">
+                <div><dt>硬件配置</dt><dd id="o-poly-hw">消费级 8 GB VRAM</dd></div>
+                <div><dt>运行模型</dt><dd id="o-poly-model">Qwen4-35B-A3B</dd></div>
+                <div><dt>上下文窗口</dt><dd id="o-poly-ctx">128K (BasinKV 卸载)</dd></div>
+                <div><dt>专家分层占比</dt><dd id="o-poly-split">Hot 62% / Warm 28% / Cold 10%</dd></div>
+              </dl>
+              <div class="o-strata-meters">
+                <div class="o-meter">
+                  <div class="o-meter__head"><span>GPU VRAM (热)</span><strong id="o-m-hot-lbl">62%</strong></div>
+                  <div class="o-meter__track"><div class="o-meter__fill o-meter__fill--hot" id="o-m-hot" style="width:62%"></div></div>
+                </div>
+                <div class="o-meter">
+                  <div class="o-meter__head"><span>系统 RAM (温)</span><strong id="o-m-warm-lbl">28%</strong></div>
+                  <div class="o-meter__track"><div class="o-meter__fill o-meter__fill--warm" id="o-m-warm" style="width:28%"></div></div>
+                </div>
+                <div class="o-meter">
+                  <div class="o-meter__head"><span>NVMe 预取 (冷)</span><strong id="o-m-cold-lbl">10%</strong></div>
+                  <div class="o-meter__track"><div class="o-meter__fill o-meter__fill--cold" id="o-m-cold" style="width:10%"></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHROMATIC BAND: SECTION-BAND-TEAL (#d6e5e5) — Memory Wiki & Another Me -->
+    <section class="o-band o-band--teal" aria-labelledby="o-wiki-title">
+      <div class="o-wrap o-teal-grid">
+        <div>
+          <h2 id="o-wiki-title" class="o-serif-md">告诉一个助手，全员都知道。</h2>
+          <p class="o-body">
+            Memory Wiki 每夜自动将邮件、聊天与会议沉淀为本机纯文本 Markdown 知识图谱——可读、可 grep、可 Git 版本控制、永不锁定云厂商，并在 Claude Code、Codex、Pi 与 Antigravity 间实时共享。
+          </p>
+        </div>
+        <div class="o-teal-facts">
+          <div>
+            <h3 class="o-h-sm">95.0% LoCoMo 第一</h3>
+            <p class="o-body">领先 Zep (94.7%)、Mem0 (92.5%)、Hindsight (92.0%) 与 OpenAI Memory (52.9%)。</p>
+          </div>
+          <div>
+            <h3 class="o-h-sm">主动式 Another Me</h3>
+            <p class="o-body">夜间 Dreaming 递归自学习规则 · 安静自动化契约（无变化 0 Token 零打扰）· <code>--on</code> 持续事件监听。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODULE 2: PRIVACY AIRLOCK (section-band-soft #fbf9f8) -->
+    <section id="airlock" class="o-band o-band--soft" aria-labelledby="o-airlock-title">
+      <div class="o-wrap">
+        <div class="o-sec-header">
+          <h2 id="o-airlock-title" class="o-serif-lg">Privacy Airlock 隐私气闸与透明流量边界</h2>
+          <p class="o-body o-sec-sub">
+            云端调用前于纯易失 RAM 实时脱敏密钥、内网 IP 与项目代号，原词永不离机、永不落盘，SSE 返回时毫秒级原位还原；一键启用 Air-Gap 0 B 纯本地硬锁，彻底阻断公网出站。
+          </p>
+        </div>
+
+        <div class="o-airlock-bar">
+          <div class="o-controls-row" role="tablist" aria-label="选择隐私脱敏场景">
+            <button type="button" class="o-btn o-btn--primary" role="tab" aria-selected="true" data-scene="0">场景一：API Key 凭据</button>
+            <button type="button" class="o-btn o-btn--secondary" role="tab" aria-selected="false" data-scene="1">场景二：内网 10.24.8.19</button>
+            <button type="button" class="o-btn o-btn--secondary" role="tab" aria-selected="false" data-scene="2">场景三：机密项目代号</button>
+          </div>
+
+          <button type="button" id="o-airgap-btn" class="o-btn o-btn--secondary" aria-pressed="false">
+            切换 Air-Gap 0 B 四进程纯本地硬锁（当前：关闭）
+          </button>
+        </div>
+
+        <div class="o-airlock-stages" id="o-airlock-stages">
+          <article class="o-card o-card--white o-bordered">
+            <div class="o-stage-head">
+              <h3 class="o-h-sm">1. 本机指令（易失 RAM）</h3>
+              <span class="o-caption">落盘：0 B</span>
+            </div>
+            <pre id="o-air-raw" class="o-code"></pre>
+            <p class="o-caption" id="o-air-rule"></p>
+          </article>
+
+          <div class="o-airlock-conduit" aria-hidden="true">
+            <svg width="104" height="120" viewBox="0 0 104 120" fill="none">
+              <path id="o-conduit-out" d="M8 38 H96" stroke="#312d2a" stroke-width="2" stroke-dasharray="5 4" />
+              <path id="o-conduit-in" d="M96 82 H8" stroke="#006b8f" stroke-width="2" stroke-dasharray="5 4" />
+              <circle id="o-pkt-out" cx="18" cy="38" r="4" fill="#312d2a" />
+              <circle id="o-pkt-in" cx="86" cy="82" r="4" fill="#006b8f" />
+              <g id="o-conduit-block" opacity="0">
+                <line x1="40" y1="26" x2="64" y2="50" stroke="#d63b25" stroke-width="2.5" />
+                <line x1="64" y1="26" x2="40" y2="50" stroke="#d63b25" stroke-width="2.5" />
+              </g>
+            </svg>
+            <span class="o-caption" id="o-conduit-label">RAM 双向脱敏</span>
+          </div>
+
+          <article class="o-card o-card--white o-bordered" id="o-air-egress-card">
+            <div class="o-stage-head">
+              <h3 class="o-h-sm" id="o-air-egress-title">2. 出站载荷与 SSE 原位还原</h3>
+              <span class="o-caption" id="o-air-egress-bytes">出站：184 B（已脱敏）</span>
+            </div>
+            <pre id="o-air-masked" class="o-code"></pre>
+            <div class="o-sse-restore">
+              <strong class="o-body-strong">SSE 毫秒级原位还原：</strong>
+              <span id="o-air-restored" class="o-body"></span>
+            </div>
+          </article>
+        </div>
+
+        <!-- Channel-column style 3-up security guarantees with 2px #e9e7e4 vertical dividers -->
+        <div class="o-card o-card--white o-bordered o-audit-panel">
+          <div class="o-stage-head">
+            <h3 class="o-h-md">Network Activity · 五类边界实时进程审计</h3>
+            <span class="o-caption" id="o-audit-status">当前策略：易失内存脱敏中继</span>
+          </div>
+          <div class="o-table-wrap">
+            <table class="o-table">
+              <thead>
+                <tr>
+                  <th>进程名称</th>
+                  <th>流量边界分类</th>
+                  <th>目标地址</th>
+                  <th>公网出站字节</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>lingerx-polystrata</code></td>
+                  <td>本地推理环回</td>
+                  <td><code>127.0.0.1:11435</code></td>
+                  <td>0 B</td>
+                </tr>
+                <tr>
+                  <td><code>lingerx-memory-wiki</code></td>
+                  <td>本机纯文本知识库</td>
+                  <td><code>~/.lingerx/wiki</code></td>
+                  <td>0 B</td>
+                </tr>
+                <tr>
+                  <td><code>lingerx-airlock-proxy</code></td>
+                  <td>脱敏云端模型接口</td>
+                  <td><code>api.anthropic.com</code></td>
+                  <td data-o-wan>184 B (占位符)</td>
+                </tr>
+                <tr>
+                  <td><code>lingerx-herdr-core</code></td>
+                  <td>本地分屏终端 PTY</td>
+                  <td><code>unix://herdr.sock</code></td>
+                  <td>0 B</td>
+                </tr>
+                <tr>
+                  <td><code>lingerx-edge-verify</code></td>
+                  <td>Ed25519 签名校验</td>
+                  <td><code>lingerx.oldwinter.top</code></td>
+                  <td data-o-wan>64 B (签名)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="o-channel-grid">
+          <div class="o-channel-col">
+            <h3 class="o-h-lg">Fill-Not-Reveal 凭据金库</h3>
+            <p class="o-body">由桌面内核直接代填登录凭据与 API Key，模型只接触受控句柄，明文密钥永不进入大模型上下文。</p>
+          </div>
+          <div class="o-channel-col">
+            <h3 class="o-h-lg">Browser Open Kitchen</h3>
+            <p class="o-body">所有浏览器自动化动作在可视窗口中实时旁观，遇到敏感审批一键 Take Over 人工接管，完毕无缝交还。</p>
+          </div>
+          <div class="o-channel-col">
+            <h3 class="o-h-lg">SHA-256 载荷哈希锁</h3>
+            <p class="o-body">每次外发操作绑定实时 SHA-256 载荷摘要，1 字节篡改立即触发 Fail-Closed 熔断，杜绝隐蔽越权外发。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODULE 3: HARDWARE & MEMORY BENCHMARKS (section-band-tint #f5f4f2) -->
+    <section id="benchmarks" class="o-band o-band--tint" aria-labelledby="o-bench-title">
+      <div class="o-wrap">
+        <div class="o-sec-header">
+          <h2 id="o-bench-title" class="o-serif-lg">实测硬件档位与基准对比</h2>
+          <p class="o-body o-sec-sub">
+            覆盖 Mac 16 GB 至 NVIDIA 24 GB + 64 GB 六档真实消费级配置，所有吞吐、SimplexAI 评分、LoCoMo 95.0% 与 Linger Benchmark 55.6% (20/36) 均可公开复现。
+          </p>
+        </div>
+
+        <div class="o-controls-row" role="tablist" aria-label="筛选硬件平台">
+          <button type="button" class="o-btn o-btn--primary" role="tab" aria-selected="true" data-filter="all">全部 6 档配置</button>
+          <button type="button" class="o-btn o-btn--secondary" role="tab" aria-selected="false" data-filter="mac">Apple Mac</button>
+          <button type="button" class="o-btn o-btn--secondary" role="tab" aria-selected="false" data-filter="nvidia">NVIDIA GPU</button>
+        </div>
+
+        <div class="o-card o-card--white o-bordered o-bench-card">
+          <div class="o-table-wrap">
+            <table class="o-table">
+              <thead>
+                <tr>
+                  <th>硬件档位</th>
+                  <th>实测模型与量化</th>
+                  <th>吞吐速度</th>
+                  <th>SimplexAI 评分</th>
+                  <th>能力对标层级</th>
+                </tr>
+              </thead>
+              <tbody id="o-hw-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="o-compare-two">
+          <article class="o-card o-card--white o-bordered">
+            <h3 class="o-h-lg">LoCoMo 长程记忆基准（第一名）</h3>
+            <p class="o-body o-mb-16">LingerX Memory Wiki 以 95.0% 居首，全部数据沉淀于本机 Markdown 知识图谱。</p>
+            <div id="o-locomo-bars" class="o-bars"></div>
+          </article>
+
+          <article class="o-card o-card--white o-bordered">
+            <h3 class="o-h-lg">Linger Benchmark · 36 项真实端到端工作流</h3>
+            <p class="o-body o-mb-16">本地消费级 RTX 5060 8 GB 运行 Inkling 2 Mini 达成 55.6% (20/36)，全面领先云端基线。</p>
+            <div id="o-linger-bars" class="o-bars"></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHROMATIC BAND: SECTION-BAND-FOREST (#33553c) — L1/L2 Unkillable Kernel & Herdr-Core -->
+    <section id="kernel" class="o-band o-band--forest" aria-labelledby="o-kernel-title">
+      <div class="o-wrap">
+        <div class="o-sec-header">
+          <h2 id="o-kernel-title" class="o-serif-lg">L1 / L2 永不断电内核与 Herdr-Core 工作台</h2>
+          <p class="o-body o-sec-sub">
+            为长时间无人值守的多智能体生产会话打造系统级稳定性：桌面壳升级不断电、意外重启自动断点续跑、24 GB 内存四级精准归因。
+          </p>
+        </div>
+
+        <div class="o-forest-grid">
+          <article class="o-forest-item">
+            <h3 class="o-h-md">L1 桌面壳热升级保活</h3>
+            <p class="o-body">升级 LingerX 客户端界面进程时，正在后台编排代码的 Claude Code、Codex、Pi 与 Antigravity 会话零中断存活。</p>
+          </article>
+          <article class="o-forest-item">
+            <h3 class="o-h-md">L2 意外重启断点续跑</h3>
+            <p class="o-body">遇到断电或系统异常重启后，自动恢复未完成任务检查点与工作区上下文，无需从零重跑长任务。</p>
+          </article>
+          <article class="o-forest-item">
+            <h3 class="o-h-md">Herdr-Core WebGL 分屏终端</h3>
+            <p class="o-body">原生内置 WebGL 硬件加速分屏终端与结构化代码 Diff 对话视图，高密度并排掌控多 Agent 实时产出。</p>
+          </article>
+          <article class="o-forest-item">
+            <h3 class="o-h-md">24 GB 四级进程内存归因</h3>
+            <p class="o-body">针对消费级 24 GB 内存提供四级进程归因仪表与一键安全减压，防 OOM 同时绝不误杀活跃 Agent。</p>
+          </article>
+        </div>
+
+        <div class="o-btn-group o-mt-24">
+          <a class="o-btn o-btn--primary-inv" href="#install">前往下载与验签</a>
+          <a class="o-btn o-btn--secondary-inv" href="https://lingerx.oldwinter.top" target="_blank" rel="noopener">访问官方文档站</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODULE 4: INSTALL & SHA-256 HASH LOCK (section-band-warm #f1efed) -->
+    <section id="install" class="o-band o-band--warm" aria-labelledby="o-install-title">
+      <div class="o-wrap">
+        <div class="o-sec-header">
+          <h2 id="o-install-title" class="o-serif-lg">全端原生安装与 Ed25519 Fail-Closed 验签</h2>
+          <p class="o-body o-sec-sub">
+            一行命令免 sudo / 免 UAC 安装，强制 SHA-256 校验，升级完整保留 <code>~/.lingerx</code>。Cloudflare Worker 边缘执行固定公钥 Ed25519 Fail-Closed 验签。
+          </p>
+        </div>
+
+        <div class="o-install-grid">
+          <div class="o-card o-card--white o-bordered">
+            <div class="o-controls-row" role="tablist" aria-label="选择目标平台">
+              <button type="button" class="o-btn o-btn--primary" role="tab" aria-selected="true" data-os="macos">macOS</button>
+              <button type="button" class="o-btn o-btn--secondary" role="tab" aria-selected="false" data-os="windows">Windows</button>
+              <button type="button" class="o-btn o-btn--secondary" role="tab" aria-selected="false" data-os="linux">Linux</button>
+              <button type="button" class="o-btn o-btn--secondary" role="tab" aria-selected="false" data-os="mobile">Mobile</button>
+            </div>
+
+            <div class="o-cmd-strip">
+              <code id="o-cmd-code">curl -fsSL https://lingerx.oldwinter.top/install.sh | sh</code>
+              <button type="button" id="o-copy-btn" class="o-btn o-btn--primary">复制</button>
+            </div>
+            <p id="o-pkg-desc" class="o-body o-mb-16">
+              macOS Apple Silicon 原生包 (.dmg) · 免 sudo · 支持 LINGERX_DRY_RUN=1 零副作用预检
+            </p>
+
+            <div class="o-dryrun-head">
+              <div class="o-dryrun-title">
+                <button type="button" id="o-dryrun-play" class="o-play-circle" aria-label="运行 LINGERX_DRY_RUN=1 模拟验签">
+                  <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M4 2.5L13.5 8L4 13.5V2.5Z" fill="#ffffff" />
+                  </svg>
+                </button>
+                <div>
+                  <h3 class="o-h-sm">运行 LINGERX_DRY_RUN=1 模拟验签</h3>
+                  <span class="o-caption">Cloudflare Worker 边缘固定 Ed25519 公钥校验</span>
+                </div>
+              </div>
+              <button type="button" id="o-dryrun-text-btn" class="o-btn o-btn--secondary">执行预检</button>
+            </div>
+
+            <pre id="o-dryrun-output" class="o-code o-code--dark" aria-live="polite">$ LINGERX_DRY_RUN=1 curl -fsSL https://lingerx.oldwinter.top/install.sh | sh
+[pubkey] a567f3d300e29dcfae274629069c93f36d3f33f96fb941ef67596518fb151f2c
+[status] 等待执行：点击播放键模拟 Fail-Closed 边缘验签全流程。</pre>
+          </div>
+
+          <aside class="o-card o-card--white o-bordered o-hash-card" id="o-hash-card" aria-label="SHA-256 载荷哈希锁审批卡">
+            <div class="o-stage-head">
+              <h3 class="o-h-md">SHA-256 外发载荷哈希锁审批卡</h3>
+              <span class="o-caption" id="o-hash-badge">待审批</span>
+            </div>
+            <p class="o-body">
+              外发请求执行前须比对预期与实时载荷 SHA-256 摘要；哪怕被篡改 1 字节，哈希锁立即熔断拒绝放行。
+            </p>
+
+            <pre id="o-hash-payload" class="o-code">ACTION: release.publish
+TARGET: https://github.com/oldwinter/linger
+BINARY: lingerx-v0.13.0-x64-setup.exe
+AIRLOCK: 0 secrets · Ed25519 verified</pre>
+
+            <div class="o-hash-table">
+              <div>
+                <span class="o-caption">预期摘要 (Expected SHA-256)</span>
+                <code class="o-hash-str" id="o-hash-exp">4c8a2f7e90b31d65c2e481a9f03d7b52e16c94a8f2d03b75c19e4a60d82b1f34</code>
+              </div>
+              <div>
+                <span class="o-caption">实时摘要 (Live Payload SHA-256)</span>
+                <code class="o-hash-str" id="o-hash-live">4c8a2f7e90b31d65c2e481a9f03d7b52e16c94a8f2d03b75c19e4a60d82b1f34</code>
+              </div>
+            </div>
+
+            <div class="o-btn-group">
+              <button type="button" id="o-approve-btn" class="o-btn o-btn--primary">批准放行</button>
+              <button type="button" id="o-tamper-btn" class="o-btn o-btn--secondary">模拟 1 字节篡改</button>
+              <button type="button" id="o-reset-btn" class="o-btn o-btn--tertiary">重置</button>
+            </div>
+
+            <p id="o-hash-msg" class="o-body o-hash-msg">
+              摘要一致：点击「批准放行」完成签名放行，或点击「模拟 1 字节篡改」验证 Fail-Closed 熔断机制。
+            </p>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER (105px+ clean white horizontal bar, caption 12px ink text) -->
+  <footer class="o-footer" role="contentinfo">
+    <div class="o-wrap o-footer__inner">
+      <div class="o-footer__links">
+        <a class="o-footer__link" href="https://lingerx.oldwinter.top" target="_blank" rel="noopener">LingerX 官网</a>
+        <a class="o-footer__link" href="https://github.com/oldwinter/linger" target="_blank" rel="noopener">GitHub 仓库</a>
+        <a class="o-footer__link" href="#polystrata">PolyStrata</a>
+        <a class="o-footer__link" href="#airlock">Privacy Airlock</a>
+        <a class="o-footer__link" href="#install">Ed25519 验签</a>
+      </div>
+      <div class="o-footer__legal">
+        <span class="o-caption">LingerX 遵循 Modified Apache 2.0 协议 · 上游 Linger © 2026 SIMPLEX AI TECHNOLOGIES PTE. LTD.</span>
+        <span class="o-caption">DESIGN.md 来源：voltagent/awesome-design-md · getdesign.md (slug: oracle)</span>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>
