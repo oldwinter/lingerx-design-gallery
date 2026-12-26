@@ -1,0 +1,752 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LingerX v0.13.0 — 你的 AI 团队，跑在自己的机器上 | GitLab Style</title>
+    <meta
+      name="description"
+      content="LingerX v0.13.0 官方产品落地页：PolyStrata 12 GB 跑 125B、BasinKV 256K 零云端费、95.0% LoCoMo 个人记忆 Wiki、Privacy Airlock 隐私气闸与 Ed25519 Fail-Closed 验签分发。"
+    />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2318171d'/%3E%3Crect x='4' y='4' width='8' height='8' fill='%237759c2'/%3E%3Crect x='12' y='12' width='8' height='8' fill='%23e53c97'/%3E%3Crect x='20' y='20' width='8' height='8' fill='%23fc6d26'/%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <!-- Announcement Bar (#35333b with pixel dither shimmer accent) -->
+    <div class="gl-announcement" role="region" aria-label="版本发布公告">
+      <div class="gl-container gl-announcement-inner">
+        <div class="gl-announcement-copy">
+          <span class="gl-mono-tag">v0.13.0</span>
+          <span>LingerX Ed25519 签名桌面正式版发布 · 12 GB 显存跑 125B 模型 · 零云端 Token 费</span>
+        </div>
+        <a href="#install" class="gl-announcement-link">查看验签指纹与一键安装 →</a>
+      </div>
+    </div>
+
+    <!-- Overlay Navigation Header (switches cleanly on scroll) -->
+    <header class="gl-header" id="siteHeader">
+      <div class="gl-header-inner">
+        <a href="#top" class="gl-brand" aria-label="LingerX 首页">
+          <svg class="gl-brand-mark" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="2" y="2" width="6" height="6" fill="#7759c2" />
+            <rect x="9" y="2" width="6" height="6" fill="#e53c97" opacity="0.85" />
+            <rect x="2" y="9" width="6" height="6" fill="#e53c97" />
+            <rect x="9" y="9" width="6" height="6" fill="#fc6d26" />
+            <rect x="16" y="16" width="6" height="6" fill="#fc6d26" />
+          </svg>
+          <span class="gl-brand-name">LingerX</span>
+          <span class="gl-brand-ver">v0.13.0</span>
+        </a>
+
+        <nav class="gl-nav" aria-label="主导航">
+          <a href="#polystrata" class="gl-nav-link">PolyStrata</a>
+          <a href="#memory-kernel" class="gl-nav-link">记忆与内核</a>
+          <a href="#airlock" class="gl-nav-link">隐私气闸</a>
+          <a href="#benchmarks" class="gl-nav-link">实测基准</a>
+          <a href="#install" class="gl-nav-link">部署验签</a>
+        </nav>
+
+        <div class="gl-header-actions">
+          <a href="#benchmarks" class="gl-btn-nav-ghost">基准报告</a>
+          <a href="#install" class="gl-btn-primary-inverse" id="headerCta">立即本地部署</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- BAND 1: GRAPHITE DARK HERO-GRID (#18171d) -->
+      <section class="gl-hero" aria-label="LingerX 核心主张">
+        <canvas id="heroDitherCanvas" class="gl-hero-canvas" aria-hidden="true"></canvas>
+        <div class="gl-hero-guides" aria-hidden="true">
+          <span></span><span></span><span></span><span></span>
+        </div>
+        <div class="gl-vertical-stamp" aria-hidden="true">RUN WITH LINGERX // v0.13.0</div>
+
+        <div class="gl-container gl-hero-inner">
+          <div class="gl-hero-main">
+            <div class="gl-eyebrow-mono">[ LOCAL AGENT CONTROL PLANE // v0.13.0 ]</div>
+            <h1 class="gl-display">
+              你的 AI 团队，<br />
+              跑在你自己的电脑上。
+            </h1>
+            <p class="gl-lead gl-hero-lead">
+              Your agents. Your machine. Your rules. 用消费级 12 GB 显卡运行 125B 旗舰模型，95.0% LoCoMo
+              本机纯文本记忆跨助手共享，Privacy Airlock 易失内存脱敏与 0 B 纯本地硬锁，按你的规矩办事。
+            </p>
+
+            <div class="gl-hero-cta-row">
+              <a href="#install" class="gl-btn-hero-gradient">
+                <span>
+                  <span class="gl-hero-cta-eyebrow">[ ED25519 SIGNED · ¥0.00 CLOUD FEE ]</span>
+                  <span class="gl-hero-cta-label">一行命令部署 LingerX v0.13.0</span>
+                </span>
+                <span class="gl-arrow" aria-hidden="true">→</span>
+              </a>
+              <a href="#polystrata" class="gl-btn-tertiary-dark">
+                实测 PolyStrata 路由 <span aria-hidden="true">›</span>
+              </a>
+            </div>
+          </div>
+
+          <aside class="gl-hero-tiles" aria-label="核心版本亮点">
+            <article class="gl-card-hero-tile">
+              <div class="gl-tile-top">
+                <span class="gl-eyebrow-mono-sm">[ WHAT'S NEW IN LINGERX ]</span>
+                <span class="gl-gradient-ver">v0.13.0</span>
+              </div>
+              <h2 class="gl-card-label">PolyStrata + BasinKV 稀疏卸载</h2>
+              <p class="gl-tile-desc">
+                RTX 3060 12 GB 跑 125B 达 45.5 tok/s；RTX 4090 D 24 GB 开启 DFlash2 峰值 399 tok/s @ 256K。
+              </p>
+              <a href="#polystrata" class="gl-tile-link">进入实时路由控制台 →</a>
+            </article>
+
+            <article class="gl-card-hero-tile gl-card-hero-tile-offset">
+              <div class="gl-tile-top">
+                <span class="gl-eyebrow-mono-sm">[ BENCHMARK // VERIFIED ]</span>
+                <span class="gl-badge-promo">LoCoMo #1</span>
+              </div>
+              <h2 class="gl-card-label">95.0% 长程记忆 · 0 B 隐私气闸</h2>
+              <p class="gl-tile-desc">
+                Linger Benchmark 本地 8 GB 显卡达 55.6% (20/36)，全面领先 GPT-5.6-Sol (41.7%)；Air-Gap 四进程公网归零。
+              </p>
+              <a href="#benchmarks" class="gl-tile-link">查看 6 档消费级实测 →</a>
+            </article>
+          </aside>
+        </div>
+
+        <!-- Monochrome Ecosystem Marquee on Graphite -->
+        <div class="gl-marquee-band" aria-label="兼容智能体与核心引擎">
+          <div class="gl-container gl-marquee-head">
+            <span class="gl-eyebrow-mono-sm">// ONE MEMORY GRAPH · EVERY AGENT RUNTIME</span>
+            <span class="gl-eyebrow-mono-sm">MODIFIED APACHE 2.0 · ZERO CLOUD LOCK-IN</span>
+          </div>
+          <div class="gl-marquee-viewport">
+            <div class="gl-marquee-track">
+              <span>CLAUDE CODE</span>
+              <span>CODEX</span>
+              <span>PI RUNTIME</span>
+              <span>ANTIGRAVITY</span>
+              <span>POLYSTRATA MoE</span>
+              <span>BASINKV 256K</span>
+              <span>HERDR-CORE</span>
+              <span>PRIVACY AIRLOCK</span>
+              <span>DFLASH2 399 TOK/S</span>
+              <span>QWEN4-35B-A3B</span>
+              <span>INKLING 2 MINI</span>
+              <span>QWEN3.8-FLASH-NEXT</span>
+              <!-- duplicated for seamless loop -->
+              <span>CLAUDE CODE</span>
+              <span>CODEX</span>
+              <span>PI RUNTIME</span>
+              <span>ANTIGRAVITY</span>
+              <span>POLYSTRATA MoE</span>
+              <span>BASINKV 256K</span>
+              <span>HERDR-CORE</span>
+              <span>PRIVACY AIRLOCK</span>
+              <span>DFLASH2 399 TOK/S</span>
+              <span>QWEN4-35B-A3B</span>
+              <span>INKLING 2 MINI</span>
+              <span>QWEN3.8-FLASH-NEXT</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- BAND 2: PAPER WHITE — #polystrata (PolyStrata + BasinKV Interactive Console) -->
+      <section class="gl-band-light gl-section" id="polystrata" data-section="polystrata">
+        <div class="gl-pixel-staircase gl-stair-right" aria-hidden="true"></div>
+        <div class="gl-container">
+          <div class="gl-section-head">
+            <div>
+              <div class="gl-eyebrow-mono gl-eyebrow-light">[ 01 // POLYSTRATA + BASINKV ENGINE ]</div>
+              <h2 class="gl-h1">消费级显卡，跑出 125B 旗舰大脑。</h2>
+            </div>
+            <p class="gl-lead gl-muted-copy">
+              热专家驻留 GPU VRAM、温专家协同系统 RAM、冷专家按需零阻塞调入 NVMe；叠加 BasinKV
+              稀疏长上下文卸载，全程零云端 Token 费。
+            </p>
+          </div>
+
+          <!-- GitLab Slanted Pricing-Tab Hardware Switcher -->
+          <div class="gl-tab-strip" role="tablist" aria-label="PolyStrata 硬件档位切换">
+            <button type="button" class="gl-deploy-tab is-active" role="tab" aria-selected="true" data-poly-tier="tier8">
+              <span class="gl-tab-mono">TIER 01</span>
+              <span>8 GB 显存 · 128K</span>
+            </button>
+            <button type="button" class="gl-deploy-tab" role="tab" aria-selected="false" data-poly-tier="tier12">
+              <span class="gl-tab-mono">TIER 02</span>
+              <span>12 GB 跑 125B</span>
+            </button>
+            <button type="button" class="gl-deploy-tab" role="tab" aria-selected="false" data-poly-tier="tier24">
+              <span class="gl-tab-mono">TIER 03</span>
+              <span>24 GB 4090 D · 256K</span>
+            </button>
+            <button type="button" class="gl-deploy-tab" role="tab" aria-selected="false" data-poly-tier="tierM5">
+              <span class="gl-tab-mono">TIER 04</span>
+              <span>Apple M5 Ultra · 256K</span>
+            </button>
+          </div>
+
+          <!-- Square 0px Feature Console Grid (1px #d1d0d3 hairlines, zero shadows) -->
+          <div class="gl-poly-grid">
+            <!-- Left: Dark Media Panel with Live Canvas 2D MoE + BasinKV Dither Stream -->
+            <div class="gl-card-feature gl-poly-stage">
+              <div class="gl-stage-header">
+                <div class="gl-eyebrow-mono-sm" id="polyModelEyebrow">[ QWEN4-35B-A3B // BASINKV 128K ]</div>
+                <span class="gl-badge-promo" id="polyTierBadge">8 GB 消费级验证</span>
+              </div>
+              <div class="gl-canvas-wrap">
+                <canvas id="polyCanvas" class="gl-poly-canvas" aria-label="PolyStrata 三级专家路由与 BasinKV 稀疏显存实时动画"></canvas>
+              </div>
+              <div class="gl-poly-legend">
+                <span><i class="gl-dot gl-dot-orange"></i>热专家 · GPU VRAM</span>
+                <span><i class="gl-dot gl-dot-pink"></i>温专家 · System RAM</span>
+                <span><i class="gl-dot gl-dot-purple"></i>冷专家 · NVMe 零阻塞</span>
+              </div>
+            </div>
+
+            <!-- Right: Featured Tier Spec Card (gradient 1px border on right panel) -->
+            <div class="gl-tier-card-featured gl-poly-specs">
+              <div class="gl-poly-spec-top">
+                <div class="gl-eyebrow-mono-sm gl-eyebrow-light">[ LIVE TELEMETRY // LOCAL ONLY ]</div>
+                <span class="gl-badge-pill" id="polyCloudCost">云端费 ¥0.00</span>
+              </div>
+
+              <div class="gl-poly-kpi-row">
+                <div>
+                  <div class="gl-stat-mono gl-poly-speed" id="polySpeedVal">88</div>
+                  <div class="gl-mono-unit" id="polySpeedRange">实测 82–94 tok/s</div>
+                </div>
+                <div class="gl-poly-ctx-box">
+                  <span class="gl-eyebrow-mono-sm gl-eyebrow-light">CONTEXT WINDOW</span>
+                  <strong class="gl-h3" id="polyCtxVal">128K</strong>
+                </div>
+              </div>
+
+              <h3 class="gl-h3 gl-poly-title" id="polyTitle">8 GB 消费级显存飙至 82–94 tok/s</h3>
+              <p class="gl-body gl-muted-copy" id="polyDesc">
+                Qwen4-35B-A3B 在 BasinKV 稀疏长上下文卸载加持下，仅需 8 GB 显存即可流畅驱动 128K 长对话，无需昂贵工作站卡。
+              </p>
+
+              <!-- 3-Tier Distribution Meters -->
+              <div class="gl-tier-bars" aria-label="专家层级分配">
+                <div class="gl-meter-row">
+                  <div class="gl-meter-meta">
+                    <span>GPU VRAM 热专家驻留</span>
+                    <span class="gl-mono-val" id="polyVramText">7.2 / 8 GB · 62%</span>
+                  </div>
+                  <div class="gl-meter-track"><div class="gl-meter-fill gl-fill-orange" id="polyVramBar" style="width: 62%"></div></div>
+                </div>
+                <div class="gl-meter-row">
+                  <div class="gl-meter-meta">
+                    <span>System RAM 温专家协同</span>
+                    <span class="gl-mono-val" id="polyRamText">18 GB · 28%</span>
+                  </div>
+                  <div class="gl-meter-track"><div class="gl-meter-fill gl-fill-pink" id="polyRamBar" style="width: 28%"></div></div>
+                </div>
+                <div class="gl-meter-row">
+                  <div class="gl-meter-meta">
+                    <span>NVMe 冷专家按需零阻塞</span>
+                    <span class="gl-mono-val" id="polyNvmeText">预取命中 99.4% · 10%</span>
+                  </div>
+                  <div class="gl-meter-track"><div class="gl-meter-fill gl-fill-purple" id="polyNvmeBar" style="width: 10%"></div></div>
+                </div>
+              </div>
+
+              <div class="gl-credits-note-promo" id="polyPromoNote">
+                <strong>BasinKV 稀疏卸载：</strong>显存占用随上下文线性压降，全本地推理 <strong>¥0.00 云端 Token 费</strong>。
+              </div>
+
+              <div class="gl-spec-actions">
+                <a href="#benchmarks" class="gl-btn-primary">查看全部 6 档实测</a>
+                <a href="#install" class="gl-btn-tertiary">立即安装 LingerX <span aria-hidden="true">›</span></a>
+              </div>
+            </div>
+          </div>
+
+          <!-- GitLab Flex Banner closing the white PolyStrata section -->
+          <div class="gl-banner-flex">
+            <div>
+              <div class="gl-eyebrow-mono-sm">[ ZERO TOKEN TAX // LOCAL-FIRST ]</div>
+              <h3 class="gl-h4">告别每月数百美元的云端 API 账单，算力与知识资产彻底回归本机。</h3>
+            </div>
+            <a href="#install" class="gl-btn-banner-square">获取 v0.13.0 安装指令</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- BAND 3: GRAPHITE DARK — Control Plane: Memory Wiki + Another Me + L1/L2 Kernel -->
+      <section class="gl-band-dark gl-section" id="memory-kernel">
+        <div class="gl-container">
+          <div class="gl-section-head">
+            <div>
+              <div class="gl-eyebrow-mono">[ 02 // ONE CONTROL PLANE · MEMORY &amp; KERNEL ]</div>
+              <h2 class="gl-h1 gl-ink-inv">告诉一个助手，全员都知道。</h2>
+            </div>
+            <p class="gl-lead gl-ink-subtle">
+              跨 Claude Code、Codex、Pi 与 Antigravity 共享本机纯文本 Markdown 知识图谱，叠加夜间 Dreaming 自学习与 L1/L2 永不断电内核。
+            </p>
+          </div>
+
+          <!-- Three-up Square card-numbered (01 / 02 / 03) -->
+          <div class="gl-numbered-grid">
+            <article class="gl-card-numbered">
+              <div class="gl-num-top">
+                <span class="gl-num-gradient">01</span>
+                <span class="gl-eyebrow-mono-sm">[ MEMORY WIKI · 95.0% LOCOMO ]</span>
+              </div>
+              <h3 class="gl-h4">本机纯文本 Markdown 知识图谱</h3>
+              <p class="gl-body-sm gl-ink-subtle">
+                每夜自动将邮件、聊天与会议沉淀为本机纯文本 Markdown：可读、可 grep、可 Git 版本控制，永不锁定云厂商。LoCoMo 长程记忆基准 95.0% 夺冠。
+              </p>
+            </article>
+
+            <article class="gl-card-numbered">
+              <div class="gl-num-top">
+                <span class="gl-num-gradient">02</span>
+                <span class="gl-eyebrow-mono-sm">[ ANOTHER ME · QUIET CONTRACT ]</span>
+              </div>
+              <h3 class="gl-h4">夜间 Dreaming 递归自学习与 --on 监听</h3>
+              <p class="gl-body-sm gl-ink-subtle">
+                夜间自动提炼偏好规则并持续事件监听（<code>--on</code>）；严守<strong>安静自动化契约</strong>——无状态变化消耗 0 Token、零通知打扰。
+              </p>
+            </article>
+
+            <article class="gl-card-numbered">
+              <div class="gl-num-top">
+                <span class="gl-num-gradient">03</span>
+                <span class="gl-eyebrow-mono-sm">[ L1/L2 KERNEL · HERDR-CORE ]</span>
+              </div>
+              <h3 class="gl-h4">永不断电保活 · WebGL 分屏 · 四级减压</h3>
+              <p class="gl-body-sm gl-ink-subtle">
+                L1 桌面壳热升级不杀正在运行的 Agent，L2 意外重启断点续跑；内置 Herdr-Core WebGL 分屏与结构化 Diff，24 GB 内存四级归因一键安全减压防 OOM。
+              </p>
+            </article>
+          </div>
+
+          <!-- Staggered Dark-Raised Stat Cards (#3a3a3f) -->
+          <div class="gl-stat-grid" aria-label="核心核验指标">
+            <article class="gl-card-stat">
+              <div class="gl-stat-head">[ LOCOMO BENCHMARK #1 ]</div>
+              <div class="gl-stat-mono" data-count-to="95.0" data-suffix="%">95.0%</div>
+              <p class="gl-body-sm gl-ink-subtle">LingerX Memory Wiki 超越 Zep (94.7%) 与 OpenAI Memory (52.9%)</p>
+            </article>
+            <article class="gl-card-stat gl-stat-stagger">
+              <div class="gl-stat-head">[ DFLASH2 PEAK THROUGHPUT ]</div>
+              <div class="gl-stat-mono" data-count-to="399" data-suffix="">399</div>
+              <p class="gl-body-sm gl-ink-subtle">tok/s · RTX 4090 D 24 GB @ 256K 开启 DFlash2 投机解码峰值</p>
+            </article>
+            <article class="gl-card-stat">
+              <div class="gl-stat-head">[ LINGER BENCHMARK 36 TASKS ]</div>
+              <div class="gl-stat-mono" data-count-to="55.6" data-suffix="%">55.6%</div>
+              <p class="gl-body-sm gl-ink-subtle">20/36 端到端真实工作流 · 本地 RTX 5060 8 GB 跑 Inkling 2 Mini</p>
+            </article>
+            <article class="gl-card-stat gl-stat-stagger">
+              <div class="gl-stat-head">[ AIR-GAPPED OUTBOUND ]</div>
+              <div class="gl-stat-mono">0 B</div>
+              <p class="gl-body-sm gl-ink-subtle">四进程纯本地离线硬锁，公网出站硬阻断归零，密钥原词永不落盘</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- BAND 4: PAPER WHITE — #airlock (Privacy Airlock Interactive Sandbox) -->
+      <section class="gl-band-light gl-section" id="airlock" data-section="airlock">
+        <div class="gl-pixel-staircase gl-stair-left" aria-hidden="true"></div>
+        <div class="gl-container">
+          <div class="gl-section-head">
+            <div>
+              <div class="gl-eyebrow-mono gl-eyebrow-light">[ 03 // PRIVACY AIRLOCK &amp; TRANSPARENT BOUNDARY ]</div>
+              <h2 class="gl-h1">密钥原词，永不离机、永不落盘。</h2>
+            </div>
+            <p class="gl-lead gl-muted-copy">
+              云端调用前在纯易失 RAM 实时脱敏，SSE 流式返回毫秒级原位还原；需要绝对隔绝时，一键锁入 Air-Gap 0 B 四进程纯本地模式。
+            </p>
+          </div>
+
+          <!-- Airlock Control Strip -->
+          <div class="gl-airlock-controls">
+            <div class="gl-scenario-tabs" role="tablist" aria-label="隐私脱敏实景演练">
+              <button type="button" class="gl-scenario-btn is-active" role="tab" aria-selected="true" data-airlock-scene="apikey">
+                场景 01 · 生产 API Key 拦截
+              </button>
+              <button type="button" class="gl-scenario-btn" role="tab" aria-selected="false" data-airlock-scene="intranet">
+                场景 02 · 内网 IP 10.24.8.19 隐藏
+              </button>
+              <button type="button" class="gl-scenario-btn" role="tab" aria-selected="false" data-airlock-scene="codename">
+                场景 03 · 机密项目代号脱敏
+              </button>
+            </div>
+
+            <button type="button" class="gl-airgap-toggle" id="airgapToggle" aria-pressed="false">
+              <span class="gl-airgap-dot" aria-hidden="true"></span>
+              <span id="airgapBtnLabel">开启 Air-Gap 0 B 四进程硬锁</span>
+            </button>
+          </div>
+
+          <!-- 3-Column Square Pipeline Sandbox (1px hairline dividers) -->
+          <div class="gl-airlock-grid" id="airlockPipeline">
+            <article class="gl-airlock-col">
+              <div class="gl-airlock-col-head">
+                <span class="gl-eyebrow-mono-sm gl-eyebrow-light">[ 1. LOCAL VOLATILE RAM ]</span>
+                <span class="gl-badge-pill">原词仅驻留易失内存</span>
+              </div>
+              <div class="gl-code-box" id="airlockInput"></div>
+              <div class="gl-ram-table" id="airlockMap"></div>
+            </article>
+
+            <article class="gl-airlock-col gl-airlock-mid">
+              <div class="gl-airlock-col-head">
+                <span class="gl-eyebrow-mono-sm gl-eyebrow-light" id="airlockMidLabel">[ 2. OUTBOUND EGRESS ]</span>
+                <span class="gl-badge-promo" id="airlockStatusBadge">脱敏占位符放行</span>
+              </div>
+              <div class="gl-code-box gl-code-masked" id="airlockMasked"></div>
+              <div class="gl-egress-meter">
+                <div class="gl-meter-meta">
+                  <span>当前公网出站流量</span>
+                  <strong class="gl-mono-val" id="airlockBytes">412 B (已脱敏)</strong>
+                </div>
+                <div class="gl-airlock-wire" id="airlockWire" aria-hidden="true">
+                  <span class="gl-wire-pulse"></span>
+                </div>
+              </div>
+            </article>
+
+            <article class="gl-airlock-col">
+              <div class="gl-airlock-col-head">
+                <span class="gl-eyebrow-mono-sm gl-eyebrow-light">[ 3. SSE IN-PLACE RESTORE ]</span>
+                <span class="gl-badge-pill" id="airlockRestoreBadge">毫秒级本地原位还原</span>
+              </div>
+              <div class="gl-code-box gl-code-restored" id="airlockRestored"></div>
+              <p class="gl-body-sm gl-muted-copy" id="airlockNote">
+                SSE 流式令牌在抵达客户端内存边界时即时替换回原始上下文，磁盘与云端日志中零明文残留。
+              </p>
+            </article>
+          </div>
+
+          <!-- Capability Card: 5-Category Network Activity Audit + Fill-Not-Reveal + Open Kitchen -->
+          <div class="gl-capability-card">
+            <div class="gl-cap-left">
+              <div class="gl-eyebrow-mono-sm gl-eyebrow-light">[ NETWORK ACTIVITY // 5-CATEGORY AUDIT ]</div>
+              <h3 class="gl-h3">五类进程级网络边界实时透明审计</h3>
+              <ul class="gl-audit-list" id="networkAuditList">
+                <li>
+                  <span>01 · 本地推理环回 (PolyStrata / 127.0.0.1)</span>
+                  <span class="gl-mono-val gl-audit-local">128.4 MB/s · LOCAL</span>
+                </li>
+                <li>
+                  <span>02 · 云端大模型出口 (经 Airlock 脱敏)</span>
+                  <span class="gl-mono-val gl-audit-ext" data-ext-normal="412 B · SANITIZED">412 B · SANITIZED</span>
+                </li>
+                <li>
+                  <span>03 · 凭据金库代填 (Fill-Not-Reveal)</span>
+                  <span class="gl-mono-val gl-audit-local">0 B 明文暴露给模型</span>
+                </li>
+                <li>
+                  <span>04 · 浏览器 Open Kitchen 旁观沙盒</span>
+                  <span class="gl-mono-val gl-audit-ext" data-ext-normal="WATCH · 一键 Take Over">WATCH · 一键 Take Over</span>
+                </li>
+                <li>
+                  <span>05 · 边缘 Ed25519 更新校验</span>
+                  <span class="gl-mono-val gl-audit-ext" data-ext-normal="FAIL-CLOSED PINNED">FAIL-CLOSED PINNED</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="gl-cap-right">
+              <div class="gl-cap-mini">
+                <div class="gl-eyebrow-mono-sm gl-eyebrow-light">[ FILL-NOT-REVEAL VAULT ]</div>
+                <h4 class="gl-h4">凭据金库代填，不向模型吐出明文</h4>
+                <p class="gl-body-sm gl-muted-copy">
+                  登录表单、API 鉴权与敏感环境变量由底层宿主代填注入，模型上下文全程不可见明文密码。
+                </p>
+              </div>
+              <div class="gl-cap-mini">
+                <div class="gl-eyebrow-mono-sm gl-eyebrow-light">[ BROWSER OPEN KITCHEN ]</div>
+                <h4 class="gl-h4">Agent 浏览全透明，一键 Take Over 接管</h4>
+                <p class="gl-body-sm gl-muted-copy">
+                  实时旁观 AI 团队操作网页的每一步点击与输入，关键节点随时一键夺回键盘与鼠标控制权。
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- BAND 5: GRAPHITE DARK — #benchmarks (6 Hardware Tiers + LoCoMo 95% + Linger Benchmark) -->
+      <section class="gl-band-dark gl-section" id="benchmarks" data-section="benchmarks">
+        <div class="gl-container">
+          <div class="gl-section-head">
+            <div>
+              <div class="gl-eyebrow-mono">[ 04 // VERIFIED HARDWARE &amp; MEMORY BENCHMARKS ]</div>
+              <h2 class="gl-h1 gl-ink-inv">100% 消费级实机核验数据。</h2>
+            </div>
+            <div class="gl-filter-group" role="tablist" aria-label="按硬件平台筛选">
+              <button type="button" class="gl-filter-btn is-active" data-hw-filter="all" aria-selected="true">全部 6 档</button>
+              <button type="button" class="gl-filter-btn" data-hw-filter="mac" aria-selected="false">Apple Mac</button>
+              <button type="button" class="gl-filter-btn" data-hw-filter="nvidia" aria-selected="false">NVIDIA</button>
+            </div>
+          </div>
+
+          <!-- 6-Tier Verified Hardware Matrix -->
+          <div class="gl-hw-table" id="hwBenchmarkGrid" aria-live="polite"></div>
+
+          <!-- Two-Column Comparison: LoCoMo 95.0% vs Linger Benchmark 55.6% -->
+          <div class="gl-bench-split">
+            <article class="gl-bench-panel">
+              <div class="gl-bench-head">
+                <span class="gl-eyebrow-mono-sm">[ LOCOMO LONG-TERM MEMORY ]</span>
+                <span class="gl-gradient-ver">95.0% #1</span>
+              </div>
+              <h3 class="gl-h4">个人记忆 Wiki 长程召回基准第一</h3>
+              <div class="gl-bar-list" id="locomoBars">
+                <div class="gl-bar-item is-top">
+                  <div class="gl-bar-label"><span>LingerX Memory Wiki</span><strong>95.0%</strong></div>
+                  <div class="gl-bar-rail"><div class="gl-bar-val" data-bar-width="95"></div></div>
+                </div>
+                <div class="gl-bar-item">
+                  <div class="gl-bar-label"><span>Zep</span><strong>94.7%</strong></div>
+                  <div class="gl-bar-rail"><div class="gl-bar-val" data-bar-width="94.7"></div></div>
+                </div>
+                <div class="gl-bar-item">
+                  <div class="gl-bar-label"><span>Mem0</span><strong>92.5%</strong></div>
+                  <div class="gl-bar-rail"><div class="gl-bar-val" data-bar-width="92.5"></div></div>
+                </div>
+                <div class="gl-bar-item">
+                  <div class="gl-bar-label"><span>Hindsight</span><strong>92.0%</strong></div>
+                  <div class="gl-bar-rail"><div class="gl-bar-val" data-bar-width="92"></div></div>
+                </div>
+                <div class="gl-bar-item">
+                  <div class="gl-bar-label"><span>GPT-4o-mini</span><strong>72.9%</strong></div>
+                  <div class="gl-bar-rail"><div class="gl-bar-val" data-bar-width="72.9"></div></div>
+                </div>
+                <div class="gl-bar-item">
+                  <div class="gl-bar-label"><span>OpenAI Memory</span><strong>52.9%</strong></div>
+                  <div class="gl-bar-rail"><div class="gl-bar-val" data-bar-width="52.9"></div></div>
+                </div>
+              </div>
+            </article>
+
+            <article class="gl-bench-panel">
+              <div class="gl-bench-head">
+                <span class="gl-eyebrow-mono-sm">[ LINGER BENCHMARK // 36 REAL WORKFLOWS ]</span>
+                <span class="gl-badge-promo">20 / 36</span>
+              </div>
+              <h3 class="gl-h4">8 GB 本地显存端到端胜出云端旗舰</h3>
+              <p class="gl-body-sm gl-ink-subtle">
+                覆盖代码改造、跨仓库检索、文档编排与多工具协同的 36 项真实工作流实测，本地 RTX 5060 8 GB 跑 Inkling 2 Mini 达 55.6%。
+              </p>
+              <div class="gl-bar-list" id="lingerBenchBars">
+                <div class="gl-bar-item is-top">
+                  <div class="gl-bar-label"><span>Inkling 2 Mini (本地 RTX 5060 8 GB)</span><strong>55.6% (20/36)</strong></div>
+                  <div class="gl-bar-rail"><div class="gl-bar-val" data-bar-width="55.6"></div></div>
+                </div>
+                <div class="gl-bar-item">
+                  <div class="gl-bar-label"><span>GPT-5.6-Sol</span><strong>41.7%</strong></div>
+                  <div class="gl-bar-rail"><div class="gl-bar-val" data-bar-width="41.7"></div></div>
+                </div>
+                <div class="gl-bar-item">
+                  <div class="gl-bar-label"><span>GPT-5.6-Luna</span><strong>22.2%</strong></div>
+                  <div class="gl-bar-rail"><div class="gl-bar-val" data-bar-width="22.2"></div></div>
+                </div>
+              </div>
+              <div class="gl-deploy-mini-grid">
+                <div class="gl-deploy-card">
+                  <span class="gl-eyebrow-mono-sm">APPLE M5 ULTRA</span>
+                  <strong>105 tok/s @ 256K</strong>
+                </div>
+                <div class="gl-deploy-card">
+                  <span class="gl-eyebrow-mono-sm">RTX 3060 12 GB + 64 GB</span>
+                  <strong>125B · 45.5 tok/s</strong>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- BAND 6: PAPER WHITE + DITHER — #install (Install Console + Ed25519 + SHA-256 Lock) -->
+      <section class="gl-band-soft gl-section" id="install" data-section="install">
+        <div class="gl-container">
+          <div class="gl-section-head">
+            <div>
+              <div class="gl-eyebrow-mono gl-eyebrow-light">[ 05 // ED25519 FAIL-CLOSED SUPPLY CHAIN ]</div>
+              <h2 class="gl-h1">一行命令安装，密码学验真放行。</h2>
+            </div>
+            <p class="gl-lead gl-muted-copy">
+              免 sudo / 免 UAC，支持 <code>LINGERX_DRY_RUN=1</code> 零副作用预检、Cloudflare Worker 边缘 Ed25519 固定公钥验签，以及外发前 SHA-256 载荷哈希锁审批。
+            </p>
+          </div>
+
+          <div class="gl-install-split">
+            <!-- Left: Form Card (only card with bottom 16px radius & level-1 shadow per DESIGN.md!) -->
+            <div class="gl-form-card">
+              <div class="gl-form-progress" aria-hidden="true"><span></span></div>
+              <div class="gl-form-head">
+                <span class="gl-eyebrow-mono-sm gl-eyebrow-light">[ STEP 1/2 · SELECT PLATFORM ]</span>
+                <h3 class="gl-h4">全平台一行安装与原生分发包</h3>
+              </div>
+
+              <div class="gl-os-tabs" role="tablist" aria-label="选择操作系统">
+                <button type="button" class="gl-os-tab is-active" data-os="macos" aria-selected="true">macOS</button>
+                <button type="button" class="gl-os-tab" data-os="windows" aria-selected="false">Windows</button>
+                <button type="button" class="gl-os-tab" data-os="linux" aria-selected="false">Linux</button>
+                <button type="button" class="gl-os-tab" data-os="mobile" aria-selected="false">Mobile</button>
+              </div>
+
+              <div class="gl-cmd-box">
+                <code id="installCmdText">curl -fsSL https://lingerx.oldwinter.top/install.sh | sh</code>
+                <button type="button" class="gl-btn-primary gl-copy-btn" id="copyCmdBtn">复制命令</button>
+              </div>
+
+              <div class="gl-form-support-note" id="installPkgNote">
+                原生包：<strong>macOS Apple Silicon (.dmg)</strong> · 升级自动保留 <code>~/.lingerx</code>
+              </div>
+
+              <!-- Ed25519 Dry-Run Verifier Terminal -->
+              <div class="gl-dryrun-panel">
+                <div class="gl-dryrun-top">
+                  <span class="gl-eyebrow-mono-sm">[ LINGERX_DRY_RUN=1 // ED25519 VERIFY ]</span>
+                  <button type="button" class="gl-btn-outline gl-dryrun-btn" id="runDryRunBtn">模拟 Ed25519 验签</button>
+                </div>
+                <pre class="gl-terminal-out" id="dryRunOutput">$ LINGERX_DRY_RUN=1 curl -fsSL https://lingerx.oldwinter.top/install.sh | sh
+[pinned-key] a567f3d300e29dcfae274629069c93f36d3f33f96fb941ef67596518fb151f2c
+[edge-worker] Cloudflare Worker Ed25519 Fail-Closed: READY
+[status] 点击“模拟 Ed25519 验签”执行零副作用完整性演练</pre>
+              </div>
+            </div>
+
+            <!-- Right: SHA-256 Payload Hash-Lock Approval Card -->
+            <div class="gl-approval-card" id="shaApprovalCard">
+              <div class="gl-approval-top">
+                <span class="gl-eyebrow-mono-sm gl-eyebrow-light">[ SHA-256 PAYLOAD HASH LOCK ]</span>
+                <span class="gl-badge-pill" id="shaStatusPill">待人工审批</span>
+              </div>
+              <h3 class="gl-h3">外发前 SHA-256 载荷哈希锁审批卡</h3>
+              <p class="gl-body-sm gl-muted-copy">
+                Agent 发起外部 PR 评论、邮件或 API 写操作前，LingerX 将精确载荷锁定为不可变 SHA-256 摘要。任何 1-bit 篡改均会即时触发 Fail-Closed 熔断。
+              </p>
+
+              <div class="gl-payload-box">
+                <div class="gl-payload-meta">
+                  <span>ACTION: git.push / release-note</span>
+                  <span class="gl-mono-val" id="payloadBytesLabel">148 BYTES</span>
+                </div>
+                <pre class="gl-payload-code" id="shaPayloadPreview">{
+  "target": "oldwinter/linger",
+  "release": "v0.13.0",
+  "budget_usd": 0.00,
+  "air_gap_policy": "strict"
+}</pre>
+              </div>
+
+              <div class="gl-hash-compare">
+                <div class="gl-hash-row">
+                  <span class="gl-eyebrow-mono-sm gl-eyebrow-light">LOCKED SHA-256 (审批时锁定)</span>
+                  <code class="gl-hash-val" id="shaLockedHash">e84b91c07a52d4f18b630c994a71d2f83e50c1a49b2276d0f4e18a3b9c02d714</code>
+                </div>
+                <div class="gl-hash-row">
+                  <span class="gl-eyebrow-mono-sm gl-eyebrow-light">LIVE SHA-256 (执行前复核)</span>
+                  <code class="gl-hash-val" id="shaLiveHash">e84b91c07a52d4f18b630c994a71d2f83e50c1a49b2276d0f4e18a3b9c02d714</code>
+                </div>
+              </div>
+
+              <div class="gl-approval-msg" id="shaMessage">
+                哈希完全一致：可批准放行，或点击右侧按钮注入 1 字节篡改验证 Fail-Closed 熔断。
+              </div>
+
+              <div class="gl-approval-actions">
+                <button type="button" class="gl-btn-primary" id="shaApproveBtn">批准并校验放行</button>
+                <button type="button" class="gl-btn-outline" id="shaTamperBtn">模拟 1-bit 篡改熔断</button>
+                <button type="button" class="gl-btn-text-link" id="shaResetBtn">重置原始载荷</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- BAND 7: CLOSING GRADIENT-DITHER-BAND (#fcfbfc + Halftone Dither Canvas) -->
+      <section class="gl-dither-closing" aria-label="开始使用 LingerX">
+        <canvas id="closingDitherCanvas" class="gl-closing-canvas" aria-hidden="true"></canvas>
+        <div class="gl-container gl-closing-inner">
+          <div class="gl-eyebrow-mono gl-eyebrow-light">[ OWN YOUR AGENTS // OWN YOUR MACHINE ]</div>
+          <h2 class="gl-display gl-closing-title">把控制权，拿回自己机器。</h2>
+          <p class="gl-lead gl-muted-copy gl-closing-sub">
+            LingerX v0.13.0 · Modified Apache 2.0 开源 · 支持 macOS / Windows / Linux / Mobile。
+          </p>
+          <div class="gl-closing-actions">
+            <a href="#install" class="gl-btn-primary">立即安装 LingerX v0.13.0</a>
+            <a href="https://github.com/oldwinter/linger" target="_blank" rel="noopener noreferrer" class="gl-btn-tertiary">
+              访问 GitHub 仓库 <span aria-hidden="true">›</span>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- GRAPHITE FOOTER (#18171d) -->
+    <footer class="gl-footer">
+      <div class="gl-container">
+        <div class="gl-footer-grid">
+          <div class="gl-footer-brand">
+            <div class="gl-brand">
+              <svg class="gl-brand-mark" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="2" y="2" width="6" height="6" fill="#7759c2" />
+                <rect x="2" y="9" width="6" height="6" fill="#e53c97" />
+                <rect x="9" y="9" width="6" height="6" fill="#fc6d26" />
+                <rect x="16" y="16" width="6" height="6" fill="#fc6d26" />
+              </svg>
+              <span class="gl-brand-name">LingerX</span>
+              <span class="gl-brand-ver">v0.13.0</span>
+            </div>
+            <p class="gl-body-sm gl-ink-subtle">
+              你的 AI 团队，跑在你自己的电脑上，按你的规矩办事。
+            </p>
+          </div>
+
+          <div class="gl-footer-col">
+            <h3 class="gl-card-label">核心架构</h3>
+            <a href="#polystrata">PolyStrata + BasinKV</a>
+            <a href="#memory-kernel">Memory Wiki (95.0%)</a>
+            <a href="#memory-kernel">Another Me &amp; Herdr-Core</a>
+          </div>
+
+          <div class="gl-footer-col">
+            <h3 class="gl-card-label">安全边界</h3>
+            <a href="#airlock">Privacy Airlock</a>
+            <a href="#airlock">Air-Gap 0 B 硬锁</a>
+            <a href="#install">Ed25519 Fail-Closed</a>
+          </div>
+
+          <div class="gl-footer-col">
+            <h3 class="gl-card-label">官方入口</h3>
+            <a href="https://lingerx.oldwinter.top" target="_blank" rel="noopener noreferrer">lingerx.oldwinter.top</a>
+            <a href="https://github.com/oldwinter/linger" target="_blank" rel="noopener noreferrer">github.com/oldwinter/linger</a>
+            <a href="#benchmarks">6 档硬件实测基准</a>
+          </div>
+        </div>
+
+        <div class="gl-footer-legal">
+          <p>
+            LingerX v0.13.0 采用 <strong>Modified Apache 2.0</strong> 开源协议 · 上游致谢 Linger (© 2026 SIMPLEX AI TECHNOLOGIES PTE. LTD.)。
+          </p>
+          <p>
+            设计系统视觉语言源自 <code>voltagent/awesome-design-md</code> · <code>getdesign.md</code> · slug: <code>gitlab</code>（第三方设计分析演绎，非 GitLab 官方关联页面）。
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>
