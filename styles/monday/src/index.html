@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LingerX v0.13.0 — 你的本地 AI Agent Work OS | monday.com Design Edition</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23ffffff' stroke='%23dddfeb'/%3E%3Ccircle cx='10' cy='20' r='3.5' fill='%23ff7575'/%3E%3Ccircle cx='17' cy='14' r='3.5' fill='%23fdab3d'/%3E%3Ccircle cx='23' cy='20' r='3.5' fill='%232a5c4e'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Sticky White Navigation Bar -->
+  <header class="mo-nav">
+    <div class="mo-container mo-nav-inner">
+      <a href="#top" class="mo-brand">
+        <span class="mo-logo-dots" aria-hidden="true">
+          <i class="dot-stuck"></i>
+          <i class="dot-working"></i>
+          <i class="dot-done"></i>
+        </span>
+        <span class="mo-brand-name">LingerX</span>
+        <span class="mo-badge-outline">v0.13.0</span>
+      </a>
+
+      <nav class="mo-nav-links" aria-label="主导航">
+        <a href="#polystrata" class="mo-nav-link">PolyStrata 路由</a>
+        <a href="#airlock" class="mo-nav-link">Privacy Airlock</a>
+        <a href="#benchmarks" class="mo-nav-link">硬件基准</a>
+        <a href="#install" class="mo-nav-link">安全部署</a>
+      </nav>
+
+      <div class="mo-nav-actions">
+        <a href="https://github.com/oldwinter/linger" target="_blank" rel="noopener noreferrer" class="mo-chip-white">GitHub 开源</a>
+        <a href="#install" class="mo-btn-primary">立即免费安装 →</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section on Pure White Canvas -->
+    <section class="mo-hero">
+      <div class="mo-container">
+        <div class="mo-hero-head">
+          <div class="mo-hero-badge-row">
+            <span class="mo-badge-outline">Ed25519 签名桌面正式版 · Modified Apache 2.0</span>
+          </div>
+
+          <h1 class="mo-display-xl">
+            你的 AI 团队，跑在自己电脑上
+          </h1>
+
+          <!-- Signature monday.com Oversized Pastel Lavender Callout Pill -->
+          <div class="mo-callout-row">
+            <span class="mo-hero-callout-pill">按你的规矩办事</span>
+            <span class="mo-subhead-inline">Your agents. Your machine. Your rules.</span>
+          </div>
+
+          <p class="mo-subhead mo-hero-desc">
+            用消费级 12 GB 显卡畅跑 125B Claude 级本地模型，跨 Claude Code / Codex / Pi / Antigravity 共享 95.0% LoCoMo 纯文本 Memory Wiki，配合纯易失 RAM 气闸与 SHA-256 哈希锁透明掌控每一步。
+          </p>
+
+          <div class="mo-hero-ctas">
+            <a href="#install" class="mo-btn-primary mo-btn-lg">一行命令本地安装 →</a>
+            <a href="#polystrata" class="mo-btn-outline mo-btn-lg">查看 PolyStrata 实时路由</a>
+          </div>
+        </div>
+
+        <!-- Elevated Interactive Work OS Board (24px radius + diffuse blue-tinted shadow) -->
+        <div class="mo-board-card">
+          <div class="mo-board-top">
+            <div class="mo-board-title-group">
+              <h2 class="mo-heading-sm">LingerX Live Center · 本地多代理协作看板</h2>
+              <span class="mo-caption">点击任意工作流状态单元，实时切换该模块遥测摘要</span>
+            </div>
+            <div class="mo-board-kpis">
+              <span class="mo-chip-mist">125B · 45.5 tok/s</span>
+              <span class="mo-chip-mist">DFlash2 · 399 tok/s</span>
+              <span class="mo-chip-mist">LoCoMo · 95.0%</span>
+            </div>
+          </div>
+
+          <div class="mo-board-layout">
+            <div class="mo-board-table-wrap">
+              <table class="mo-board-table">
+                <thead>
+                  <tr>
+                    <th>本地工作流任务</th>
+                    <th>执行代理</th>
+                    <th>状态单元</th>
+                    <th>实测指标</th>
+                  </tr>
+                </thead>
+                <tbody id="mo-hero-rows">
+                  <tr class="is-selected" data-row="0">
+                    <td><strong>PolyStrata 125B 本地推理</strong></td>
+                    <td><span class="mo-avatar-pill">Qwen3.8</span></td>
+                    <td><button type="button" class="mo-status-cell st-done">Done · ¥0.00</button></td>
+                    <td>45.5 tok/s @ 12 GB</td>
+                  </tr>
+                  <tr data-row="1">
+                    <td><strong>BasinKV 256K 稀疏长上下文</strong></td>
+                    <td><span class="mo-avatar-pill">DFlash2</span></td>
+                    <td><button type="button" class="mo-status-cell st-working">Working · 399 tok/s</button></td>
+                    <td>RTX 4090 D 24 GB</td>
+                  </tr>
+                  <tr data-row="2">
+                    <td><strong>Memory Wiki 夜间 Dreaming</strong></td>
+                    <td><span class="mo-avatar-pill">Another Me</span></td>
+                    <td><button type="button" class="mo-status-cell st-marketing">LoCoMo 95.0%</button></td>
+                    <td>0 Token 静默契约</td>
+                  </tr>
+                  <tr data-row="3">
+                    <td><strong>Privacy Airlock 易失 RAM 气闸</strong></td>
+                    <td><span class="mo-avatar-pill">Air-Gap</span></td>
+                    <td><button type="button" class="mo-status-cell st-live">Live · 0 B Ready</button></td>
+                    <td>原词永不落盘</td>
+                  </tr>
+                  <tr data-row="4">
+                    <td><strong>Herdr-Core &amp; L1/L2 永不断电</strong></td>
+                    <td><span class="mo-avatar-pill">4 Agents</span></td>
+                    <td><button type="button" class="mo-status-cell st-done">Done · 0 中断</button></td>
+                    <td>24 GB 四级归因</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Live Canvas 2D Work OS Pulse Timeline -->
+            <div class="mo-board-canvas-panel">
+              <div class="mo-board-detail-head">
+                <span class="mo-badge-outline" id="mo-board-tag">POLYSTRATA MOE</span>
+                <strong id="mo-board-headline">RTX 3060 12 GB + 64 GB RAM 稳态 45.5 tok/s</strong>
+              </div>
+              <canvas id="mo-hero-canvas" width="440" height="220" aria-label="LingerX Work OS 实时任务脉冲与算力看板"></canvas>
+              <p class="mo-body-sm mo-board-summary" id="mo-board-summary">
+                热专家驻留 GPU VRAM，温专家协同系统 RAM，冷专家零阻塞按需调入 NVMe；全程本地运行零云端 Token 费。
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 1: Pastel Mist Cushion Band — PolyStrata MoE + BasinKV -->
+    <section id="polystrata" class="mo-band-pastel">
+      <div class="mo-container">
+        <div class="mo-section-head">
+          <h2 class="mo-display-lg">把 125B 旗舰大脑装进你的消费级显卡</h2>
+          <p class="mo-subhead">
+            PolyStrata 三级 MoE 路由 + BasinKV 稀疏长上下文卸载。切换 4 档真实消费级硬件，实时查看吞吐曲线与零云端账单表现。
+          </p>
+        </div>
+
+        <div class="mo-switcher-bar" role="tablist" aria-label="PolyStrata 硬件档位">
+          <button type="button" class="mo-switch-chip" data-tier="8gb" role="tab" aria-selected="false">8 GB 显存 · 128K</button>
+          <button type="button" class="mo-switch-chip is-active" data-tier="12gb" role="tab" aria-selected="true">12 GB · 125B (45.5 tok/s)</button>
+          <button type="button" class="mo-switch-chip" data-tier="24gb" role="tab" aria-selected="false">24 GB 4090 D · 256K + DFlash2</button>
+          <button type="button" class="mo-switch-chip" data-tier="m5" role="tab" aria-selected="false">Apple M5 Ultra · 105 tok/s</button>
+          <button type="button" class="mo-pill-sky" id="mo-dflash-btn" aria-pressed="false">DFlash2 投机解码：关闭</button>
+        </div>
+
+        <div class="mo-poly-card">
+          <div class="mo-poly-left">
+            <div class="mo-poly-card-head">
+              <div>
+                <span class="mo-badge-outline">POLYSTRATA + BASINKV 实时路由</span>
+                <h3 class="mo-heading-sm" id="mo-poly-title" style="margin-top:8px;">Qwen3.8-Flash-Next (125B MoE) · RTX 3060 12 GB + 64 GB RAM</h3>
+              </div>
+              <span class="mo-status-cell st-done" id="mo-poly-status">Done · ¥0.00 云端费</span>
+            </div>
+
+            <div class="mo-canvas-frame">
+              <canvas id="mo-poly-canvas" width="740" height="295" aria-label="PolyStrata 专家路由与 BasinKV 稀疏显存曲线"></canvas>
+            </div>
+          </div>
+
+          <div class="mo-poly-right">
+            <div class="mo-kpi-hero">
+              <span class="mo-caption">实时吞吐速度</span>
+              <div class="mo-kpi-num"><span id="mo-poly-speed">45.5</span> <small>tok/s</small></div>
+              <p class="mo-body-sm" id="mo-poly-note">RTX 3060 12 GB + 64 GB RAM 稳态实测</p>
+            </div>
+
+            <div class="mo-stat-grid">
+              <div class="mo-stat-box">
+                <span class="mo-caption">上下文长度</span>
+                <strong id="mo-poly-ctx">128K</strong>
+              </div>
+              <div class="mo-stat-box">
+                <span class="mo-caption">热专家 VRAM</span>
+                <strong id="mo-poly-vram">11.4 GB</strong>
+              </div>
+              <div class="mo-stat-box">
+                <span class="mo-caption">温专家 RAM</span>
+                <strong id="mo-poly-ram">48.2 GB</strong>
+              </div>
+              <div class="mo-stat-box">
+                <span class="mo-caption">云端 Token 费</span>
+                <strong style="color:var(--mo-primary);">¥0.00</strong>
+              </div>
+            </div>
+
+            <div class="mo-insight-pill" id="mo-poly-insight">
+              热专家常驻 GPU 显存，温专家协同内存，冷专家按需零阻塞调入 NVMe。
+            </div>
+          </div>
+        </div>
+
+        <!-- 4 Core Pillar Cards -->
+        <div class="mo-four-cards">
+          <article class="mo-feature-card">
+            <span class="mo-status-cell st-marketing">LoCoMo 95.0%</span>
+            <h3 class="mo-card-h">个人纯文本 Memory Wiki</h3>
+            <p class="mo-body-sm">告诉一个助手，全员都知道。每夜自动将邮件、聊天与会议沉淀为本机 Markdown 图谱，跨 Claude Code / Codex / Pi / Antigravity 共享。</p>
+          </article>
+          <article class="mo-feature-card">
+            <span class="mo-status-cell st-live">0 Token 安静契约</span>
+            <h3 class="mo-card-h">主动式 Another Me</h3>
+            <p class="mo-body-sm">夜间 Dreaming 递归自学习规则，严格执行无变化 0 Token 零打扰契约，配合 --on 持续事件监听按需响应。</p>
+          </article>
+          <article class="mo-feature-card">
+            <span class="mo-status-cell st-done">L1/L2 永不断电</span>
+            <h3 class="mo-card-h">热升级保活与断点续跑</h3>
+            <p class="mo-body-sm">L1 桌面壳热升级绝不杀掉正在干活的 AI 团队；L2 意外重启后任务断点无缝恢复，长链路工程不丢进度。</p>
+          </article>
+          <article class="mo-feature-card">
+            <span class="mo-status-cell st-working">24 GB 防 OOM</span>
+            <h3 class="mo-card-h">Herdr-Core &amp; 四级归因</h3>
+            <p class="mo-body-sm">内置 WebGL 分屏终端与结构化代码 Diff 对话；24 GB 内存四级进程归因，一键安全减压绝不误杀活跃 Agent。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Signature Inverted Dark-Ink Panel (#323338) — Privacy Airlock -->
+    <section id="airlock" class="mo-band-white">
+      <div class="mo-container">
+        <div class="mo-ink-panel" id="mo-airlock-panel">
+          <div class="mo-ink-head">
+            <div>
+              <span class="mo-status-cell st-marketing" style="margin-bottom:14px;">PRIVACY AIRLOCK · 纯易失 RAM 气闸</span>
+              <h2 class="mo-heading-lg mo-on-ink">原词永不离机、永不落盘，一键硬锁 0 B 纯本地</h2>
+              <p class="mo-body-lg mo-on-ink-soft">
+                云端调用前在纯易失内存双向脱敏密钥、内网 IP 与项目代号，SSE 流式返回毫秒级原位还原；拨动 Air-Gap 0 B 开关即可四进程切断全部公网出站。
+              </p>
+            </div>
+
+            <button type="button" class="mo-btn-primary mo-airgap-cta" id="mo-airgap-btn" aria-pressed="false">
+              <span id="mo-airgap-label">开启 Air-Gap 0 B 纯本地硬锁</span>
+            </button>
+          </div>
+
+          <div class="mo-airlock-tabs" role="tablist" aria-label="脱敏演练场景">
+            <button type="button" class="mo-ink-tab is-active" data-sc="apikey" role="tab" aria-selected="true">场景 1 · API Key 密钥拦截</button>
+            <button type="button" class="mo-ink-tab" data-sc="ip" role="tab" aria-selected="false">场景 2 · 内网 IP 10.24.8.19</button>
+            <button type="button" class="mo-ink-tab" data-sc="codename" role="tab" aria-selected="false">场景 3 · 机密代号与凭据金库</button>
+          </div>
+
+          <div class="mo-airlock-grid">
+            <div class="mo-ink-card">
+              <div class="mo-ink-card-top">
+                <span>01 · 本机易失 RAM</span>
+                <span class="mo-status-cell st-done">零落盘</span>
+              </div>
+              <div class="mo-ink-code" id="mo-air-in"></div>
+            </div>
+
+            <div class="mo-ink-card mo-ink-card-mid" id="mo-air-mid-card">
+              <div class="mo-ink-card-top">
+                <span id="mo-air-mid-title">02 · 公网安全占位符</span>
+                <span class="mo-status-cell st-working" id="mo-air-mid-status">Working · 已脱敏</span>
+              </div>
+              <div class="mo-ink-code" id="mo-air-mid"></div>
+            </div>
+
+            <div class="mo-ink-card">
+              <div class="mo-ink-card-top">
+                <span>03 · SSE 原位还原</span>
+                <span class="mo-status-cell st-live">&lt; 0.4 ms</span>
+              </div>
+              <div class="mo-ink-code" id="mo-air-out"></div>
+            </div>
+          </div>
+
+          <!-- 5-Category Network Activity Status Strip -->
+          <div class="mo-audit-strip">
+            <div class="mo-audit-head">
+              <strong>Network Activity · 五类边界透明审计</strong>
+              <span class="mo-status-cell st-done" id="mo-audit-total">公网出站：1.4 KB（已脱敏）</span>
+            </div>
+            <div class="mo-audit-cells">
+              <div class="mo-audit-item">
+                <span>lingerx-core</span>
+                <strong class="mo-audit-v" data-n="0 B · 本地" data-g="0 B · 硬锁">0 B · 本地</strong>
+              </div>
+              <div class="mo-audit-item">
+                <span>polystrata-rt</span>
+                <strong class="mo-audit-v" data-n="0 B · 离线" data-g="0 B · 硬锁">0 B · 离线</strong>
+              </div>
+              <div class="mo-audit-item">
+                <span>airlock-proxy</span>
+                <strong class="mo-audit-v" data-n="1.4 KB · 占位符" data-g="0 B · 已阻断">1.4 KB · 占位符</strong>
+              </div>
+              <div class="mo-audit-item">
+                <span>Fill-Not-Reveal</span>
+                <strong class="mo-audit-v" data-n="代填零明文" data-g="0 B · 本地金库">代填零明文</strong>
+              </div>
+              <div class="mo-audit-item">
+                <span>Browser Open Kitchen</span>
+                <strong class="mo-audit-v" data-n="可一键 Take Over" data-g="0 B · 已阻断">可一键 Take Over</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Pure White Canvas — 6 Hardware Tiers & LoCoMo 95.0% Benchmarks -->
+    <section id="benchmarks" class="mo-band-white">
+      <div class="mo-container">
+        <div class="mo-section-head">
+          <h2 class="mo-display-lg">6 档真实消费级硬件实测 · LoCoMo 95.0% 第一</h2>
+          <p class="mo-subhead">
+            筛选 Mac 与 NVIDIA 实测吞吐与 SimplexAI 对标层级，并与主流云端记忆和端到端工作流基准同台对比。
+          </p>
+        </div>
+
+        <div class="mo-switcher-bar" role="tablist" aria-label="硬件平台筛选">
+          <button type="button" class="mo-switch-chip is-active" data-hw="all" role="tab" aria-selected="true">全部 6 档硬件</button>
+          <button type="button" class="mo-switch-chip" data-hw="mac" role="tab" aria-selected="false">Apple Mac (3 档)</button>
+          <button type="button" class="mo-switch-chip" data-hw="nvidia" role="tab" aria-selected="false">NVIDIA GPU (3 档)</button>
+        </div>
+
+        <div class="mo-tier-grid" id="mo-hw-grid">
+          <!-- Populated from verified LINGERX_BRIEF table -->
+        </div>
+
+        <div class="mo-bench-row">
+          <div class="mo-feature-card">
+            <div class="mo-bench-head">
+              <h3 class="mo-heading-sm">LoCoMo 长程记忆基准</h3>
+              <span class="mo-status-cell st-done">第一名 · 95.0%</span>
+            </div>
+            <p class="mo-body-sm" style="margin-bottom:16px;">纯文本本机 Markdown 知识图谱，永不锁定云厂商。</p>
+            <div class="mo-bars">
+              <div class="mo-bar-item is-top">
+                <div class="mo-bar-label"><strong>LingerX Memory Wiki</strong><strong>95.0%</strong></div>
+                <div class="mo-bar-bg"><div class="mo-bar-fg" data-p="95.0" style="width:95%"></div></div>
+              </div>
+              <div class="mo-bar-item">
+                <div class="mo-bar-label"><span>Zep</span><span>94.7%</span></div>
+                <div class="mo-bar-bg"><div class="mo-bar-fg" data-p="94.7" style="width:94.7%"></div></div>
+              </div>
+              <div class="mo-bar-item">
+                <div class="mo-bar-label"><span>Mem0</span><span>92.5%</span></div>
+                <div class="mo-bar-bg"><div class="mo-bar-fg" data-p="92.5" style="width:92.5%"></div></div>
+              </div>
+              <div class="mo-bar-item">
+                <div class="mo-bar-label"><span>Hindsight</span><span>92.0%</span></div>
+                <div class="mo-bar-bg"><div class="mo-bar-fg" data-p="92.0" style="width:92.0%"></div></div>
+              </div>
+              <div class="mo-bar-item">
+                <div class="mo-bar-label"><span>GPT-4o-mini</span><span>72.9%</span></div>
+                <div class="mo-bar-bg"><div class="mo-bar-fg" data-p="72.9" style="width:72.9%"></div></div>
+              </div>
+              <div class="mo-bar-item">
+                <div class="mo-bar-label"><span>OpenAI Memory</span><span>52.9%</span></div>
+                <div class="mo-bar-bg"><div class="mo-bar-fg" data-p="52.9" style="width:52.9%"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mo-feature-card">
+            <div class="mo-bench-head">
+              <h3 class="mo-heading-sm">Linger Benchmark（36 项工作流）</h3>
+              <span class="mo-status-cell st-working">55.6% (20/36)</span>
+            </div>
+            <p class="mo-body-sm" style="margin-bottom:16px;">消费级 RTX 5060 8 GB 本地运行 Inkling 2 Mini 端到端实测。</p>
+            <div class="mo-bars">
+              <div class="mo-bar-item is-green">
+                <div class="mo-bar-label"><strong>Inkling 2 Mini (本地 RTX 5060 8 GB)</strong><strong>55.6% (20/36)</strong></div>
+                <div class="mo-bar-bg"><div class="mo-bar-fg" data-p="55.6" style="width:55.6%"></div></div>
+              </div>
+              <div class="mo-bar-item">
+                <div class="mo-bar-label"><span>GPT-5.6-Sol</span><span>41.7%</span></div>
+                <div class="mo-bar-bg"><div class="mo-bar-fg" data-p="41.7" style="width:41.7%"></div></div>
+              </div>
+              <div class="mo-bar-item">
+                <div class="mo-bar-label"><span>GPT-5.6-Luna</span><span>22.2%</span></div>
+                <div class="mo-bar-bg"><div class="mo-bar-fg" data-p="22.2" style="width:22.2%"></div></div>
+              </div>
+            </div>
+
+            <div class="mo-pastel-note">
+              <strong>全平台原生覆盖：</strong>macOS Apple Silicon (.dmg) · Windows x64 (内置 PowerShell &amp; Git Bash，无需 WSL) · Linux x64 (.tar.gz / Docker Compose) · Android (.apk) &amp; iOS TestFlight。
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Pastel Mist Cushion — One-Line Install & Square-Corner SHA-256 Approval Card -->
+    <section id="install" class="mo-band-pastel">
+      <div class="mo-container">
+        <div class="mo-section-head">
+          <h2 class="mo-display-lg">一行命令全端安装 · Ed25519 验签与 SHA-256 审批锁</h2>
+          <p class="mo-subhead">
+            免 sudo / 免 UAC 权限，升级自动保留 ~/.lingerx。Cloudflare Worker 边缘强制 Ed25519 Fail-Closed 验签，外发载荷锁定 SHA-256 哈希。
+          </p>
+        </div>
+
+        <div class="mo-install-grid">
+          <!-- Left: Install + Dry-Run -->
+          <div class="mo-feature-card">
+            <div class="mo-platform-tabs" role="tablist" aria-label="选择操作系统">
+              <button type="button" class="mo-switch-chip is-active" data-os="macos" role="tab" aria-selected="true">macOS</button>
+              <button type="button" class="mo-switch-chip" data-os="windows" role="tab" aria-selected="false">Windows</button>
+              <button type="button" class="mo-switch-chip" data-os="linux" role="tab" aria-selected="false">Linux</button>
+              <button type="button" class="mo-switch-chip" data-os="mobile" role="tab" aria-selected="false">Mobile</button>
+            </div>
+
+            <div class="mo-cmd-wrap">
+              <div class="mo-cmd-head">
+                <span class="mo-caption" id="mo-os-meta">macOS Apple Silicon (.dmg) · 免 sudo · 保留 ~/.lingerx</span>
+                <button type="button" class="mo-btn-primary mo-btn-xs" id="mo-copy-btn">复制命令</button>
+              </div>
+              <pre class="mo-cmd-code"><code id="mo-os-cmd">curl -fsSL https://lingerx.oldwinter.top/install.sh | sh</code></pre>
+              <p class="mo-caption" id="mo-os-note">支持 LINGERX_DRY_RUN=1 零副作用预检 · 强制 SHA-256 校验 · 升级保留 ~/.lingerx</p>
+            </div>
+
+            <div class="mo-dryrun-card">
+              <div class="mo-dryrun-head">
+                <div>
+                  <strong style="font-size:15px;">Ed25519 Fail-Closed 边缘验签演练</strong>
+                  <div class="mo-fp-text">固定公钥指纹：a567f3d300e29dcfae274629069c93f36d3f33f96fb941ef67596518fb151f2c</div>
+                </div>
+                <button type="button" class="mo-btn-outline mo-btn-xs" id="mo-dryrun-btn">运行 LINGERX_DRY_RUN=1</button>
+              </div>
+              <pre class="mo-dryrun-out" id="mo-dryrun-out" aria-live="polite">$ LINGERX_DRY_RUN=1 curl -fsSL https://lingerx.oldwinter.top/install.sh | sh
+[ready] 点击按钮模拟 Cloudflare Worker 边缘 Ed25519 验签与零写入预检。</pre>
+            </div>
+          </div>
+
+          <!-- Right: Elevated SHA-256 Approval Card with Signature 0px Square-Corner Text Input -->
+          <div class="mo-feature-card-elevated" id="mo-approval-card">
+            <div class="mo-bench-head">
+              <h3 class="mo-heading-sm">SHA-256 载荷哈希锁审批卡</h3>
+              <span class="mo-status-cell st-live" id="mo-approval-status">Live · 待审批</span>
+            </div>
+            <p class="mo-body-sm">
+              按 monday.com 规范采用 0px 锐利直角输入框承载待审 JSON 载荷；模拟篡改任意 1 字节即触发熔断拦截。
+            </p>
+
+            <label class="mo-caption" for="mo-payload-input" style="display:block;margin-top:12px;">待审批外发载荷（0px 直角明文审查区）</label>
+            <textarea id="mo-payload-input" class="mo-text-input-square" rows="5" readonly></textarea>
+
+            <div class="mo-hash-table">
+              <div class="mo-hash-row">
+                <span>审批锁定 SHA-256</span>
+                <code id="mo-hash-expected">计算中…</code>
+              </div>
+              <div class="mo-hash-row">
+                <span>实时校验 SHA-256</span>
+                <code id="mo-hash-actual">计算中…</code>
+              </div>
+            </div>
+
+            <div class="mo-approval-note" id="mo-approval-msg" role="status" aria-live="polite">
+              哈希一致：载荷未被修改，可安全批准放行。
+            </div>
+
+            <div class="mo-approval-actions">
+              <button type="button" class="mo-btn-primary" id="mo-approve-btn">批准并签署外发 →</button>
+              <button type="button" class="mo-btn-outline" id="mo-tamper-btn">模拟 1 字节篡改</button>
+              <button type="button" class="mo-chip-white" id="mo-reset-btn">恢复原始载荷</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Quiet White Footer with Hairline Divider -->
+  <footer class="mo-footer">
+    <div class="mo-container">
+      <div class="mo-footer-grid">
+        <div>
+          <div class="mo-brand">
+            <span class="mo-logo-dots" aria-hidden="true">
+              <i class="dot-stuck"></i>
+              <i class="dot-working"></i>
+              <i class="dot-done"></i>
+            </span>
+            <span class="mo-brand-name">LingerX v0.13.0</span>
+          </div>
+          <p class="mo-body-sm" style="margin-top:10px;">你的 AI 团队，跑在你自己的电脑上，按你的规矩办事。</p>
+        </div>
+
+        <div class="mo-footer-col">
+          <strong>核心支柱</strong>
+          <a href="#polystrata">PolyStrata MoE + BasinKV</a>
+          <a href="#airlock">Privacy Airlock 隐私气闸</a>
+          <a href="#benchmarks">Memory Wiki (LoCoMo 95.0%)</a>
+          <a href="#install">L1/L2 永不断电内核</a>
+        </div>
+
+        <div class="mo-footer-col">
+          <strong>官方入口</strong>
+          <a href="https://lingerx.oldwinter.top" target="_blank" rel="noopener noreferrer">lingerx.oldwinter.top</a>
+          <a href="https://github.com/oldwinter/linger" target="_blank" rel="noopener noreferrer">github.com/oldwinter/linger</a>
+          <a href="#benchmarks">6 档硬件实测数据</a>
+          <a href="#install">Ed25519 公钥指纹</a>
+        </div>
+      </div>
+
+      <div class="mo-footer-legal">
+        <p>LingerX 遵循 <strong>Modified Apache 2.0</strong> 开源协议 · 致敬并基于上游 Linger（<strong>© 2026 SIMPLEX AI TECHNOLOGIES PTE. LTD.</strong>）。</p>
+        <p>设计系统依据 <strong>monday.com</strong> <code>DESIGN.md</code>（来源：<code>voltagent/awesome-design-md</code> · <code>getdesign.md</code> · slug: <code>monday</code>）。</p>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>
