@@ -1,0 +1,584 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LINGERX V0.13.0 — LOCAL AGENT ATELIER</title>
+    <meta
+      name="description"
+      content="LINGERX V0.13.0 — 你的 AI 团队，跑在你自己的电脑上，按你的规矩办事。PolyStrata 12 GB 跑 125B、95.0% LoCoMo 个人记忆 Wiki、Privacy Airlock 0 B 隐私气闸。"
+    />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000000'/%3E%3Crect x='9' y='9' width='14' height='14' fill='none' stroke='%23ffffff' stroke-width='2'/%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <!-- YSL 80px PURE WHITE SPLIT HEADER (NO DIVIDER BENEATH) -->
+    <header class="nav-bar">
+      <div class="nav-left">
+        <a href="#collection" class="nav-link">COLLECTION</a>
+        <a href="#polystrata" class="nav-link">POLYSTRATA</a>
+        <a href="#airlock" class="nav-link">AIRLOCK</a>
+      </div>
+
+      <a href="#top" class="brand-wordmark" aria-label="LINGERX 首页">
+        L I N G E R X
+      </a>
+
+      <div class="nav-right">
+        <a href="#benchmarks" class="nav-link">BENCHMARKS</a>
+        <a href="#install" class="nav-link">INSTALL</a>
+        <a
+          href="https://github.com/oldwinter/linger"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="nav-link"
+          >GITHUB</a
+        >
+      </div>
+
+      <button
+        type="button"
+        class="nav-mobile-toggle"
+        id="yslMenuBtn"
+        aria-expanded="false"
+        aria-controls="yslMobileNav"
+        aria-label="MENU"
+      >
+        MENU
+      </button>
+    </header>
+
+    <nav class="mobile-nav" id="yslMobileNav" aria-label="移动端导航">
+      <a href="#collection" class="mobile-nav-link">COLLECTION · 五大支柱</a>
+      <a href="#polystrata" class="mobile-nav-link">POLYSTRATA · 三层路由</a>
+      <a href="#memory-kernel" class="mobile-nav-link">MEMORY WIKI &amp; L1/L2 内核</a>
+      <a href="#airlock" class="mobile-nav-link">PRIVACY AIRLOCK · 0 B 气闸</a>
+      <a href="#benchmarks" class="mobile-nav-link">BENCHMARKS · 硬件实测</a>
+      <a href="#install" class="mobile-nav-link">INSTALL · ED25519 部署</a>
+    </nav>
+
+    <main id="top">
+      <!-- CAMPAIGN HERO: CENTERED MONOLITHIC CHIAROSCURO PLATE -->
+      <section class="campaign-hero" aria-label="LINGERX V0.13.0 主视觉">
+        <div class="feature-col">
+          <div class="section-title campaign-kicker">
+            LINGERX V0.13.0 — ED25519 SIGNED LOCAL RELEASE
+          </div>
+
+          <!-- Monochrome Architectural Studio Campaign Plate -->
+          <div class="campaign-plate">
+            <canvas id="yslCampaignCanvas" class="campaign-canvas" aria-hidden="true"></canvas>
+            <div class="campaign-plate-overlay">
+              <div class="plate-top-meta mono">
+                <span>NO. 013 / LOCAL AGENT OS</span>
+                <span>CLOUD TOKEN FEE · ¥0.00</span>
+              </div>
+              <div class="plate-center-mark">
+                <div class="plate-en">YOUR AGENTS. YOUR MACHINE. YOUR RULES.</div>
+                <div class="plate-cn">你的 AI 团队，跑在自己的电脑上，按你的规矩办事。</div>
+              </div>
+              <div class="plate-bottom-specs mono">
+                <span>12 GB VRAM → 125B (45.5 TOK/S)</span>
+                <span>4090 D 256K → 399 TOK/S</span>
+                <span>LOCOMO → 95.0%</span>
+                <span>AIR-GAP → 0 B</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="editorial-caption">
+            <h1 class="label-bold campaign-h1">
+              LINGERX V0.13.0 — 你的 AI 团队，跑在你自己的电脑上，按你的规矩办事
+            </h1>
+            <p class="label-reg campaign-sub">
+              12 GB 显卡驱动 125B 旗舰大脑 · 本机纯文本 95.0% LOCOMO 知识图谱 · 纯易失 RAM 双向隐私气闸 · L1/L2 永不断电内核
+            </p>
+            <div class="campaign-actions">
+              <a href="#install" class="button-primary">DEPLOY V0.13.0 · 一行命令部署</a>
+              <a href="#polystrata" class="button-text">DISCOVER POLYSTRATA →</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SIGNATURE THREE-UP #F8F7F5 PACKSHOT GRID (PILLARS COLLECTION) -->
+      <section class="editorial-block" id="collection">
+        <div class="product-grid-wrap">
+          <div class="section-title centered-title gs-reveal">
+            FIVE ARCHITECTURAL PILLARS — 五大核心支柱
+          </div>
+
+          <div class="packshot-grid">
+            <!-- Tile 1 -->
+            <article class="product-tile gs-reveal">
+              <div class="packshot-surface">
+                <svg viewBox="0 0 220 260" width="180" height="212" role="img" aria-label="PolyStrata 三层异构架构静物图">
+                  <rect x="44" y="42" width="132" height="36" fill="#000000" />
+                  <rect x="44" y="108" width="132" height="36" fill="none" stroke="#000000" stroke-width="1.5" />
+                  <rect x="44" y="174" width="132" height="36" fill="none" stroke="#999999" stroke-width="1" stroke-dasharray="4 3" />
+                  <line x1="110" y1="78" x2="110" y2="108" stroke="#000000" stroke-width="1" />
+                  <line x1="110" y1="144" x2="110" y2="174" stroke="#000000" stroke-width="1" />
+                  <text x="110" y="64" text-anchor="middle" fill="#ffffff" font-size="10" font-family="Helvetica, Arial, sans-serif">GPU HOT · VRAM</text>
+                  <text x="110" y="130" text-anchor="middle" fill="#000000" font-size="10" font-family="Helvetica, Arial, sans-serif">RAM WARM · DDR5</text>
+                  <text x="110" y="196" text-anchor="middle" fill="#000000" font-size="10" font-family="Helvetica, Arial, sans-serif">NVME COLD · ZERO-STALL</text>
+                </svg>
+              </div>
+              <div class="tile-caption">
+                <div class="label-bold">01 · POLYSTRATA + BASINKV</div>
+                <div class="label-reg">12 GB 显卡跑 125B · 45.5 TOK/S · 4090 D 399 TOK/S · 云端 ¥0.00</div>
+              </div>
+            </article>
+
+            <!-- Tile 2 -->
+            <article class="product-tile gs-reveal">
+              <div class="packshot-surface">
+                <svg viewBox="0 0 220 260" width="180" height="212" role="img" aria-label="Memory Wiki 个人知识图谱静物图">
+                  <rect x="52" y="42" width="116" height="168" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+                  <line x1="72" y1="74" x2="148" y2="74" stroke="#000000" stroke-width="1.5" />
+                  <line x1="72" y1="96" x2="148" y2="96" stroke="#999999" stroke-width="1" />
+                  <line x1="72" y1="112" x2="136" y2="112" stroke="#999999" stroke-width="1" />
+                  <line x1="72" y1="128" x2="142" y2="128" stroke="#999999" stroke-width="1" />
+                  <rect x="72" y="152" width="76" height="28" fill="#000000" />
+                  <text x="110" y="170" text-anchor="middle" fill="#ffffff" font-size="10" font-family="Helvetica, Arial, sans-serif">LOCOMO 95.0%</text>
+                </svg>
+              </div>
+              <div class="tile-caption">
+                <div class="label-bold">02 · MEMORY WIKI &amp; ANOTHER ME</div>
+                <div class="label-reg">告诉一个助手全员都知道 · 纯文本 MARKDOWN · 夜间 DREAMING 0 TOKEN</div>
+              </div>
+            </article>
+
+            <!-- Tile 3 -->
+            <article class="product-tile gs-reveal">
+              <div class="packshot-surface">
+                <svg viewBox="0 0 220 260" width="180" height="212" role="img" aria-label="Privacy Airlock 隐私气闸静物图">
+                  <rect x="46" y="64" width="52" height="128" fill="none" stroke="#000000" stroke-width="1.2" />
+                  <rect x="122" y="64" width="52" height="128" fill="none" stroke="#999999" stroke-width="1" stroke-dasharray="3 3" />
+                  <rect x="94" y="42" width="32" height="172" fill="#000000" />
+                  <text x="110" y="132" text-anchor="middle" fill="#ffffff" font-size="10" font-family="Helvetica, Arial, sans-serif">0 B</text>
+                </svg>
+              </div>
+              <div class="tile-caption">
+                <div class="label-bold">03 · PRIVACY AIRLOCK</div>
+                <div class="label-reg">易失 RAM 双向脱敏 · AIR-GAP 0 B 硬锁 · FILL-NOT-REVEAL · SHA-256 锁</div>
+              </div>
+            </article>
+          </div>
+
+          <div class="packshot-grid two-col-bottom">
+            <article class="product-tile gs-reveal">
+              <div class="packshot-surface compact-packshot">
+                <div class="packshot-mono-plate mono">
+                  <div>L1 HOT-UPGRADE · 0 AGENT KILLED</div>
+                  <div>L2 RESUME · HERDR-CORE WEBGL DIFF</div>
+                  <div>24 GB RAM · 4-TIER OOM ATTRIBUTION</div>
+                </div>
+              </div>
+              <div class="tile-caption">
+                <div class="label-bold">04 · L1/L2 KERNEL &amp; HERDR-CORE</div>
+                <div class="label-reg">热升级保活 CLAUDE CODE / CODEX / PI / ANTIGRAVITY · 断点续跑与防 OOM 减压</div>
+              </div>
+            </article>
+
+            <article class="product-tile gs-reveal">
+              <div class="packshot-surface compact-packshot">
+                <div class="packshot-mono-plate mono">
+                  <div>CLOUDFLARE WORKER · ED25519 FAIL-CLOSED</div>
+                  <div>LINGERX_DRY_RUN=1 · NO SUDO / NO UAC</div>
+                  <div>MACOS · WINDOWS (NO WSL) · LINUX · MOBILE</div>
+                </div>
+              </div>
+              <div class="tile-caption">
+                <div class="label-bold">05 · VERIFIED NATIVE DISTRIBUTION</div>
+                <div class="label-reg">固定公钥指纹强制验签 · 强制 SHA-256 校验 · 升级完整保留 ~/.LINGERX</div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- INTERACTIVE MODULE 1: POLYSTRATA MOE + BASINKV -->
+      <section class="editorial-block" id="polystrata">
+        <div class="product-grid-wrap">
+          <div class="section-title centered-title gs-reveal">
+            ATELIER 01 · POLYSTRATA MOE &amp; BASINKV ROUTING
+          </div>
+          <p class="label-reg centered-lead">
+            切换 4 档真实消费级硬件，实时观察热/温/冷三层专家路由与 BASINKV 128K–256K 稀疏显存收敛曲线。
+          </p>
+
+          <div class="ysl-selector-bar" id="polySelectorBar" role="tablist" aria-label="选择硬件档位"></div>
+
+          <div class="poly-couture-grid">
+            <!-- Left: Pure Black Monochrome Stratum Loom Canvas -->
+            <div class="poly-loom-col">
+              <div class="loom-head mono">
+                <span id="polyHwSpec">8 GB VRAM + 32 GB RAM</span>
+                <span id="polyModelSpec">QWEN4-35B-A3B · BASINKV</span>
+              </div>
+              <div class="loom-canvas-frame">
+                <canvas id="yslPolyCanvas" class="loom-canvas" aria-label="PolyStrata 黑白极简三层路由实时动画"></canvas>
+              </div>
+              <div class="loom-ratios">
+                <div class="ratio-line">
+                  <span class="label-reg">GPU HOT · VRAM</span>
+                  <div class="ratio-track"><div class="ratio-bar" id="yslHotBar"></div></div>
+                  <span class="mono ratio-num" id="yslHotPct">46%</span>
+                </div>
+                <div class="ratio-line">
+                  <span class="label-reg">RAM WARM · DDR5</span>
+                  <div class="ratio-track"><div class="ratio-bar mid" id="yslWarmBar"></div></div>
+                  <span class="mono ratio-num" id="yslWarmPct">42%</span>
+                </div>
+                <div class="ratio-line">
+                  <span class="label-reg">NVME COLD · ZERO-STALL</span>
+                  <div class="ratio-track"><div class="ratio-bar light" id="yslColdBar"></div></div>
+                  <span class="mono ratio-num" id="yslColdPct">12%</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: #f8f7f5 Packshot Telemetry & BasinKV Curve -->
+            <div class="poly-spec-tile">
+              <div class="spec-metric-pair">
+                <div class="spec-metric">
+                  <span class="label-reg muted">THROUGHPUT · 实测吞吐</span>
+                  <div class="label-bold spec-big mono" id="yslTokVal">82–94 TOK/S</div>
+                  <span class="label-reg" id="yslCtxVal">CONTEXT 128K</span>
+                </div>
+                <div class="spec-metric">
+                  <span class="label-reg muted">BASINKV VRAM · 显存占用</span>
+                  <div class="label-bold spec-big mono" id="yslVramVal">7.4 GB</div>
+                  <span class="label-reg" id="yslCapVal">LIMIT 8 GB · CLOUD ¥0.00</span>
+                </div>
+              </div>
+
+              <div class="basin-svg-box">
+                <div class="basin-svg-head">
+                  <span class="label-bold">BASINKV SPARSE CURVE (GB)</span>
+                  <span class="label-reg muted">SOLID: BASINKV · DASHED: FULL KV</span>
+                </div>
+                <svg id="yslBasinSvg" viewBox="0 0 420 176" width="100%" height="176" role="img" aria-label="BasinKV 显存对比曲线"></svg>
+              </div>
+
+              <p class="label-reg poly-note" id="yslPolyNote"></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MEMORY WIKI & L1/L2 KERNEL ARCHIVE SHEET -->
+      <section class="editorial-block" id="memory-kernel">
+        <div class="product-grid-wrap">
+          <div class="section-title centered-title gs-reveal">
+            ARCHIVE · MEMORY WIKI &amp; RESILIENT L1/L2 KERNEL
+          </div>
+          <div class="archive-two-col">
+            <div class="archive-box gs-reveal">
+              <div class="label-bold" style="margin-bottom: 12px">PERSONAL MEMORY WIKI · 告诉一个助手，全员都知道</div>
+              <p class="label-reg" style="margin-bottom: 16px">
+                每夜自动将邮件、聊天与会议沉淀为本机纯文本 MARKDOWN 知识图谱（可读、可 GREP、可版本控制、永不锁定云厂商）。夜间 DREAMING 递归自学习规则，遵守安静自动化契约（无变化 0 TOKEN 零打扰），支持 --ON 持续事件监听。
+              </p>
+              <pre class="archive-code mono"><code>FILE: ~/.lingerx/wiki/another-me.md
+SCORE: LOCOMO 95.0% (#1 LOCAL)
+SHARE: CLAUDE CODE / CODEX / PI / ANTIGRAVITY
+QUIET: NO DELTA =&gt; 0 TOKENS / 0 ALERTS</code></pre>
+            </div>
+
+            <div class="archive-box gs-reveal">
+              <div class="label-bold" style="margin-bottom: 12px">L1/L2 KERNEL · HERDR-CORE · 24 GB OOM GUARD</div>
+              <div class="ruled-spec-list">
+                <div class="ruled-spec-row">
+                  <span class="label-bold">L1 热升级保活</span>
+                  <span class="label-reg">桌面壳升级不杀活跃多代理进程</span>
+                </div>
+                <div class="ruled-spec-row">
+                  <span class="label-bold">L2 断点续跑</span>
+                  <span class="label-reg">意外重启后自动衔接检查点恢复</span>
+                </div>
+                <div class="ruled-spec-row">
+                  <span class="label-bold">HERDR-CORE</span>
+                  <span class="label-reg">WEBGL 分屏终端 + 结构化代码 DIFF</span>
+                </div>
+                <div class="ruled-spec-row">
+                  <span class="label-bold">24 GB 四级归因</span>
+                  <span class="label-reg">精准透视开销 · 一键安全减压防 OOM</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- INTERACTIVE MODULE 2: PRIVACY AIRLOCK SANDBOX -->
+      <section class="editorial-block" id="airlock">
+        <div class="product-grid-wrap">
+          <div class="section-title centered-title gs-reveal">
+            ATELIER 02 · PRIVACY AIRLOCK &amp; AIR-GAP 0 B LOCK
+          </div>
+          <p class="label-reg centered-lead">
+            纯易失 RAM 实时脱敏密钥、内网 IP 与项目代号，SSE 流式原位还原；一键合上 AIR-GAP 0 B 四进程纯本地硬锁。
+          </p>
+
+          <div class="airlock-bar">
+            <div class="ysl-selector-bar compact" id="yslAirlockTabs" role="tablist" aria-label="脱敏演练场景"></div>
+            <div class="airlock-right-actions">
+              <button type="button" class="button-text" id="yslReplayBtn">REPLAY · 重放</button>
+              <button type="button" class="button-outline-square" id="yslAirgapBtn" aria-pressed="false">
+                AIR-GAP 0 B LOCK : OFF
+              </button>
+            </div>
+          </div>
+
+          <div class="airlock-triptych">
+            <div class="packshot-card">
+              <div class="card-head-line">
+                <span class="label-bold">01 · VOLATILE RAM INPUT</span>
+                <span class="mono" id="yslAirMs">0.35 MS</span>
+              </div>
+              <p class="label-reg muted" id="yslAirDesc" style="margin: 8px 0 12px"></p>
+              <div class="specimen-box" id="yslRawBox"></div>
+              <div class="label-reg muted" style="margin-top: auto; padding-top: 10px">
+                RAM ONLY · 0 DISK WRITE · CLEAR ON EXIT
+              </div>
+            </div>
+
+            <div class="packshot-card black-invert-card" id="yslGateCard">
+              <div class="card-head-line">
+                <span class="label-bold">02 · AIRLOCK BOUNDARY</span>
+                <span class="mono" id="yslOutBytes">RAW OUT 0 B</span>
+              </div>
+              <svg id="yslAirlockSvg" viewBox="0 0 280 156" width="100%" height="156" role="img" aria-label="Privacy Airlock 黑白流量边界图"></svg>
+              <div class="gate-status mono" id="yslGateState">
+                HYBRID AIRLOCK · MASKED TOKENS ONLY
+              </div>
+            </div>
+
+            <div class="packshot-card">
+              <div class="card-head-line">
+                <span class="label-bold" id="yslCol3Head">03 · CLOUD → SSE RESTORE</span>
+                <span class="mono" id="yslCol3Tag">REVERSIBLE</span>
+              </div>
+              <span class="label-reg muted" id="yslCloudLbl" style="margin-top: 6px">CLOUD PAYLOAD · 云端载荷</span>
+              <div class="specimen-box compact" id="yslCloudBox"></div>
+              <span class="label-reg muted" id="yslFinalLbl" style="margin-top: 10px">SSE RESTORED · 本机还原</span>
+              <div class="specimen-box compact" id="yslRestoredBox"></div>
+            </div>
+          </div>
+
+          <div class="airlock-ledger-grid">
+            <div class="ledger-col">
+              <div class="label-bold" style="margin-bottom: 10px">NETWORK ACTIVITY · 五类透明审计</div>
+              <div id="yslAuditList"></div>
+            </div>
+            <div class="ledger-col">
+              <div class="label-bold" style="margin-bottom: 10px">FILL-NOT-REVEAL · 凭据金库</div>
+              <p class="label-reg">
+                AGENT 仅持有凭据句柄，本地金库直接代填至目标表单，明文永不进入模型上下文。PLAINTEXT TO LLM = 0 B。
+              </p>
+            </div>
+            <div class="ledger-col">
+              <div class="label-bold" style="margin-bottom: 10px">BROWSER OPEN KITCHEN · 实时旁观</div>
+              <p class="label-reg" id="yslTakeoverCopy" style="margin-bottom: 12px">
+                浏览器代理全程可见；高敏步骤支持一键 TAKE OVER 人工接管，处理完毕无缝交还。
+              </p>
+              <button type="button" class="button-primary" id="yslTakeoverBtn">TAKE OVER · 模拟人工接管</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- INTERACTIVE MODULE 3: HARDWARE BENCHMARKS & LOCOMO 95% -->
+      <section class="editorial-block" id="benchmarks">
+        <div class="product-grid-wrap">
+          <div class="section-title centered-title gs-reveal">
+            INDEX · VERIFIED HARDWARE &amp; MEMORY BENCHMARKS
+          </div>
+
+          <div class="bench-head-row">
+            <div class="ysl-selector-bar compact" id="yslBenchFilter" role="group" aria-label="按硬件平台筛选">
+              <button type="button" class="button-primary" data-plat="all">ALL (6)</button>
+              <button type="button" class="button-text" data-plat="mac">APPLE MAC (3)</button>
+              <button type="button" class="button-text" data-plat="nvidia">NVIDIA (3)</button>
+            </div>
+            <span class="label-reg mono" id="yslBenchSummary">6 TIERS · PEAK 128.5 TOK/S · SIMPLEXAI 58.8</span>
+          </div>
+
+          <div class="table-wrap">
+            <table class="ysl-table">
+              <thead>
+                <tr>
+                  <th>HARDWARE · 硬件档位</th>
+                  <th>MODEL &amp; QUANT · 实测模型</th>
+                  <th>THROUGHPUT · 吞吐速度</th>
+                  <th>SIMPLEXAI</th>
+                  <th>EQUIVALENT · 对标层级</th>
+                </tr>
+              </thead>
+              <tbody id="yslBenchBody"></tbody>
+            </table>
+          </div>
+
+          <div class="compare-two-col">
+            <div class="packshot-card gs-reveal">
+              <div class="card-head-line" style="margin-bottom: 14px">
+                <span class="label-bold">LOCOMO LONG-TERM MEMORY</span>
+                <span class="label-bold mono">95.0% · #1</span>
+              </div>
+              <div class="ysl-bars" id="yslLocomoBars"></div>
+            </div>
+
+            <div class="packshot-card gs-reveal">
+              <div class="card-head-line" style="margin-bottom: 14px">
+                <span class="label-bold">LINGER BENCHMARK · 36 WORKFLOWS</span>
+                <span class="label-bold mono">55.6% (20/36)</span>
+              </div>
+              <div class="ysl-bars" id="yslWorkflowBars"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- INTERACTIVE MODULE 4: CENTERED 653PX YSL CONTACT-FORM DEPLOY & SHA-256 APPROVAL -->
+      <section class="editorial-block" id="install">
+        <div class="feature-col">
+          <div class="section-title centered-title gs-reveal">
+            DEPLOYMENT &amp; VERIFICATION — ED25519 FAIL-CLOSED INSTALL
+          </div>
+          <p class="label-reg centered-lead">
+            免 SUDO / 免 UAC · 支持 LINGERX_DRY_RUN=1 零副作用预检 · 强制 SHA-256 校验 · 升级保留 ~/.LINGERX
+          </p>
+
+          <!-- Underline-Only Form Aesthetics per YSL DESIGN.md -->
+          <div class="ysl-form-block">
+            <div class="form-label-row">
+              <span class="label-bold">01 · TARGET PLATFORM *</span>
+              <span class="label-reg muted">REQUIRED SELECTION</span>
+            </div>
+            <div class="ysl-selector-bar left" id="yslInstallTabs" role="tablist" aria-label="选择平台"></div>
+
+            <div class="form-field">
+              <label class="form-label" for="yslCmdInput" id="yslShellLabel">MACOS APPLE SILICON · ZSH / BASH *</label>
+              <input type="text" id="yslCmdInput" class="text-input mono" readonly />
+            </div>
+
+            <div class="form-actions-row">
+              <button type="button" class="button-primary" id="yslCopyCmdBtn">COPY COMMAND · 复制命令</button>
+              <button type="button" class="button-outline-square" id="yslDryRunBtn">RUN LINGERX_DRY_RUN=1 模拟验签</button>
+            </div>
+
+            <div class="dryrun-strip mono" id="yslDryRunBox" aria-live="polite">
+              <div># PRESS RUN LINGERX_DRY_RUN=1 TO VERIFY CLOUDFLARE WORKER ED25519 SIGNATURE</div>
+            </div>
+
+            <div class="form-field" style="margin-top: 28px">
+              <div class="form-label-row">
+                <label class="form-label" for="yslFpInput">CLOUDFLARE WORKER ED25519 PUBLIC KEY FINGERPRINT (FAIL-CLOSED)</label>
+                <button type="button" class="inline-copy-btn" id="yslCopyFpBtn">COPY</button>
+              </div>
+              <input
+                type="text"
+                id="yslFpInput"
+                class="text-input mono"
+                readonly
+                value="a567f3d300e29dcfae274629069c93f36d3f33f96fb941ef67596518fb151f2c"
+              />
+            </div>
+
+            <p class="label-reg muted" id="yslPkgNotes" style="margin-top: 12px"></p>
+          </div>
+
+          <!-- SHA-256 Hash-Lock Approval Certificate (Strict 0px Monochrome Atelier Slip) -->
+          <div class="approval-slip" id="yslApprovalSlip" aria-label="SHA-256 外发载荷哈希锁审批卡">
+            <div class="slip-header">
+              <span class="label-bold">02 · OUTBOUND SHA-256 HASH-LOCK APPROVAL</span>
+              <span class="mono slip-status" id="yslApprovalStatus">PENDING · 0 B SENT</span>
+            </div>
+
+            <div class="ruled-spec-list" id="yslPayloadList">
+              <div class="ruled-spec-row">
+                <span class="label-bold">ACTION</span>
+                <span class="mono">POST /MAIL/DISPATCH</span>
+              </div>
+              <div class="ruled-spec-row">
+                <span class="label-bold">RECIPIENT</span>
+                <span class="mono">ATELIER-CLIENT@MAISON.FR</span>
+              </div>
+              <div class="ruled-spec-row">
+                <span class="label-bold">PAYLOAD</span>
+                <span class="label-reg">Q4 本地算力压测摘要（0 条敏感密钥）</span>
+              </div>
+            </div>
+
+            <div class="slip-hash-box mono">
+              <div class="label-reg muted" style="margin-bottom: 4px">LOCKED SHA-256 PAYLOAD DIGEST</div>
+              <div id="yslHashDigest">9f4e2a18c7d3b60e551a89c4d2e7b10f63c8a912e4b7d019c5f28e64a8c1f02b</div>
+            </div>
+
+            <div class="slip-feedback" id="yslApprovalFeedback">
+              AWAITING OWNER VERIFICATION — 等待所有者核验 SHA-256 载荷摘要。
+            </div>
+
+            <div class="slip-buttons">
+              <button type="button" class="button-primary" id="yslApproveBtn">APPROVE &amp; DISPATCH · 批准放行</button>
+              <button type="button" class="button-outline-square" id="yslTamperBtn">SIMULATE 1-BYTE TAMPER · 模拟篡改熔断</button>
+              <button type="button" class="button-text" id="yslResetBtn">RESET</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- YSL FOUR-COLUMN UPPERCASE WHITE FOOTER -->
+    <footer class="ysl-footer">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-col-title">LINGERX V0.13.0</div>
+          <a href="#polystrata" class="footer-link">POLYSTRATA + BASINKV ›</a>
+          <a href="#memory-kernel" class="footer-link">MEMORY WIKI &amp; ANOTHER ME ›</a>
+          <a href="#airlock" class="footer-link">PRIVACY AIRLOCK 0 B ›</a>
+          <a href="#memory-kernel" class="footer-link">L1/L2 KERNEL &amp; HERDR-CORE ›</a>
+        </div>
+
+        <div>
+          <div class="footer-col-title">SPECIFICATIONS</div>
+          <a href="#benchmarks" class="footer-link">6 TIER HARDWARE MATRIX ›</a>
+          <a href="#benchmarks" class="footer-link">LOCOMO 95.0% BENCHMARK ›</a>
+          <a href="#benchmarks" class="footer-link">LINGER 36 WORKFLOWS ›</a>
+          <a href="#install" class="footer-link">ED25519 FINGERPRINT ›</a>
+        </div>
+
+        <div>
+          <div class="footer-col-title">OFFICIAL ENTRY</div>
+          <a href="https://lingerx.oldwinter.top" target="_blank" rel="noopener noreferrer" class="footer-link">LINGERX.OLDWINTER.TOP ›</a>
+          <a href="https://github.com/oldwinter/linger" target="_blank" rel="noopener noreferrer" class="footer-link">GITHUB · OLDWINTER/LINGER ›</a>
+          <a href="./DESIGN.md" class="footer-link">ORIGINAL DESIGN.MD ›</a>
+        </div>
+
+        <div>
+          <div class="footer-col-title">LEGAL &amp; ATTRIBUTION</div>
+          <div class="footer-note">MODIFIED APACHE 2.0 OPEN SOURCE</div>
+          <div class="footer-note">UPSTREAM: LINGER (© 2026 SIMPLEX AI TECHNOLOGIES PTE. LTD.)</div>
+          <div class="footer-note">DESIGN SYSTEM: YSL · VOLTAGENT/AWESOME-DESIGN-MD · GETDESIGN.MD</div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>YOUR AGENTS. YOUR MACHINE. YOUR RULES.</span>
+        <span>LINGERX V0.13.0 · MONOCHROME ATELIER EDITION</span>
+      </div>
+    </footer>
+
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>
