@@ -1,0 +1,1546 @@
+/* Vodafone-Inspired Design Language for LingerX v0.13.0
+   Strict monochrome + single Vodafone Red (#e60000), zero drop shadows, 60px pills, 800 vs 300 display contrast */
+
+:root {
+  --primary: #e60000;
+  --on-primary: #ffffff;
+  --ink: #25282b;
+  --body: #7e7e7e;
+  --mute: #bebebe;
+  --canvas: #ffffff;
+  --canvas-soft: #f2f2f2;
+  --on-dark: #ffffff;
+
+  --r-none: 0px;
+  --r-sm: 6px;
+  --r-card: 6px;
+  --r-pill-md: 32px;
+  --r-pill-lg: 60px;
+  --r-full: 9999px;
+
+  --font-sans: 'Inter', 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+  background: var(--ink);
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 18px;
+  line-height: 28px;
+  color: var(--ink);
+  background: var(--canvas);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+img,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+}
+
+.container {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+.text-scarlet {
+  color: var(--primary);
+}
+
+/* ==================== FIXED DARK NAV BAR (#25282b) ==================== */
+.nav-bar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--ink);
+  color: var(--on-dark);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.nav-inner {
+  height: 74px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.brand-lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.speechmark-logo-orb {
+  background: var(--primary);
+  color: var(--on-primary);
+  border-radius: var(--r-sm);
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.orb-nav {
+  width: 38px;
+  height: 38px;
+}
+
+.orb-anchor {
+  width: 52px;
+  height: 52px;
+}
+
+.brand-wordmark {
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+  color: var(--on-dark);
+}
+
+.brand-release {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.57px;
+  color: var(--mute);
+  padding: 2px 10px;
+  border-radius: var(--r-pill-md);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.nav-link {
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 20px;
+  color: var(--on-dark);
+  transition: color 0.16s ease;
+}
+
+.nav-link:hover {
+  color: var(--mute);
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Vodafone Signature 60px Pill Buttons */
+.button-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 24px;
+  border-radius: var(--r-pill-lg);
+  background: var(--primary);
+  color: var(--on-primary);
+  border: 1px solid var(--primary);
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 28px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: opacity 0.16s ease;
+}
+
+.button-primary:hover {
+  opacity: 0.88;
+}
+
+.nav-cta {
+  padding: 8px 20px;
+  font-size: 15px;
+  line-height: 22px;
+}
+
+.button-outline-red {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 24px;
+  border-radius: var(--r-pill-lg);
+  background: var(--canvas);
+  color: var(--primary);
+  border: 1px solid var(--primary);
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 28px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.16s ease, color 0.16s ease;
+}
+
+.button-outline-red:hover,
+.button-outline-red.is-on {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+
+.button-outline-dark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 24px;
+  border-radius: var(--r-pill-lg);
+  background: var(--canvas);
+  color: var(--ink);
+  border: 1px solid var(--ink);
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 28px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.16s ease, color 0.16s ease;
+}
+
+.button-outline-dark:hover {
+  background: var(--ink);
+  color: var(--on-dark);
+}
+
+.button-outline-on-dark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 24px;
+  border-radius: var(--r-pill-lg);
+  background: transparent;
+  color: var(--on-dark);
+  border: 1px solid var(--on-dark);
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 28px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.16s ease, color 0.16s ease;
+}
+
+.button-outline-on-dark:hover {
+  background: var(--canvas);
+  color: var(--ink);
+}
+
+.btn-compact {
+  padding: 9px 20px;
+  font-size: 15px;
+  line-height: 22px;
+}
+
+.button-icon-circular {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--r-full);
+  background: var(--canvas);
+  color: var(--ink);
+  border: 1px solid var(--canvas);
+  display: inline-grid;
+  place-items: center;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.mobile-burger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 40px;
+  height: 40px;
+  padding: 9px;
+  border-radius: var(--r-full);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: transparent;
+  cursor: pointer;
+}
+
+.mobile-burger span {
+  display: block;
+  height: 2px;
+  width: 100%;
+  background: var(--on-dark);
+}
+
+.mobile-overlay {
+  background: var(--ink);
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 16px 24px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.mobile-overlay[hidden] {
+  display: none;
+}
+
+.mobile-link {
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+  font-size: 16px;
+  color: var(--on-dark);
+}
+
+/* ==================== HERO BAND DARK (#25282b) ==================== */
+.hero-band-dark {
+  position: relative;
+  background: var(--ink);
+  color: var(--on-dark);
+  min-height: 760px;
+  padding: 52px 0 64px;
+  overflow: hidden;
+  display: flex;
+  align-items: stretch;
+}
+
+.hero-bg-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+
+.hero-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(95deg, rgba(37, 40, 43, 0.88) 0%, rgba(37, 40, 43, 0.56) 55%, rgba(37, 40, 43, 0.32) 100%);
+  z-index: 1;
+}
+
+.hero-stage {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 32px;
+}
+
+.hero-top-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.eyebrow-uppercase {
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 24px;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  color: var(--on-dark);
+}
+
+/* Signature Vodafone 800-weight UPPERCASE Billboard Stencil */
+.display-hero {
+  margin: 0;
+  font-size: clamp(50px, 8.2vw, 134px);
+  font-weight: 800;
+  line-height: 0.86;
+  letter-spacing: -1px;
+  text-transform: uppercase;
+  color: var(--on-dark);
+}
+
+.hero-red-stroke {
+  color: var(--primary);
+}
+
+.hero-bottom-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.9fr);
+  gap: 36px;
+  align-items: end;
+  padding-top: 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.hero-cn-slogan {
+  margin: 0 0 10px;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 32px;
+  color: var(--on-dark);
+}
+
+.hero-subcopy {
+  margin: 0 0 24px;
+  font-size: 16px;
+  line-height: 24px;
+  color: rgba(255, 255, 255, 0.82);
+  max-width: 660px;
+}
+
+.hero-cta-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.hero-kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.hero-kpi {
+  padding-left: 16px;
+  border-left: 2px solid var(--primary);
+}
+
+.hero-kpi strong {
+  display: block;
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 32px;
+  color: var(--on-dark);
+  font-variant-numeric: tabular-nums;
+}
+
+.hero-kpi span {
+  display: block;
+  margin-top: 4px;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--mute);
+}
+
+/* ==================== CONTENT BAND LIGHT (#ffffff) ==================== */
+.content-band-light {
+  background: var(--canvas);
+  color: var(--ink);
+  padding: 84px 0;
+}
+
+.band-top-rule {
+  border-top: 1px solid var(--mute);
+}
+
+.speechmark-anchor-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.eyebrow-ink {
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.57px;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.band-intro-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 40px;
+  align-items: end;
+  margin-bottom: 40px;
+}
+
+/* Signature Vodafone Weight-300 Calm Secondary Display */
+.display-lg {
+  margin: 0;
+  font-size: clamp(32px, 3.6vw, 48px);
+  font-weight: 300;
+  line-height: 1.12;
+  color: var(--ink);
+}
+
+.display-sm {
+  margin: 0 0 12px;
+  font-size: clamp(24px, 2.4vw, 32px);
+  font-weight: 700;
+  line-height: 1.24;
+  color: var(--ink);
+}
+
+.display-xs {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 30px;
+  color: var(--ink);
+}
+
+.body-md-muted {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 28px;
+  color: var(--body);
+}
+
+.body-sm-muted {
+  margin: 8px 0 16px;
+  font-size: 16px;
+  line-height: 22px;
+  color: var(--body);
+}
+
+.caption-uppercase-ink {
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+  letter-spacing: 0.57px;
+  text-transform: uppercase;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+
+.caption-uppercase-muted {
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+  letter-spacing: 0.57px;
+  text-transform: uppercase;
+  color: var(--body);
+}
+
+.caption-uppercase-on-dark {
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+  letter-spacing: 0.57px;
+  text-transform: uppercase;
+  color: var(--mute);
+}
+
+.badge-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: var(--r-pill-md);
+  background: var(--canvas-soft);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 20px;
+}
+
+/* ==================== SECTION 1: POLYSTRATA TARIFF SELECTOR & CONDUIT ==================== */
+.tier-selector-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+/* Vodafone ex-pricing-tier -> flips polarity to ink (#25282b) when featured */
+.tier-card {
+  text-align: left;
+  padding: 20px;
+  border-radius: var(--r-card);
+  background: var(--canvas-soft);
+  color: var(--ink);
+  border: 1px solid var(--mute);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.tier-card:hover {
+  border-color: var(--ink);
+}
+
+.tier-card.is-featured {
+  background: var(--ink);
+  color: var(--on-dark);
+  border-color: var(--ink);
+}
+
+.tier-card.is-featured .badge-chip {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+
+.tier-title {
+  margin: 4px 0 0;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 24px;
+}
+
+.tier-speed {
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 30px;
+  font-variant-numeric: tabular-nums;
+}
+
+.tier-card.is-featured .tier-speed {
+  color: var(--on-dark);
+}
+
+.tier-note {
+  margin: 0;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--body);
+}
+
+.tier-card.is-featured .tier-note {
+  color: var(--mute);
+}
+
+.poly-conduit-shell {
+  border-radius: var(--r-card);
+  border: 1px solid var(--ink);
+  background: var(--canvas);
+  padding: 24px;
+}
+
+.poly-conduit-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.poly-canvas-box {
+  border-radius: var(--r-sm);
+  background: var(--canvas-soft);
+  border: 1px solid var(--mute);
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+
+#vf-poly-canvas {
+  width: 100%;
+  height: 290px;
+}
+
+.poly-readout-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.poly-readout-cell {
+  padding: 14px 16px;
+  border-radius: var(--r-sm);
+  background: var(--canvas-soft);
+}
+
+.poly-readout-cell strong {
+  display: block;
+  margin-top: 6px;
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 26px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==================== SECTION 2: PRIVACY AIRLOCK (#25282b Dark Band) ==================== */
+.dark-content-band {
+  background: var(--ink);
+  color: var(--on-dark);
+  padding: 88px 0;
+}
+
+.airlock-top-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: 40px;
+  align-items: end;
+  margin-bottom: 36px;
+}
+
+.eyebrow-uppercase-red {
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.57px;
+  text-transform: uppercase;
+  color: var(--primary);
+  margin-bottom: 12px;
+}
+
+.display-xl-dark {
+  margin: 0;
+  font-size: clamp(44px, 5.8vw, 84px);
+  font-weight: 800;
+  line-height: 0.92;
+  letter-spacing: -1px;
+  text-transform: uppercase;
+  color: var(--on-dark);
+}
+
+.body-lg-on-dark {
+  margin: 0 0 22px;
+  font-size: 18px;
+  line-height: 28px;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.airgap-control-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+}
+
+.airgap-meter-pill {
+  padding: 12px 20px;
+  border-radius: var(--r-pill-lg);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  font-size: 15px;
+  line-height: 22px;
+  color: var(--on-dark);
+}
+
+.airgap-meter-pill.is-locked {
+  border-color: var(--primary);
+  background: rgba(230, 0, 0, 0.16);
+}
+
+.divider-on-dark {
+  height: 1px;
+  background: rgba(255, 255, 255, 0.24);
+  margin: 28px 0;
+}
+
+.airlock-tabs-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.pill-tab {
+  padding: 9px 18px;
+  border-radius: var(--r-pill-md);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: transparent;
+  color: var(--on-dark);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+
+.pill-tab.is-active {
+  background: var(--canvas);
+  border-color: var(--canvas);
+  color: var(--ink);
+}
+
+.pill-tab-action {
+  margin-left: auto;
+  border-color: var(--primary);
+  color: var(--on-dark);
+}
+
+.pill-tab-action:hover {
+  background: var(--primary);
+}
+
+.airlock-deck {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.airlock-card {
+  border-radius: var(--r-card);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  padding: 20px;
+  background: rgba(255, 255, 255, 0.04);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.airlock-card.is-blocked {
+  border-color: var(--primary);
+  background: rgba(230, 0, 0, 0.12);
+}
+
+.airlock-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.chip-red {
+  padding: 3px 10px;
+  border-radius: var(--r-pill-md);
+  background: var(--primary);
+  color: var(--on-primary);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.chip-white {
+  padding: 3px 10px;
+  border-radius: var(--r-pill-md);
+  background: var(--canvas);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.chip-outline {
+  padding: 3px 10px;
+  border-radius: var(--r-pill-md);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  color: var(--on-dark);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.airlock-code {
+  font-size: 14px;
+  line-height: 22px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.vf-hl-secret {
+  background: var(--primary);
+  color: var(--on-primary);
+  padding: 1px 5px;
+  border-radius: 3px;
+  font-weight: 700;
+}
+
+.vf-hl-mask {
+  background: var(--canvas);
+  color: var(--ink);
+  padding: 1px 5px;
+  border-radius: 3px;
+  font-weight: 700;
+}
+
+.vf-hl-ok {
+  border-bottom: 2px solid var(--on-dark);
+  font-weight: 700;
+}
+
+.network-audit-box {
+  border-radius: var(--r-card);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  padding: 24px;
+}
+
+.network-audit-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.network-audit-head h3 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.network-audit-head span {
+  font-size: 14px;
+  color: var(--mute);
+}
+
+.network-audit-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.na-row {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1.4fr) minmax(0, 1fr) 170px;
+  align-items: center;
+  gap: 14px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  font-size: 14px;
+}
+
+.na-idx {
+  font-weight: 800;
+  color: var(--mute);
+}
+
+.na-bar {
+  height: 6px;
+  border-radius: var(--r-pill-md);
+  background: rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+}
+
+.na-bar i {
+  display: block;
+  height: 100%;
+  background: var(--canvas);
+  transition: width 0.35s ease, background-color 0.25s ease;
+}
+
+.na-row.is-severed .na-bar i {
+  width: 0 !important;
+  background: var(--primary);
+}
+
+.na-status {
+  text-align: right;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--on-dark);
+}
+
+.na-row.is-severed .na-status {
+  color: var(--primary);
+}
+
+/* ==================== SECTION 3: HERO BAND RED (#e60000 Campaign Band) ==================== */
+.hero-band-red {
+  background: var(--primary);
+  color: var(--on-primary);
+  padding: 88px 0;
+}
+
+.red-campaign-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 40px;
+  align-items: end;
+  margin-bottom: 40px;
+}
+
+.eyebrow-on-red {
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.57px;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.display-xl-red {
+  margin: 0;
+  font-size: clamp(44px, 6vw, 88px);
+  font-weight: 800;
+  line-height: 0.92;
+  letter-spacing: -1px;
+  text-transform: uppercase;
+  color: var(--on-primary);
+}
+
+.red-campaign-lead {
+  margin: 0;
+  font-size: 18px;
+  line-height: 28px;
+  color: rgba(255, 255, 255, 0.94);
+}
+
+.story-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+/* Flat white card-content (6px radius, ZERO shadow!) */
+.card-content {
+  background: var(--canvas);
+  color: var(--ink);
+  border-radius: var(--r-card);
+  padding: 28px;
+}
+
+.card-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.card-kpi {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--primary);
+}
+
+.card-copy {
+  margin: 0;
+  font-size: 16px;
+  line-height: 26px;
+  color: var(--body);
+}
+
+.mem-card-wide {
+  padding: 28px;
+}
+
+.mem-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.mem-title {
+  margin-top: 10px;
+}
+
+.vf-mem-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 28px;
+}
+
+.vf-mem-label {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.vf-meter {
+  height: 10px;
+  border-radius: var(--r-pill-md);
+  background: var(--canvas-soft);
+  overflow: hidden;
+}
+
+.vf-meter-fill {
+  height: 100%;
+  border-radius: var(--r-pill-md);
+  transition: width 0.45s ease;
+}
+
+.fill-ink { background: var(--ink); }
+.fill-red { background: var(--primary); }
+.fill-mute { background: var(--mute); }
+
+/* ==================== SECTION 4: BENCHMARKS ==================== */
+.bench-top-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 32px;
+}
+
+.bench-filter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.vf-filter-pill {
+  padding: 8px 18px;
+  border-radius: var(--r-pill-md);
+  background: var(--canvas-soft);
+  color: var(--ink);
+  border: 1px solid var(--mute);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.vf-filter-pill.is-active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--on-primary);
+}
+
+/* Vodafone ex-data-table-cell */
+.vf-table-wrap {
+  border-radius: var(--r-card);
+  border: 1px solid var(--mute);
+  overflow-x: auto;
+  margin-bottom: 28px;
+}
+
+.vf-data-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 680px;
+}
+
+.vf-data-table thead th {
+  background: var(--canvas-soft);
+  text-align: left;
+  padding: 14px 18px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.57px;
+  text-transform: uppercase;
+  color: var(--ink);
+  border-bottom: 1px solid var(--mute);
+}
+
+.vf-data-table tbody td {
+  padding: 16px 18px;
+  font-size: 15px;
+  line-height: 22px;
+  border-bottom: 1px solid var(--mute);
+  vertical-align: middle;
+}
+
+.vf-data-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.td-strong {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.td-model {
+  color: var(--body);
+  font-size: 14px;
+}
+
+.speed-cell {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.speed-num {
+  min-width: 82px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.speed-bar-track {
+  flex: 1;
+  min-width: 80px;
+  height: 8px;
+  border-radius: var(--r-pill-md);
+  background: var(--canvas-soft);
+  overflow: hidden;
+}
+
+.speed-bar-fill {
+  height: 100%;
+  background: var(--primary);
+  border-radius: var(--r-pill-md);
+  width: 0;
+}
+
+.vf-bench-two-col {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.vf-bench-card {
+  border-radius: var(--r-card);
+  background: var(--canvas-soft);
+  padding: 28px;
+}
+
+.vf-bench-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.vf-bench-card-head .badge-chip {
+  background: var(--canvas);
+}
+
+.vf-bar-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.vf-bar-item-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 5px;
+}
+
+.vf-bar-track {
+  height: 10px;
+  border-radius: var(--r-pill-md);
+  background: var(--canvas);
+  overflow: hidden;
+}
+
+.vf-bar-fill {
+  height: 100%;
+  border-radius: var(--r-pill-md);
+  background: var(--ink);
+}
+
+.vf-bar-fill.is-top {
+  background: var(--primary);
+}
+
+/* ==================== SECTION 5: INSTALL & SHA-256 APPROVAL ==================== */
+.install-heading {
+  margin-bottom: 32px;
+}
+
+.install-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.vf-soft-card,
+.vf-approval-card {
+  border-radius: var(--r-card);
+  background: var(--canvas-soft);
+  border: 1px solid var(--mute);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.vf-approval-card.is-approved {
+  border-color: var(--ink);
+  background: var(--canvas);
+}
+
+.vf-approval-card.is-tripped {
+  border-color: var(--primary);
+  background: var(--canvas);
+}
+
+.platform-pill-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.vf-plat-pill {
+  padding: 9px 20px;
+  border-radius: var(--r-pill-lg);
+  border: 1px solid var(--ink);
+  background: var(--canvas);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.vf-plat-pill.is-active {
+  background: var(--ink);
+  color: var(--on-dark);
+}
+
+.plat-meta-line {
+  margin: 0;
+  font-size: 14px;
+  color: var(--body);
+}
+
+.cmd-input-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: stretch;
+}
+
+.text-input {
+  flex: 1 1 260px;
+  min-width: 0;
+  background: var(--canvas);
+  color: var(--ink);
+  border: 1px solid var(--ink);
+  border-radius: var(--r-sm);
+  padding: 12px 16px;
+  font-size: 14px;
+  line-height: 22px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.dryrun-panel {
+  border-radius: var(--r-sm);
+  background: var(--ink);
+  color: var(--on-dark);
+  padding: 18px;
+}
+
+.dryrun-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+  font-size: 14px;
+}
+
+.dryrun-log {
+  font-size: 13px;
+  line-height: 22px;
+  color: rgba(255, 255, 255, 0.85);
+  overflow-wrap: anywhere;
+  min-height: 112px;
+}
+
+.dryrun-log .log-accent {
+  color: var(--on-dark);
+  font-weight: 700;
+  border-left: 3px solid var(--primary);
+  padding-left: 10px;
+  margin-top: 6px;
+}
+
+.approval-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.vf-approval-card.is-tripped #vf-sha-badge {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+
+.vf-approval-card.is-approved #vf-sha-badge {
+  background: var(--ink);
+  color: var(--on-dark);
+}
+
+.sha-payload-frame {
+  border-radius: var(--r-sm);
+  background: var(--canvas);
+  border: 1px solid var(--mute);
+  padding: 14px;
+  font-size: 13px;
+  line-height: 20px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: var(--ink);
+}
+
+.sha-digests {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sha-hex {
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 18px;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.vf-approval-card.is-tripped #vf-sha-actual {
+  color: var(--primary);
+}
+
+.sha-feedback {
+  padding: 12px 14px;
+  border-radius: var(--r-sm);
+  background: var(--canvas);
+  border-left: 3px solid var(--ink);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.vf-approval-card.is-tripped .sha-feedback {
+  border-left-color: var(--primary);
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.sha-btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* ==================== FOOTER (#25282b) ==================== */
+.footer {
+  background: var(--ink);
+  color: var(--on-dark);
+  padding: 64px 0 44px;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 1fr));
+  gap: 32px;
+}
+
+.footer-tagline {
+  margin: 14px 0 0;
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--mute);
+}
+
+.footer-col {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.footer-col a {
+  font-size: 15px;
+  color: var(--on-dark);
+}
+
+.footer-col a:hover {
+  color: var(--mute);
+}
+
+.footer-legal-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--mute);
+}
+
+.footer-legal-row p {
+  margin: 0;
+}
+
+.footer-legal-row strong {
+  color: var(--on-dark);
+}
+
+/* ==================== RESPONSIVE ==================== */
+@media (max-width: 1080px) {
+  .hero-bottom-row,
+  .band-intro-grid,
+  .airlock-top-grid,
+  .red-campaign-head,
+  .install-grid,
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .tier-selector-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .airlock-deck {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 0 20px;
+  }
+
+  .nav-links,
+  .nav-cta {
+    display: none;
+  }
+
+  .mobile-burger {
+    display: inline-flex;
+  }
+
+  .hero-band-dark {
+    min-height: 620px;
+    padding: 36px 0 48px;
+  }
+
+  .hero-kpi-strip,
+  .tier-selector-grid,
+  .poly-readout-row,
+  .story-cards-grid,
+  .vf-mem-grid,
+  .vf-bench-two-col {
+    grid-template-columns: 1fr;
+  }
+
+  .content-band-light,
+  .dark-content-band,
+  .hero-band-red {
+    padding: 60px 0;
+  }
+
+  .na-row {
+    grid-template-columns: 28px minmax(0, 1fr);
+    gap: 6px 10px;
+  }
+
+  .na-bar,
+  .na-status {
+    grid-column: 2;
+    text-align: left;
+  }
+
+  .pill-tab-action {
+    margin-left: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
