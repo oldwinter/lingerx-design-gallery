@@ -1,0 +1,503 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LingerX v0.13.0 — Your agents. Your machine. Your rules. (Renault Edition)</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23000000'/%3E%3Cpolygon points='32,8 52,32 32,56 12,32' fill='none' stroke='%23ffed00' stroke-width='4'/%3E%3Cpolygon points='32,17 44,32 32,47 20,32' fill='none' stroke='%23ffffff' stroke-width='2.5'/%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <!-- 60px Pure White Nav Bar with 1px #f2f2f2 Hairline -->
+    <header class="rn-nav" role="banner">
+      <div class="rn-nav-inner">
+        <a href="#top" class="rn-brand" aria-label="LingerX Home">
+          <!-- Flat-line Interlocking Diamond Mark (2021 Nouvel'R homage) -->
+          <svg class="rn-diamond" viewBox="0 0 36 44" width="26" height="32" fill="none" aria-hidden="true">
+            <path d="M18 2L34 22L18 42L2 22Z" stroke="#000000" stroke-width="2.4" />
+            <path d="M18 9L28 22L18 35L8 22Z" stroke="#000000" stroke-width="2.2" />
+            <path d="M18 16L22.5 22L18 28L13.5 22Z" fill="#ffed00" />
+          </svg>
+          <span class="rn-brand-word">LINGERX</span>
+        </a>
+
+        <nav class="rn-nav-links" aria-label="主导航">
+          <a href="#polystrata">动力配置器</a>
+          <a href="#airlock">隐私气闸</a>
+          <a href="#benchmarks">硬件车型矩阵</a>
+          <a href="#install">交付与验签</a>
+        </nav>
+
+        <div class="rn-nav-right">
+          <span class="rn-nav-ver">v0.13.0</span>
+          <a href="#install" class="rn-btn rn-btn-primary rn-nav-cta">下载安装</a>
+          <button type="button" class="rn-icon-sq rn-mobile-btn" id="rn-mobile-toggle" aria-expanded="false" aria-label="展开菜单">
+            <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M3 5h14M3 10h14M3 15h14" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="rn-mobile-drawer" id="rn-mobile-drawer" hidden>
+        <a href="#polystrata">动力配置器 · PolyStrata</a>
+        <a href="#airlock">隐私气闸 · Privacy Airlock</a>
+        <a href="#benchmarks">硬件车型矩阵 · Benchmarks</a>
+        <a href="#install">交付与验签 · Ed25519</a>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- Full-Bleed Stark Black Hero Banner (#000000) with Dedicated R5/E-TECH Atmospheric Mesh -->
+      <section class="rn-hero" aria-labelledby="rn-hero-title">
+        <div class="rn-hero-glow" aria-hidden="true"></div>
+        <div class="rn-container rn-hero-grid">
+          <div class="rn-hero-copy">
+            <div class="rn-hero-badges">
+              <span class="rn-badge-new">NEW · v0.13.0</span>
+              <span class="rn-overline">ED25519 SIGNED · MODIFIED APACHE 2.0</span>
+            </div>
+
+            <h1 id="rn-hero-title" class="rn-display-xl">
+              YOUR AGENTS.<br />YOUR MACHINE.<br />YOUR RULES.
+            </h1>
+
+            <p class="rn-subtitle">
+              你的 AI 团队，跑在你自己的电脑上，按你的规矩办事。
+            </p>
+
+            <p class="rn-hero-body">
+              消费级 12 GB 显卡直驱 125B Claude 级模型（45.5 tok/s）；RTX 4090 D 开启 DFlash2 峰值 399 tok/s；95.0% LoCoMo 本机记忆库与 Air-Gap 0 B 纯本地硬锁，云端 Token 费归零 ¥0.00。
+            </p>
+
+            <div class="rn-hero-actions">
+              <a href="#polystrata" class="rn-btn rn-btn-primary">启动 PolyStrata 配置器</a>
+              <a href="#install" class="rn-btn rn-btn-outline-light">一键部署 v0.13.0</a>
+            </div>
+          </div>
+
+          <div class="rn-hero-stage">
+            <canvas id="rn-hero-canvas" width="600" height="440" aria-label="LingerX E-TECH 本地算力菱形遥测视图"></canvas>
+            <div class="rn-hero-hud">
+              <div><span>PEAK DFLASH2</span><strong>399 tok/s</strong></div>
+              <div><span>12 GB / 125B</span><strong>45.5 tok/s</strong></div>
+              <div><span>LOCOMO #1</span><strong>95.0%</strong></div>
+              <div><span>AIR-GAP</span><strong>0 B</strong></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Signature Sub-Nav Pill Rail (#ffffff, 46px pill chips ONLY here & filter rows) -->
+      <div class="rn-subnav-rail" aria-label="快速导航标签">
+        <div class="rn-container rn-subnav-inner">
+          <a href="#polystrata" class="rn-pill-chip is-active">PolyStrata + BasinKV 配置器</a>
+          <a href="#promos" class="rn-pill-chip">L1/L2 内核 &amp; 95.0% 记忆</a>
+          <a href="#airlock" class="rn-pill-chip">Privacy Airlock 0 B 气闸</a>
+          <a href="#benchmarks" class="rn-pill-chip">6 档消费级硬件矩阵</a>
+          <a href="#install" class="rn-pill-chip">Ed25519 Fail-Closed 交付</a>
+        </div>
+      </div>
+
+      <!-- Module 1: #polystrata — Authentic Renault 60/40 Automotive Configurator on Pure White -->
+      <section class="rn-section rn-bg-white" id="polystrata" aria-labelledby="rn-poly-title">
+        <div class="rn-container">
+          <div class="rn-section-head">
+            <span class="rn-overline">POWERTRAIN CONFIGURATOR · POLYSTRATA + BASINKV</span>
+            <h2 id="rn-poly-title" class="rn-display-lg">选择你的本地算力动力总成</h2>
+          </div>
+
+          <div class="rn-configurator">
+            <!-- Left 60%: Square-cornered Live Telemetry Cutaway Stage -->
+            <div class="rn-config-stage">
+              <div class="rn-stage-top">
+                <span class="rn-stage-label" id="rn-poly-badge">TRIM 01 · 8 GB VRAM / 128K</span>
+                <span class="rn-stage-cost">云端 Token 费：<strong>¥0.00</strong></span>
+              </div>
+
+              <canvas id="rn-poly-canvas" width="720" height="360" aria-label="PolyStrata 专家分层动力与 BasinKV 曲线"></canvas>
+
+              <div class="rn-stage-gauges">
+                <div class="rn-gauge">
+                  <span>实时吞吐</span>
+                  <strong><em id="rn-poly-tps">88.4</em> tok/s</strong>
+                </div>
+                <div class="rn-gauge">
+                  <span>BasinKV 上下文</span>
+                  <strong id="rn-poly-ctx">128K</strong>
+                </div>
+                <div class="rn-gauge">
+                  <span>Hot VRAM</span>
+                  <strong id="rn-poly-hot">64%</strong>
+                </div>
+                <div class="rn-gauge">
+                  <span>Warm RAM / Cold NVMe</span>
+                  <strong id="rn-poly-wc">28% / 8%</strong>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right 40%: Configurator Option Rows + 56px Circular Swatches -->
+            <div class="rn-config-panel">
+              <div class="rn-config-row">
+                <div class="rn-row-head">
+                  <span class="rn-overline">01 · 选择硬件动力档位 (SWATCH)</span>
+                  <strong id="rn-trim-name">8 GB 显存 · Qwen4-35B-A3B</strong>
+                </div>
+                <div class="rn-swatches" role="tablist" aria-label="硬件动力档位">
+                  <button type="button" class="rn-swatch is-active" role="tab" aria-selected="true" data-tier="8g" title="8 GB 显存 · 128K">
+                    <span>8G</span>
+                  </button>
+                  <button type="button" class="rn-swatch" role="tab" aria-selected="false" data-tier="12g" title="12 GB + 64 GB · 125B">
+                    <span>12G</span>
+                  </button>
+                  <button type="button" class="rn-swatch" role="tab" aria-selected="false" data-tier="24g" title="RTX 4090 D 24 GB + DFlash2">
+                    <span>24G</span>
+                  </button>
+                  <button type="button" class="rn-swatch" role="tab" aria-selected="false" data-tier="m5" title="Apple M5 Ultra 256K">
+                    <span>M5</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="rn-config-row">
+                <span class="rn-overline">02 · 实测吞吐与路由规格</span>
+                <p class="rn-config-desc" id="rn-trim-desc">
+                  Qwen4-35B-A3B 在消费级 8 GB 显存下实测 82–94 tok/s @ 128K；热专家驻留 VRAM，温专家协同 RAM，冷专家零阻塞预取 NVMe。
+                </p>
+              </div>
+
+              <div class="rn-config-row">
+                <span class="rn-overline">03 · 三级分层分配比例</span>
+                <div class="rn-strata-bars">
+                  <div class="rn-sbar-row">
+                    <span>Hot · GPU VRAM</span>
+                    <div class="rn-sbar-track"><div class="rn-sbar-fill is-yellow" id="rn-bar-hot" style="width:64%"></div></div>
+                    <strong id="rn-pct-hot">64%</strong>
+                  </div>
+                  <div class="rn-sbar-row">
+                    <span>Warm · System RAM</span>
+                    <div class="rn-sbar-track"><div class="rn-sbar-fill is-black" id="rn-bar-warm" style="width:28%"></div></div>
+                    <strong id="rn-pct-warm">28%</strong>
+                  </div>
+                  <div class="rn-sbar-row">
+                    <span>Cold · NVMe Prefetch</span>
+                    <div class="rn-sbar-track"><div class="rn-sbar-fill is-ash" id="rn-bar-cold" style="width:8%"></div></div>
+                    <strong id="rn-pct-cold">8%</strong>
+                  </div>
+                </div>
+              </div>
+
+              <div class="rn-config-cta-row">
+                <a href="#install" class="rn-btn rn-btn-primary">按此配置部署本机</a>
+                <a href="#benchmarks" class="rn-btn rn-btn-outline-dark">查看 6 档实测表</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Signature 2-Up Square Promo Tile Band (1 Black Tile + 1 Reserved Sunlight Yellow Tile) -->
+      <section class="rn-promos" id="promos" aria-label="核心技术双拼特写">
+        <div class="rn-container rn-promo-grid">
+          <article class="rn-promo-tile rn-tile-dark">
+            <span class="rn-overline">HERDR-CORE · L1/L2 RESILIENT KERNEL</span>
+            <h3 class="rn-heading-lg">永不断电热升级内核与 24 GB 四级进程归因</h3>
+            <p class="rn-tile-body">
+              L1 桌面壳热更新绝不杀掉正在干活的 Claude Code / Codex / Pi / Antigravity；L2 意外重启无缝断点续跑。内置 WebGL 分屏终端与结构化 Diff 视图，一键安全减压防 OOM。
+            </p>
+            <div class="rn-tile-metrics">
+              <div><strong>L1</strong><span>热升级保活 Agent</span></div>
+              <div><strong>L2</strong><span>断点无缝续跑</span></div>
+              <div><strong>4-Tier</strong><span>24 GB 内存精准归因</span></div>
+            </div>
+          </article>
+
+          <!-- The ONE reserved Sunlight Yellow (#ffed00) accent tile, paired strictly with #000000 ink -->
+          <article class="rn-promo-tile rn-tile-yellow">
+            <span class="rn-overline">MEMORY WIKI · ANOTHER ME · LOCOMO #1</span>
+            <h3 class="rn-heading-lg">95.0% LoCoMo 长程记忆第一：告诉一个，全员都知道</h3>
+            <p class="rn-tile-body">
+              每夜自动将邮件、聊天与会议沉淀为本机纯文本 Markdown 知识图谱（可读、可 grep、可 Git 版本控制）；主动式 Another Me 夜间 Dreaming 递归自学习，安静自动化契约保证无变化 0 Token 零打扰。
+            </p>
+            <div class="rn-tile-actions">
+              <a href="#benchmarks" class="rn-btn rn-btn-secondary-dark">查看 LoCoMo 对比数据</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Module 2: #airlock — Full-Bleed Pure Black Storytelling Band (#000000 + #111111 surface-deep) -->
+      <section class="rn-section rn-bg-black" id="airlock" aria-labelledby="rn-airlock-title">
+        <div class="rn-container">
+          <div class="rn-airlock-head">
+            <div>
+              <span class="rn-overline rn-overline-yellow">PRIVACY AIRLOCK · VOLATILE RAM SCRUBBING</span>
+              <h2 id="rn-airlock-title" class="rn-display-lg rn-text-white">隐私气闸与 Air-Gap 0 B 纯本地硬锁</h2>
+              <p class="rn-body-dark">
+                云端协作前在纯易失内存实时脱敏 API Key、内网 IP 与项目代号，原词永不离机、永不落盘，SSE 流式返回毫秒级原位还原。拉下硬锁即刻进入四进程纯本地离线模式。
+              </p>
+            </div>
+
+            <div class="rn-airgap-cockpit">
+              <button type="button" class="rn-btn rn-btn-outline-light rn-airgap-btn" id="rn-airgap-btn" aria-pressed="false">
+                <span class="rn-led" id="rn-airgap-led"></span>
+                <span id="rn-airgap-text">开启 AIR-GAP 0 B 硬锁</span>
+              </button>
+              <div class="rn-egress-stat">
+                公网出站流量：<strong id="rn-egress-val">1.42 KB (已脱敏)</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="rn-airlock-bar">
+            <div class="rn-pill-row" role="tablist" aria-label="脱敏演练场景">
+              <button type="button" class="rn-pill-chip rn-pill-dark is-active rn-sc-btn" data-sc="0">场景 01 · API Key</button>
+              <button type="button" class="rn-pill-chip rn-pill-dark rn-sc-btn" data-sc="1">场景 02 · 内网 IP (10.24.8.19)</button>
+              <button type="button" class="rn-pill-chip rn-pill-dark rn-sc-btn" data-sc="2">场景 03 · 机密项目代号</button>
+            </div>
+            <button type="button" class="rn-btn rn-btn-outline-light rn-btn-compact" id="rn-airlock-replay">重放 SSE 还原</button>
+          </div>
+
+          <div class="rn-airlock-grid" id="rn-airlock-grid">
+            <article class="rn-deep-card">
+              <div class="rn-deep-head">
+                <span>01 · 本机输入（纯易失 RAM）</span>
+                <span class="rn-deep-tag">ZERO DISK</span>
+              </div>
+              <pre class="rn-code-dark" id="rn-al-raw"></pre>
+            </article>
+
+            <article class="rn-deep-card" id="rn-al-mid-card">
+              <div class="rn-deep-head">
+                <span id="rn-al-mid-title">02 · 外发载荷（占位符隔离）</span>
+                <span class="rn-deep-tag" id="rn-al-mid-tag">SCRUBBED</span>
+              </div>
+              <pre class="rn-code-dark" id="rn-al-masked"></pre>
+            </article>
+
+            <article class="rn-deep-card">
+              <div class="rn-deep-head">
+                <span>03 · SSE 原位还原视图</span>
+                <span class="rn-deep-tag">FILL-NOT-REVEAL</span>
+              </div>
+              <pre class="rn-code-dark" id="rn-al-restored"></pre>
+            </article>
+          </div>
+
+          <div class="rn-audit-bar">
+            <div class="rn-audit-top">
+              <strong>NETWORK ACTIVITY · 五类边界透明审计</strong>
+              <span>Browser Open Kitchen 实时旁观 · 一键 Take Over 人工接管</span>
+            </div>
+            <div class="rn-audit-cells">
+              <div><span>1. 本地推理</span><strong>127.0.0.1 · 18.4 MB/s</strong></div>
+              <div><span>2. 脱敏云端</span><strong id="rn-audit-cloud">1.42 KB (已脱敏)</strong></div>
+              <div><span>3. Memory Wiki</span><strong>0 B (纯本机)</strong></div>
+              <div><span>4. 凭据金库</span><strong>0 B (Fill-Not-Reveal)</strong></div>
+              <div><span>5. 遥测上报</span><strong>0 B (硬阻断)</strong></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Module 3: #benchmarks — Renault White Vehicle-Range Catalogue Grid (0px corners, NO shadow) -->
+      <section class="rn-section rn-bg-white" id="benchmarks" aria-labelledby="rn-bench-title">
+        <div class="rn-container">
+          <div class="rn-bench-header">
+            <div>
+              <span class="rn-overline">HARDWARE RANGE · MEASURED BENCHMARKS</span>
+              <h2 id="rn-bench-title" class="rn-display-lg">6 档消费级硬件实测车型矩阵</h2>
+            </div>
+
+            <div class="rn-pill-row" role="tablist" aria-label="硬件厂商筛选">
+              <button type="button" class="rn-pill-chip is-active rn-hw-filter" data-vendor="all">全部 (6 档)</button>
+              <button type="button" class="rn-pill-chip rn-hw-filter" data-vendor="apple">Apple Mac (3)</button>
+              <button type="button" class="rn-pill-chip rn-hw-filter" data-vendor="nvidia">NVIDIA (3)</button>
+            </div>
+          </div>
+
+          <div class="rn-vehicle-grid" id="rn-vehicle-grid">
+            <!-- Populated by main.ts as authentic Renault 0px vehicle-cards -->
+          </div>
+
+          <!-- Dual Comparison Spec Panels (LoCoMo 95.0% & Linger Benchmark 55.6%) -->
+          <div class="rn-compare-grid">
+            <article class="rn-spec-panel">
+              <div class="rn-spec-head">
+                <div>
+                  <span class="rn-overline">LOCOMO LONG-TERM MEMORY</span>
+                  <h3 class="rn-heading-lg">个人记忆 Wiki 长程评测第一</h3>
+                </div>
+                <div class="rn-big-stat">95.0%</div>
+              </div>
+              <div class="rn-square-bars" id="rn-locomo-bars"></div>
+            </article>
+
+            <article class="rn-spec-panel">
+              <div class="rn-spec-head">
+                <div>
+                  <span class="rn-overline">LINGER BENCHMARK · 36 E2E WORKFLOWS</span>
+                  <h3 class="rn-heading-lg">RTX 5060 8 GB 本机工作流反超云端</h3>
+                </div>
+                <div class="rn-big-stat">55.6% <small>(20/36)</small></div>
+              </div>
+              <div class="rn-square-bars" id="rn-linger-bars"></div>
+              <p class="rn-spec-footnote">
+                对比数据基于 36 项真实端到端工作流测试，Inkling 2 Mini 运行于消费级 RTX 5060 8 GB。
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Module 4: #install — Dealership Delivery Spec, Bottom-Border Command Input & SHA-256 Lock -->
+      <section class="rn-section rn-bg-soft" id="install" aria-labelledby="rn-install-title">
+        <div class="rn-container">
+          <div class="rn-section-head">
+            <span class="rn-overline">DELIVERY &amp; VERIFICATION · ED25519 FAIL-CLOSED</span>
+            <h2 id="rn-install-title" class="rn-display-lg">全端一行部署与 SHA-256 载荷审批</h2>
+          </div>
+
+          <div class="rn-install-grid">
+            <!-- Left: 4-Platform Installer + Dry-Run Verification -->
+            <div class="rn-delivery-card">
+              <div class="rn-delivery-top">
+                <div class="rn-pill-row" role="tablist" aria-label="平台选择">
+                  <button type="button" class="rn-pill-chip is-active rn-os-btn" data-os="macos">macOS</button>
+                  <button type="button" class="rn-pill-chip rn-os-btn" data-os="windows">Windows</button>
+                  <button type="button" class="rn-pill-chip rn-os-btn" data-os="linux">Linux</button>
+                  <button type="button" class="rn-pill-chip rn-os-btn" data-os="mobile">Mobile</button>
+                </div>
+                <span class="rn-pkg-tag" id="rn-os-pkg">Apple Silicon (.dmg)</span>
+              </div>
+
+              <!-- Renault Signature Bottom-Border-Only Text Input Command Bar -->
+              <div class="rn-cmd-input-row">
+                <input
+                  type="text"
+                  readonly
+                  id="rn-cmd-input"
+                  class="rn-text-input"
+                  aria-label="安装命令"
+                  value="curl -fsSL https://lingerx.oldwinter.top/install.sh | sh"
+                />
+                <button type="button" class="rn-btn rn-btn-primary" id="rn-copy-btn">复制命令</button>
+              </div>
+
+              <div class="rn-cmd-meta">
+                <span id="rn-os-note">免 sudo · 强制 SHA-256 · 升级保留 ~/.lingerx</span>
+                <strong id="rn-copy-toast" aria-live="polite"></strong>
+              </div>
+
+              <div class="rn-dryrun-head">
+                <button type="button" class="rn-btn rn-btn-secondary-dark" id="rn-dryrun-btn">
+                  执行 LINGERX_DRY_RUN=1 边缘验签
+                </button>
+                <span class="rn-overline">CLOUDFLARE WORKER ED25519</span>
+              </div>
+
+              <pre class="rn-terminal-box" id="rn-dryrun-log">$ LINGERX_DRY_RUN=1 curl -fsSL https://lingerx.oldwinter.top/install.sh | sh
+[pubkey] a567f3d300e29dcfae274629069c93f36d3f33f96fb941ef67596518fb151f2c
+点击上方黑色按钮播放零副作用 Fail-Closed 验签预检…</pre>
+            </div>
+
+            <!-- Right: SHA-256 Payload Hash Lock Approval Card -->
+            <div class="rn-delivery-card">
+              <div class="rn-approval-top">
+                <div>
+                  <span class="rn-overline">OUTBOUND PAYLOAD HASH LOCK</span>
+                  <h3 class="rn-heading-md">外发前 SHA-256 载荷哈希审批卡</h3>
+                </div>
+                <span class="rn-status-tag" id="rn-hash-badge">SEALED · 待审批</span>
+              </div>
+
+              <div class="rn-payload-frame">
+                <div class="rn-payload-head">
+                  <span>Agent #04 (Codex) → 外部发布接口</span>
+                  <strong id="rn-diff-label">0-BIT DIFF</strong>
+                </div>
+                <pre class="rn-payload-pre" id="rn-payload-pre"></pre>
+              </div>
+
+              <div class="rn-hash-grid">
+                <div class="rn-hash-cell">
+                  <span>锁定基准 SHA-256</span>
+                  <code id="rn-hash-expected"></code>
+                </div>
+                <div class="rn-hash-cell" id="rn-hash-actual-cell">
+                  <span>实时校验 SHA-256</span>
+                  <code id="rn-hash-actual"></code>
+                </div>
+              </div>
+
+              <div class="rn-approval-actions">
+                <button type="button" class="rn-btn rn-btn-primary" id="rn-approve-btn">校验并批准放行</button>
+                <button type="button" class="rn-btn rn-btn-outline-dark" id="rn-tamper-btn">模拟 1 字节篡改熔断</button>
+                <button type="button" class="rn-btn rn-btn-outline-dark" id="rn-reset-btn">重置</button>
+              </div>
+
+              <div class="rn-approval-result" id="rn-approval-result" role="status" aria-live="polite">
+                批准前实时重算载荷 SHA-256：1-bit 变动即刻触发 Fail-Closed 熔断。
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Stark Pure Black Footer (#000000, 64px 24px, rgba(255,255,255,0.16) divider) -->
+    <footer class="rn-footer" role="contentinfo">
+      <div class="rn-container">
+        <div class="rn-footer-grid">
+          <div class="rn-footer-col">
+            <div class="rn-footer-brand">
+              <svg viewBox="0 0 36 44" width="24" height="30" fill="none" aria-hidden="true">
+                <path d="M18 2L34 22L18 42L2 22Z" stroke="#ffffff" stroke-width="2.4" />
+                <path d="M18 9L28 22L18 35L8 22Z" stroke="#ffffff" stroke-width="2.2" />
+                <path d="M18 16L22.5 22L18 28L13.5 22Z" fill="#ffed00" />
+              </svg>
+              <span>LINGERX v0.13.0</span>
+            </div>
+            <p class="rn-footer-desc">
+              Your agents. Your machine. Your rules. Modified Apache 2.0 开源协议，面向个人与工程团队的本地 AI 算力主权桌面平台。
+            </p>
+          </div>
+
+          <div class="rn-footer-col">
+            <h4>核心引擎</h4>
+            <a href="#polystrata">PolyStrata + BasinKV 配置器</a>
+            <a href="#airlock">Privacy Airlock 0 B 硬锁</a>
+            <a href="#benchmarks">6 档消费级硬件实测</a>
+            <a href="#promos">Herdr-Core &amp; 95.0% Wiki</a>
+          </div>
+
+          <div class="rn-footer-col">
+            <h4>官方与合规</h4>
+            <a href="https://lingerx.oldwinter.top" target="_blank" rel="noreferrer">lingerx.oldwinter.top</a>
+            <a href="https://github.com/oldwinter/linger" target="_blank" rel="noreferrer">github.com/oldwinter/linger</a>
+            <a href="#install">Ed25519 Fail-Closed 验签</a>
+            <a href="#install">SHA-256 载荷审批卡</a>
+          </div>
+        </div>
+
+        <div class="rn-footer-bottom">
+          <span>Modified Apache 2.0 · 上游 Linger 版权声明：&copy; 2026 SIMPLEX AI TECHNOLOGIES PTE. LTD.</span>
+          <span>DESIGN.md 来源：voltagent/awesome-design-md · getdesign.md · renault</span>
+        </div>
+      </div>
+    </footer>
+
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>
