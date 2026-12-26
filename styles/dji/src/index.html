@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LingerX v0.13.0 · DJI Precision Showroom Edition</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230070d5'/%3E%3Cpath d='M7 21L12 11h13l-2 4h-8.2l-3.1 6H7z' fill='%23ffffff'/%3E%3Ccircle cx='21' cy='20' r='2.5' fill='%23ffffff'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- DJI Announcement Bar (#fafafa) -->
+  <div class="dji-announce" id="announce-bar">
+    <div class="dji-container dji-announce-inner">
+      <span>LingerX v0.13.0 Ed25519 签名桌面正式版发布 · 消费级 12 GB 显卡直跑 125B 本地模型，零云端 Token 费（¥0.00）。</span>
+      <a href="#install" class="dji-text-link">立即获取 ›</a>
+    </div>
+  </div>
+
+  <!-- DJI Top Navigation Bar (64px white #ffffff) -->
+  <header class="dji-nav" id="dji-nav">
+    <div class="dji-container dji-nav-inner">
+      <a href="#hero" class="dji-logo" aria-label="LingerX Home">
+        <span class="dji-wordmark">LINGERX</span>
+        <span class="dji-care-tag">v0.13.0</span>
+      </a>
+
+      <nav class="dji-nav-links" aria-label="主导航">
+        <a href="#showroom" class="dji-nav-link">核心矩阵</a>
+        <a href="#polystrata" class="dji-nav-link">PolyStrata 算力舱</a>
+        <a href="#airlock" class="dji-nav-link">Privacy Airlock</a>
+        <a href="#benchmarks" class="dji-nav-link">硬件对比</a>
+        <a href="#install" class="dji-nav-link">原生部署</a>
+      </nav>
+
+      <div class="dji-nav-right">
+        <span class="dji-region-pill" aria-label="本地运行状态">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"></circle>
+            <path d="M3 12h18M12 3a13 13 0 0 1 0 18M12 3a13 13 0 0 0 0 18"></path>
+          </svg>
+          <span>Local · 0 B Cloud</span>
+        </span>
+        <a href="#install" class="dji-store-pill">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16"></path>
+          </svg>
+          <span>获取安装包</span>
+        </a>
+        <button type="button" class="dji-burger" id="dji-burger" aria-label="展开导航" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+    <div class="dji-mobile-nav" id="dji-mobile-nav" hidden>
+      <a href="#showroom">核心矩阵</a>
+      <a href="#polystrata">PolyStrata 算力舱</a>
+      <a href="#airlock">Privacy Airlock</a>
+      <a href="#benchmarks">硬件对比</a>
+      <a href="#install">原生部署</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. FULL-BLEED PRECISION AERIAL-OPTICS HERO CAROUSEL -->
+    <section class="dji-hero" id="hero">
+      <canvas id="dji-hero-canvas" aria-label="精密三轴云台算力地平线与光学遥测场"></canvas>
+      <div class="dji-hero-scrim" aria-hidden="true"></div>
+
+      <div class="dji-container dji-hero-content">
+        <div class="dji-hero-left">
+          <div class="dji-hero-kicker" id="hero-slide-kicker">FLAGSHIP LOCAL INTELLIGENCE · ED25519 SIGNED</div>
+          <h1 class="dji-hero-title" id="hero-slide-title">
+            你的 AI 团队，<br />
+            跑在自己电脑上，<br />
+            按你的规矩办事。
+          </h1>
+          <p class="dji-hero-sub" id="hero-slide-sub">
+            Your agents. Your machine. Your rules. 12 GB 显卡直驱 125B Claude 级本地大脑，95.0% LoCoMo 个人记忆 Wiki，与易失 RAM 隐私气闸。
+          </p>
+
+          <div class="dji-hero-actions">
+            <a href="#install" class="dji-hero-ghost is-solid">一键部署 v0.13.0 ›</a>
+            <a href="#polystrata" class="dji-hero-ghost">探索 PolyStrata 399 tok/s ›</a>
+          </div>
+        </div>
+
+        <!-- Calm Right-Side Precision Telemetry Overlay (spec-value style) -->
+        <div class="dji-hero-specs">
+          <div class="dji-hero-spec">
+            <div class="dji-hspec-val">399 tok/s</div>
+            <div class="dji-hspec-cap">4090 D 24 GB · DFlash2 峰值</div>
+          </div>
+          <div class="dji-hero-spec">
+            <div class="dji-hspec-val">95.0%</div>
+            <div class="dji-hspec-cap">LoCoMo 个人记忆基准第一</div>
+          </div>
+          <div class="dji-hero-spec">
+            <div class="dji-hspec-val">0 B</div>
+            <div class="dji-hspec-cap">Air-Gap 四进程纯本地硬锁</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DJI Carousel Slide Switcher Bar -->
+      <div class="dji-container dji-hero-slides" role="tablist" aria-label="焦点展示切换">
+        <button type="button" class="dji-slide-btn is-active" data-hero-slide="0" role="tab" aria-selected="true">
+          <span class="slide-idx">01</span>
+          <span class="slide-name">PolyStrata 125B 本地大脑</span>
+          <i class="slide-bar"></i>
+        </button>
+        <button type="button" class="dji-slide-btn" data-hero-slide="1" role="tab" aria-selected="false">
+          <span class="slide-idx">02</span>
+          <span class="slide-name">95.0% LoCoMo Memory Wiki</span>
+          <i class="slide-bar"></i>
+        </button>
+        <button type="button" class="dji-slide-btn" data-hero-slide="2" role="tab" aria-selected="false">
+          <span class="slide-idx">03</span>
+          <span class="slide-name">Privacy Airlock 0 B 气闸</span>
+          <i class="slide-bar"></i>
+        </button>
+      </div>
+    </section>
+
+    <!-- 2. SIGNATURE DJI 2-UP SQUARE-CORNERED STUDIO PRODUCT TILES (0px corners, 16px white gutters, #f5f5f5 fog) -->
+    <section class="dji-showroom" id="showroom">
+      <div class="dji-tile-grid">
+        <!-- Tile 1: PolyStrata -->
+        <article class="dji-product-tile reveal-item">
+          <div class="dji-tile-head">
+            <span class="dji-tier-eyebrow">Flagship · Local MoE Engine</span>
+            <h2 class="dji-tile-wordmark">PolyStrata + BasinKV</h2>
+            <p class="dji-tile-desc">12 GB 显卡跑 125B 达 45.5 tok/s · 8 GB 显卡 128K 飙至 94 tok/s</p>
+            <div class="dji-tile-ctas">
+              <a href="#polystrata" class="dji-btn-primary">进入算力舱</a>
+              <a href="#benchmarks" class="dji-btn-outline">实测数据</a>
+            </div>
+          </div>
+          <div class="dji-tile-render" aria-hidden="true">
+            <svg viewBox="0 0 460 190" fill="none">
+              <defs>
+                <radialGradient id="djiGlow1" cx="50%" cy="62%" r="48%">
+                  <stop offset="0%" stop-color="#0070d5" stop-opacity="0.16" />
+                  <stop offset="100%" stop-color="#f5f5f5" stop-opacity="0" />
+                </radialGradient>
+              </defs>
+              <ellipse cx="230" cy="145" rx="185" ry="34" fill="url(#djiGlow1)" />
+              <rect x="64" y="34" width="332" height="28" fill="#ffffff" stroke="#d9d9d9" />
+              <rect x="74" y="42" width="160" height="12" fill="#0070d5" />
+              <text x="246" y="52" fill="#262626" font-size="11" font-family="Open Sans, sans-serif">GPU VRAM · Hot Experts</text>
+              <rect x="86" y="76" width="288" height="28" fill="#ffffff" stroke="#d9d9d9" />
+              <rect x="96" y="84" width="118" height="12" fill="#1890ff" fill-opacity="0.7" />
+              <text x="226" y="94" fill="#595959" font-size="11" font-family="Open Sans, sans-serif">System RAM · Warm Layer</text>
+              <rect x="110" y="118" width="240" height="28" fill="#ffffff" stroke="#d9d9d9" />
+              <rect x="120" y="126" width="76" height="12" fill="#8c8c8c" />
+              <text x="208" y="136" fill="#8c8c8c" font-size="11" font-family="Open Sans, sans-serif">NVMe · Zero-Block DMA</text>
+            </svg>
+          </div>
+        </article>
+
+        <!-- Tile 2: Memory Wiki & Another Me -->
+        <article class="dji-product-tile reveal-item">
+          <div class="dji-tile-head">
+            <span class="dji-tier-eyebrow">Rank #1 · LoCoMo 95.0%</span>
+            <h2 class="dji-tile-wordmark">Memory Wiki &amp; Another Me</h2>
+            <p class="dji-tile-desc">告诉一个助手，全员都知道 · 每夜沉淀本机纯文本 Markdown 图谱</p>
+            <div class="dji-tile-ctas">
+              <a href="#benchmarks" class="dji-btn-primary">查看 95.0% 基准</a>
+              <a href="#kernel" class="dji-card-link">Dreaming 安静契约 ›</a>
+            </div>
+          </div>
+          <div class="dji-tile-render" aria-hidden="true">
+            <svg viewBox="0 0 460 190" fill="none">
+              <circle cx="230" cy="94" r="62" stroke="#d9d9d9" stroke-dasharray="4 4" />
+              <circle cx="230" cy="94" r="34" fill="#ffffff" stroke="#0070d5" stroke-width="2" />
+              <text x="230" y="92" text-anchor="middle" fill="#262626" font-size="13" font-weight="600" font-family="Open Sans, sans-serif">95.0%</text>
+              <text x="230" y="108" text-anchor="middle" fill="#8c8c8c" font-size="9.5" font-family="Open Sans, sans-serif">Markdown Wiki</text>
+              <g font-size="10.5" font-family="Open Sans, sans-serif" fill="#333333">
+                <rect x="38" y="34" width="106" height="28" fill="#ffffff" stroke="#d9d9d9" />
+                <text x="91" y="52" text-anchor="middle">Claude Code</text>
+                <rect x="316" y="34" width="106" height="28" fill="#ffffff" stroke="#d9d9d9" />
+                <text x="369" y="52" text-anchor="middle">Codex</text>
+                <rect x="38" y="128" width="106" height="28" fill="#ffffff" stroke="#d9d9d9" />
+                <text x="91" y="146" text-anchor="middle">Pi Agent</text>
+                <rect x="316" y="128" width="106" height="28" fill="#ffffff" stroke="#d9d9d9" />
+                <text x="369" y="146" text-anchor="middle">Antigravity</text>
+              </g>
+              <path d="M144 48L198 78M316 48L262 78M144 142L198 110M316 142L262 110" stroke="#0070d5" stroke-width="1.2" stroke-opacity="0.55" />
+            </svg>
+          </div>
+        </article>
+
+        <!-- Tile 3: Privacy Airlock -->
+        <article class="dji-product-tile reveal-item">
+          <div class="dji-tile-head">
+            <span class="dji-tier-eyebrow">Advanced · Volatile RAM Boundary</span>
+            <h2 class="dji-tile-wordmark">Privacy Airlock</h2>
+            <p class="dji-tile-desc">纯易失内存双向脱敏与 SSE 还原 · 一键拉闸 Air-Gap 0 B 纯本地硬锁</p>
+            <div class="dji-tile-ctas">
+              <a href="#airlock" class="dji-btn-primary">打开隐私沙盒</a>
+              <a href="#airlock" class="dji-card-link">五类流量审计 ›</a>
+            </div>
+          </div>
+          <div class="dji-tile-render" aria-hidden="true">
+            <svg viewBox="0 0 460 190" fill="none">
+              <rect x="44" y="52" width="112" height="84" fill="#ffffff" stroke="#d9d9d9" />
+              <text x="100" y="84" text-anchor="middle" fill="#262626" font-size="11.5" font-weight="600">易失 RAM 原文</text>
+              <text x="100" y="106" text-anchor="middle" fill="#be4e04" font-size="10.5" font-family="JetBrains Mono, monospace">10.24.8.19</text>
+              <rect x="174" y="42" width="112" height="104" fill="#262626" />
+              <text x="230" y="82" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="600">AIRLOCK</text>
+              <text x="230" y="102" text-anchor="middle" fill="#1890ff" font-size="10.5" font-family="JetBrains Mono, monospace">{{LX_IP_01}}</text>
+              <text x="230" y="124" text-anchor="middle" fill="#b3b3b3" font-size="9.5">0 B Plaintext Leak</text>
+              <rect x="304" y="52" width="112" height="84" fill="#ffffff" stroke="#0070d5" stroke-width="1.5" />
+              <text x="360" y="84" text-anchor="middle" fill="#262626" font-size="11.5" font-weight="600">SSE 原位还原</text>
+              <text x="360" y="106" text-anchor="middle" fill="#0070d5" font-size="10.5" font-family="JetBrains Mono, monospace">0.4 ms</text>
+              <path d="M156 94H174M286 94H304" stroke="#0070d5" stroke-width="2" />
+            </svg>
+          </div>
+        </article>
+
+        <!-- Tile 4: Herdr-Core L1/L2 -->
+        <article class="dji-product-tile reveal-item">
+          <div class="dji-tile-head">
+            <span class="dji-tier-eyebrow">Always-On · L1/L2 Kernel</span>
+            <h2 class="dji-tile-wordmark">Herdr-Core 永不断电内核</h2>
+            <p class="dji-tile-desc">L1 桌面壳热升级保活 · L2 意外重启续跑 · 24 GB 四级进程归因防 OOM</p>
+            <div class="dji-tile-ctas">
+              <a href="#kernel" class="dji-btn-outline">查看内核归因</a>
+              <a href="#install" class="dji-card-link">Ed25519 验签 ›</a>
+            </div>
+          </div>
+          <div class="dji-tile-render" aria-hidden="true">
+            <svg viewBox="0 0 460 190" fill="none">
+              <rect x="52" y="38" width="356" height="114" fill="#ffffff" stroke="#d9d9d9" />
+              <rect x="52" y="38" width="356" height="24" fill="#f7f9fa" />
+              <circle cx="68" cy="50" r="3.5" fill="#d9d9d9" />
+              <circle cx="80" cy="50" r="3.5" fill="#d9d9d9" />
+              <circle cx="92" cy="50" r="3.5" fill="#0070d5" />
+              <text x="110" y="54" fill="#595959" font-size="10" font-family="JetBrains Mono, monospace">herdr-core · L1 Hot-Reload · L2 Checkpoint</text>
+              <rect x="68" y="76" width="150" height="60" fill="#f6f8f9" />
+              <text x="80" y="96" fill="#262626" font-size="11" font-weight="600">WebGL 分屏终端</text>
+              <text x="80" y="116" fill="#595959" font-size="10">活跃 Agent 0 中断</text>
+              <rect x="232" y="76" width="160" height="60" fill="#deeafd" />
+              <text x="244" y="96" fill="#0060ef" font-size="11" font-weight="600">Browser Open Kitchen</text>
+              <text x="244" y="116" fill="#333333" font-size="10">实时旁观 · 一键 Take Over</text>
+            </svg>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3. POLYSTRATA + BASINKV STORE CONFIGURATOR (#polystrata) -->
+    <section class="dji-section" id="polystrata">
+      <div class="dji-container">
+        <div class="dji-sec-center reveal-item">
+          <span class="dji-tier-eyebrow">Flagship Compute Architecture</span>
+          <h2 class="dji-display">PolyStrata MoE + BasinKV 实时路由舱</h2>
+          <p class="dji-sec-lead">
+            在右侧选择你的消费级硬件档位，左侧纯黑媒体视窗将实时演绎热/温/冷专家轨道调度与 128K–256K BasinKV 稀疏显存曲线。
+          </p>
+        </div>
+
+        <div class="dji-store-split reveal-item">
+          <!-- Left: Square Black Media Tile (#000000, 0px corners) with Media Toggle Pill -->
+          <div class="dji-media-stage">
+            <div class="dji-media-topbar">
+              <div class="dji-media-meta">
+                <span class="dji-media-badge" id="poly-stage-badge">BASINKV · 128K</span>
+                <strong id="poly-stage-model">Qwen4-35B-A3B</strong>
+              </div>
+              <div class="dji-media-toggles" role="tablist" aria-label="可视化模式切换">
+                <button type="button" class="dji-media-toggle is-active" data-poly-view="orbit" role="tab" aria-selected="true">专家路由轨道</button>
+                <button type="button" class="dji-media-toggle" data-poly-view="curve" role="tab" aria-selected="false">BasinKV 曲线</button>
+              </div>
+            </div>
+
+            <div class="dji-media-canvas-wrap">
+              <canvas id="dji-poly-canvas" aria-label="PolyStrata 精密光学云台式 MoE 专家路由与 BasinKV 稀疏曲线"></canvas>
+            </div>
+
+            <div class="dji-media-metrics">
+              <div class="dji-mm-item">
+                <span class="dji-mm-cap">实时吞吐</span>
+                <strong class="dji-mm-val" id="dji-poly-tps">88.4 tok/s</strong>
+              </div>
+              <div class="dji-mm-item">
+                <span class="dji-mm-cap">实测区间</span>
+                <strong class="dji-mm-val is-sm" id="dji-poly-range">82–94 tok/s @ 128K</strong>
+              </div>
+              <div class="dji-mm-item">
+                <span class="dji-mm-cap">云端 Token 费</span>
+                <strong class="dji-mm-val is-blue">¥0.00</strong>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: DJI Store 8px Option Cards + 2px #0060ef Selected Ring + #fa8c16 Corner Badge -->
+          <div class="dji-purchase-col">
+            <div class="dji-col-title-row">
+              <h3 class="dji-subhead">选择硬件配置档位</h3>
+              <span class="dji-care-tag">LOCAL · ZERO CLOUD</span>
+            </div>
+
+            <div class="dji-option-list" role="radiogroup" aria-label="PolyStrata 4 档真实硬件">
+              <button type="button" class="dji-option-card is-selected" data-dji-tier="gpu8" role="radio" aria-checked="true">
+                <div class="opt-main">
+                  <div class="opt-title">消费级 8 GB 显存 · 128K</div>
+                  <div class="opt-desc">Qwen4-35B-A3B · BasinKV 稀疏卸载</div>
+                </div>
+                <div class="opt-val">82–94 tok/s</div>
+              </button>
+
+              <button type="button" class="dji-option-card" data-dji-tier="gpu12" role="radio" aria-checked="false">
+                <div class="opt-main">
+                  <div class="opt-title">RTX 3060 12 GB + 64 GB RAM</div>
+                  <div class="opt-desc">125B Claude 级 Qwen3.8-Flash-Next 三级协同</div>
+                </div>
+                <div class="opt-val">45.5 tok/s</div>
+              </button>
+
+              <button type="button" class="dji-option-card" data-dji-tier="gpu24" role="radio" aria-checked="false">
+                <span class="dji-option-badge">DFlash2 峰值</span>
+                <div class="opt-main">
+                  <div class="opt-title">RTX 4090 D 24 GB · 256K</div>
+                  <div class="opt-desc">常规 131–191 tok/s · 开启 DFlash2 投机解码直冲 399 tok/s</div>
+                </div>
+                <div class="opt-val">399 tok/s</div>
+              </button>
+
+              <button type="button" class="dji-option-card" data-dji-tier="m5" role="radio" aria-checked="false">
+                <div class="opt-main">
+                  <div class="opt-title">Apple M5 Ultra · 256K</div>
+                  <div class="opt-desc">统一高带宽内存 · 零 PCIe 搬运稳定长程推理</div>
+                </div>
+                <div class="opt-val">105 tok/s</div>
+              </button>
+            </div>
+
+            <!-- DJI Store Benefits Panel (#f6f8f9, 8px) -->
+            <div class="dji-benefits-panel" id="dji-poly-benefits">
+              <div class="ben-row"><span>热专家 (GPU VRAM)</span><strong id="ben-vram">6.8 / 8.0 GB</strong></div>
+              <div class="ben-row"><span>温专家 (System RAM)</span><strong id="ben-ram">14.2 GB 零拷贝</strong></div>
+              <div class="ben-row"><span>冷专家 (NVMe DMA)</span><strong id="ben-nvme">按需零阻塞 0 ms</strong></div>
+              <div class="ben-row"><span>BasinKV 稀疏压缩</span><strong id="ben-kv">128K · 显存节省 76%</strong></div>
+            </div>
+
+            <!-- Twin Store Pills: Add-to-Cart Tint (#deeafd) + Store Buy (#0060ef) -->
+            <div class="dji-store-actions">
+              <button type="button" class="dji-btn-store-cart" id="dji-dflash-btn">切换 DFlash2 投机解码</button>
+              <a href="#install" class="dji-btn-store-buy">部署此本地引擎</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. PRIVACY AIRLOCK FLY-SAFE SANDBOX (#airlock) -->
+    <section class="dji-section dji-section-soft" id="airlock">
+      <div class="dji-container">
+        <div class="dji-sec-center reveal-item">
+          <span class="dji-tier-eyebrow">Fly Safe Boundary · Zero Plaintext Egress</span>
+          <h2 class="dji-display">Privacy Airlock 隐私气闸与透明流量边界</h2>
+          <p class="dji-sec-lead">
+            云端调用前在纯易失 RAM 双向脱敏 API Key、内网 IP 与项目代号，SSE 流式毫秒还原。随时开启 <strong>Air-Gap 0 B 四进程纯本地硬锁</strong>，切断一切公网出站。
+          </p>
+        </div>
+
+        <!-- DJI Comparison-Tabs Bar + Air-Gap Dark Pill Switch -->
+        <div class="dji-airlock-bar reveal-item">
+          <div class="dji-tabs-track" role="tablist" aria-label="脱敏实景切换">
+            <button type="button" class="dji-tab-btn is-active" data-dji-scene="0" role="tab" aria-selected="true">生产密钥 + 内网 IP 10.24.8.19</button>
+            <button type="button" class="dji-tab-btn" data-dji-scene="1" role="tab" aria-selected="false">Fill-Not-Reveal 凭据代填</button>
+            <button type="button" class="dji-tab-btn" data-dji-scene="2" role="tab" aria-selected="false">机密项目审计与知识库</button>
+          </div>
+
+          <button type="button" class="dji-dark-pill" id="dji-airgap-btn" aria-pressed="false">
+            <i class="dji-airgap-dot"></i>
+            <span id="dji-airgap-text">开启 Air-Gap 0 B 纯本地硬锁</span>
+          </button>
+        </div>
+
+        <!-- 3 Square-Cornered Telemetry Tiles (0px radius per DJI showroom rule) -->
+        <div class="dji-airlock-grid reveal-item">
+          <article class="dji-square-card">
+            <div class="sq-head">
+              <span class="dji-tile-eyebrow">01 · Volatile RAM Input</span>
+              <span class="sq-tag">永不落盘</span>
+            </div>
+            <h3 class="dji-title-md">本地易失内存原词</h3>
+            <pre class="dji-mono-box" id="dji-al-raw"></pre>
+          </article>
+
+          <article class="dji-square-card" id="dji-al-mid-card">
+            <div class="sq-head">
+              <span class="dji-tile-eyebrow" id="dji-al-mid-eyebrow">02 · Sanitized Egress</span>
+              <span class="sq-tag is-blue" id="dji-al-mid-tag">占位符放行</span>
+            </div>
+            <h3 class="dji-title-md" id="dji-al-mid-title">云端可见脱敏载荷</h3>
+            <pre class="dji-mono-box" id="dji-al-sanitized"></pre>
+          </article>
+
+          <article class="dji-square-card">
+            <div class="sq-head">
+              <span class="dji-tile-eyebrow">03 · SSE Stream Restore</span>
+              <span class="sq-tag is-ok" id="dji-al-res-tag">0.4 ms 还原</span>
+            </div>
+            <h3 class="dji-title-md">本机毫秒级原位还原</h3>
+            <pre class="dji-mono-box" id="dji-al-restored"></pre>
+          </article>
+        </div>
+
+        <!-- Five-Category Network Activity Spec Strip -->
+        <div class="dji-audit-strip reveal-item">
+          <div class="dji-audit-top">
+            <div>
+              <h3 class="dji-subhead">Network Activity · 五类边界透明审计</h3>
+              <p class="dji-ui-muted">按进程与目的实时统计出站字节。Browser Open Kitchen 支持全程旁观与一键 Take Over。</p>
+            </div>
+            <div class="dji-audit-counter">
+              <span class="dji-spec-caption">当前公网出站总量</span>
+              <div class="dji-spec-value" id="dji-egress-val">1,428 B</div>
+            </div>
+          </div>
+
+          <div class="dji-audit-table" id="dji-audit-table">
+            <div class="dji-arow" data-egress="cloud">
+              <span class="ar-name">01 · 云端推理代理 (lingerx-airlockd)</span>
+              <span class="ar-status is-active">易失脱敏放行</span>
+              <span class="ar-val">1,180 B</span>
+            </div>
+            <div class="dji-arow" data-egress="cloud">
+              <span class="ar-name">02 · Browser Open Kitchen (lingerx-browserd)</span>
+              <span class="ar-status is-active">Fill-Not-Reveal 托管</span>
+              <span class="ar-val">248 B</span>
+            </div>
+            <div class="dji-arow" data-egress="local">
+              <span class="ar-name">03 · PolyStrata 本地推理 (polystrata-worker)</span>
+              <span class="ar-status is-local">127.0.0.1 纯本地</span>
+              <span class="ar-val">0 B</span>
+            </div>
+            <div class="dji-arow" data-egress="local">
+              <span class="ar-name">04 · Memory Wiki 图谱索引 (wikid-indexer)</span>
+              <span class="ar-status is-local">本机纯文本 Markdown</span>
+              <span class="ar-val">0 B</span>
+            </div>
+            <div class="dji-arow" data-egress="cloud">
+              <span class="ar-name">05 · 遥测与第三方上报 (egress-guard)</span>
+              <span class="ar-status is-blocked">永久阻断</span>
+              <span class="ar-val">0 B</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. DJI POPULAR COMPARISONS STYLE BENCHMARKS (#benchmarks) -->
+    <section class="dji-section" id="benchmarks">
+      <div class="dji-container">
+        <div class="dji-sec-center reveal-item">
+          <span class="dji-tier-eyebrow">Verified Consumer Hardware</span>
+          <h2 class="dji-display">消费级硬件实测对比与 LoCoMo 95.0% 基准</h2>
+          <p class="dji-sec-lead">
+            平静、透明、可复现的实测规格。切换筛选全部 6 档 Mac 与 NVIDIA 硬件，并直击 LingerX 在 LoCoMo 与 36 项工作流中的真实得分。
+          </p>
+        </div>
+
+        <div class="dji-bench-tabs reveal-item" role="tablist" aria-label="硬件平台筛选">
+          <button type="button" class="dji-tab-btn is-active" data-bench-filter="all" role="tab" aria-selected="true">全部 6 档硬件</button>
+          <button type="button" class="dji-tab-btn" data-bench-filter="mac" role="tab" aria-selected="false">Apple Mac 统一内存 (3)</button>
+          <button type="button" class="dji-tab-btn" data-bench-filter="nvidia" role="tab" aria-selected="false">NVIDIA 消费级独显 (3)</button>
+        </div>
+
+        <!-- DJI Spec-Column Comparison Grid -->
+        <div class="dji-spec-grid reveal-item" id="dji-spec-grid"></div>
+
+        <!-- LoCoMo 95.0% & Linger Benchmark 55.6% (20/36) Two-Up Explore Cards -->
+        <div class="dji-bench-pair reveal-item">
+          <article class="dji-compare-box">
+            <div class="cb-head">
+              <div>
+                <span class="dji-tier-eyebrow">Memory Benchmark #1</span>
+                <h3 class="dji-heading">LoCoMo 长程记忆准确率</h3>
+              </div>
+              <div class="dji-spec-value is-blue-val">95.0%</div>
+            </div>
+            <div class="dji-bar-stack">
+              <div class="dbs-row is-first">
+                <div class="dbs-meta"><strong>LingerX Memory Wiki</strong><span>95.0%</span></div>
+                <div class="dbs-track"><div class="dbs-fill" style="width: 95%"></div></div>
+              </div>
+              <div class="dbs-row">
+                <div class="dbs-meta"><span>Zep</span><span>94.7%</span></div>
+                <div class="dbs-track"><div class="dbs-fill" style="width: 94.7%"></div></div>
+              </div>
+              <div class="dbs-row">
+                <div class="dbs-meta"><span>Mem0</span><span>92.5%</span></div>
+                <div class="dbs-track"><div class="dbs-fill" style="width: 92.5%"></div></div>
+              </div>
+              <div class="dbs-row">
+                <div class="dbs-meta"><span>Hindsight</span><span>92.0%</span></div>
+                <div class="dbs-track"><div class="dbs-fill" style="width: 92%"></div></div>
+              </div>
+              <div class="dbs-row">
+                <div class="dbs-meta"><span>GPT-4o-mini</span><span>72.9%</span></div>
+                <div class="dbs-track"><div class="dbs-fill" style="width: 72.9%"></div></div>
+              </div>
+              <div class="dbs-row">
+                <div class="dbs-meta"><span>OpenAI Memory</span><span>52.9%</span></div>
+                <div class="dbs-track"><div class="dbs-fill" style="width: 52.9%"></div></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="dji-compare-box">
+            <div class="cb-head">
+              <div>
+                <span class="dji-tier-eyebrow">36 Real End-to-End Workflows</span>
+                <h3 class="dji-heading">Linger Benchmark 实测</h3>
+              </div>
+              <div class="dji-spec-value is-blue-val">55.6%</div>
+            </div>
+            <p class="dji-ui-muted">
+              消费级本地 RTX 5060 8 GB 运行 <strong>Inkling 2 Mini</strong> 拿下 <strong>20 / 36</strong> 项真实工作流，大幅超越云端对照组。
+            </p>
+            <div class="dji-bar-stack">
+              <div class="dbs-row is-first">
+                <div class="dbs-meta"><strong>Inkling 2 Mini (本地 RTX 5060 8 GB)</strong><span>55.6% (20/36)</span></div>
+                <div class="dbs-track"><div class="dbs-fill" style="width: 55.6%"></div></div>
+              </div>
+              <div class="dbs-row">
+                <div class="dbs-meta"><span>GPT-5.6-Sol</span><span>41.7%</span></div>
+                <div class="dbs-track"><div class="dbs-fill" style="width: 41.7%"></div></div>
+              </div>
+              <div class="dbs-row">
+                <div class="dbs-meta"><span>GPT-5.6-Luna</span><span>22.2%</span></div>
+                <div class="dbs-track"><div class="dbs-fill" style="width: 22.2%"></div></div>
+              </div>
+            </div>
+            <div class="dji-footnote-inline">
+              注：全部数据源自 LingerX v0.13.0 公开核验基线，本地运行期间云端 Token 支出 ¥0.00。
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. DJI FEATURE-LINK BAND (#f7f9fa) FOR KERNEL L1/L2 + 24 GB RAM ATTRIBUTION -->
+    <section class="dji-feature-band" id="kernel">
+      <div class="dji-container">
+        <div class="dji-feature-3col reveal-item">
+          <div class="dji-fb-item">
+            <div class="fb-icon">L1</div>
+            <h3>桌面壳热升级保活</h3>
+            <p>更新 LingerX 桌面客户端不终止正在执行的 Claude Code、Codex、Pi 与 Antigravity 会话。</p>
+          </div>
+          <div class="dji-fb-item">
+            <div class="fb-icon">L2</div>
+            <h3>意外重启断点续跑</h3>
+            <p>内置 Herdr-Core WebGL 分屏终端与结构化 Diff 视图，异常断电重启后自动恢复任务现场。</p>
+          </div>
+          <div class="dji-fb-item">
+            <div class="fb-icon">24G</div>
+            <h3>四级进程内存归因</h3>
+            <p id="dji-ram-desc">实时透视 24 GB 内存四级占比（当前 18.6 GB），一键安全减压防 OOM，绝不误杀活跃 Agent。</p>
+            <button type="button" class="dji-text-link dji-inline-action" id="dji-ram-btn">一键安全减压 ›</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. FULL-PLATFORM INSTALL & SHA-256 HASH-LOCK APPROVAL (#install) -->
+    <section class="dji-section" id="install">
+      <div class="dji-container">
+        <div class="dji-sec-center reveal-item">
+          <span class="dji-tier-eyebrow">Ed25519 Fail-Closed Supply Chain</span>
+          <h2 class="dji-display">全端原生安装与 SHA-256 载荷哈希锁审批</h2>
+          <p class="dji-sec-lead">
+            支持 <code>LINGERX_DRY_RUN=1</code> 零副作用预检、免 sudo / 免 UAC、强制 SHA-256 校验，升级完整保留 <code>~/.lingerx</code>。
+          </p>
+        </div>
+
+        <div class="dji-install-split reveal-item">
+          <!-- Left: 4-Platform Selector + Store Buttons + Media-Black Dry-Run Terminal -->
+          <div class="dji-install-left">
+            <div class="dji-os-pills" role="tablist" aria-label="平台切换">
+              <button type="button" class="dji-btn-primary" data-dji-os="macos" role="tab" aria-selected="true">macOS</button>
+              <button type="button" class="dji-btn-outline" data-dji-os="windows" role="tab" aria-selected="false">Windows</button>
+              <button type="button" class="dji-btn-outline" data-dji-os="linux" role="tab" aria-selected="false">Linux</button>
+              <button type="button" class="dji-btn-outline" data-dji-os="mobile" role="tab" aria-selected="false">Mobile</button>
+            </div>
+
+            <div class="dji-cmd-card">
+              <div class="cmd-meta" id="dji-os-meta">macOS Apple Silicon (.dmg) · 免 sudo · 强制 SHA-256 校验</div>
+              <pre class="cmd-pre"><code id="dji-os-cmd">curl -fsSL https://lingerx.oldwinter.top/install.sh | sh</code></pre>
+              <div class="dji-store-actions">
+                <button type="button" class="dji-btn-store-cart" id="dji-copy-btn">复制安装命令</button>
+                <button type="button" class="dji-btn-store-buy" id="dji-dryrun-btn">运行 LINGERX_DRY_RUN=1 验签</button>
+              </div>
+              <div class="cmd-pubkey">
+                Cloudflare Worker 边缘固定公钥：<code>a567f3d300e29dcfae274629069c93f36d3f33f96fb941ef67596518fb151f2c</code>
+              </div>
+            </div>
+
+            <!-- Media-Black Terminal Output -->
+            <div class="dji-terminal-tile" id="dji-dryrun-log" aria-live="polite">
+              <div class="dt-line is-dim">$ LINGERX_DRY_RUN=1 curl -fsSL https://lingerx.oldwinter.top/install.sh | sh</div>
+              <div class="dt-line">点击「运行 LINGERX_DRY_RUN=1 验签」回放 Ed25519 Fail-Closed 边缘签名核验。</div>
+            </div>
+          </div>
+
+          <!-- Right: DJI Store 8px Option-Card Styled SHA-256 Payload Hash-Lock Approval Card -->
+          <div class="dji-approval-box" id="dji-appr-card">
+            <span class="dji-option-badge" id="dji-appr-corner">待人工审批</span>
+            <div class="appr-head">
+              <span class="dji-tier-eyebrow">OUTBOUND HASH-LOCK · REQ #LX-0130</span>
+              <h3 class="dji-title-md">SHA-256 载荷哈希锁审批卡</h3>
+              <p class="dji-ui-muted">外发前对完整 JSON 载荷计算 SHA-256 锁定，任何 1 字节篡改即刻熔断阻断。</p>
+            </div>
+
+            <pre class="dji-payload-pre" id="dji-payload-pre">{
+  "agent": "Another Me",
+  "endpoint": "api.github.com/repos/oldwinter/linger/releases",
+  "tag": "v0.13.0",
+  "credential_mode": "Fill-Not-Reveal"
+}</pre>
+
+            <div class="dji-hash-panel">
+              <div class="hp-item">
+                <span>锁定指纹 (Locked SHA-256)</span>
+                <code>f3c902a4e817b6d5c1a09482e57b3d6f89c401a2e7b59034d18f62c0a4e917b2</code>
+              </div>
+              <div class="hp-item">
+                <span>当前载荷指纹 (Live SHA-256)</span>
+                <code id="dji-live-hash">f3c902a4e817b6d5c1a09482e57b3d6f89c401a2e7b59034d18f62c0a4e917b2</code>
+              </div>
+            </div>
+
+            <div class="dji-appr-msg" id="dji-appr-msg">
+              载荷完整（138 bytes）。请核对后选择「批准放行」或点击「模拟 1 字节篡改」验证熔断机制。
+            </div>
+
+            <div class="dji-appr-btns">
+              <button type="button" class="dji-btn-store-buy" id="dji-approve-btn">批准放行</button>
+              <button type="button" class="dji-btn-outline is-danger" id="dji-tamper-btn">模拟 1 字节篡改</button>
+              <button type="button" class="dji-btn-outline" id="dji-reset-btn">重置</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- DJI Charcoal Brand Footer (#272727, #383838 pill, #414141 dividers) -->
+  <footer class="dji-footer">
+    <div class="dji-container">
+      <div class="dji-footer-top">
+        <div class="dji-ft-brand">
+          <span class="dji-wordmark is-white">LINGERX</span>
+          <span>v0.13.0 · Your agents. Your machine. Your rules.</span>
+        </div>
+        <a href="#install" class="dji-download-app-pill">下载 LingerX 原生客户端</a>
+      </div>
+
+      <div class="dji-footer-cols">
+        <div>
+          <h4>核心引擎</h4>
+          <a href="#polystrata">PolyStrata 125B 路由</a>
+          <a href="#polystrata">BasinKV 稀疏卸载</a>
+          <a href="#polystrata">DFlash2 399 tok/s</a>
+        </div>
+        <div>
+          <h4>记忆与内核</h4>
+          <a href="#showroom">Memory Wiki (95.0%)</a>
+          <a href="#showroom">Another Me Dreaming</a>
+          <a href="#kernel">Herdr-Core L1/L2 保活</a>
+        </div>
+        <div>
+          <h4>隐私与边界</h4>
+          <a href="#airlock">Privacy Airlock 气闸</a>
+          <a href="#airlock">Air-Gap 0 B 硬锁</a>
+          <a href="#install">SHA-256 载荷哈希锁</a>
+        </div>
+        <div>
+          <h4>开源与规范</h4>
+          <a href="https://lingerx.oldwinter.top" target="_blank" rel="noopener noreferrer">lingerx.oldwinter.top</a>
+          <a href="https://github.com/oldwinter/linger" target="_blank" rel="noopener noreferrer">github.com/oldwinter/linger</a>
+          <a href="./DESIGN.md">DJI DESIGN.md 规范</a>
+        </div>
+      </div>
+
+      <div class="dji-footer-legal">
+        <p>LingerX 遵循 <strong>Modified Apache 2.0</strong> 协议开源 · 上游项目 Linger（© 2026 SIMPLEX AI TECHNOLOGIES PTE. LTD.）合规署名。</p>
+        <p>设计规范来源：<code>voltagent/awesome-design-md</code> · <code>getdesign.md</code>（slug: <code>dji</code>）。</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- DJI Floating Back-to-Top Circle Button (40px white circle, soft shadow) -->
+  <a href="#hero" class="dji-float-top" aria-label="返回顶部">↑</a>
+
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

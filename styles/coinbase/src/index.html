@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LingerX v0.13.0 · Coinbase Institutional Calm Edition</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%230052ff'/%3E%3Cpath d='M16 9a7 7 0 1 0 6.3 10h-3.6a3.8 3.8 0 1 1 0-6h3.6A7 7 0 0 0 16 9z' fill='%23ffffff'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Coinbase top-nav-on-dark (64px, #0a0b0d) -->
+  <header class="cb-nav" id="cb-nav">
+    <div class="cb-container cb-nav-inner">
+      <a href="#hero" class="cb-brand" aria-label="LingerX Home">
+        <span class="cb-brand-mark" aria-hidden="true"></span>
+        <span class="cb-brand-name">lingerx</span>
+        <span class="cb-nav-ver">v0.13.0</span>
+      </a>
+
+      <nav class="cb-nav-links" aria-label="主导航">
+        <a href="#polystrata" class="cb-nav-link">PolyStrata</a>
+        <a href="#memory" class="cb-nav-link">Memory Wiki</a>
+        <a href="#airlock" class="cb-nav-link">Privacy Airlock</a>
+        <a href="#benchmarks" class="cb-nav-link">实测行情</a>
+        <a href="#install" class="cb-nav-link">原生部署</a>
+      </nav>
+
+      <div class="cb-nav-actions">
+        <a href="https://github.com/oldwinter/linger" target="_blank" rel="noopener noreferrer" class="cb-btn-sec-dark">GitHub</a>
+        <a href="#install" class="cb-btn-primary">立即部署</a>
+        <button type="button" class="cb-burger" id="cb-burger" aria-label="展开导航" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+    <div class="cb-mobile-drawer" id="cb-mobile-drawer" hidden>
+      <a href="#polystrata">PolyStrata 路由</a>
+      <a href="#memory">Memory Wiki</a>
+      <a href="#airlock">Privacy Airlock</a>
+      <a href="#benchmarks">实测行情</a>
+      <a href="#install">原生部署</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. SIGNATURE COINBASE FULL-BLEED DARK EDITORIAL HERO (#0a0b0d) + FLOATING LAYERED PRODUCT-UI CARDS -->
+    <section class="cb-hero-dark" id="hero">
+      <div class="cb-container cb-hero-grid">
+        <div class="cb-hero-copy">
+          <div class="cb-pill-tag-dark">ED25519 SIGNED · MODIFIED APACHE 2.0</div>
+          <!-- Strictly Weight 400 Display-Mega per Coinbase DESIGN.md -->
+          <h1 class="cb-display-mega">
+            你的 AI 团队，<br />
+            跑在自己电脑上，<br />
+            按你的规矩办事。
+          </h1>
+          <p class="cb-hero-sub">
+            Your agents. Your machine. Your rules.<br />
+            消费级 12 GB 显卡托管 125B Claude 级本地大脑，配合 95.0% LoCoMo 纯文本个人记忆 Wiki 与纯易失 RAM 隐私气闸——机构级可控性，零云端 Token 支出（¥0.00）。
+          </p>
+
+          <div class="cb-hero-ctas">
+            <a href="#install" class="cb-btn-pill-cta">部署 v0.13.0 客户端</a>
+            <a href="#polystrata" class="cb-btn-outline-dark">查看 PolyStrata 实时引擎</a>
+          </div>
+
+          <div class="cb-hero-strip">
+            <div class="cb-hs-item">
+              <span class="cb-num-display cb-up">399 tok/s</span>
+              <span class="cb-hs-lbl">4090 D 24 GB · DFlash2</span>
+            </div>
+            <div class="cb-hs-item">
+              <span class="cb-num-display cb-up">95.0%</span>
+              <span class="cb-hs-lbl">LoCoMo 记忆榜首</span>
+            </div>
+            <div class="cb-hs-item">
+              <span class="cb-num-display">0 B</span>
+              <span class="cb-hs-lbl">Air-Gap 四进程纯本地硬锁</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Layered Floating product-ui-card-dark Stack (24px radius, #16181c) -->
+        <div class="cb-hero-stack">
+          <div class="cb-ui-card-dark cb-card-primary">
+            <div class="cb-uic-head">
+              <div>
+                <span class="cb-uic-kicker">LOCAL COMPUTE PORTFOLIO</span>
+                <div class="cb-uic-title">PolyStrata + BasinKV Live</div>
+              </div>
+              <span class="cb-num-display cb-up" id="cb-hero-delta">+108.9% DFlash2</span>
+            </div>
+
+            <div class="cb-uic-big-num">
+              <span id="cb-hero-tps">191.0</span>
+              <small>tok/s @ 256K</small>
+            </div>
+
+            <div class="cb-hero-canvas-wrap">
+              <canvas id="cb-hero-canvas" aria-label="机构级本地算力吞吐曲线与零外发实时监视图"></canvas>
+            </div>
+
+            <div class="cb-uic-rows">
+              <div class="cb-uic-row">
+                <div class="cb-uic-asset">
+                  <span class="cb-asset-dot is-blue">PS</span>
+                  <div>
+                    <strong>Qwen3.8-Flash-Next</strong>
+                    <span>125B · RTX 3060 12 GB</span>
+                  </div>
+                </div>
+                <div class="cb-uic-val">
+                  <span class="cb-num-display">45.5 tok/s</span>
+                  <span class="cb-num-sm cb-up">¥0.00 / token</span>
+                </div>
+              </div>
+              <div class="cb-uic-row">
+                <div class="cb-uic-asset">
+                  <span class="cb-asset-dot is-gold">MW</span>
+                  <div>
+                    <strong>Memory Wiki</strong>
+                    <span>Local Markdown Graph</span>
+                  </div>
+                </div>
+                <div class="cb-uic-val">
+                  <span class="cb-num-display">95.0%</span>
+                  <span class="cb-num-sm cb-up">LoCoMo #1</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Secondary Floating Custody Card (overlapping at subtle offset per Coinbase DESIGN.md) -->
+          <div class="cb-ui-card-dark cb-card-float">
+            <div class="cb-float-row">
+              <span class="cb-asset-dot is-blue">ED</span>
+              <div>
+                <strong>Ed25519 Fail-Closed Custody</strong>
+                <span class="cb-mono-xs">a567f3d3…fb151f2c · Verified</span>
+              </div>
+              <span class="cb-num-sm cb-up">0 B LEAK</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. PURE WHITE EDITORIAL BAND: POLYSTRATA + BASINKV PORTFOLIO (#polystrata) -->
+    <section class="cb-section cb-bg-white" id="polystrata">
+      <div class="cb-container">
+        <div class="cb-sec-head reveal-item">
+          <span class="cb-badge-pill">POLYSTRATA MOE + BASINKV</span>
+          <h2 class="cb-display-lg">消费级显卡，跑出机构级旗舰大脑</h2>
+          <p class="cb-sec-sub">
+            热专家驻留 GPU VRAM、温专家协同系统 RAM、冷专家由 NVMe 零阻塞按需调入。叠加 BasinKV 稀疏长上下文卸载，全本地推理零云端 Token 费（¥0.00）。
+          </p>
+        </div>
+
+        <div class="cb-poly-layout reveal-item">
+          <!-- Left: Coinbase Asset-Row Hardware Selector -->
+          <div class="cb-asset-list" role="radiogroup" aria-label="PolyStrata 4 档硬件切换">
+            <button type="button" class="cb-asset-btn is-active" data-cb-tier="gpu8" role="radio" aria-checked="true">
+              <span class="cb-asset-circle">8G</span>
+              <div class="cb-ab-main">
+                <strong>消费级 8 GB 显存 · 128K</strong>
+                <span>Qwen4-35B-A3B · BasinKV 稀疏卸载</span>
+              </div>
+              <div class="cb-ab-num">
+                <span class="cb-num-display">82–94</span>
+                <span class="cb-num-sm cb-up">tok/s</span>
+              </div>
+            </button>
+
+            <button type="button" class="cb-asset-btn" data-cb-tier="gpu12" role="radio" aria-checked="false">
+              <span class="cb-asset-circle">12G</span>
+              <div class="cb-ab-main">
+                <strong>RTX 3060 12 GB + 64 GB RAM</strong>
+                <span>Qwen3.8-Flash-Next 125B Claude 级模型</span>
+              </div>
+              <div class="cb-ab-num">
+                <span class="cb-num-display">45.5</span>
+                <span class="cb-num-sm cb-up">tok/s</span>
+              </div>
+            </button>
+
+            <button type="button" class="cb-asset-btn" data-cb-tier="gpu24" role="radio" aria-checked="false">
+              <span class="cb-asset-circle is-primary">24G</span>
+              <div class="cb-ab-main">
+                <strong>RTX 4090 D 24 GB · 256K</strong>
+                <span>常规 131–191 · DFlash2 投机解码峰值 399</span>
+              </div>
+              <div class="cb-ab-num">
+                <span class="cb-num-display">399</span>
+                <span class="cb-num-sm cb-up">+108.9%</span>
+              </div>
+            </button>
+
+            <button type="button" class="cb-asset-btn" data-cb-tier="m5" role="radio" aria-checked="false">
+              <span class="cb-asset-circle">M5</span>
+              <div class="cb-ab-main">
+                <strong>Apple M5 Ultra · 256K</strong>
+                <span>统一内存直连 · 零 PCIe 搬运稳定长程</span>
+              </div>
+              <div class="cb-ab-num">
+                <span class="cb-num-display">105</span>
+                <span class="cb-num-sm cb-up">tok/s</span>
+              </div>
+            </button>
+          </div>
+
+          <!-- Right: Coinbase product-ui-card-light (24px radius, 1px #dee1e6 hairline) -->
+          <div class="cb-card-light cb-poly-detail">
+            <div class="cb-pd-top">
+              <div>
+                <span class="cb-caption-strong" id="cb-poly-kicker">QWEN4-35B-A3B · 128K BASINKV</span>
+                <div class="cb-pd-tps">
+                  <span class="cb-num-mega" id="cb-poly-tps">88.4</span>
+                  <span class="cb-pd-unit">tok/s</span>
+                </div>
+                <div class="cb-pd-range" id="cb-poly-range">实测区间：82–94 tok/s @ 128K · 云端费用 ¥0.00</div>
+              </div>
+              <button type="button" class="cb-btn-sec-light" id="cb-dflash-btn">切至 4090 D 启用 DFlash2</button>
+            </div>
+
+            <div class="cb-poly-canvas-wrap">
+              <canvas id="cb-poly-canvas" aria-label="PolyStrata 权重分配与 BasinKV 稀疏显存曲线"></canvas>
+            </div>
+
+            <div class="cb-alloc-grid">
+              <div class="cb-alloc-item">
+                <span class="cb-alloc-lbl">热专家 · GPU VRAM</span>
+                <strong class="cb-num-display" id="cb-alloc-vram">6.8 / 8.0 GB</strong>
+              </div>
+              <div class="cb-alloc-item">
+                <span class="cb-alloc-lbl">温专家 · System RAM</span>
+                <strong class="cb-num-display" id="cb-alloc-ram">14.2 GB</strong>
+              </div>
+              <div class="cb-alloc-item">
+                <span class="cb-alloc-lbl">冷专家 · NVMe DMA</span>
+                <strong class="cb-num-display" id="cb-alloc-nvme">0 ms 阻塞</strong>
+              </div>
+              <div class="cb-alloc-item">
+                <span class="cb-alloc-lbl">BasinKV 显存压缩</span>
+                <strong class="cb-num-display cb-up" id="cb-alloc-kv">省 76% KV</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. SOFT GRAY BAND (#f7f7f7): MEMORY WIKI + ANOTHER ME + HERDR-CORE L1/L2 -->
+    <section class="cb-section cb-bg-soft" id="memory">
+      <div class="cb-container">
+        <div class="cb-sec-head reveal-item">
+          <span class="cb-badge-pill">MEMORY WIKI · HERDR-CORE L1/L2</span>
+          <h2 class="cb-display-lg">告诉一个助手，全员都知道。升级不断电，重启不断线。</h2>
+          <p class="cb-sec-sub">
+            跨 Claude Code / Codex / Pi / Antigravity 共享同一份本机纯文本 Markdown 知识图谱——可读、可 grep、可 Git 版本控制，永不锁定云厂商。
+          </p>
+        </div>
+
+        <div class="cb-feature-grid reveal-item">
+          <article class="cb-feature-card">
+            <span class="cb-asset-circle is-primary">95%</span>
+            <h3 class="cb-title-md">LoCoMo 95.0% 个人记忆 Wiki</h3>
+            <p class="cb-body-md">
+              每夜自动将邮件、聊天与会议沉淀为本机纯文本知识图谱。以 <strong>95.0%</strong> 领跑 LoCoMo，超越 Zep (94.7%)、Mem0 (92.5%) 与 OpenAI Memory (52.9%)。
+            </p>
+            <div class="cb-fc-foot cb-up">Rank #1 · 100% 本机纯文本存储</div>
+          </article>
+
+          <article class="cb-feature-card">
+            <span class="cb-asset-circle">0T</span>
+            <h3 class="cb-title-md">主动式 Another Me 与安静契约</h3>
+            <p class="cb-body-md">
+              夜间 <code>Dreaming</code> 递归自学习你的团队规则，支持 <code>--on</code> 持续事件监听。恪守安静自动化契约：无变化时消耗 <strong>0 Token</strong>、零弹窗打扰。
+            </p>
+            <div class="cb-fc-foot">夜间自演化 · 无变化零打扰</div>
+          </article>
+
+          <article class="cb-feature-card">
+            <span class="cb-asset-circle">L1</span>
+            <h3 class="cb-title-md">L1/L2 永不断电内核 &amp; 24 GB 归因</h3>
+            <p class="cb-body-md" id="cb-ram-copy">
+              L1 桌面壳热升级不杀活跃 Agent，L2 意外重启断点续跑，内置 Herdr-Core WebGL 分屏终端与 Diff 视图。当前 24 GB 四级归因占用 <strong>18.6 GB</strong>。
+            </p>
+            <button type="button" class="cb-btn-tertiary" id="cb-ram-btn">一键安全减压（不杀活跃 Agent） →</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. FULL-BLEED DARK BAND (#0a0b0d): PRIVACY AIRLOCK CUSTODY SANDBOX (#airlock) -->
+    <section class="cb-section cb-bg-dark" id="airlock">
+      <div class="cb-container">
+        <div class="cb-sec-head reveal-item">
+          <span class="cb-pill-tag-dark">PRIVACY AIRLOCK · VOLATILE RAM CUSTODY</span>
+          <h2 class="cb-display-lg cb-on-dark">机构级隐私气闸：原词永不离机，一键硬锁 0 B 出站</h2>
+          <p class="cb-sec-sub cb-on-dark-soft">
+            云端调用前在纯易失 RAM 实时脱敏 API Key、内网 IP 与项目代号，绝不落盘，SSE 返回时毫秒级原位还原。开启 <strong>Air-Gap 0 B 四进程纯本地硬锁</strong>，公网出站即刻归零。
+          </p>
+        </div>
+
+        <div class="cb-airlock-controls reveal-item">
+          <div class="cb-pill-tabs" role="tablist" aria-label="脱敏场景切换">
+            <button type="button" class="cb-dark-tab is-active" data-cb-scene="0" role="tab" aria-selected="true">场景 1 · API Key + 10.24.8.19</button>
+            <button type="button" class="cb-dark-tab" data-cb-scene="1" role="tab" aria-selected="false">场景 2 · Fill-Not-Reveal 凭据代填</button>
+            <button type="button" class="cb-dark-tab" data-cb-scene="2" role="tab" aria-selected="false">场景 3 · 财务对账与会议纪要</button>
+          </div>
+
+          <button type="button" class="cb-btn-primary" id="cb-airgap-btn" aria-pressed="false">
+            <span id="cb-airgap-lbl">开启 Air-Gap 0 B 纯本地硬锁</span>
+          </button>
+        </div>
+
+        <div class="cb-airlock-cards reveal-item">
+          <article class="cb-ui-card-dark">
+            <div class="cb-ac-head">
+              <span class="cb-uic-kicker">01 · VOLATILE RAM INPUT</span>
+              <span class="cb-num-sm cb-on-dark-soft">mlock() 永不落盘</span>
+            </div>
+            <pre class="cb-dark-pre" id="cb-al-raw"></pre>
+          </article>
+
+          <article class="cb-ui-card-dark" id="cb-al-mid">
+            <div class="cb-ac-head">
+              <span class="cb-uic-kicker" id="cb-al-mid-kicker">02 · SANITIZED EGRESS</span>
+              <span class="cb-num-sm cb-up" id="cb-al-mid-state">0 B 明文泄露</span>
+            </div>
+            <pre class="cb-dark-pre" id="cb-al-san"></pre>
+          </article>
+
+          <article class="cb-ui-card-dark">
+            <div class="cb-ac-head">
+              <span class="cb-uic-kicker">03 · SSE STREAM RESTORE</span>
+              <span class="cb-num-sm cb-up" id="cb-al-res-state">0.4 ms 原位还原</span>
+            </div>
+            <pre class="cb-dark-pre" id="cb-al-res"></pre>
+          </article>
+        </div>
+
+        <!-- Dark Network Activity 5-Category Ledger -->
+        <div class="cb-ui-card-dark cb-ledger-dark reveal-item">
+          <div class="cb-ld-head">
+            <div>
+              <h3 class="cb-title-md cb-on-dark">Network Activity · 五类透明流量边界审计</h3>
+              <p class="cb-body-sm cb-on-dark-soft">Browser Open Kitchen 全程透明旁观，随时一键 Take Over 人工接管。</p>
+            </div>
+            <div class="cb-ld-total">
+              <span class="cb-uic-kicker">PUBLIC EGRESS</span>
+              <div class="cb-num-mega cb-on-dark" id="cb-egress-total">1,428 B</div>
+            </div>
+          </div>
+
+          <div class="cb-ld-rows" id="cb-audit-rows">
+            <div class="cb-ld-row" data-kind="cloud">
+              <span>01 · 云端推理代理 (<code>lingerx-airlockd</code>)</span>
+              <span class="cb-num-sm cb-up">易失脱敏放行</span>
+              <span class="cb-num-display">1,180 B</span>
+            </div>
+            <div class="cb-ld-row" data-kind="cloud">
+              <span>02 · Browser Open Kitchen (<code>lingerx-browserd</code>)</span>
+              <span class="cb-num-sm cb-up">Fill-Not-Reveal</span>
+              <span class="cb-num-display">248 B</span>
+            </div>
+            <div class="cb-ld-row" data-kind="local">
+              <span>03 · PolyStrata 本地引擎 (<code>polystrata-worker</code>)</span>
+              <span class="cb-num-sm cb-up">127.0.0.1 纯本地</span>
+              <span class="cb-num-display">0 B</span>
+            </div>
+            <div class="cb-ld-row" data-kind="local">
+              <span>04 · Memory Wiki 索引 (<code>wikid-indexer</code>)</span>
+              <span class="cb-num-sm cb-up">本地纯文本</span>
+              <span class="cb-num-display">0 B</span>
+            </div>
+            <div class="cb-ld-row" data-kind="cloud">
+              <span>05 · 遥测 / 第三方上报 (<code>egress-guard</code>)</span>
+              <span class="cb-num-sm cb-down">永久拦截</span>
+              <span class="cb-num-display">0 B</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PURE WHITE BAND: COINBASE EXPLORE ASSET LEDGER BENCHMARKS (#benchmarks) -->
+    <section class="cb-section cb-bg-white" id="benchmarks">
+      <div class="cb-container">
+        <div class="cb-bench-header reveal-item">
+          <div>
+            <span class="cb-badge-pill">VERIFIED HARDWARE LEDGER</span>
+            <h2 class="cb-display-lg">6 档真实消费级硬件行情与记忆基准</h2>
+          </div>
+          <div class="cb-filter-pills" role="tablist" aria-label="硬件平台筛选">
+            <button type="button" class="cb-filter-pill is-active" data-cb-hw="all" role="tab" aria-selected="true">全部 (6)</button>
+            <button type="button" class="cb-filter-pill" data-cb-hw="mac" role="tab" aria-selected="false">Apple Mac (3)</button>
+            <button type="button" class="cb-filter-pill" data-cb-hw="nvidia" role="tab" aria-selected="false">NVIDIA (3)</button>
+          </div>
+        </div>
+
+        <!-- Coinbase Asset-Row Table -->
+        <div class="cb-card-light cb-table-wrap reveal-item">
+          <div class="cb-table-head">
+            <span>硬件档位与实测模型</span>
+            <span class="t-right">吞吐速度</span>
+            <span class="t-right">SimplexAI 评分</span>
+            <span class="t-right">能力对标层级</span>
+          </div>
+          <div id="cb-hw-rows"></div>
+        </div>
+
+        <!-- Pricing-Tier Polarity Inversion Pair: White LoCoMo Card + Dark Featured Linger Benchmark Card -->
+        <div class="cb-tier-pair reveal-item">
+          <article class="cb-card-light">
+            <div class="cb-tp-head">
+              <div>
+                <span class="cb-badge-pill">LOCOMO BENCHMARK</span>
+                <h3 class="cb-title-lg">个人长程记忆准确率</h3>
+              </div>
+              <div class="cb-num-mega cb-blue-ink">95.0%</div>
+            </div>
+            <div class="cb-bar-list">
+              <div class="cbl-item is-top">
+                <div class="cbl-meta"><strong>LingerX Memory Wiki</strong><span class="cb-num-sm cb-up">95.0%</span></div>
+                <div class="cbl-track"><div class="cbl-fill" style="width: 95%"></div></div>
+              </div>
+              <div class="cbl-item">
+                <div class="cbl-meta"><span>Zep</span><span class="cb-num-sm">94.7%</span></div>
+                <div class="cbl-track"><div class="cbl-fill" style="width: 94.7%"></div></div>
+              </div>
+              <div class="cbl-item">
+                <div class="cbl-meta"><span>Mem0</span><span class="cb-num-sm">92.5%</span></div>
+                <div class="cbl-track"><div class="cbl-fill" style="width: 92.5%"></div></div>
+              </div>
+              <div class="cbl-item">
+                <div class="cbl-meta"><span>Hindsight</span><span class="cb-num-sm">92.0%</span></div>
+                <div class="cbl-track"><div class="cbl-fill" style="width: 92%"></div></div>
+              </div>
+              <div class="cbl-item">
+                <div class="cbl-meta"><span>GPT-4o-mini</span><span class="cb-num-sm">72.9%</span></div>
+                <div class="cbl-track"><div class="cbl-fill" style="width: 72.9%"></div></div>
+              </div>
+              <div class="cbl-item">
+                <div class="cbl-meta"><span>OpenAI Memory</span><span class="cb-num-sm cb-down">52.9%</span></div>
+                <div class="cbl-track"><div class="cbl-fill" style="width: 52.9%"></div></div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Featured Dark Card (pricing-tier-featured visual inversion) -->
+          <article class="cb-card-featured-dark">
+            <div class="cb-tp-head">
+              <div>
+                <span class="cb-pill-tag-dark">LINGER BENCHMARK · 36 WORKFLOWS</span>
+                <h3 class="cb-title-lg cb-on-dark">本地 8 GB 显卡端到端胜云端</h3>
+              </div>
+              <div class="cb-num-mega cb-up">55.6%</div>
+            </div>
+            <p class="cb-body-md cb-on-dark-soft">
+              本地 <strong>RTX 5060 8 GB</strong> 运行 <strong>Inkling 2 Mini</strong> 拿下 <strong>20 / 36</strong> 项真实工作流，以 +13.9 个百分点领先 GPT-5.6-Sol。
+            </p>
+            <div class="cb-bar-list">
+              <div class="cbl-item is-top-dark">
+                <div class="cbl-meta"><strong>Inkling 2 Mini (本地 RTX 5060 8 GB)</strong><span class="cb-num-sm cb-up">55.6% (20/36)</span></div>
+                <div class="cbl-track is-dark"><div class="cbl-fill is-blue" style="width: 55.6%"></div></div>
+              </div>
+              <div class="cbl-item">
+                <div class="cbl-meta"><span class="cb-on-dark-soft">GPT-5.6-Sol</span><span class="cb-num-sm cb-on-dark">41.7%</span></div>
+                <div class="cbl-track is-dark"><div class="cbl-fill" style="width: 41.7%"></div></div>
+              </div>
+              <div class="cbl-item">
+                <div class="cbl-meta"><span class="cb-on-dark-soft">GPT-5.6-Luna</span><span class="cb-num-sm cb-on-dark">22.2%</span></div>
+                <div class="cbl-track is-dark"><div class="cbl-fill" style="width: 22.2%"></div></div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. SOFT GRAY BAND (#f7f7f7): INSTALL COMMANDER & SHA-256 HASH-LOCK APPROVAL (#install) -->
+    <section class="cb-section cb-bg-soft" id="install">
+      <div class="cb-container">
+        <div class="cb-sec-head reveal-item">
+          <span class="cb-badge-pill">ED25519 FAIL-CLOSED SUPPLY CHAIN</span>
+          <h2 class="cb-display-lg">全端原生部署与 SHA-256 载荷哈希锁</h2>
+          <p class="cb-sec-sub">
+            一行命令安装，支持 <code>LINGERX_DRY_RUN=1</code> 零副作用预检、免 sudo / 免 UAC、强制 SHA-256 校验，升级完整保留 <code>~/.lingerx</code>。
+          </p>
+        </div>
+
+        <div class="cb-install-grid reveal-item">
+          <!-- Left: 4-Platform Switcher + Dry-Run Ed25519 Terminal -->
+          <div class="cb-card-light cb-inst-panel">
+            <div class="cb-filter-pills" role="tablist" aria-label="平台选择">
+              <button type="button" class="cb-filter-pill is-active" data-cb-os="macos" role="tab" aria-selected="true">macOS</button>
+              <button type="button" class="cb-filter-pill" data-cb-os="windows" role="tab" aria-selected="false">Windows</button>
+              <button type="button" class="cb-filter-pill" data-cb-os="linux" role="tab" aria-selected="false">Linux</button>
+              <button type="button" class="cb-filter-pill" data-cb-os="mobile" role="tab" aria-selected="false">Mobile</button>
+            </div>
+
+            <div class="cb-inst-meta" id="cb-os-meta">macOS Apple Silicon (.dmg) · 免 sudo · 强制 SHA-256 校验</div>
+
+            <div class="cb-input-cmd">
+              <code id="cb-os-cmd">curl -fsSL https://lingerx.oldwinter.top/install.sh | sh</code>
+            </div>
+
+            <div class="cb-inst-btns">
+              <button type="button" class="cb-btn-primary" id="cb-copy-btn">复制安装命令</button>
+              <button type="button" class="cb-btn-sec-light" id="cb-dryrun-btn">运行 LINGERX_DRY_RUN=1 预检</button>
+            </div>
+
+            <div class="cb-pubkey-line">
+              Cloudflare Worker 边缘固定公钥：<code>a567f3d300e29dcfae274629069c93f36d3f33f96fb941ef67596518fb151f2c</code>
+            </div>
+
+            <div class="cb-term-dark" id="cb-dryrun-term" aria-live="polite">
+              <div class="ct-line is-muted">$ LINGERX_DRY_RUN=1 curl -fsSL https://lingerx.oldwinter.top/install.sh | sh</div>
+              <div class="ct-line">点击「运行 LINGERX_DRY_RUN=1 预检」回放边缘 Ed25519 Fail-Closed 验签过程。</div>
+            </div>
+          </div>
+
+          <!-- Right: Interactive SHA-256 Payload Hash-Lock Approval Card -->
+          <div class="cb-card-light cb-appr-panel" id="cb-appr-card">
+            <div class="cb-appr-top">
+              <div>
+                <span class="cb-badge-pill" id="cb-appr-pill">AWAITING SIGN-OFF</span>
+                <h3 class="cb-title-md cb-mt-8">SHA-256 载荷哈希锁审批卡</h3>
+              </div>
+              <span class="cb-num-sm cb-up" id="cb-appr-semantic">MATCH · 142 B</span>
+            </div>
+
+            <pre class="cb-payload-box" id="cb-payload-pre">{
+  "agent": "Another Me",
+  "target": "api.github.com/oldwinter/linger",
+  "tag": "v0.13.0",
+  "vault": "Fill-Not-Reveal"
+}</pre>
+
+            <div class="cb-hash-grid">
+              <div>
+                <span class="cb-hash-k">审批锁定 SHA-256</span>
+                <code class="cb-hash-v">b92a10f4c6e8371d5a09c2b8e47f16d30a5c89e1f2b4076d9e3c1a5b8f042d71</code>
+              </div>
+              <div>
+                <span class="cb-hash-k">实时计算 SHA-256</span>
+                <code class="cb-hash-v" id="cb-live-hash">b92a10f4c6e8371d5a09c2b8e47f16d30a5c89e1f2b4076d9e3c1a5b8f042d71</code>
+              </div>
+            </div>
+
+            <p class="cb-appr-note" id="cb-appr-note">
+              等待人工确认载荷指纹。任何 1 字节篡改都将使实时哈希失配并熔断外发。
+            </p>
+
+            <!-- Strictly Coinbase Blue primary pill + Light gray secondary pills (NEVER green/red button bg!) -->
+            <div class="cb-inst-btns">
+              <button type="button" class="cb-btn-primary" id="cb-approve-btn">批准放行</button>
+              <button type="button" class="cb-btn-sec-light" id="cb-tamper-btn">模拟 1 字节篡改</button>
+              <button type="button" class="cb-btn-tertiary" id="cb-reset-btn">重置</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. PRE-FOOTER DARK CTA BAND (cta-band-dark, #0a0b0d) -->
+    <section class="cb-cta-dark">
+      <div class="cb-container cb-cta-inner reveal-item">
+        <h2 class="cb-display-md cb-on-dark">掌控你的本地 AI 基础设施。</h2>
+        <p class="cb-cta-sub">LingerX v0.13.0 · Modified Apache 2.0 · 0 云端 Token 费 · Ed25519 Fail-Closed 验签发行。</p>
+        <div class="cb-cta-actions">
+          <a href="#install" class="cb-btn-pill-cta">立即部署 LingerX</a>
+          <a href="https://lingerx.oldwinter.top" target="_blank" rel="noopener noreferrer" class="cb-btn-outline-dark">访问官方网站</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Closing Coinbase Pure White Light Footer (footer-light) -->
+  <footer class="cb-footer">
+    <div class="cb-container">
+      <div class="cb-footer-grid">
+        <div>
+          <div class="cb-brand">
+            <span class="cb-brand-mark" aria-hidden="true"></span>
+            <span class="cb-brand-name is-ink">lingerx</span>
+          </div>
+          <p class="cb-ft-tagline">Your agents. Your machine. Your rules.<br />v0.13.0 Ed25519 签名桌面正式版。</p>
+        </div>
+
+        <div class="cb-ft-col">
+          <h4>本地推理</h4>
+          <a href="#polystrata">PolyStrata 125B 路由</a>
+          <a href="#polystrata">BasinKV 稀疏卸载</a>
+          <a href="#polystrata">DFlash2 399 tok/s</a>
+        </div>
+
+        <div class="cb-ft-col">
+          <h4>记忆与内核</h4>
+          <a href="#memory">LoCoMo 95.0% Wiki</a>
+          <a href="#memory">Another Me Dreaming</a>
+          <a href="#memory">Herdr-Core L1/L2 内核</a>
+        </div>
+
+        <div class="cb-ft-col">
+          <h4>边界与验证</h4>
+          <a href="#airlock">Privacy Airlock 气闸</a>
+          <a href="#airlock">Air-Gap 0 B 硬锁</a>
+          <a href="#benchmarks">6 档消费级硬件实测</a>
+        </div>
+
+        <div class="cb-ft-col">
+          <h4>开源与溯源</h4>
+          <a href="https://lingerx.oldwinter.top" target="_blank" rel="noopener noreferrer">lingerx.oldwinter.top</a>
+          <a href="https://github.com/oldwinter/linger" target="_blank" rel="noopener noreferrer">github.com/oldwinter/linger</a>
+          <a href="./DESIGN.md">Coinbase DESIGN.md</a>
+        </div>
+      </div>
+
+      <div class="cb-legal-band">
+        <p>LingerX 基于 <strong>Modified Apache 2.0</strong> 协议开源，保留上游 Linger（© 2026 SIMPLEX AI TECHNOLOGIES PTE. LTD.）合规署名。</p>
+        <p>设计规范来源：<code>voltagent/awesome-design-md</code> · <code>getdesign.md</code>（slug: <code>coinbase</code>）。</p>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>
