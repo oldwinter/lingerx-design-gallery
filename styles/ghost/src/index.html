@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LingerX v0.13.0 — Ghost Editorial Publishing Edition</title>
+  <meta name="description" content="你的 AI 团队，跑在你自己的电脑上，按你的规矩办事。LingerX v0.13.0 本地多代理运行时，以 Ghost 开源出版杂志视觉体系与电光青柠收官带演绎。" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2315171a'/%3E%3Crect x='6' y='8' width='12' height='3.2' rx='1' fill='%23ffffff'/%3E%3Crect x='21' y='8' width='5' height='3.2' rx='1' fill='%23d1ff19'/%3E%3Crect x='6' y='14.4' width='20' height='3.2' rx='1' fill='%23ffffff'/%3E%3Crect x='6' y='20.8' width='9' height='3.2' rx='1' fill='%23ffffff'/%3E%3Crect x='18' y='20.8' width='8' height='3.2' rx='1' fill='%23d1ff19'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Ghost 94px Minimalist White Top Nav -->
+  <header class="ghost-nav">
+    <div class="ghost-container ghost-nav__inner">
+      <a href="#hero" class="ghost-brand" aria-label="LingerX 首页">
+        <span class="ghost-glyph" aria-hidden="true">
+          <i class="g-bar g-w1"></i><i class="g-bar g-w2"></i>
+          <i class="g-bar g-w3"></i>
+          <i class="g-bar g-w4"></i><i class="g-bar g-w5"></i>
+        </span>
+        <span class="ghost-brand__name">LingerX</span>
+      </a>
+
+      <nav class="ghost-nav__links" aria-label="主导航">
+        <a href="#polystrata">PolyStrata</a>
+        <a href="#airlock">Privacy Airlock</a>
+        <a href="#mosaic">Memory Wiki</a>
+        <a href="#benchmarks">硬件基准</a>
+        <a href="#install">安全部署</a>
+      </nav>
+
+      <div class="ghost-nav__actions">
+        <a href="https://github.com/oldwinter/linger" target="_blank" rel="noopener noreferrer" class="ghost-signin">GitHub</a>
+        <a href="#install" class="btn-primary">免费部署 — v0.13.0</a>
+        <button type="button" class="ghost-burger" id="ghostBurger" aria-label="展开菜单" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M3 6H17M3 10H17M3 14H17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="ghost-mobile-menu" id="ghostMobileMenu" hidden>
+      <a href="#polystrata">PolyStrata 本地大脑</a>
+      <a href="#airlock">Privacy Airlock 隐私气闸</a>
+      <a href="#mosaic">Memory Wiki &amp; Herdr-Core</a>
+      <a href="#benchmarks">消费级硬件基准</a>
+      <a href="#install">一键安装与 Ed25519 验签</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO: White-to-Slate Straddling Band + Amber Release Pill + Centered 96px Hero Ink (#112220) -->
+    <section class="ghost-hero-band" id="hero">
+      <div class="ghost-hero-upper">
+        <div class="ghost-container ghost-hero-center">
+          <!-- Single allowed Launch Amber (#fec137) announcement pill -->
+          <a href="#install" class="btn-announcement">
+            Just launched: LingerX v0.13.0 Ed25519 签名桌面正式版 →
+          </a>
+
+          <h1 class="ghost-display">你的 AI 团队，归你掌控。</h1>
+
+          <p class="ghost-lead">
+            跑在你自己的电脑上，按你的规矩办事。消费级 12 GB 显卡驱动 125B 旗舰大脑，95.0% LoCoMo 本地纯文本记忆全员共享，纯易失内存气闸守住 0 B 出站红线。
+          </p>
+
+          <div class="ghost-hero-ctas">
+            <a href="#install" class="btn-primary-lg">立即免费部署 LingerX v0.13.0</a>
+            <a href="#polystrata" class="link-statement-sm">探索 PolyStrata 实时引擎 →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Straddling Dark Product Frame (16px TOP corners only, rising out of Slate band) -->
+      <div class="ghost-hero-frame-wrap">
+        <div class="ghost-hero-slate-backing" aria-hidden="true"></div>
+        <div class="ghost-container">
+          <div class="product-frame-dark">
+            <div class="frame-chrome">
+              <div class="frame-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+              <div class="frame-title">LingerX Live Center · Herdr-Core v0.13.0 · localhost:19800</div>
+              <div class="frame-controls">
+                <button type="button" class="frame-tab is-active" data-ghost-view="studio">实时推理流</button>
+                <button type="button" class="frame-tab" data-ghost-view="wiki">Memory Wiki</button>
+                <button type="button" class="frame-tab" data-ghost-view="guard">Airlock 审计</button>
+              </div>
+            </div>
+            <div class="frame-canvas-stage">
+              <canvas id="ghostHeroCanvas" aria-label="LingerX 实时编辑台与本地多代理运行时仪表盘"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BAND 2: NAVY BAND (#0f172a) with Electric Lime Kicker — #polystrata -->
+    <section class="band-navy" id="polystrata">
+      <div class="ghost-container">
+        <div class="split-band reveal-ghost">
+          <div class="split-copy">
+            <div class="eyebrow eyebrow--lime">POLYSTRATA MOE + BASINKV</div>
+            <h2 class="heading-lg text-white">12 GB 消费级显卡。125B 旗舰大脑。</h2>
+            <p class="lead text-dark-soft">
+              热专家常驻 GPU VRAM，温专家协同系统 RAM，冷专家按需零阻塞调入 NVMe。配合 BasinKV 稀疏长上下文卸载，本地全速推理，零云端 Token 费（¥0.00）。
+            </p>
+
+            <!-- Ghost 6px Toggle Switcher -->
+            <div class="ghost-toggle-group" role="tablist" aria-label="PolyStrata 硬件档位切换">
+              <button type="button" class="ghost-toggle" role="tab" aria-selected="false" data-g-tier="8gb">8 GB · 128K</button>
+              <button type="button" class="ghost-toggle is-active" role="tab" aria-selected="true" data-g-tier="12gb">12 GB · 125B</button>
+              <button type="button" class="ghost-toggle" role="tab" aria-selected="false" data-g-tier="24gb">24 GB 4090 D</button>
+              <button type="button" class="ghost-toggle" role="tab" aria-selected="false" data-g-tier="m5">M5 Ultra</button>
+            </div>
+
+            <div class="navy-stat-strip">
+              <div>
+                <span class="navy-stat-label">实时吞吐速度</span>
+                <strong class="navy-stat-val" id="gPolyTok">45.5 tok/s</strong>
+              </div>
+              <div>
+                <span class="navy-stat-label">上下文窗口</span>
+                <strong class="navy-stat-val" id="gPolyCtx">128K</strong>
+              </div>
+              <div>
+                <span class="navy-stat-label">云端费用</span>
+                <strong class="navy-stat-val">¥0.00</strong>
+              </div>
+            </div>
+
+            <a href="#benchmarks" class="link-accent">查看 6 档真机硬件基准 →</a>
+          </div>
+
+          <!-- Bleeding Dark/Light Product Frame (16px corners) -->
+          <div class="product-frame-bleed">
+            <div class="poly-frame-top">
+              <div>
+                <div class="frame-kicker" id="gPolyHw">RTX 3060 12 GB + 64 GB RAM + NVMe</div>
+                <div class="frame-model" id="gPolyModel">Qwen3.8-Flash-Next (125B MoE)</div>
+              </div>
+              <button type="button" class="btn-showcase" id="gDflashBtn" aria-pressed="true">DFlash2 投机: ON</button>
+            </div>
+            <canvas id="ghostPolyCanvas" aria-label="PolyStrata 热温冷专家与 BasinKV 曲线动画"></canvas>
+            <div class="poly-frame-foot">
+              <span id="gPolyNote">消费级 12 GB 显卡运行 125B Claude 级模型实测达 45.5 tok/s</span>
+              <span class="status-chip" id="gPolySparsity">BasinKV 4.2×</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BAND 3: SLATE BAND (#e2e8f0) with Light Product Frame — #airlock -->
+    <section class="band-slate" id="airlock">
+      <div class="ghost-container">
+        <div class="slate-header reveal-ghost">
+          <div>
+            <div class="eyebrow eyebrow--muted">PRIVACY AIRLOCK &amp; AIR-GAP 0 B</div>
+            <h2 class="heading-lg">原词永不离机。断网锁死 0 B。</h2>
+            <p class="lead text-slate">
+              在请求发出前于纯易失 RAM 实时脱敏密钥、内网 IP 与项目代号，SSE 流式返回时毫秒原位还原；一键开启四进程纯本地离线硬锁，公网出站归零 0 B。
+            </p>
+          </div>
+
+          <div class="airgap-slate-control" id="gAirgapPanel">
+            <div class="airgap-slate-meta">
+              <span class="eyebrow eyebrow--muted">NETWORK ACTIVITY · 4 PROCESSES</span>
+              <strong id="gAirgapReadout">出站：1.42 KB（易失 RAM 已脱敏）</strong>
+            </div>
+            <button type="button" class="btn-primary" id="gAirgapBtn" aria-pressed="false">
+              开启 Air-Gap 0 B 纯本地硬锁
+            </button>
+          </div>
+        </div>
+
+        <!-- Ghost Light Product Frame (16px corners, pure white sheet) -->
+        <div class="product-frame-light reveal-ghost">
+          <div class="light-frame-toolbar">
+            <div class="billing-toggle" role="tablist" aria-label="Privacy Airlock 脱敏演练场景">
+              <button type="button" class="billing-btn is-active" role="tab" aria-selected="true" data-g-scene="apikey">生产 API Key</button>
+              <button type="button" class="billing-btn" role="tab" aria-selected="false" data-g-scene="intranet">内网 IP 10.24.8.19</button>
+              <button type="button" class="billing-btn" role="tab" aria-selected="false" data-g-scene="codename">机密项目代号</button>
+            </div>
+            <div class="toolbar-meta">
+              <span class="tag-new" id="gAirlockTag">RAM VOLATILE ONLY</span>
+              <span class="body-sm">Fill-Not-Reveal 金库 · Browser Open Kitchen 实时旁观</span>
+            </div>
+          </div>
+
+          <div class="airlock-columns">
+            <div class="airlock-col">
+              <div class="eyebrow eyebrow--muted">01 · 本机原始指令（永不落盘）</div>
+              <pre class="airlock-sheet" id="gAirlockLocal"></pre>
+            </div>
+            <div class="airlock-col airlock-col--wire" id="gAirlockWireCol">
+              <div class="eyebrow eyebrow--muted" id="gAirlockWireHead">02 · 出站占位符载荷（云端所见）</div>
+              <pre class="airlock-sheet" id="gAirlockCloud"></pre>
+            </div>
+            <div class="airlock-col">
+              <div class="eyebrow eyebrow--muted">03 · SSE 毫秒级原位还原</div>
+              <pre class="airlock-sheet" id="gAirlockRestored"></pre>
+            </div>
+          </div>
+
+          <div class="airlock-procs" id="gProcRow">
+            <div class="g-proc" data-gp="core"><span>lingerx-core</span><strong>0 B</strong><em>本地推理</em></div>
+            <div class="g-proc" data-gp="proxy"><span>airlock-proxy</span><strong data-on="1.42 KB" data-off="0 B">1.42 KB</strong><em data-on="脱敏 SSE" data-off="硬阻断 0 B">脱敏 SSE</em></div>
+            <div class="g-proc" data-gp="wiki"><span>memory-wiki</span><strong>0 B</strong><em>纯文本图谱</em></div>
+            <div class="g-proc" data-gp="kitchen"><span>open-kitchen</span><strong data-on="0 B 待命" data-off="0 B">0 B 待命</strong><em data-on="支持 Take Over" data-off="离线硬锁">支持 Take Over</em></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BAND 4: MIST BAND (#f1f5f9) — Ghost Square-Cornered (0px!) Publishers Mosaic + Georgia 36px Quote -->
+    <section class="band-mist" id="mosaic">
+      <div class="ghost-container">
+        <div class="mosaic-stack reveal-ghost">
+          <!-- Full-Width Square-Cornered Editorial Red Tile (#d73228, 0px radius, ZERO shadow) -->
+          <article class="feature-tile-red">
+            <div class="mosaic-tile-inner mosaic-tile-red-grid">
+              <div>
+                <div class="eyebrow eyebrow--white">MEMORY WIKI · LOCOMO 95.0% #1</div>
+                <h2 class="heading-lg text-white">告诉一个助手，全员都知道。</h2>
+                <p class="lead text-white-90">
+                  每夜将邮件、聊天与会议纪要沉淀为本机纯文本 Markdown 知识图谱——可读、可 <code class="code-chip code-chip--dark">grep</code>、可 Git 版本控制，跨 Claude Code、Codex、Pi 与 Antigravity 实时共享。
+                </p>
+              </div>
+              <div class="red-tile-preview">
+                <div class="wiki-line"><span>~/.lingerx/wiki/team-rules.md</span><strong>95.0% LoCoMo</strong></div>
+                <div class="wiki-line"><span>Dreaming 夜间递归自学习</span><strong>清晨自动生效</strong></div>
+                <div class="wiki-line"><span>安静自动化契约 + --on 监听</span><strong>无变化 0 Token</strong></div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 2-Column 50/50 Square-Cornered Half Tiles (Pure Black #000000 + Pure White #ffffff) -->
+          <div class="mosaic-halves">
+            <article class="feature-tile-black">
+              <div class="eyebrow eyebrow--lime">L1/L2 KERNEL · HERDR-CORE</div>
+              <h3 class="heading-tile text-white">热升级不断电。重启自动续跑。</h3>
+              <p class="body-lg-dark">
+                L1 桌面壳热更新绝不杀掉正在干活的 Claude Code / Codex / Pi / Antigravity；L2 意外重启后任务无缝断点续跑；Herdr-Core 内置 WebGL 分屏终端与结构化代码 Diff 视图。
+              </p>
+              <div class="tile-mono-strip">
+                <span>L1 Hot-Reload: ACTIVE</span>
+                <span>L2 Checkpoint: ARMED</span>
+              </div>
+            </article>
+
+            <article class="feature-tile-white">
+              <div class="eyebrow eyebrow--muted">24 GB MEMORY · 四级进程归因</div>
+              <h3 class="heading-tile">24 GB 内存零 OOM，一键安全减压。</h3>
+              <p class="body-lg-light">
+                精准透视四级进程内存占用，一键回收冗余浏览器与构建缓存，绝不误杀活跃 Agent。
+              </p>
+              <div class="ghost-relief-box">
+                <div class="ghost-relief-top">
+                  <span>物理内存实时占用</span>
+                  <strong id="gMemVal">19.6 / 24.0 GB</strong>
+                </div>
+                <div class="ghost-relief-bar"><div class="ghost-relief-fill" id="gMemFill" style="width: 81.6%"></div></div>
+                <div class="ghost-relief-foot">
+                  <span class="body-sm" id="gMemMsg">可安全回收 Tier 3–4 缓存：5.4 GB</span>
+                  <button type="button" class="btn-primary" id="gReliefBtn">一键安全减压</button>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- Centered 36px Georgia Serif Editorial Pull Quote (Ghost Signature) -->
+        <figure class="testimonial-quote reveal-ghost">
+          <blockquote>
+            “一个真正属于你的 AI 运行时，不该把你的记忆锁在云端黑箱，也不该在你升级客户端时掐断正在运行的代理。”
+          </blockquote>
+          <figcaption>
+            <a href="https://github.com/oldwinter/linger" target="_blank" rel="noopener noreferrer" class="link-slate-underline">
+              LingerX v0.13.0 工程设计宣言 · Modified Apache 2.0
+            </a>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- BAND 5: WHITE-TO-GREY PRICING GRADIENT — #benchmarks (Plan Cards + Violet-to-Plum Forecast Panel) -->
+    <section class="band-pricing-gradient" id="benchmarks">
+      <div class="ghost-container">
+        <div class="pricing-head reveal-ghost">
+          <span class="chip-label">VERIFIED CONSUMER SILICON BENCHMARKS</span>
+          <h2 class="heading-lg">6 档真实消费级硬件实测基准</h2>
+          <p class="lead text-slate">
+            全部吞吐速度与 SimplexAI 评分均来自消费级真机实测，筛选平台对比你的主力设备。
+          </p>
+
+          <!-- Ghost Billing-Toggle Style Filter (6px corners, white active with 1px #d1d5db) -->
+          <div class="billing-toggle billing-toggle--center" role="tablist" aria-label="硬件平台筛选">
+            <button type="button" class="billing-btn is-active" role="tab" aria-selected="true" data-g-filter="all">全部 6 档硬件</button>
+            <button type="button" class="billing-btn" role="tab" aria-selected="false" data-g-filter="mac">Apple Mac (3)</button>
+            <button type="button" class="billing-btn" role="tab" aria-selected="false" data-g-filter="nvidia">NVIDIA RTX (3)</button>
+          </div>
+        </div>
+
+        <!-- Ghost Plan-Card Grid (8px corners, Level-4 inset ring + elevation shadow) -->
+        <div class="plan-card-grid reveal-ghost" id="gPlanGrid"></div>
+
+        <!-- Ghost Forecast Panel (Violet #3b1f98 -> Plum #86279b gradient, 16px corners) + LoCoMo / Linger Benchmark -->
+        <div class="forecast-panel reveal-ghost">
+          <div class="forecast-grid">
+            <div class="forecast-col">
+              <div class="eyebrow eyebrow--lime">LOCOMO 记忆基准第一 · 95.0%</div>
+              <h3 class="heading-sm text-white">长程记忆与端到端工作流双重领先</h3>
+              <div class="forecast-bars">
+                <div class="f-bar is-winner">
+                  <div class="f-bar__meta"><strong>LingerX Memory Wiki</strong><strong>95.0%</strong></div>
+                  <div class="f-track"><div class="f-fill f-fill--lime" style="width:95%"></div></div>
+                </div>
+                <div class="f-bar">
+                  <div class="f-bar__meta"><span>Zep</span><span>94.7%</span></div>
+                  <div class="f-track"><div class="f-fill" style="width:94.7%"></div></div>
+                </div>
+                <div class="f-bar">
+                  <div class="f-bar__meta"><span>Mem0</span><span>92.5%</span></div>
+                  <div class="f-track"><div class="f-fill" style="width:92.5%"></div></div>
+                </div>
+                <div class="f-bar">
+                  <div class="f-bar__meta"><span>Hindsight</span><span>92.0%</span></div>
+                  <div class="f-track"><div class="f-fill" style="width:92%"></div></div>
+                </div>
+                <div class="f-bar">
+                  <div class="f-bar__meta"><span>GPT-4o-mini</span><span>72.9%</span></div>
+                  <div class="f-track"><div class="f-fill" style="width:72.9%"></div></div>
+                </div>
+                <div class="f-bar">
+                  <div class="f-bar__meta"><span>OpenAI Memory</span><span>52.9%</span></div>
+                  <div class="f-track"><div class="f-fill" style="width:52.9%"></div></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="forecast-col forecast-col--right">
+              <div class="eyebrow eyebrow--lime">LINGER BENCHMARK · 36 项真实工作流</div>
+              <div class="forecast-big-stat">55.6% <span>(20 / 36)</span></div>
+              <p class="body-dark-soft">
+                本地 <strong>RTX 5060 8 GB</strong> 运行 <strong>Inkling 2 Mini</strong> 拿下 55.6% 端到端工作流通过率，远超对照模型：
+              </p>
+              <div class="forecast-bars">
+                <div class="f-bar is-winner">
+                  <div class="f-bar__meta"><strong>Inkling 2 Mini (本地 RTX 5060 8 GB)</strong><strong>55.6%</strong></div>
+                  <div class="f-track"><div class="f-fill f-fill--lime" style="width:100%"></div></div>
+                </div>
+                <div class="f-bar">
+                  <div class="f-bar__meta"><span>GPT-5.6-Sol</span><span>41.7%</span></div>
+                  <div class="f-track"><div class="f-fill" style="width:75%"></div></div>
+                </div>
+                <div class="f-bar">
+                  <div class="f-bar__meta"><span>GPT-5.6-Luna</span><span>22.2%</span></div>
+                  <div class="f-track"><div class="f-fill" style="width:40%"></div></div>
+                </div>
+              </div>
+
+              <!-- Interactive Local Token Savings Slider (using Lime accent, keeping single-accent discipline) -->
+              <div class="savings-calc">
+                <div class="savings-calc__top">
+                  <label for="tokenSlider">估算每月本地 Token 用量：<strong id="tokenSliderVal">15M tokens / 月</strong></label>
+                  <strong class="savings-num" id="savingsUsd">省下 $225 / 月 · 本机 ¥0.00</strong>
+                </div>
+                <input type="range" id="tokenSlider" class="ghost-slider" min="5" max="100" step="5" value="15" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BAND 6: NEAR-BLACK SHOWCASE & INSTALL BAND (#15171a) — #install -->
+    <section class="band-dark" id="install">
+      <div class="ghost-container">
+        <!-- Ghost 72px Stat Row split by #1f2937 Dark Dividers -->
+        <div class="dark-stat-row reveal-ghost">
+          <div class="stat-block">
+            <div class="eyebrow eyebrow--lime">LOCAL PEAK SPEED</div>
+            <div class="stat-num">399 tok/s</div>
+            <p class="body-dark-muted">RTX 4090 D 24 GB · BasinKV 256K + DFlash2</p>
+          </div>
+          <div class="stat-block">
+            <div class="eyebrow eyebrow--lime">LOCOMO MEMORY</div>
+            <div class="stat-num">95.0%</div>
+            <p class="body-dark-muted">本机纯文本 Markdown 知识图谱第一名</p>
+          </div>
+          <div class="stat-block">
+            <div class="eyebrow eyebrow--lime">CLOUD TOKEN COST</div>
+            <div class="stat-num">¥0.00</div>
+            <p class="body-dark-muted">开源 Modified Apache 2.0 · Air-Gap 0 B</p>
+          </div>
+        </div>
+
+        <!-- Install Command Deck + SHA-256 Hash-Lock Approval Card -->
+        <div class="dark-install-grid reveal-ghost">
+          <div class="dark-panel">
+            <div class="dark-panel__head">
+              <div>
+                <div class="eyebrow eyebrow--lime">ONE-LINE INSTALL &amp; ED25519 VERIFY</div>
+                <h2 class="heading-md text-white">全端原生安装 · Fail-Closed 验签</h2>
+              </div>
+              <span class="status-chip">v0.13.0</span>
+            </div>
+
+            <div class="ghost-toggle-group" role="tablist" aria-label="操作系统平台切换">
+              <button type="button" class="ghost-toggle is-active" role="tab" aria-selected="true" data-g-os="macos">macOS</button>
+              <button type="button" class="ghost-toggle" role="tab" aria-selected="false" data-g-os="windows">Windows</button>
+              <button type="button" class="ghost-toggle" role="tab" aria-selected="false" data-g-os="linux">Linux</button>
+              <button type="button" class="ghost-toggle" role="tab" aria-selected="false" data-g-os="mobile">Mobile</button>
+            </div>
+
+            <div class="os-desc-line" id="gOsMeta">Apple Silicon (.dmg) · 免 sudo · 强制 SHA-256 校验 · 升级保留 ~/.lingerx</div>
+
+            <div class="dark-cmd-block">
+              <pre id="gInstallCmd">curl -fsSL https://lingerx.oldwinter.top/install.sh | sh</pre>
+            </div>
+
+            <div class="dark-cmd-actions">
+              <button type="button" class="btn-showcase" id="gCopyBtn">复制一行安装命令</button>
+              <button type="button" class="btn-dark-outline" id="gDryRunBtn">运行 LINGERX_DRY_RUN=1 预检</button>
+            </div>
+
+            <div class="dark-ed-box">
+              <div class="ed-label">CLOUDFLARE WORKER ED25519 固定公钥指纹（FAIL-CLOSED）</div>
+              <code class="ed-fp">a567f3d300e29dcfae274629069c93f36d3f33f96fb941ef67596518fb151f2c</code>
+              <pre class="ed-log" id="gDryLog">$ LINGERX_DRY_RUN=1 curl -fsSL https://lingerx.oldwinter.top/install.sh | sh
+[ready] 点击「运行 LINGERX_DRY_RUN=1 预检」回放边缘 Ed25519 Fail-Closed 校验。</pre>
+            </div>
+          </div>
+
+          <!-- Interactive SHA-256 Payload Hash-Lock Approval Card -->
+          <div class="dark-panel dark-panel--approval" id="gApprovalPanel">
+            <div class="dark-panel__head">
+              <div>
+                <div class="eyebrow eyebrow--lime">SHA-256 PAYLOAD HASH-LOCK</div>
+                <h3 class="heading-md text-white">外发载荷哈希锁审批卡</h3>
+              </div>
+              <span class="approval-pill" id="gApprovalPill">待人工批准</span>
+            </div>
+
+            <p class="body-dark-muted">
+              在执行任何敏感外发前锁定完整载荷 SHA-256 摘要；模拟 1 字节篡改将立刻触发熔断拦截。
+            </p>
+
+            <pre class="dark-payload-pre" id="gPayloadPre"></pre>
+
+            <div class="dark-hash-box">
+              <div><span>LOCKED SHA-256</span><code id="gLockedSha">计算中…</code></div>
+              <div id="gLiveShaRow"><span>LIVE SHA-256</span><code id="gLiveSha">计算中…</code></div>
+            </div>
+
+            <div class="dark-cmd-actions">
+              <button type="button" class="btn-showcase" id="gApproveBtn">批准放行</button>
+              <button type="button" class="btn-dark-danger" id="gTamperBtn">模拟 1-bit 篡改</button>
+              <button type="button" class="btn-dark-outline" id="gResetBtn">重置载荷</button>
+            </div>
+
+            <p class="approval-note" id="gApprovalNote">状态：载荷哈希完整一致，等待你的签名放行。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BAND 7: GHOST ICONIC CLOSER BAND (#15171a, 126px padding, 62px Electric Lime CTA) -->
+    <section class="closer-band">
+      <div class="ghost-container closer-inner">
+        <div class="eyebrow-lg">YOUR AGENTS · YOUR MACHINE · YOUR RULES</div>
+        <h2 class="closer-headline">
+          LingerX <span class="text-white">v0.13.0 Ed25519</span> 正式版已就绪。<br />
+          <span class="text-white">今天，把你的 AI 团队搬回本机。</span>
+        </h2>
+        <a href="#install" class="btn-closer-lime">立即部署 LingerX v0.13.0 →</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- GHOST NEAR-BLACK 5-COLUMN FOOTER (#15171a) -->
+  <footer class="ghost-footer">
+    <div class="ghost-container">
+      <div class="ghost-footer-grid">
+        <div class="ghost-footer-col">
+          <div class="ghost-brand ghost-brand--inverse">
+            <span class="ghost-glyph ghost-glyph--inverse" aria-hidden="true">
+              <i class="g-bar g-w1"></i><i class="g-bar g-w2"></i>
+              <i class="g-bar g-w3"></i>
+              <i class="g-bar g-w4"></i><i class="g-bar g-w5"></i>
+            </span>
+            <span class="ghost-brand__name">LingerX</span>
+          </div>
+          <p class="footer-sub">开源本地多代理桌面运行时 v0.13.0</p>
+          <span class="status-chip">Air-Gap 0 B · 99.9%</span>
+        </div>
+
+        <div class="ghost-footer-col">
+          <h4>核心能力</h4>
+          <a href="#polystrata">PolyStrata + BasinKV</a>
+          <a href="#mosaic">Memory Wiki (95.0%)</a>
+          <a href="#airlock">Privacy Airlock</a>
+          <a href="#mosaic">Herdr-Core 终端</a>
+        </div>
+
+        <div class="ghost-footer-col">
+          <h4>硬件与基准</h4>
+          <a href="#benchmarks">6 档消费级实测</a>
+          <a href="#benchmarks">LoCoMo 95.0% 第一</a>
+          <a href="#benchmarks">Linger Benchmark 20/36</a>
+        </div>
+
+        <div class="ghost-footer-col">
+          <h4>开发者资源</h4>
+          <a href="https://lingerx.oldwinter.top" target="_blank" rel="noopener noreferrer">lingerx.oldwinter.top</a>
+          <a href="https://github.com/oldwinter/linger" target="_blank" rel="noopener noreferrer">GitHub 开源仓库</a>
+          <!-- Single highlighted Electric Lime footer link per Ghost DESIGN.md -->
+          <a href="#install" class="footer-link-lime">验证 Ed25519 公钥指纹 →</a>
+        </div>
+
+        <div class="ghost-footer-col">
+          <h4>视觉出处</h4>
+          <span>Style: Ghost (<code>ghost</code>)</span>
+          <span>voltagent/awesome-design-md</span>
+          <span>getdesign.md</span>
+        </div>
+      </div>
+
+      <div class="ghost-footer-legal">
+        <span>LingerX 基于 Modified Apache 2.0 开源协议 · 上游 Linger © 2026 SIMPLEX AI TECHNOLOGIES PTE. LTD.</span>
+        <span>DESIGN.md 来源：<code>voltagent/awesome-design-md</code> · <code>getdesign.md</code>（slug: <code>ghost</code>）</span>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>
