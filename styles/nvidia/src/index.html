@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LingerX v0.13.0 — 本地旗舰 AI 代理加速平台 | NVIDIA 视觉演绎</title>
+  <meta name="description" content="LingerX v0.13.0：以 NVIDIA 工程级黑/白双模态与 2px 锐角工业栅格演绎 PolyStrata、BasinKV、Privacy Airlock、6 档硬件基准与 Ed25519 Fail-Closed 验签。" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='2' fill='%23000000'/%3E%3Crect x='10' y='10' width='12' height='12' fill='%2376b900'/%3E%3Cpath d='M18 28h9v18h19v8H18V28z' fill='%23ffffff'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- UTILITY BAR (32px, #000000) -->
+  <div class="nv-utility">
+    <div class="nv-container nv-utility__inner">
+      <span>LINGERX v0.13.0 · ED25519 SIGNED DESKTOP RELEASE</span>
+      <div class="nv-utility__links">
+        <span>MODIFIED APACHE 2.0</span>
+        <span>|</span>
+        <a href="https://lingerx.oldwinter.top" target="_blank" rel="noopener noreferrer">LINGERX.OLDWINTER.TOP</a>
+        <span>|</span>
+        <a href="https://github.com/oldwinter/linger" target="_blank" rel="noopener noreferrer">GITHUB</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRIMARY NAV (64px, #000000, sticky with 5px ambient shadow) -->
+  <header class="nv-nav" id="nv-nav">
+    <div class="nv-container nv-nav__inner">
+      <a href="#top" class="nv-brand" aria-label="LingerX 首页">
+        <span class="nv-brand__sq" aria-hidden="true"></span>
+        <span class="nv-brand__name">LINGERX</span>
+      </a>
+
+      <nav class="nv-nav__links" aria-label="主导航">
+        <a href="#polystrata">PolyStrata 推理</a>
+        <a href="#architecture">记忆与内核</a>
+        <a href="#airlock">Privacy Airlock</a>
+        <a href="#benchmarks">硬件基准</a>
+        <a href="#install">部署与验签</a>
+      </nav>
+
+      <div class="nv-nav__right">
+        <a href="#install" class="nv-btn nv-btn--primary nv-btn--nav">立即部署</a>
+        <button class="nv-burger" id="nv-burger" type="button" aria-label="展开菜单" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+    <div class="nv-drawer" id="nv-drawer" hidden>
+      <a href="#polystrata">PolyStrata 推理</a>
+      <a href="#architecture">记忆 Wiki 与 L1/L2 内核</a>
+      <a href="#airlock">Privacy Airlock 隐私气闸</a>
+      <a href="#benchmarks">6 档硬件与 LoCoMo 95%</a>
+      <a href="#install">全端安装与 SHA-256 锁</a>
+    </div>
+  </header>
+
+  <!-- SUB-NAV STRIP (56px, #f7f7f7) -->
+  <div class="nv-subnav">
+    <div class="nv-container nv-subnav__inner">
+      <span class="nv-subnav__crumb">LOCAL AI PLATFORM <strong>/</strong> LINGERX v0.13.0</span>
+      <div class="nv-subnav__anchors">
+        <a href="#polystrata">POLYSTRATA 399 TOK/S</a>
+        <a href="#airlock">AIR-GAP 0 B</a>
+        <a href="#benchmarks">LOCOMO 95.0%</a>
+        <a href="#install">ED25519 DRY_RUN</a>
+      </div>
+    </div>
+  </div>
+
+  <main id="top">
+    <!-- CHAPTER 1: FULL-BLEED DARK HERO (hero-card-dark, Left-Aligned Copy + Right 3D Silicon Canvas) -->
+    <section class="nv-hero" id="hero">
+      <div class="nv-container nv-hero__grid">
+        <div class="nv-hero__copy">
+          <div class="nv-hero__kicker">
+            <span class="nv-corner-sq nv-corner-sq--lg" aria-hidden="true"></span>
+            <span>YOUR AGENTS. YOUR MACHINE. YOUR RULES.</span>
+          </div>
+          <h1 class="nv-display-xl">
+            你的 AI 团队，<br />跑在自己的电脑上，<br />按你的规矩办事。
+          </h1>
+          <p class="nv-hero__lead">
+            12 GB 消费级显卡直跑 125B Claude 级大模型（45.5 tok/s），RTX 4090 D 开启 DFlash2 峰值直冲 399 tok/s；95.0% LoCoMo 本机纯文本记忆图谱与 0 B 离线硬锁，云端 Token 费永久归零（¥0.00）。
+          </p>
+          <div class="nv-hero__actions">
+            <a href="#install" class="nv-btn nv-btn--primary nv-btn--lg">获取 LingerX v0.13.0</a>
+            <a href="#polystrata" class="nv-btn nv-btn--outline-dark">查看 PolyStrata 遥测</a>
+          </div>
+
+          <div class="nv-hero__specs">
+            <div>
+              <strong>399 tok/s</strong>
+              <span>RTX 4090 D 24 GB · DFlash2</span>
+            </div>
+            <div>
+              <strong>95.0%</strong>
+              <span>LoCoMo 长程记忆第一</span>
+            </div>
+            <div>
+              <strong>0 Byte</strong>
+              <span>Air-Gap 四进程公网出站</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="nv-hero__visual">
+          <div class="nv-hero-canvas-frame">
+            <canvas id="nv-silicon-canvas" aria-label="PolyStrata VRAM/RAM/NVMe 硬件总线实时遥测矩阵"></canvas>
+            <div class="nv-hero-canvas-hud">
+              <span>POLYSTRATA SILICON BUS · LIVE TELEMETRY</span>
+              <span>CLOUD TOKEN COST: ¥0.00</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 2: INTERACTIVE MODULE 1 — #polystrata (Paper-White Canvas) -->
+    <section class="nv-section nv-section--white" id="polystrata">
+      <div class="nv-container">
+        <div class="nv-sec-header">
+          <div>
+            <span class="nv-caption-md">01 · POLYSTRATA MOE + BASINKV</span>
+            <h2 class="nv-display-lg">三级专家分层调度，榨干每一字节消费级显存</h2>
+          </div>
+          <p class="nv-body-md nv-sec-header__desc">
+            热专家驻留 GPU VRAM、温专家协同系统 RAM、冷专家按需零阻塞调入 NVMe。叠加 BasinKV 稀疏长上下文卸载，8 GB 至 24 GB 显卡均可稳定运行 128K–256K 上下文。详见 <a href="#benchmarks" class="nv-link-inline">6 档硬件实测数据</a>。
+          </p>
+        </div>
+
+        <!-- NVIDIA Inverted Pill-Tabs (2px angular radius, active #000 fill / #fff text) -->
+        <div class="nv-tab-strip" role="tablist" aria-label="PolyStrata 硬件档位切换">
+          <button class="nv-tab" role="tab" aria-selected="false" data-nv-poly="8gb">8 GB · 128K (82–94 tok/s)</button>
+          <button class="nv-tab is-active" role="tab" aria-selected="true" data-nv-poly="12gb">RTX 3060 12 GB · 125B (45.5 tok/s)</button>
+          <button class="nv-tab" role="tab" aria-selected="false" data-nv-poly="24gb">RTX 4090 D 24 GB · 256K</button>
+          <button class="nv-tab" role="tab" aria-selected="false" data-nv-poly="m5">Apple M5 Ultra · 256K</button>
+        </div>
+
+        <div class="nv-poly-layout">
+          <!-- Left: Dark Engineering Oscilloscope Canvas -->
+          <div class="nv-poly-scope">
+            <div class="nv-poly-scope__bar">
+              <div>
+                <span class="nv-utility-xs">ACTIVE HARDWARE PROFILE</span>
+                <strong id="nv-poly-hw">RTX 3060 12 GB + 64 GB RAM</strong>
+              </div>
+              <label class="nv-dflash-toggle">
+                <input type="checkbox" id="nv-dflash-check" />
+                <span>DFlash2 投机解码 (399 tok/s 峰值)</span>
+              </label>
+            </div>
+            <div class="nv-poly-canvas-wrap">
+              <canvas id="nv-poly-canvas" aria-label="PolyStrata 三级内存吞吐与 BasinKV 稀疏曲线"></canvas>
+            </div>
+            <div class="nv-poly-scope__foot">
+              <span id="nv-poly-model">模型：Qwen3.8-Flash-Next (125B MoE)</span>
+              <span id="nv-poly-split">分配：VRAM 34% / RAM 52% / NVMe 14%</span>
+            </div>
+          </div>
+
+          <!-- Right: 4 NVIDIA Callout-Stat Cards with 12px #76b900 corner-squares -->
+          <div class="nv-stat-grid">
+            <article class="nv-callout-stat">
+              <span class="nv-corner-sq" aria-hidden="true"></span>
+              <span class="nv-badge-tag">THROUGHPUT</span>
+              <div class="nv-callout-stat__val"><span id="nv-poly-speed">45.5</span> <em>tok/s</em></div>
+              <p class="nv-body-sm" id="nv-poly-speed-desc">RTX 3060 12 GB 协同 64 GB RAM 实测 125B 模型连续解码吞吐。</p>
+            </article>
+
+            <article class="nv-callout-stat">
+              <span class="nv-corner-sq" aria-hidden="true"></span>
+              <span class="nv-badge-tag">CONTEXT WINDOW</span>
+              <div class="nv-callout-stat__val" id="nv-poly-ctx">128K</div>
+              <p class="nv-body-sm" id="nv-poly-ctx-desc">BasinKV 稀疏注意力卸载，保留首尾锚点与高权重 KV 块。</p>
+            </article>
+
+            <article class="nv-callout-stat">
+              <span class="nv-corner-sq" aria-hidden="true"></span>
+              <span class="nv-badge-tag">CLOUD COST</span>
+              <div class="nv-callout-stat__val">¥0.00</div>
+              <p class="nv-body-sm">100% 本地推理闭环，彻底消除按量云端 Token 账单与限速。</p>
+            </article>
+
+            <article class="nv-callout-stat">
+              <span class="nv-corner-sq" aria-hidden="true"></span>
+              <span class="nv-badge-tag">EXPERT ROUTING</span>
+              <div class="nv-callout-stat__val" id="nv-poly-vram-pct">34%</div>
+              <p class="nv-body-sm">热专家常驻显存占比，冷专家按需零阻塞预取，告别卡顿。</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DARK CTA BRIDGE STRIP (cta-strip-dark, #000000) -->
+    <section class="nv-cta-strip">
+      <div class="nv-container nv-cta-strip__inner">
+        <div>
+          <span class="nv-caption-md nv-caption-md--green">SHARED MEMORY WIKI · L1/L2 UNKILLABLE KERNEL</span>
+          <h2 class="nv-heading-xl">告诉一个助手，全员都知道。桌面热升级永不断电。</h2>
+        </div>
+        <a href="#benchmarks" class="nv-btn nv-btn--primary">查看 LoCoMo 95.0% 报告</a>
+      </div>
+    </section>
+
+    <!-- 4-UP FEATURE CARDS (White Canvas, 1px #cccccc, 12px #76b900 corner-square) -->
+    <section class="nv-section nv-section--white" id="architecture">
+      <div class="nv-container">
+        <div class="nv-feature-grid">
+          <article class="nv-feature-card">
+            <span class="nv-corner-sq" aria-hidden="true"></span>
+            <span class="nv-badge-tag">MEMORY WIKI</span>
+            <h3 class="nv-heading-md">95.0% LoCoMo 本机纯文本图谱</h3>
+            <p class="nv-body-sm">每夜自动将邮件、聊天与会议沉淀为本机 Markdown 知识图谱（可读、可 grep、可版本控制），跨 Claude Code、Codex、Pi 与 Antigravity 全员共享。</p>
+            <a href="#benchmarks" class="nv-ghost-link">查看基准对比 →</a>
+          </article>
+
+          <article class="nv-feature-card">
+            <span class="nv-corner-sq" aria-hidden="true"></span>
+            <span class="nv-badge-tag">ANOTHER ME</span>
+            <h3 class="nv-heading-md">夜间 Dreaming 与安静自动化契约</h3>
+            <p class="nv-body-sm">支持 <code>--on</code> 持续事件监听与夜间递归自学习规则；严格遵守安静自动化契约——无变化时 <strong>0 Token 消耗、零打扰</strong>。</p>
+            <a href="#airlock" class="nv-ghost-link">检查审计边界 →</a>
+          </article>
+
+          <article class="nv-feature-card">
+            <span class="nv-corner-sq" aria-hidden="true"></span>
+            <span class="nv-badge-tag">L1 / L2 KERNEL</span>
+            <h3 class="nv-heading-md">热升级保活 + Herdr-Core 终端</h3>
+            <p class="nv-body-sm">L1 桌面壳热升级绝不杀正在干活的后台代理，L2 意外重启后断点续跑。内置 Herdr-Core WebGL 分屏终端与结构化代码 Diff 对话视图。</p>
+            <a href="#install" class="nv-ghost-link">获取原生安装包 →</a>
+          </article>
+
+          <article class="nv-feature-card">
+            <span class="nv-corner-sq" aria-hidden="true"></span>
+            <span class="nv-badge-tag">24 GB RAM GUARD</span>
+            <h3 class="nv-heading-md">四级进程归因与一键安全减压</h3>
+            <p class="nv-body-sm">精准透视消费级 24 GB 内存的推理、浏览器、索引与壳进程占用，一键安全回收冷缓存防止 OOM，绝不误杀活跃 Agent。</p>
+            <a href="#polystrata" class="nv-ghost-link">查看内存分层 →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 3: INTERACTIVE MODULE 2 — #airlock (Soft Surface #f7f7f7) -->
+    <section class="nv-section nv-section--soft" id="airlock">
+      <div class="nv-container">
+        <div class="nv-sec-header">
+          <div>
+            <span class="nv-caption-md">02 · PRIVACY AIRLOCK &amp; AIR-GAP 0 B</span>
+            <h2 class="nv-display-lg">易失 RAM 双向实时脱敏与四进程 0 B 离线硬锁</h2>
+          </div>
+          <div class="nv-airlock-head-ctrl">
+            <button class="nv-airgap-switch" id="nv-airgap-btn" type="button" aria-pressed="false">
+              <span class="nv-airgap-led" aria-hidden="true"></span>
+              <span id="nv-airgap-text">AIR-GAP 0 B 离线硬锁：未开启</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="nv-tab-strip" role="tablist" aria-label="敏感场景切换">
+          <button class="nv-tab is-active" role="tab" aria-selected="true" data-nv-scene="apikey">场景 1 · 生产 API Key</button>
+          <button class="nv-tab" role="tab" aria-selected="false" data-nv-scene="ip">场景 2 · 内网 IP (10.24.8.19)</button>
+          <button class="nv-tab" role="tab" aria-selected="false" data-nv-scene="codename">场景 3 · 机密项目代号</button>
+        </div>
+
+        <div class="nv-airlock-grid" id="nv-airlock-grid">
+          <article class="nv-card nv-airlock-card">
+            <span class="nv-corner-sq" aria-hidden="true"></span>
+            <div class="nv-card__top">
+              <span class="nv-badge-tag">STAGE 01 · LOCAL VOLATILE RAM</span>
+              <span class="nv-caption-sm">原词永不离机 / 永不落盘</span>
+            </div>
+            <h3 class="nv-card-title">本机原始指令（易失内存态）</h3>
+            <pre class="nv-code-pane" id="nv-al-raw"></pre>
+          </article>
+
+          <article class="nv-card nv-airlock-card" id="nv-al-wire-card">
+            <span class="nv-corner-sq" aria-hidden="true"></span>
+            <div class="nv-card__top">
+              <span class="nv-badge-tag" id="nv-al-wire-tag">STAGE 02 · OUTBOUND WIRE</span>
+              <span class="nv-caption-sm" id="nv-al-wire-bytes">出站敏感词：0 B</span>
+            </div>
+            <h3 class="nv-card-title" id="nv-al-wire-title">云端可见载荷（已脱敏占位符）</h3>
+            <pre class="nv-code-pane" id="nv-al-masked"></pre>
+          </article>
+
+          <article class="nv-card nv-airlock-card">
+            <span class="nv-corner-sq" aria-hidden="true"></span>
+            <div class="nv-card__top">
+              <span class="nv-badge-tag">STAGE 03 · SSE MILLISECOND RESTORE</span>
+              <button class="nv-btn nv-btn--outline nv-btn--xs" id="nv-al-replay" type="button">重播还原</button>
+            </div>
+            <h3 class="nv-card-title">流式返回原位还原结果</h3>
+            <pre class="nv-code-pane" id="nv-al-restored"></pre>
+          </article>
+        </div>
+
+        <!-- 5-Category Transparent Network Activity Audit Table -->
+        <div class="nv-audit-bar" id="nv-audit-bar">
+          <div class="nv-audit-bar__head">
+            <span class="nv-caption-md">NETWORK ACTIVITY · 五类透明流量边界实时审计</span>
+            <strong id="nv-audit-total">公网出站总计：412 B（零敏感明文）</strong>
+          </div>
+          <div class="nv-audit-cells">
+            <div class="nv-audit-cell"><span>1. 本地推理引擎</span><strong>127.0.0.1 · 0 B 公网</strong></div>
+            <div class="nv-audit-cell"><span>2. 云端脱敏通道</span><strong id="nv-net-cloud">412 B（仅占位符）</strong></div>
+            <div class="nv-audit-cell"><span>3. Memory Wiki</span><strong>本机磁盘 · 0 B 公网</strong></div>
+            <div class="nv-audit-cell"><span>4. Fill-Not-Reveal</span><strong>客户端代填 · 0 明文</strong></div>
+            <div class="nv-audit-cell"><span>5. Open Kitchen</span><strong id="nv-net-browser">旁观中 · 一键 Take Over</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 4: INTERACTIVE MODULE 3 — #benchmarks (Paper-White Canvas) -->
+    <section class="nv-section nv-section--white" id="benchmarks">
+      <div class="nv-container">
+        <div class="nv-sec-header">
+          <div>
+            <span class="nv-caption-md">03 · VERIFIED HARDWARE &amp; MEMORY BENCHMARKS</span>
+            <h2 class="nv-display-lg">6 档消费级硬件实测基准 · LoCoMo 95.0%</h2>
+          </div>
+          <div class="nv-tab-strip nv-tab-strip--inline" role="tablist" aria-label="硬件档位筛选">
+            <button class="nv-tab is-active" role="tab" aria-selected="true" data-nv-filter="all">全部 (6)</button>
+            <button class="nv-tab" role="tab" aria-selected="false" data-nv-filter="nvidia">NVIDIA RTX (3)</button>
+            <button class="nv-tab" role="tab" aria-selected="false" data-nv-filter="mac">Apple Mac (3)</button>
+          </div>
+        </div>
+
+        <!-- NVIDIA Technical Spec Cards / Table Grid -->
+        <div class="nv-hw-grid" id="nv-hw-grid"></div>
+
+        <!-- Dual Comparison Charts: LoCoMo 95.0% & Linger Benchmark 55.6% (20/36) -->
+        <div class="nv-bench-compare">
+          <article class="nv-card nv-bench-panel">
+            <span class="nv-corner-sq" aria-hidden="true"></span>
+            <div class="nv-bench-panel__head">
+              <div>
+                <span class="nv-badge-tag">LOCOMO LONG-TERM MEMORY</span>
+                <h3 class="nv-heading-md">个人记忆 Wiki 准确率对比</h3>
+              </div>
+              <div class="nv-bench-big">95.0%</div>
+            </div>
+            <div class="nv-bars" id="nv-locomo-bars">
+              <div class="nv-bar-row is-first">
+                <div class="nv-bar-meta"><strong>LingerX Memory Wiki</strong><strong>95.0%</strong></div>
+                <div class="nv-bar-track"><i data-w="95.0"></i></div>
+              </div>
+              <div class="nv-bar-row">
+                <div class="nv-bar-meta"><span>Zep</span><span>94.7%</span></div>
+                <div class="nv-bar-track"><i data-w="94.7"></i></div>
+              </div>
+              <div class="nv-bar-row">
+                <div class="nv-bar-meta"><span>Mem0</span><span>92.5%</span></div>
+                <div class="nv-bar-track"><i data-w="92.5"></i></div>
+              </div>
+              <div class="nv-bar-row">
+                <div class="nv-bar-meta"><span>Hindsight</span><span>92.0%</span></div>
+                <div class="nv-bar-track"><i data-w="92.0"></i></div>
+              </div>
+              <div class="nv-bar-row">
+                <div class="nv-bar-meta"><span>GPT-4o-mini</span><span>72.9%</span></div>
+                <div class="nv-bar-track"><i data-w="72.9"></i></div>
+              </div>
+              <div class="nv-bar-row">
+                <div class="nv-bar-meta"><span>OpenAI Memory</span><span>52.9%</span></div>
+                <div class="nv-bar-track"><i data-w="52.9"></i></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="nv-card nv-bench-panel">
+            <span class="nv-corner-sq" aria-hidden="true"></span>
+            <div class="nv-bench-panel__head">
+              <div>
+                <span class="nv-badge-tag">LINGER BENCHMARK · 36 WORKFLOWS</span>
+                <h3 class="nv-heading-md">本地 RTX 5060 8 GB 端到端胜率</h3>
+              </div>
+              <div class="nv-bench-big">55.6%</div>
+            </div>
+            <p class="nv-body-sm">
+              在 36 项真实端到端工作流测试中，运行于消费级 <strong>RTX 5060 8 GB</strong> 的本地 <code>Inkling 2 Mini</code> 成功交付 <strong>20/36 (55.6%)</strong>，反超云端对照模型。
+            </p>
+            <div class="nv-bars" id="nv-linger-bars">
+              <div class="nv-bar-row is-first">
+                <div class="nv-bar-meta"><strong>Inkling 2 Mini (本地 RTX 5060 8 GB)</strong><strong>55.6% (20/36)</strong></div>
+                <div class="nv-bar-track"><i data-w="55.6"></i></div>
+              </div>
+              <div class="nv-bar-row">
+                <div class="nv-bar-meta"><span>GPT-5.6-Sol</span><span>41.7%</span></div>
+                <div class="nv-bar-track"><i data-w="41.7"></i></div>
+              </div>
+              <div class="nv-bar-row">
+                <div class="nv-bar-meta"><span>GPT-5.6-Luna</span><span>22.2%</span></div>
+                <div class="nv-bar-track"><i data-w="22.2"></i></div>
+              </div>
+            </div>
+            <div class="nv-bench-footnote">
+              <span>所有数据源自 LingerX v0.13.0 官方核验基准，零云端 API 费用（¥0.00）。</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 5: INTERACTIVE MODULE 4 — #install (Soft Surface + Dark Console & Approval Card) -->
+    <section class="nv-section nv-section--soft" id="install">
+      <div class="nv-container">
+        <div class="nv-sec-header">
+          <div>
+            <span class="nv-caption-md">04 · DEPLOYMENT &amp; CRYPTOGRAPHIC SUPPLY CHAIN</span>
+            <h2 class="nv-display-lg">全端原生部署 · Ed25519 验签与 SHA-256 哈希锁</h2>
+          </div>
+          <p class="nv-body-md nv-sec-header__desc">
+            免 <code>sudo</code> / 免 UAC 安装、升级完整保留 <code>~/.lingerx</code>。Cloudflare Worker 边缘以固定 Ed25519 公钥指纹执行 Fail-Closed 校验，外发操作经 SHA-256 载荷哈希锁审批。
+          </p>
+        </div>
+
+        <div class="nv-install-grid">
+          <!-- Left: 4-Platform Installer + LINGERX_DRY_RUN=1 -->
+          <article class="nv-card nv-install-card">
+            <span class="nv-corner-sq" aria-hidden="true"></span>
+            <div class="nv-install-card__head">
+              <span class="nv-badge-tag">ONE-LINE INSTALLER</span>
+              <span class="nv-caption-sm" id="nv-os-pkg">macOS Apple Silicon (.dmg) · 免 sudo</span>
+            </div>
+
+            <div class="nv-tab-strip nv-tab-strip--compact" role="tablist" aria-label="4 平台安装命令切换">
+              <button class="nv-tab is-active" role="tab" aria-selected="true" data-nv-os="macos">macOS</button>
+              <button class="nv-tab" role="tab" aria-selected="false" data-nv-os="windows">Windows</button>
+              <button class="nv-tab" role="tab" aria-selected="false" data-nv-os="linux">Linux</button>
+              <button class="nv-tab" role="tab" aria-selected="false" data-nv-os="mobile">Mobile</button>
+            </div>
+
+            <div class="nv-cmd-bar">
+              <code id="nv-cmd-text">curl -fsSL https://lingerx.oldwinter.top/install.sh | sh</code>
+              <button class="nv-btn nv-btn--outline nv-btn--xs" id="nv-copy-cmd" type="button">复制命令</button>
+            </div>
+
+            <div class="nv-dryrun-console">
+              <div class="nv-dryrun-console__bar">
+                <span class="nv-utility-xs">LINGERX_DRY_RUN=1 · ED25519 FAIL-CLOSED VERIFICATION</span>
+                <button class="nv-btn nv-btn--primary nv-btn--xs" id="nv-run-dry" type="button">运行模拟验签</button>
+              </div>
+              <pre id="nv-dryrun-log">$ LINGERX_DRY_RUN=1 curl -fsSL https://lingerx.oldwinter.top/install.sh | sh
+[pubkey] a567f3d300e29dcfae274629069c93f36d3f33f96fb941ef67596518fb151f2c
+[status] 点击「运行模拟验签」演练 Cloudflare Worker 边缘 Ed25519 + SHA-256 强制校验</pre>
+            </div>
+          </article>
+
+          <!-- Right: Interactive SHA-256 Payload Hash Lock Approval Card -->
+          <article class="nv-card nv-approval-card" id="nv-approval-card">
+            <span class="nv-corner-sq" aria-hidden="true"></span>
+            <div class="nv-approval-card__head">
+              <div>
+                <span class="nv-badge-tag">OUTBOUND PAYLOAD GUARD</span>
+                <h3 class="nv-heading-md">SHA-256 载荷哈希锁审批卡</h3>
+              </div>
+              <span class="nv-approval-state" id="nv-approval-state">待审批</span>
+            </div>
+
+            <pre class="nv-code-pane nv-code-pane--light" id="nv-approval-payload"></pre>
+
+            <div class="nv-hash-table">
+              <div class="nv-hash-row">
+                <span class="nv-utility-xs">LOCKED APPROVAL SHA-256</span>
+                <code id="nv-hash-locked"></code>
+              </div>
+              <div class="nv-hash-row" id="nv-hash-live-row">
+                <span class="nv-utility-xs">LIVE COMPUTED SHA-256</span>
+                <code id="nv-hash-live"></code>
+              </div>
+            </div>
+
+            <div class="nv-approval-actions">
+              <button class="nv-btn nv-btn--primary" id="nv-btn-approve" type="button">批准放行</button>
+              <button class="nv-btn nv-btn--outline" id="nv-btn-tamper" type="button">模拟 1 字节篡改熔断</button>
+              <button class="nv-ghost-reset" id="nv-btn-reset" type="button">重置</button>
+            </div>
+            <p class="nv-approval-feedback" id="nv-approval-feedback">
+              哈希一致：点击「批准放行」验证正常签发，或点击「模拟 1 字节篡改熔断」触发防 TOCTOU 硬件级熔断。
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CLOSING DARK CTA STRIP -->
+    <section class="nv-cta-strip nv-cta-strip--closing">
+      <div class="nv-container nv-cta-strip__inner">
+        <div>
+          <span class="nv-caption-md nv-caption-md--green">READY FOR LOCAL SOVEREIGN AI</span>
+          <h2 class="nv-display-lg nv-on-dark">用你自己的硬件，运行你的 AI 团队。</h2>
+        </div>
+        <div class="nv-cta-strip__btns">
+          <a href="#install" class="nv-btn nv-btn--primary nv-btn--lg">立即安装 v0.13.0</a>
+          <a href="https://github.com/oldwinter/linger" target="_blank" rel="noopener noreferrer" class="nv-btn nv-btn--outline-dark">GitHub 源码</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 6-COLUMN DARK FOOTER (footer-section, #000000, 1px #5e5e5e dividers) -->
+  <footer class="nv-footer">
+    <div class="nv-container">
+      <div class="nv-footer__grid">
+        <div class="nv-footer__col">
+          <h4>推理与算力</h4>
+          <a href="#polystrata">PolyStrata MoE 路由</a>
+          <a href="#polystrata">BasinKV 稀疏长上下文</a>
+          <a href="#polystrata">DFlash2 399 tok/s</a>
+          <a href="#benchmarks">RTX / Apple Silicon 实测</a>
+        </div>
+        <div class="nv-footer__col">
+          <h4>隐私与安全</h4>
+          <a href="#airlock">Privacy Airlock 易失 RAM</a>
+          <a href="#airlock">Air-Gap 0 B 四进程硬锁</a>
+          <a href="#airlock">Fill-Not-Reveal 凭据金库</a>
+          <a href="#install">SHA-256 载荷哈希锁</a>
+        </div>
+        <div class="nv-footer__col">
+          <h4>记忆与自动化</h4>
+          <a href="#architecture">95.0% LoCoMo Memory Wiki</a>
+          <a href="#architecture">Another Me 夜间 Dreaming</a>
+          <a href="#architecture">安静自动化契约 (0 Token)</a>
+          <a href="#architecture">--on 持续事件监听</a>
+        </div>
+        <div class="nv-footer__col">
+          <h4>桌面内核</h4>
+          <a href="#architecture">L1 热升级保活</a>
+          <a href="#architecture">L2 意外重启断点续跑</a>
+          <a href="#architecture">Herdr-Core WebGL 终端</a>
+          <a href="#architecture">24 GB 四级内存归因</a>
+        </div>
+        <div class="nv-footer__col">
+          <h4>下载与验真</h4>
+          <a href="#install">macOS Apple Silicon (.dmg)</a>
+          <a href="#install">Windows x64 (setup.exe)</a>
+          <a href="#install">Linux x64 / Docker</a>
+          <a href="#install">Android .apk / iOS TestFlight</a>
+        </div>
+        <div class="nv-footer__col">
+          <h4>开源与合规</h4>
+          <a href="https://lingerx.oldwinter.top" target="_blank" rel="noopener noreferrer">lingerx.oldwinter.top</a>
+          <a href="https://github.com/oldwinter/linger" target="_blank" rel="noopener noreferrer">github.com/oldwinter/linger</a>
+          <p class="nv-footer__legal">Modified Apache 2.0 协议 · 上游 Linger © 2026 SIMPLEX AI TECHNOLOGIES PTE. LTD.</p>
+          <p class="nv-footer__legal">DESIGN.md 来源：voltagent/awesome-design-md · getdesign.md (nvidia)</p>
+        </div>
+      </div>
+
+      <div class="nv-footer__bottom">
+        <span>© 2026 LINGERX · MODIFIED APACHE 2.0 · UPSTREAM LINGER © 2026 SIMPLEX AI TECHNOLOGIES PTE. LTD.</span>
+        <span>DESIGN SYSTEM SOURCE: VOLTAGENT/AWESOME-DESIGN-MD · GETDESIGN.MD (NVIDIA)</span>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>
