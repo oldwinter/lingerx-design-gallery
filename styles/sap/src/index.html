@@ -1,0 +1,605 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LingerX v0.13.0 — SAP Enterprise Design Edition</title>
+    <meta
+      name="description"
+      content="你的 AI 团队，跑在你自己的电脑上，按你的规矩办事。LingerX v0.13.0 以 SAP 企业级应用框架与色带系统重构。"
+    />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpolygon points='2,6 30,6 22,26 2,26' fill='%230057d2'/%3E%3Ctext x='6' y='21' font-family='sans-serif' font-weight='700' font-size='12' fill='%23ffffff'%3ELX%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Source+Sans+3:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <!-- Two-Storey SAP Application Chrome -->
+    <header class="sap-chrome" role="banner">
+      <!-- Storey 1: 60px global bar (#f5f6f7) -->
+      <div class="nav-bar">
+        <div class="sap-container nav-bar-inner">
+          <div class="nav-left">
+            <a href="#top" class="sap-brand" aria-label="LingerX 首页">
+              <span class="sap-trapezoid" aria-hidden="true">LX</span>
+              <span class="sap-brand-title">LingerX</span>
+              <span class="sap-brand-ver">v0.13.0</span>
+            </a>
+            <nav class="global-nav" aria-label="全局导航">
+              <a href="#capabilities" class="nav-link">核心架构</a>
+              <a href="#polystrata" class="nav-link">PolyStrata</a>
+              <a href="#airlock" class="nav-link">Privacy Airlock</a>
+              <a href="#benchmarks" class="nav-link">实测基准</a>
+              <a href="#install" class="nav-link">部署验签</a>
+            </nav>
+          </div>
+          <div class="nav-actions">
+            <a
+              href="https://github.com/oldwinter/linger"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-outline nav-gh"
+              >源码仓库</a
+            >
+            <a href="#install" class="btn-primary">获取 v0.13.0</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Storey 2: Breadcrumb + Product Tab Rail (#ffffff) -->
+      <div class="product-rail">
+        <div class="sap-container product-rail-inner">
+          <div class="breadcrumb" aria-label="面包屑导航">
+            <span>产品目录</span>
+            <span class="bc-sep" aria-hidden="true">/</span>
+            <span>本地智能体运行时</span>
+            <span class="bc-sep" aria-hidden="true">/</span>
+            <span class="bc-current">LingerX v0.13.0 Ed25519 正式版</span>
+          </div>
+          <nav class="product-tabs" aria-label="产品模块切换" id="product-tabs">
+            <a href="#top" class="product-tab is-active" data-rail-tab="top">概览</a>
+            <a href="#polystrata" class="product-tab" data-rail-tab="polystrata">PolyStrata 路由</a>
+            <a href="#airlock" class="product-tab" data-rail-tab="airlock">Privacy Airlock</a>
+            <a href="#benchmarks" class="product-tab" data-rail-tab="benchmarks">基准评测</a>
+            <a href="#install" class="product-tab" data-rail-tab="install">部署与验签</a>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- BAND 0: SAP Home Navy Hero Gradient (#022879 → #0040b0 → #0057d2) -->
+      <section class="navy-hero" aria-label="LingerX 旗舰概览">
+        <div class="sap-container hero-grid">
+          <div class="hero-copy">
+            <div class="hero-kicker">ENTERPRISE-GRADE LOCAL AGENT RUNTIME · MODIFIED APACHE 2.0</div>
+            <h1 class="hero-display-on-navy">
+              你的 AI 团队，运行在你的主机之上，按你的规矩办事。
+            </h1>
+            <p class="hero-lead-on-navy">
+              Your agents. Your machine. Your rules. 12 GB 消费级显卡协同直跑 125B Claude 级模型，95.0% LoCoMo 本机知识图谱，四进程 Air-Gap 0 B 透明隔离。
+            </p>
+            <div class="hero-btn-row">
+              <a href="#install" class="btn-on-navy-primary">部署 LingerX v0.13.0</a>
+              <a href="#polystrata" class="btn-on-navy-outline">进入 PolyStrata 路由台</a>
+            </div>
+            <div class="hero-kpi-strip">
+              <div class="hero-kpi">
+                <strong>45.5 tok/s</strong>
+                <span>12 GB 显卡跑 125B</span>
+              </div>
+              <div class="hero-kpi">
+                <strong>95.0%</strong>
+                <span>LoCoMo 长程记忆第 1</span>
+              </div>
+              <div class="hero-kpi">
+                <strong>0 B</strong>
+                <span>Air-Gap 纯本地出站</span>
+              </div>
+              <div class="hero-kpi">
+                <strong>¥0.00</strong>
+                <span>全本地推理 Token 费</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- SAP Signature Composited Product Illustration (12px media-frame + floating UI cards with Level-4 shadow) -->
+          <div class="hero-media-stage">
+            <div class="media-frame hero-canvas-frame">
+              <canvas
+                id="sap-hero-canvas"
+                class="sap-hero-canvas"
+                aria-label="LingerX 本地企业级智能体拓扑实时画布"
+              ></canvas>
+
+              <div class="floating-ui-card card-tl">
+                <span class="fcard-eyebrow">POLYSTRATA · RTX 4090 D</span>
+                <strong class="fcard-val">399 tok/s</strong>
+                <span class="fcard-sub">DFlash2 + BasinKV 256K</span>
+              </div>
+
+              <div class="floating-ui-card card-br">
+                <span class="fcard-eyebrow">PRIVACY AIRLOCK</span>
+                <strong class="fcard-val">RAM 双向脱敏</strong>
+                <span class="fcard-sub">原词永不落盘 · SHA-256 锁</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- BAND 1: White Canvas — 2x2 Hairline-Separated Enterprise Capability Grid -->
+      <section id="capabilities" class="white-section">
+        <div class="sap-container">
+          <div class="section-header">
+            <h2 class="section-heading">面向真实工作流的五维本地架构</h2>
+            <p class="lead-paragraph">
+              拒绝云端黑盒与昂贵按量计费。以企业级可审计、不断电、零厂商锁定的方式在本地编排全部 AI 助手。
+            </p>
+          </div>
+
+          <div class="hairline-grid-2x2">
+            <article class="cap-cell">
+              <span class="inline-anchor">01 · KERNEL</span>
+              <h3 class="feature-title">L1 / L2 永不断电内核与 Herdr-Core</h3>
+              <p class="body-copy">
+                L1 桌面壳热升级保活，更新客户端绝不中断正在工作的 Claude Code、Codex、Pi 与 Antigravity；L2 意外重启后自动断点续跑。
+              </p>
+              <ul class="sap-list">
+                <li>Herdr-Core 内置 WebGL 分屏终端与结构化代码 Diff 对话视图</li>
+                <li>24 GB 消费级内存四级进程归因，精准定位内存开销</li>
+                <li>一键安全减压防 OOM，始终保护活跃 Agent 不被误杀</li>
+              </ul>
+            </article>
+
+            <article class="cap-cell">
+              <span class="inline-anchor">02 · MEMORY WIKI</span>
+              <h3 class="feature-title">95.0% LoCoMo 本机纯文本知识图谱</h3>
+              <p class="body-copy">
+                告诉一个助手，全员都知道。每夜自动将邮件、聊天与会议沉淀为本机纯文本 Markdown 知识图谱，可读、可 grep、可 Git 版本控制。
+              </p>
+              <ul class="sap-list">
+                <li>跨 Claude Code / Codex / Pi / Antigravity 全员共享同一上下文</li>
+                <li>夜间 Dreaming 递归自学习规则与 --on 持续事件监听</li>
+                <li>安静自动化契约：无状态变化时消耗 0 Token、零打扰</li>
+              </ul>
+            </article>
+
+            <article class="cap-cell">
+              <span class="inline-anchor">03 · GOVERNANCE</span>
+              <h3 class="feature-title">Fill-Not-Reveal 与 Browser Open Kitchen</h3>
+              <p class="body-copy">
+                凭据金库代填密码与令牌却不向模型暴露任何明文；所有浏览器自动化操作在 Open Kitchen 中全程可视化旁观。
+              </p>
+              <ul class="sap-list">
+                <li>随时点击 Take Over 一键接管人工操作，不中断会话状态</li>
+                <li>Network Activity 按进程与目的执行五类边界实时审计</li>
+                <li>外发操作强制执行 SHA-256 载荷哈希锁，1-bit 篡改即熔断</li>
+              </ul>
+            </article>
+
+            <article class="cap-cell">
+              <span class="inline-anchor">04 · SUPPLY CHAIN</span>
+              <h3 class="feature-title">全端原生交付与 Ed25519 Fail-Closed 验签</h3>
+              <p class="body-copy">
+                免 sudo、免 UAC、升级完整保留 ~/.lingerx。Cloudflare Worker 边缘执行 Ed25519 Fail-Closed 验签与强制 SHA-256 校验。
+              </p>
+              <ul class="sap-list">
+                <li>macOS Apple Silicon (.dmg) 与 Windows x64 (内置 PowerShell &amp; Git Bash)</li>
+                <li>Linux x64 (.tar.gz / Docker Compose) 与 Android / iOS TestFlight</li>
+                <li>内置 LINGERX_DRY_RUN=1 零副作用安装预检模式</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- BAND 2: Band Blue (#ebf8ff, square 0px) — PolyStrata MoE + BasinKV (#polystrata) -->
+      <section id="polystrata" class="band-blue">
+        <div class="sap-container">
+          <div class="section-header">
+            <h2 class="section-heading">PolyStrata MoE + BasinKV 实时路由调度台</h2>
+            <p class="body-copy">
+              热专家驻留 GPU VRAM、温专家协同系统 RAM、冷专家按需零阻塞调入 NVMe；配合 BasinKV 稀疏长上下文卸载，让消费级显卡释放旗舰级 128K–256K 推理吞吐。
+            </p>
+          </div>
+
+          <div class="control-strip" role="tablist" aria-label="硬件档位切换">
+            <button type="button" class="ctrl-tab" data-poly-tier="gpu8" role="tab" aria-selected="false">
+              8 GB · 128K (Qwen4-35B)
+            </button>
+            <button type="button" class="ctrl-tab is-active" data-poly-tier="gpu12" role="tab" aria-selected="true">
+              12 GB · 125B (45.5 tok/s)
+            </button>
+            <button type="button" class="ctrl-tab" data-poly-tier="gpu24" role="tab" aria-selected="false">
+              24 GB 4090 D · 256K
+            </button>
+            <button type="button" class="ctrl-tab" data-poly-tier="m5" role="tab" aria-selected="false">
+              Apple M5 Ultra · 256K
+            </button>
+            <button type="button" class="btn-outline dflash-btn" id="sap-dflash-btn" hidden aria-pressed="false">
+              启用 DFlash2 投机解码 (399 tok/s)
+            </button>
+          </div>
+
+          <div class="poly-console">
+            <div class="poly-kpi-bar">
+              <div class="poly-kpi-cell">
+                <span class="meta-note">实测吞吐速率</span>
+                <strong class="kpi-big" id="sap-poly-tps">45.5 tok/s</strong>
+              </div>
+              <div class="poly-kpi-cell">
+                <span class="meta-note">模型与参数规格</span>
+                <strong class="kpi-med" id="sap-poly-model">Qwen3.8-Flash-Next (125B)</strong>
+              </div>
+              <div class="poly-kpi-cell">
+                <span class="meta-note">BasinKV 上下文窗口</span>
+                <strong class="kpi-med" id="sap-poly-ctx">128K 稀疏卸载</strong>
+              </div>
+              <div class="poly-kpi-cell">
+                <span class="meta-note">云端 API Token 成本</span>
+                <strong class="kpi-big">¥0.00</strong>
+              </div>
+            </div>
+
+            <div class="media-frame poly-canvas-box">
+              <canvas
+                id="sap-poly-canvas"
+                class="sap-poly-canvas"
+                aria-label="PolyStrata 分层专家调度与 BasinKV 稀疏显存曲线"
+              ></canvas>
+            </div>
+
+            <div class="poly-layer-grid">
+              <div class="layer-item">
+                <span class="inline-anchor">TIER 1 · HOT VRAM</span>
+                <p class="list-item-text" id="sap-poly-vram">RTX 3060 12 GB：11.4 GB 热专家与路由门控常驻显存</p>
+              </div>
+              <div class="layer-item">
+                <span class="inline-anchor">TIER 2 · WARM RAM</span>
+                <p class="list-item-text" id="sap-poly-ram">64 GB 系统内存：异步预取温专家，PCIe 带宽零停顿</p>
+              </div>
+              <div class="layer-item">
+                <span class="inline-anchor">TIER 3 · COLD NVMe + BasinKV</span>
+                <p class="list-item-text" id="sap-poly-nvme">冷专家零阻塞按需调入，稀疏 KV 缓存压缩率 78%</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- BAND 3: White Canvas — Privacy Airlock & Air-Gap 0 B (#airlock) -->
+      <section id="airlock" class="white-section">
+        <div class="sap-container">
+          <div class="section-header">
+            <h2 class="section-heading">Privacy Airlock 隐私气闸与透明流量边界</h2>
+            <p class="body-copy">
+              云端调用前在纯易失 RAM 中实时脱敏密钥、内网 IP 与项目代号，原词永不离机、永不落盘，SSE 返回时毫秒级原位还原；一键开启 Air-Gap 硬锁即可将公网出站硬阻断归零 0 B。
+            </p>
+          </div>
+
+          <div class="airlock-toolbar">
+            <div class="control-strip" role="tablist" aria-label="敏感词脱敏场景">
+              <button type="button" class="ctrl-tab is-active" data-scene="apikey" role="tab" aria-selected="true">
+                场景 1：API Key 密钥
+              </button>
+              <button type="button" class="ctrl-tab" data-scene="ip" role="tab" aria-selected="false">
+                场景 2：内网 IP 10.24.8.19
+              </button>
+              <button type="button" class="ctrl-tab" data-scene="codename" role="tab" aria-selected="false">
+                场景 3：机密项目代号
+              </button>
+            </div>
+
+            <button type="button" class="btn-primary airgap-switch" id="sap-airgap-btn" aria-pressed="false">
+              开启 Air-Gap 0 B 四进程硬锁
+            </button>
+          </div>
+
+          <!-- SAP Sky Panel (#6bc0ff) — Status Banner -->
+          <div class="sky-panel airlock-status-band" id="sap-sky-status">
+            <div class="sky-status-left">
+              <strong id="sap-airgap-headline">当前策略：易失 RAM 双向脱敏（原词不离机、不落盘）</strong>
+              <span id="sap-airgap-sub">仅授权脱敏占位符经 airlock-proxy 出站，SSE 返回流毫秒级原位还原。</span>
+            </div>
+            <div class="sky-status-metric">
+              <span class="meta-note-on-sky">公网出站字节</span>
+              <strong id="sap-egress-val">412 B</strong>
+            </div>
+          </div>
+
+          <div class="airlock-flow-grid" id="sap-airlock-flow">
+            <div class="flow-panel">
+              <div class="flow-head">
+                <span class="inline-anchor">STAGE 01</span>
+                <strong class="flow-title">本机易失 RAM 原始指令</strong>
+              </div>
+              <div class="flow-code" id="sap-raw-box"></div>
+              <p class="meta-note">驻留纯易失内存映射表，进程退出自动清零，绝不写入磁盘或日志。</p>
+            </div>
+
+            <div class="flow-panel">
+              <div class="flow-head">
+                <span class="inline-anchor" id="sap-stage2-badge">STAGE 02</span>
+                <strong class="flow-title" id="sap-stage2-title">云端可见脱敏载荷</strong>
+              </div>
+              <div class="flow-code" id="sap-masked-box"></div>
+              <p class="meta-note" id="sap-stage2-note">所有敏感实体已被替换为一次性不可逆占位符。</p>
+            </div>
+
+            <div class="flow-panel">
+              <div class="flow-head">
+                <span class="inline-anchor">STAGE 03</span>
+                <strong class="flow-title" id="sap-stage3-title">本机 SSE 流式原位还原</strong>
+              </div>
+              <div class="flow-code" id="sap-restored-box"></div>
+              <p class="meta-note" id="sap-stage3-note">0.4 ms 令牌级还原，用户看到完整可执行答案。</p>
+            </div>
+          </div>
+
+          <!-- Hairline Data Table: 5-Category Network Activity Audit -->
+          <div class="audit-table-wrap">
+            <h3 class="feature-title audit-heading">Network Activity 五类透明边界审计</h3>
+            <table class="sap-table">
+              <thead>
+                <tr>
+                  <th>进程模块</th>
+                  <th>边界分类</th>
+                  <th>权限约束</th>
+                  <th class="num-col">实时出站</th>
+                </tr>
+              </thead>
+              <tbody id="sap-audit-tbody">
+                <tr>
+                  <td class="mono-cell">herdr-core</td>
+                  <td>本地推理与分屏终端</td>
+                  <td>仅环回地址 127.0.0.1</td>
+                  <td class="num-col mono-cell" data-base="0 B" data-locked="0 B">0 B</td>
+                </tr>
+                <tr>
+                  <td class="mono-cell">memory-wiki</td>
+                  <td>本机纯文本知识图谱</td>
+                  <td>纯离线磁盘索引</td>
+                  <td class="num-col mono-cell" data-base="0 B" data-locked="0 B">0 B</td>
+                </tr>
+                <tr>
+                  <td class="mono-cell">credential-vault</td>
+                  <td>Fill-Not-Reveal 凭据金库</td>
+                  <td>代填不暴露明文给模型</td>
+                  <td class="num-col mono-cell" data-base="0 B" data-locked="0 B">0 B</td>
+                </tr>
+                <tr>
+                  <td class="mono-cell">airlock-proxy</td>
+                  <td>脱敏云端出站代理</td>
+                  <td>易失 RAM 双向脱敏</td>
+                  <td class="num-col mono-cell" data-base="412 B" data-locked="0 B (硬阻断)">412 B</td>
+                </tr>
+                <tr>
+                  <td class="mono-cell">browser-kitchen</td>
+                  <td>Browser Open Kitchen</td>
+                  <td>实时旁观 + Take Over</td>
+                  <td class="num-col mono-cell" data-base="1.8 KB" data-locked="0 B (硬阻断)">1.8 KB</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- BAND 4: Band Lavender (#f7f4ff with SAP signature curved upper edge!) — Benchmarks (#benchmarks) -->
+      <section id="benchmarks" class="band-lavender">
+        <div class="sap-container">
+          <div class="section-header">
+            <h2 class="section-heading">6 档真实消费级硬件矩阵与长程记忆基准</h2>
+            <p class="body-copy">
+              筛选 Apple Mac 与 NVIDIA 6 档实机核验数据，并列对照 LoCoMo 个人记忆第 1 名（95.0%）与 Linger Benchmark 36 项真实工作流端到端通过率。
+            </p>
+          </div>
+
+          <div class="control-strip" role="tablist" aria-label="硬件平台筛选">
+            <button type="button" class="ctrl-tab is-active" data-hw-filter="all" role="tab" aria-selected="true">
+              全部硬件 (6)
+            </button>
+            <button type="button" class="ctrl-tab" data-hw-filter="mac" role="tab" aria-selected="false">
+              Apple Mac (3)
+            </button>
+            <button type="button" class="ctrl-tab" data-hw-filter="nvidia" role="tab" aria-selected="false">
+              NVIDIA (3)
+            </button>
+          </div>
+
+          <div class="table-surface">
+            <table class="sap-table hw-table">
+              <thead>
+                <tr>
+                  <th>硬件档位</th>
+                  <th>实测模型与量化</th>
+                  <th class="num-col">吞吐速度</th>
+                  <th class="num-col">SimplexAI 评分</th>
+                  <th>能力对标层级</th>
+                </tr>
+              </thead>
+              <tbody id="sap-hw-tbody"></tbody>
+            </table>
+          </div>
+
+          <div class="bench-charts-grid">
+            <div class="chart-panel">
+              <div class="chart-head">
+                <h3 class="feature-title">LoCoMo 长程记忆基准</h3>
+                <span class="inline-anchor">第 1 名 · 95.0%</span>
+              </div>
+              <p class="meta-note">LingerX Memory Wiki 以本机纯文本 Markdown 知识图谱登顶，领先云端托管方案。</p>
+              <div class="sap-bars" id="sap-locomo-bars"></div>
+            </div>
+
+            <div class="chart-panel">
+              <div class="chart-head">
+                <h3 class="feature-title">Linger Benchmark（36 项真实工作流）</h3>
+                <span class="inline-anchor">本地 8 GB · 55.6%</span>
+              </div>
+              <p class="meta-note">消费级本地 RTX 5060 8 GB 运行 Inkling 2 Mini 实测通过 20/36 项端到端任务。</p>
+              <div class="sap-bars" id="sap-linger-bars"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- BAND 5: White Canvas — Quiet Enterprise Transition Strip -->
+      <section class="white-section compact-white">
+        <div class="sap-container">
+          <div class="enterprise-summary-row">
+            <div>
+              <h2 class="section-heading">零云端锁定，随时可审计的本地交付</h2>
+              <p class="body-copy">
+                所有记忆文件以纯文本 Markdown 存在你的本地目录，所有安装包均由 Cloudflare Worker 执行 Ed25519 Fail-Closed 边缘验签。
+              </p>
+            </div>
+            <div class="summary-links">
+              <a href="#install" class="text-link">立即复制安装命令 →</a>
+              <a
+                href="https://lingerx.oldwinter.top"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-link"
+                >访问 lingerx.oldwinter.top →</a
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- BAND 6: Band Neutral (#f5f6f7, square 0px) — Install + DRY_RUN + SHA-256 Approval (#install) -->
+      <section id="install" class="band-neutral">
+        <div class="sap-container">
+          <div class="section-header">
+            <h2 class="section-heading">全端一行安装与 SHA-256 载荷哈希锁审批</h2>
+            <p class="body-copy">
+              免 sudo / 免 UAC、强制 SHA-256 校验并保留 ~/.lingerx。支持 LINGERX_DRY_RUN=1 零副作用预检与外发前 1-bit 篡改即熔断。
+            </p>
+          </div>
+
+          <div class="control-strip" role="tablist" aria-label="目标平台选择">
+            <button type="button" class="ctrl-tab is-active" data-plat="macos" role="tab" aria-selected="true">
+              macOS (Apple Silicon)
+            </button>
+            <button type="button" class="ctrl-tab" data-plat="windows" role="tab" aria-selected="false">
+              Windows (x64)
+            </button>
+            <button type="button" class="ctrl-tab" data-plat="linux" role="tab" aria-selected="false">
+              Linux (x64 / Docker)
+            </button>
+            <button type="button" class="ctrl-tab" data-plat="mobile" role="tab" aria-selected="false">
+              Mobile (Android / iOS)
+            </button>
+          </div>
+
+          <div class="install-cmd-bar">
+            <code class="install-cmd-text" id="sap-install-cmd">curl -fsSL https://lingerx.oldwinter.top/install.sh | sh</code>
+            <button type="button" class="btn-primary" id="sap-copy-cmd">复制安装命令</button>
+          </div>
+          <p class="meta-note install-plat-note" id="sap-plat-note">
+            原生安装包：macOS Apple Silicon (.dmg) · 支持 LINGERX_DRY_RUN=1 零副作用预检 · 免 sudo · 自动保留 ~/.lingerx
+          </p>
+
+          <div class="deploy-grid">
+            <!-- Left: LINGERX_DRY_RUN=1 Ed25519 Fail-Closed Verifier -->
+            <div class="deploy-card">
+              <div class="deploy-card-head">
+                <div>
+                  <span class="inline-anchor">CLOUDFLARE WORKER EDGE</span>
+                  <h3 class="feature-title">LINGERX_DRY_RUN=1 · Ed25519 Fail-Closed 验签</h3>
+                </div>
+                <button type="button" class="btn-outline" id="sap-dryrun-btn">重播预检验签</button>
+              </div>
+              <pre class="sap-log-box" id="sap-dryrun-log" aria-live="polite"></pre>
+              <div class="pubkey-box">
+                <span class="meta-note">固定 Ed25519 公钥指纹：</span>
+                <code class="pubkey-str">a567f3d300e29dcfae274629069c93f36d3f33f96fb941ef67596518fb151f2c</code>
+              </div>
+            </div>
+
+            <!-- Right: SHA-256 Payload Hash Lock Approval Card (ex-modal-card 12px) -->
+            <div class="deploy-card approval-modal" id="sap-approval-card">
+              <div class="deploy-card-head">
+                <div>
+                  <span class="inline-anchor">OUTBOUND GOVERNANCE</span>
+                  <h3 class="feature-title">SHA-256 载荷哈希锁审批卡</h3>
+                </div>
+                <span class="approval-tag" id="sap-approval-tag">待审批</span>
+              </div>
+
+              <pre class="sap-log-box payload-box" id="sap-payload-pre"></pre>
+
+              <div class="hash-ledger">
+                <div class="hash-entry">
+                  <span class="meta-note">审批锁定 SHA-256</span>
+                  <code id="sap-hash-lock"></code>
+                </div>
+                <div class="hash-entry">
+                  <span class="meta-note">执行前实机重算</span>
+                  <code id="sap-hash-live"></code>
+                </div>
+              </div>
+
+              <p class="body-copy approval-msg" id="sap-approval-msg">
+                外发动作必须先核验锁定 SHA-256 摘要；任何 1 字节篡改都将触发 Fail-Closed 熔断。
+              </p>
+
+              <div class="approval-btn-row">
+                <button type="button" class="btn-primary" id="sap-approve-btn">批准并放行</button>
+                <button type="button" class="btn-outline" id="sap-tamper-btn">模拟 1-byte 篡改</button>
+                <button type="button" class="btn-outline" id="sap-reset-btn" hidden>恢复原始载荷</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- SAP Floating Action Control (8px radius, 58px height, desktop only) -->
+    <a href="#install" class="button-floating" aria-label="快速跳转至安装与验签">
+      <span>部署 v0.13.0</span>
+    </a>
+
+    <!-- BAND 7: SAP Footer (#eaecee, square 0px) -->
+    <footer class="sap-footer" role="contentinfo">
+      <div class="sap-container">
+        <div class="footer-columns">
+          <div class="footer-col">
+            <strong class="footer-col-title">LingerX v0.13.0</strong>
+            <a href="#polystrata">PolyStrata + BasinKV</a>
+            <a href="#airlock">Privacy Airlock &amp; Air-Gap</a>
+            <a href="#benchmarks">硬件基准与 LoCoMo 95%</a>
+          </div>
+          <div class="footer-col">
+            <strong class="footer-col-title">本地运行内核</strong>
+            <a href="#capabilities">L1 / L2 永不断电内核</a>
+            <a href="#capabilities">Herdr-Core 终端对话</a>
+            <a href="#capabilities">24 GB 四级进程归因</a>
+          </div>
+          <div class="footer-col">
+            <strong class="footer-col-title">交付与开源</strong>
+            <a href="#install">Ed25519 Fail-Closed 验签</a>
+            <a href="https://lingerx.oldwinter.top" target="_blank" rel="noopener noreferrer">lingerx.oldwinter.top</a>
+            <a href="https://github.com/oldwinter/linger" target="_blank" rel="noopener noreferrer">GitHub 源码仓库</a>
+          </div>
+        </div>
+        <div class="footer-legal-strip">
+          <span>LingerX 遵循 Modified Apache 2.0 开源协议 · 上游致敬 Linger（© 2026 SIMPLEX AI TECHNOLOGIES PTE. LTD.）</span>
+          <span>设计语言规范源自 voltagent/awesome-design-md · getdesign.md · <code>sap</code></span>
+        </div>
+      </div>
+    </footer>
+
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>
