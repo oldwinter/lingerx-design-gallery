@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LingerX v0.13.0 — Your agents. Your machine. Your rules. (Mastercard Edition)</title>
+  <meta name="description" content="LingerX v0.13.0 温暖编辑态本地 AI 团队工作台：PolyStrata MoE、BasinKV 稀疏卸载、95.0% LoCoMo Memory Wiki 与 Privacy Airlock。" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%23141413'/%3E%3Ccircle cx='12.5' cy='16' r='6.5' fill='%23eb001b'/%3E%3Ccircle cx='19.5' cy='16' r='6.5' fill='%23f79e1b' fill-opacity='0.92'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sofia+Sans:wght@400..700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Floating Pill Navigation (24px below viewport top, 999px full pill, white surface) -->
+  <header class="floating-nav-wrap" id="top-nav">
+    <div class="floating-nav-pill">
+      <a href="#hero" class="mc-brand" aria-label="LingerX 首页">
+        <span class="mc-circles" aria-hidden="true">
+          <svg width="36" height="22" viewBox="0 0 36 22" fill="none">
+            <circle cx="11" cy="11" r="10" fill="#EB001B" />
+            <circle cx="25" cy="11" r="10" fill="#F79E1B" />
+            <path d="M18 3.2A10 10 0 0 1 18 18.8A10 10 0 0 1 18 3.2Z" fill="#FF5F00" />
+          </svg>
+        </span>
+        <span class="mc-wordmark">LingerX</span>
+      </a>
+
+      <nav class="mc-nav-links" aria-label="主导航">
+        <a href="#constellation" class="mc-nav-link">核心星轨</a>
+        <a href="#polystrata" class="mc-nav-link">PolyStrata</a>
+        <a href="#airlock" class="mc-nav-link">隐私气闸</a>
+        <a href="#benchmarks" class="mc-nav-link">实测基准</a>
+        <a href="#install" class="mc-nav-link">Ed25519 部署</a>
+      </nav>
+
+      <div class="mc-nav-right">
+        <a href="#install" class="mc-circle-btn" aria-label="前往本地安装与验签">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 19h14"/></svg>
+        </a>
+        <button type="button" class="mc-circle-btn mc-menu-btn" id="mc-menu-toggle" aria-label="展开导航菜单" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mc-mobile-overlay" id="mc-mobile-overlay" hidden>
+      <nav class="mc-mobile-nav">
+        <a href="#constellation" class="mc-mobile-link">核心星轨 · 4 大支柱</a>
+        <a href="#polystrata" class="mc-mobile-link">PolyStrata + BasinKV 路由台</a>
+        <a href="#airlock" class="mc-mobile-link">Privacy Airlock 隐私气闸</a>
+        <a href="#benchmarks" class="mc-mobile-link">消费级硬件实测基准</a>
+        <a href="#install" class="mc-mobile-link">全端部署与 SHA-256 哈希锁</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section: Editorial Asymmetric Header + 40px Stadium Media Frame -->
+    <section class="mc-hero" id="hero">
+      <div class="mc-container">
+        <div class="mc-hero-copy-grid">
+          <div class="mc-hero-left">
+            <div class="mc-eyebrow">
+              <span class="mc-eyebrow-dot"></span>
+              <span>LINGERX v0.13.0 · ED25519 签名桌面正式版</span>
+            </div>
+            <h1 class="mc-h1">你的 AI 团队，跑在自己电脑上，按你的规矩办事。</h1>
+          </div>
+
+          <div class="mc-hero-right">
+            <p class="mc-body mc-hero-sub">
+              Your agents. Your machine. Your rules. 12 GB 消费级显卡直驱 125B Claude 级本地模型，跨 Claude Code / Codex / Pi / Antigravity 共享 95.0% LoCoMo 个人记忆 Wiki，并由易失 RAM 隐私气闸守住每一字节数据边界。
+            </p>
+            <div class="mc-hero-actions">
+              <a href="#install" class="btn-ink-pill">一行命令部署</a>
+              <a href="#polystrata" class="btn-outline-pill">探索 PolyStrata 轨道</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 40px Stadium Hero Media Frame with 60fps Warm Orbital Constellation Canvas -->
+        <div class="mc-stadium-hero">
+          <canvas id="mc-hero-canvas" class="mc-stadium-canvas"></canvas>
+
+          <div class="mc-stadium-overlay">
+            <div class="mc-stadium-top">
+              <span class="mc-white-chip">Modified Apache 2.0 · ¥0.00 云端 Token 费</span>
+              <div class="mc-stadium-mode-pills">
+                <button type="button" class="mc-stage-pill is-active" data-orbit-mode="125b">12 GB · 125B (45.5 tok/s)</button>
+                <button type="button" class="mc-stage-pill" data-orbit-mode="dflash">4090 D · DFlash2 (399 tok/s)</button>
+                <button type="button" class="mc-stage-pill" data-orbit-mode="airgap">Air-Gap 0 B 离线硬锁</button>
+              </div>
+            </div>
+
+            <div class="mc-stadium-bottom">
+              <div class="mc-stadium-readout">
+                <span class="mc-stadium-kicker" id="hero-orbit-kicker">ORBITAL TELEMETRY · LOCAL CLUSTER</span>
+                <div class="mc-stadium-metric" id="hero-orbit-metric">45.5 tok/s</div>
+                <p class="mc-stadium-desc" id="hero-orbit-desc">RTX 3060 12 GB + 64 GB RAM 协同路由热/温/冷专家，零阻塞、零云费。</p>
+              </div>
+
+              <div class="mc-stadium-stats">
+                <div class="mc-stat-pill">
+                  <strong>95.0%</strong>
+                  <span>LoCoMo 记忆第一</span>
+                </div>
+                <div class="mc-stat-pill">
+                  <strong>55.6%</strong>
+                  <span>RTX 5060 8 GB 工作流</span>
+                </div>
+                <div class="mc-stat-pill">
+                  <strong>0 B</strong>
+                  <span>Air-Gap 离线出站</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Constellation Section: Ghost Watermark + Asymmetric Circular Portraits + Light Signal Orange Orbital Arcs -->
+    <section class="mc-constellation-section" id="constellation">
+      <div class="mc-ghost-watermark" aria-hidden="true">LOCAL FIRST</div>
+
+      <!-- Decorative Light Signal Orange Orbital Arcs (Desktop) -->
+      <svg class="mc-orbital-svg" viewBox="0 0 1440 740" fill="none" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M -80 180 C 310 40, 590 360, 960 220 C 1180 135, 1340 240, 1520 140" stroke="#F37338" stroke-width="1.35" stroke-opacity="0.78" />
+        <path d="M -60 560 C 280 420, 620 680, 1020 510 C 1220 425, 1360 490, 1510 410" stroke="#F37338" stroke-width="1.2" stroke-opacity="0.58" />
+      </svg>
+
+      <div class="mc-container mc-constellation-inner">
+        <div class="mc-section-intro">
+          <div class="mc-eyebrow">
+            <span class="mc-eyebrow-dot"></span>
+            <span>CORE ARCHITECTURE · 四大本机原语星轨</span>
+          </div>
+          <h2 class="mc-h2">每个能力都是一颗独立自转的本机轨道，彼此相连，绝不依赖云端锁链。</h2>
+        </div>
+
+        <div class="mc-orbit-grid">
+          <!-- Circular Portrait 1 -->
+          <article class="mc-portrait-card mc-orbit-a reveal-orbit">
+            <div class="mc-circle-frame mc-circle-tone-1">
+              <div class="mc-circle-visual">
+                <span class="mc-circle-big">95.0%</span>
+                <span class="mc-circle-sub">LoCoMo #1</span>
+                <span class="mc-circle-path">~/.lingerx/wiki/*.md</span>
+              </div>
+              <a href="#benchmarks" class="mc-satellite-cta" aria-label="查看 Memory Wiki 95.0% 基准">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m0 0-6-6m6 6-6 6"/></svg>
+              </a>
+            </div>
+            <div class="mc-portrait-meta">
+              <div class="mc-eyebrow"><span class="mc-eyebrow-dot"></span><span>MEMORY WIKI</span></div>
+              <h3 class="mc-h3">告诉一个助手，全员都知道</h3>
+              <p class="mc-body-sm">每夜自动沉淀为本机纯文本 Markdown 图谱，跨 Claude Code / Codex / Pi / Antigravity 共享；夜间 Dreaming 自学习 + 安静契约（无变化 0 Token）。</p>
+            </div>
+          </article>
+
+          <!-- Circular Portrait 2 (Staggered Lower) -->
+          <article class="mc-portrait-card mc-orbit-b reveal-orbit">
+            <div class="mc-circle-frame mc-circle-tone-2">
+              <div class="mc-circle-visual">
+                <span class="mc-circle-big">L1 / L2</span>
+                <span class="mc-circle-sub">永不断电内核</span>
+                <span class="mc-circle-path">Hot Upgrade · Resume</span>
+              </div>
+              <a href="#polystrata" class="mc-satellite-cta" aria-label="查看 PolyStrata 与内核架构">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m0 0-6-6m6 6-6 6"/></svg>
+              </a>
+            </div>
+            <div class="mc-portrait-meta">
+              <div class="mc-eyebrow"><span class="mc-eyebrow-dot"></span><span>HERDR-CORE</span></div>
+              <h3 class="mc-h3">桌面热更新不断线，重启断点续跑</h3>
+              <p class="mc-body-sm">内置 WebGL 分屏终端与结构化代码 Diff 视图；24 GB 消费级内存四级进程归因，一键安全减压防 OOM 且不杀活跃 Agent。</p>
+            </div>
+          </article>
+
+          <!-- Circular Portrait 3 -->
+          <article class="mc-portrait-card mc-orbit-c reveal-orbit">
+            <div class="mc-circle-frame mc-circle-tone-3">
+              <div class="mc-circle-visual">
+                <span class="mc-circle-big">0 B</span>
+                <span class="mc-circle-sub">Air-Gap 硬锁</span>
+                <span class="mc-circle-path">RAM-Only Unseal</span>
+              </div>
+              <a href="#airlock" class="mc-satellite-cta" aria-label="体验 Privacy Airlock 隐私气闸">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m0 0-6-6m6 6-6 6"/></svg>
+              </a>
+            </div>
+            <div class="mc-portrait-meta">
+              <div class="mc-eyebrow"><span class="mc-eyebrow-dot"></span><span>PRIVACY AIRLOCK</span></div>
+              <h3 class="mc-h3">易失内存脱敏，原词永不离机</h3>
+              <p class="mc-body-sm">Fill-Not-Reveal 凭据金库与 Browser Open Kitchen 实时旁观；随时一键 Take Over 人工接管，或开启四进程 0 B 纯本地硬锁。</p>
+            </div>
+          </article>
+
+          <!-- Circular Portrait 4 (Staggered Lower) -->
+          <article class="mc-portrait-card mc-orbit-d reveal-orbit">
+            <div class="mc-circle-frame mc-circle-tone-4">
+              <div class="mc-circle-visual">
+                <span class="mc-circle-big">Ed25519</span>
+                <span class="mc-circle-sub">Fail-Closed</span>
+                <span class="mc-circle-path">SHA-256 Hash Lock</span>
+              </div>
+              <a href="#install" class="mc-satellite-cta" aria-label="进入 Ed25519 部署与 SHA-256 审批">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m0 0-6-6m6 6-6 6"/></svg>
+              </a>
+            </div>
+            <div class="mc-portrait-meta">
+              <div class="mc-eyebrow"><span class="mc-eyebrow-dot"></span><span>VERIFIED SUPPLY</span></div>
+              <h3 class="mc-h3">边缘签名可验真，1 字节篡改即熔断</h3>
+              <p class="mc-body-sm">Cloudflare Worker 边缘强制 Ed25519 验签，全端免 sudo / 免 UAC 原生安装包；所有敏感外发操作受 SHA-256 载荷哈希锁保护。</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODULE 1: PolyStrata MoE + BasinKV Stadium Orbit Workbench -->
+    <section class="mc-band" id="polystrata">
+      <div class="mc-container">
+        <div class="mc-lifted-stadium">
+          <div class="mc-stadium-header">
+            <div>
+              <div class="mc-eyebrow"><span class="mc-eyebrow-dot"></span><span>POLYSTRATA MOE + BASINKV</span></div>
+              <h2 class="mc-h2">12 GB 显卡驱动 125B 旗舰大脑，轨道级零阻塞调度</h2>
+            </div>
+            <p class="mc-body mc-header-note">热专家驻留 GPU VRAM、温专家协同系统 RAM、冷专家零阻塞调入 NVMe；叠加 BasinKV 稀疏卸载，全程 ¥0.00 云端费用。</p>
+          </div>
+
+          <!-- Pill Tier Selector -->
+          <div class="mc-pill-bar" role="tablist" aria-label="硬件档位切换">
+            <button type="button" class="mc-pill-tab" role="tab" aria-selected="false" data-mc-poly="8gb">8 GB · 128K (Qwen4-35B-A3B)</button>
+            <button type="button" class="mc-pill-tab is-active" role="tab" aria-selected="true" data-mc-poly="12gb">12 GB · 125B (RTX 3060)</button>
+            <button type="button" class="mc-pill-tab" role="tab" aria-selected="false" data-mc-poly="24gb">24 GB · 4090 D (256K)</button>
+            <button type="button" class="mc-pill-tab" role="tab" aria-selected="false" data-mc-poly="m5">Apple M5 Ultra (256K)</button>
+            <button type="button" class="mc-dflash-pill" id="mc-dflash-btn" aria-pressed="false" disabled>
+              <span class="mc-dflash-dot"></span>
+              <span>DFlash2 投机解码 (399 tok/s)</span>
+            </button>
+          </div>
+
+          <div class="mc-poly-layout">
+            <!-- Dark 40px Stadium Orbit Visualizer -->
+            <div class="mc-poly-orbit-stage">
+              <canvas id="mc-poly-canvas" class="mc-poly-canvas"></canvas>
+              <div class="mc-poly-canvas-caption">
+                <span id="mc-poly-model-badge">Qwen3.8-Flash-Next (125B) · RTX 3060 12 GB + 64 GB RAM</span>
+                <span class="mc-orange-tag" id="mc-poly-ctx-badge">BasinKV 128K</span>
+              </div>
+            </div>
+
+            <!-- Warm Editorial Telemetry Column -->
+            <div class="mc-poly-info">
+              <div class="mc-poly-speed-card">
+                <div class="mc-eyebrow"><span class="mc-eyebrow-dot"></span><span>REALTIME THROUGHPUT</span></div>
+                <div class="mc-big-number">
+                  <span id="mc-poly-speed">45.5</span>
+                  <small>tok/s</small>
+                </div>
+                <p class="mc-body-sm" id="mc-poly-summary">消费级 RTX 3060 12 GB 显卡协同 64 GB 系统内存，无云端 Token 费跑出 125B Claude 级本地体验。</p>
+              </div>
+
+              <div class="mc-tier-meters">
+                <div class="mc-meter-row">
+                  <div class="mc-meter-head">
+                    <span>热专家 · GPU VRAM</span>
+                    <strong id="mc-vram-val">11.2 / 12 GB (62%)</strong>
+                  </div>
+                  <div class="mc-meter-bar"><span id="mc-vram-fill" class="mc-fill-orange" style="width: 62%"></span></div>
+                </div>
+                <div class="mc-meter-row">
+                  <div class="mc-meter-head">
+                    <span>温专家 · 系统 RAM</span>
+                    <strong id="mc-ram-val">44.6 / 64 GB (31%)</strong>
+                  </div>
+                  <div class="mc-meter-bar"><span id="mc-ram-fill" class="mc-fill-ink" style="width: 31%"></span></div>
+                </div>
+                <div class="mc-meter-row">
+                  <div class="mc-meter-head">
+                    <span>冷专家 · NVMe 零阻塞</span>
+                    <strong id="mc-nvme-val">按需预取 (7%)</strong>
+                  </div>
+                  <div class="mc-meter-bar"><span id="mc-nvme-fill" class="mc-fill-slate" style="width: 7%"></span></div>
+                </div>
+              </div>
+
+              <div class="mc-cost-row">
+                <div class="mc-cost-chip">
+                  <span>云端 Token 费</span>
+                  <strong>¥0.00</strong>
+                </div>
+                <div class="mc-cost-chip">
+                  <span>BasinKV 上下文</span>
+                  <strong id="mc-kv-metric">128K 稀疏卸载</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODULE 2: Privacy Airlock & Compliance Signal-Orange Hard Lock -->
+    <section class="mc-band" id="airlock">
+      <div class="mc-container">
+        <div class="mc-lifted-stadium" id="mc-airlock-box">
+          <div class="mc-stadium-header">
+            <div>
+              <div class="mc-eyebrow"><span class="mc-eyebrow-dot"></span><span>PRIVACY AIRLOCK · 合规与数据边界</span></div>
+              <h2 class="mc-h2">纯易失 RAM 双向脱敏，一键触发 Air-Gap 0 B 硬锁</h2>
+            </div>
+            <!-- Signal Orange (#CF4500) strictly reserved for compliance/privacy lock confirmation -->
+            <button type="button" class="btn-signal-consent" id="mc-airgap-btn" aria-pressed="false">
+              <span id="mc-airgap-btn-txt">启用 Air-Gap 0 B 合规硬锁</span>
+            </button>
+          </div>
+
+          <div class="mc-pill-bar" role="tablist" aria-label="脱敏测试场景">
+            <button type="button" class="mc-pill-tab is-active" role="tab" aria-selected="true" data-mc-scene="apikey">场景 1 · 生产 API Key</button>
+            <button type="button" class="mc-pill-tab" role="tab" aria-selected="false" data-mc-scene="intranet">场景 2 · 内网 IP 10.24.8.19</button>
+            <button type="button" class="mc-pill-tab" role="tab" aria-selected="false" data-mc-scene="codename">场景 3 · 机密项目代号</button>
+            <span class="mc-egress-pill" id="mc-egress-pill">公网明文泄露：0 B · 出站已脱敏</span>
+          </div>
+
+          <div class="mc-airlock-stages">
+            <article class="mc-stage-card">
+              <div class="mc-stage-top">
+                <span class="mc-stage-num">01</span>
+                <h3 class="mc-stage-title">本地原始输入（纯易失 RAM）</h3>
+              </div>
+              <div class="mc-stage-content" id="mc-raw-box"></div>
+              <p class="mc-stage-foot" id="mc-raw-foot">原词仅驻留纯易失内存映射表，0 字节写入磁盘。</p>
+            </article>
+
+            <article class="mc-stage-card mc-stage-middle" id="mc-stage-middle">
+              <div class="mc-stage-top">
+                <span class="mc-stage-num">02</span>
+                <h3 class="mc-stage-title" id="mc-mid-title">云端出站占位符载荷</h3>
+              </div>
+              <div class="mc-stage-content" id="mc-out-box"></div>
+              <p class="mc-stage-foot" id="mc-out-foot">出站仅含无害占位符 · 184 B</p>
+            </article>
+
+            <article class="mc-stage-card">
+              <div class="mc-stage-top">
+                <span class="mc-stage-num">03</span>
+                <h3 class="mc-stage-title" id="mc-res-title">SSE 流式原位还原</h3>
+              </div>
+              <div class="mc-stage-content" id="mc-res-box"></div>
+              <p class="mc-stage-foot" id="mc-res-foot">毫秒级本机原位还原 · 会话结束即擦除内存</p>
+            </article>
+          </div>
+
+          <!-- 5-Class Network Activity Audit Pills -->
+          <div class="mc-audit-bar">
+            <div class="mc-eyebrow"><span class="mc-eyebrow-dot"></span><span>NETWORK ACTIVITY · 五类透明流量审计</span></div>
+            <div class="mc-audit-pills">
+              <div class="mc-audit-chip"><span>1. 云端推理</span><strong class="mc-audit-state" data-normal="184 B · 已脱敏" data-locked="0 B · 已阻断">184 B · 已脱敏</strong></div>
+              <div class="mc-audit-chip"><span>2. 本地 PolyStrata</span><strong class="mc-audit-state is-local" data-normal="127.0.0.1 活跃" data-locked="127.0.0.1 接管">127.0.0.1 活跃</strong></div>
+              <div class="mc-audit-chip"><span>3. MCP 工具进程</span><strong class="mc-audit-state" data-normal="白名单审计" data-locked="0 B · 离线">白名单审计</strong></div>
+              <div class="mc-audit-chip"><span>4. Open Kitchen</span><strong class="mc-audit-state" data-normal="可 Take Over" data-locked="0 B · 断网">可 Take Over</strong></div>
+              <div class="mc-audit-chip"><span>5. Ed25519 验签</span><strong class="mc-audit-state" data-normal="Fail-Closed" data-locked="0 B · 离线验签">Fail-Closed</strong></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODULE 3: 6-Tier Consumer Hardware Benchmarks + LoCoMo 95.0% & Linger Benchmark -->
+    <section class="mc-band" id="benchmarks">
+      <div class="mc-container">
+        <div class="mc-section-row">
+          <div>
+            <div class="mc-eyebrow"><span class="mc-eyebrow-dot"></span><span>BENCHMARKS · 实机消费级硬件成绩单</span></div>
+            <h2 class="mc-h2">六档实测硬件档案，95.0% LoCoMo 记忆领跑</h2>
+          </div>
+          <div class="mc-bench-controls">
+            <div class="mc-pill-group" role="group" aria-label="硬件平台筛选">
+              <button type="button" class="mc-pill-tab is-active" data-mc-hw="all">全部 (6)</button>
+              <button type="button" class="mc-pill-tab" data-mc-hw="mac">Apple Mac (3)</button>
+              <button type="button" class="mc-pill-tab" data-mc-hw="nvidia">NVIDIA (3)</button>
+            </div>
+            <div class="mc-pill-group" role="group" aria-label="指标排序">
+              <button type="button" class="mc-pill-tab is-active" data-mc-metric="speed">吞吐优先</button>
+              <button type="button" class="mc-pill-tab" data-mc-metric="score">SimplexAI 评分</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="mc-hw-grid" id="mc-hw-grid" aria-live="polite"></div>
+
+        <!-- Comparison Stadium Cards -->
+        <div class="mc-compare-grid">
+          <article class="mc-lifted-card">
+            <div class="mc-compare-top">
+              <div>
+                <div class="mc-eyebrow"><span class="mc-eyebrow-dot"></span><span>LOCOMO LONG-TERM MEMORY</span></div>
+                <h3 class="mc-h3">个人记忆 Wiki 排名第一</h3>
+              </div>
+              <span class="mc-compare-big">95.0%</span>
+            </div>
+            <div class="mc-bar-stack" id="mc-locomo-stack">
+              <div class="mc-bar-item is-leader">
+                <div class="mc-bar-row"><span>LingerX Memory Wiki</span><strong>95.0%</strong></div>
+                <div class="mc-bar-rail"><span class="mc-bar-val mc-fill-orange" style="width: 95%"></span></div>
+              </div>
+              <div class="mc-bar-item">
+                <div class="mc-bar-row"><span>Zep</span><strong>94.7%</strong></div>
+                <div class="mc-bar-rail"><span class="mc-bar-val mc-fill-taupe" style="width: 94.7%"></span></div>
+              </div>
+              <div class="mc-bar-item">
+                <div class="mc-bar-row"><span>Mem0</span><strong>92.5%</strong></div>
+                <div class="mc-bar-rail"><span class="mc-bar-val mc-fill-taupe" style="width: 92.5%"></span></div>
+              </div>
+              <div class="mc-bar-item">
+                <div class="mc-bar-row"><span>Hindsight</span><strong>92.0%</strong></div>
+                <div class="mc-bar-rail"><span class="mc-bar-val mc-fill-taupe" style="width: 92%"></span></div>
+              </div>
+              <div class="mc-bar-item">
+                <div class="mc-bar-row"><span>GPT-4o-mini</span><strong>72.9%</strong></div>
+                <div class="mc-bar-rail"><span class="mc-bar-val mc-fill-taupe" style="width: 72.9%"></span></div>
+              </div>
+              <div class="mc-bar-item">
+                <div class="mc-bar-row"><span>OpenAI Memory</span><strong>52.9%</strong></div>
+                <div class="mc-bar-rail"><span class="mc-bar-val mc-fill-taupe" style="width: 52.9%"></span></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="mc-lifted-card">
+            <div class="mc-compare-top">
+              <div>
+                <div class="mc-eyebrow"><span class="mc-eyebrow-dot"></span><span>LINGER BENCHMARK · 36 项工作流</span></div>
+                <h3 class="mc-h3">本地 RTX 5060 8 GB 反超云端</h3>
+              </div>
+              <span class="mc-compare-big">55.6%</span>
+            </div>
+            <div class="mc-bar-stack" id="mc-linger-stack">
+              <div class="mc-bar-item is-leader">
+                <div class="mc-bar-row"><span>Inkling 2 Mini (本地 RTX 5060 8 GB)</span><strong>55.6% (20/36)</strong></div>
+                <div class="mc-bar-rail"><span class="mc-bar-val mc-fill-ink" style="width: 55.6%"></span></div>
+              </div>
+              <div class="mc-bar-item">
+                <div class="mc-bar-row"><span>GPT-5.6-Sol</span><strong>41.7%</strong></div>
+                <div class="mc-bar-rail"><span class="mc-bar-val mc-fill-taupe" style="width: 41.7%"></span></div>
+              </div>
+              <div class="mc-bar-item">
+                <div class="mc-bar-row"><span>GPT-5.6-Luna</span><strong>22.2%</strong></div>
+                <div class="mc-bar-rail"><span class="mc-bar-val mc-fill-taupe" style="width: 22.2%"></span></div>
+              </div>
+            </div>
+            <p class="mc-body-sm mc-bench-note">
+              36 项真实端到端工程工作流盲测：消费级 8 GB 本地显卡稳定拿下 20/36，零 API 订阅费用。
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODULE 4: Native Install Command Center + Ed25519 Dry-Run + SHA-256 Compliance Approval Card -->
+    <section class="mc-band" id="install">
+      <div class="mc-container">
+        <div class="mc-section-intro">
+          <div class="mc-eyebrow"><span class="mc-eyebrow-dot"></span><span>SUPPLY CHAIN &amp; APPROVAL · 全端交付与哈希锁</span></div>
+          <h2 class="mc-h2">免提权一行安装，边缘 Ed25519 Fail-Closed 可验真</h2>
+        </div>
+
+        <div class="mc-install-grid">
+          <!-- Left: 4-Platform Installer + Ed25519 Dry-Run -->
+          <div class="mc-lifted-card mc-install-card">
+            <div class="mc-pill-bar" role="tablist" aria-label="选择操作系统平台">
+              <button type="button" class="mc-pill-tab is-active" role="tab" aria-selected="true" data-mc-os="macos">macOS</button>
+              <button type="button" class="mc-pill-tab" role="tab" aria-selected="false" data-mc-os="windows">Windows</button>
+              <button type="button" class="mc-pill-tab" role="tab" aria-selected="false" data-mc-os="linux">Linux</button>
+              <button type="button" class="mc-pill-tab" role="tab" aria-selected="false" data-mc-os="mobile">Mobile</button>
+            </div>
+
+            <div class="mc-cmd-stadium">
+              <div class="mc-cmd-head">
+                <span id="mc-os-pkg">macOS Apple Silicon (.dmg) · 免 sudo · 升级保留 ~/.lingerx</span>
+                <button type="button" class="btn-outline-pill btn-compact" id="mc-copy-btn">复制命令</button>
+              </div>
+              <pre class="mc-cmd-pre"><code id="mc-os-cmd">curl -fsSL https://lingerx.oldwinter.top/install.sh | sh</code></pre>
+              <p class="mc-body-sm" id="mc-os-desc">支持 LINGERX_DRY_RUN=1 零副作用预检，Cloudflare Worker 边缘强制 Ed25519 验签（Fail-Closed）。</p>
+            </div>
+
+            <div class="mc-dryrun-stadium">
+              <div class="mc-dryrun-top">
+                <span class="mc-dryrun-label">LINGERX_DRY_RUN=1 · Ed25519 公钥验签预演</span>
+                <button type="button" class="btn-ink-pill btn-compact" id="mc-dryrun-btn">执行模拟验签</button>
+              </div>
+              <pre class="mc-dryrun-log" id="mc-dryrun-log"><code>固定公钥指纹：a567f3d300e29dcfae274629069c93f36d3f33f96fb941ef67596518fb151f2c
+策略：Fail-Closed（验签失败即阻断，绝不执行未签名脚本）
+点击右侧「执行模拟验签」查看 4 步零副作用校验。</code></pre>
+            </div>
+          </div>
+
+          <!-- Right: SHA-256 Payload Hash Lock Compliance Card -->
+          <div class="mc-lifted-card mc-hash-card" id="mc-hash-card">
+            <div class="mc-hash-top">
+              <div>
+                <div class="mc-eyebrow"><span class="mc-eyebrow-dot"></span><span>SHA-256 PAYLOAD HASH LOCK</span></div>
+                <h3 class="mc-h3">外发载荷审批卡</h3>
+              </div>
+              <span class="mc-hash-pill" id="mc-hash-status">待人工审批</span>
+            </div>
+
+            <div class="mc-hash-meta">
+              <div><span>执行体</span><strong>codex-release-agent</strong></div>
+              <div><span>凭据策略</span><strong>Fill-Not-Reveal</strong></div>
+              <div><span>目标端点</span><strong>POST /deploy/sign</strong></div>
+            </div>
+
+            <pre class="mc-hash-payload" id="mc-hash-payload"><code>{
+  "version": "v0.13.0",
+  "cluster": "local-vault-01",
+  "external_transfer": false,
+  "max_budget": 0
+}</code></pre>
+
+            <div class="mc-hash-digests">
+              <div>
+                <span>预期 SHA-256 摘要</span>
+                <code id="mc-hash-expected">7c3a91e4b8d025f612a984c0e7d5318f6a20b491c8e73d552f09a6c1d4b8e203</code>
+              </div>
+              <div>
+                <span>实测 SHA-256 摘要</span>
+                <code id="mc-hash-actual">7c3a91e4b8d025f612a984c0e7d5318f6a20b491c8e73d552f09a6c1d4b8e203</code>
+              </div>
+            </div>
+
+            <p class="mc-hash-msg" id="mc-hash-msg">
+              载荷字节完整。点击「批准放行」完成本地验签放行，或触发「模拟 1-bit 篡改熔断」验证合规阻断。
+            </p>
+
+            <div class="mc-hash-actions">
+              <button type="button" class="btn-ink-pill" id="mc-approve-btn">批准放行</button>
+              <button type="button" class="btn-signal-consent" id="mc-tamper-btn">模拟 1-bit 篡改熔断</button>
+              <button type="button" class="btn-outline-pill" id="mc-reset-btn">重置载荷</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Ink Black (#141413) Conversational 4-Column Footer -->
+  <footer class="mc-footer">
+    <div class="mc-container">
+      <div class="mc-footer-top">
+        <div class="mc-footer-brand">
+          <svg width="42" height="26" viewBox="0 0 36 22" fill="none" aria-hidden="true">
+            <circle cx="11" cy="11" r="10" fill="#EB001B" />
+            <circle cx="25" cy="11" r="10" fill="#F79E1B" />
+            <path d="M18 3.2A10 10 0 0 1 18 18.8A10 10 0 0 1 18 3.2Z" fill="#FF5F00" />
+          </svg>
+          <span class="mc-footer-logo-text">LingerX v0.13.0</span>
+        </div>
+        <h2 class="mc-footer-headline">当你需要时，你的本机 AI 团队始终在场。</h2>
+      </div>
+
+      <div class="mc-footer-grid">
+        <div class="mc-footer-col">
+          <h4>NEED HELP?</h4>
+          <a href="#install">一行命令部署指南 ↗</a>
+          <a href="#install">Ed25519 Fail-Closed 验签 ↗</a>
+          <a href="#airlock">Air-Gap 0 B 合规白皮书 ↗</a>
+          <a href="https://lingerx.oldwinter.top" target="_blank" rel="noopener noreferrer">lingerx.oldwinter.top ↗</a>
+        </div>
+        <div class="mc-footer-col">
+          <h4>LOCAL BRAIN</h4>
+          <a href="#polystrata">PolyStrata MoE 路由</a>
+          <a href="#polystrata">BasinKV 稀疏卸载</a>
+          <a href="#polystrata">DFlash2 投机解码</a>
+          <a href="#benchmarks">6 档硬件实测成绩</a>
+        </div>
+        <div class="mc-footer-col">
+          <h4>MEMORY &amp; KERNEL</h4>
+          <a href="#constellation">Memory Wiki (95.0%)</a>
+          <a href="#constellation">夜间 Dreaming 自学习</a>
+          <a href="#constellation">Herdr-Core WebGL 终端</a>
+          <a href="#constellation">L1/L2 永不断电内核</a>
+        </div>
+        <div class="mc-footer-col">
+          <h4>OPEN SOURCE</h4>
+          <a href="https://github.com/oldwinter/linger" target="_blank" rel="noopener noreferrer">GitHub · oldwinter/linger ↗</a>
+          <a href="#install">Modified Apache 2.0 协议</a>
+          <a href="#airlock">Fill-Not-Reveal 凭据金库</a>
+          <a href="#install">SHA-256 载荷哈希锁</a>
+        </div>
+      </div>
+
+      <div class="mc-footer-bottom">
+        <div class="mc-footer-legal">
+          <p>LingerX v0.13.0 · Modified Apache 2.0 开源协议 · 上游项目 Linger（© 2026 SIMPLEX AI TECHNOLOGIES PTE. LTD.）。</p>
+          <p>视觉规范溯源：voltagent/awesome-design-md · getdesign.md · 风格 mastercard（暖奶油编辑画布、40px 体育场圆角与星轨圆像系统）。</p>
+        </div>
+        <div class="mc-footer-locale-pill">简体中文 · Local First</div>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>
