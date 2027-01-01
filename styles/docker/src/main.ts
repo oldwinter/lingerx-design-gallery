@@ -389,7 +389,6 @@ function initPolyStrata() {
     // Top half: 32 MoE Expert Cells Grid (Hot / Warm / Cold)
     const padX = 16;
     const cols = 16;
-    const rows = 2;
     const gap = 6;
     const cellW = (w - padX * 2 - gap * (cols - 1)) / cols;
     const cellH = 34;

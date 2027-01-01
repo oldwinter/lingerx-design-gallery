@@ -340,7 +340,6 @@ function initLinearPolyCanvas() {
 
     // Top Matrix: 24 MoE Expert Cells (Precision Linear Grid)
     const cols = 12;
-    const rows = 2;
     const padX = 16;
     const cellGap = 6;
     const cellW = (w - padX * 2 - cellGap * (cols - 1)) / cols;

@@ -56,7 +56,6 @@ function initBmwHeroCanvas(): void {
     }
 
     // Precision motorsport wind-tunnel aerodynamic streamlines on right studio bay
-    const originX = w * 0.72;
     const originY = h * 0.52;
 
     for (let i = 0; i < 9; i++) {
