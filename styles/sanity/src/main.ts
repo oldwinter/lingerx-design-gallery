@@ -373,7 +373,6 @@ function initPolyStrata(): void {
 
     // Top Half: 32 MoE Expert Cells across Hot / Warm / Cold tiers
     const cols = 16;
-    const rows = 2;
     const padX = 18;
     const padY = 26;
     const cellGap = 6;

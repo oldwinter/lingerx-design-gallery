@@ -466,7 +466,6 @@ function initPolyStrata(): void {
         ctx.fillText('MoE 专家热度实时分布 (VRAM/RAM/NVMe)', 12, 22);
 
         const cols = 6;
-        const rows = 3;
         const hotCount = Math.round((tier.vramPct / 100) * 18);
         const warmCount = Math.round((tier.ramPct / 100) * 18);
 

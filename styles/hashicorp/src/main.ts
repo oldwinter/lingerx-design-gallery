@@ -172,27 +172,22 @@ function initHeroCubeCanvas(): void {
     );
 
     // Sub-cubes (Active MoE Experts on top plane)
-    const gridCoords = [-0.45, 0, 0.45];
-    let idx = 0;
-    for (const gx of gridCoords) {
-      for (const gz of gridCoords) {
-        const pulse = prefersReduced() ? 0.5 : (Math.sin(t * 2.4 + idx * 0.9) + 1) * 0.5;
-        const lift = 1.12 + breathe + pulse * 0.14;
-        const active = pulse > 0.62;
-        drawSlab(
-          cx,
-          cy,
-          scale,
-          lift,
-          0.22,
-          0.34,
-          active ? '#ffffff' : '#b782f7',
-          active ? '#d8d8e0' : '#7b42bc',
-          active ? '#e6e8ec' : '#911ced',
-          'rgba(255,255,255,0.35)',
-        );
-        idx++;
-      }
+    for (let idx = 0; idx < 9; idx++) {
+      const pulse = prefersReduced() ? 0.5 : (Math.sin(t * 2.4 + idx * 0.9) + 1) * 0.5;
+      const lift = 1.12 + breathe + pulse * 0.14;
+      const active = pulse > 0.62;
+      drawSlab(
+        cx,
+        cy,
+        scale,
+        lift,
+        0.22,
+        0.34,
+        active ? '#ffffff' : '#b782f7',
+        active ? '#d8d8e0' : '#7b42bc',
+        active ? '#e6e8ec' : '#911ced',
+        'rgba(255,255,255,0.35)',
+      );
     }
 
     // Vertical Telemetry Bus Lines & Moving Token Packets
