@@ -27,7 +27,7 @@ export function countExternalScripts(html) {
   return { count: matches.length, matches };
 }
 
-export async function buildStyle(slug) {
+export async function compileStyle(slug, { logLevel = 'info' } = {}) {
   if (!slug) {
     throw new Error('Usage: node scripts/build-style.mjs <slug>');
   }
@@ -44,8 +44,6 @@ export async function buildStyle(slug) {
     );
   }
 
-  await syncDesignMd(slug);
-
   const tmpOutDir = path.join(REPO_ROOT, 'tmp', `build-${slug}`);
   await fs.rm(tmpOutDir, { recursive: true, force: true });
 
@@ -54,7 +52,7 @@ export async function buildStyle(slug) {
       root: styleSrcDir,
       base: './',
       configFile: false,
-      logLevel: 'info',
+      logLevel,
       plugins: [viteSingleFile()],
       resolve: {
         dedupe: ['gsap'],
@@ -75,6 +73,9 @@ export async function buildStyle(slug) {
 
     const builtHtmlPath = path.join(tmpOutDir, 'index.html');
     const html = await fs.readFile(builtHtmlPath, 'utf8');
+    if (!html.trim()) {
+      throw new Error(`Build gate failed for "${slug}": empty output HTML`);
+    }
 
     const { count: extCount, matches } = countExternalScripts(html);
     if (extCount > 0) {
@@ -83,17 +84,27 @@ export async function buildStyle(slug) {
       );
     }
 
-    const destHtmlPath = path.join(styleDir, 'index.html');
-    await fs.writeFile(destHtmlPath, html, 'utf8');
-    const stat = await fs.stat(destHtmlPath);
-
-    console.log(
-      `[build-style] OK: styles/${slug}/index.html (${(stat.size / 1024).toFixed(1)} KB, externalScripts=0)`
-    );
-    return { destHtmlPath, bytes: stat.size, externalScripts: 0 };
+    return { html, bytes: Buffer.byteLength(html, 'utf8'), externalScripts: 0 };
   } finally {
     await fs.rm(tmpOutDir, { recursive: true, force: true }).catch(() => {});
   }
+}
+
+export async function buildStyle(slug) {
+  if (!slug) {
+    throw new Error('Usage: node scripts/build-style.mjs <slug>');
+  }
+
+  await syncDesignMd(slug);
+  const { html, bytes } = await compileStyle(slug);
+
+  const destHtmlPath = path.join(REPO_ROOT, 'styles', slug, 'index.html');
+  await fs.writeFile(destHtmlPath, html, 'utf8');
+
+  console.log(
+    `[build-style] OK: styles/${slug}/index.html (${(bytes / 1024).toFixed(1)} KB, externalScripts=0)`
+  );
+  return { destHtmlPath, bytes, externalScripts: 0 };
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
