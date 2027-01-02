@@ -98,10 +98,20 @@ function initHeroArtboard() {
   });
 
   const agentRows = document.querySelectorAll<HTMLElement>('.layer-row');
+  const selectAgentRow = (row: HTMLElement) => {
+    agentRows.forEach((r) => {
+      const active = r === row;
+      r.classList.toggle('is-selected', active);
+      r.setAttribute('aria-pressed', String(active));
+    });
+  };
   agentRows.forEach((row) => {
-    row.addEventListener('click', () => {
-      agentRows.forEach((r) => r.classList.remove('is-selected'));
-      row.classList.add('is-selected');
+    row.addEventListener('click', () => selectAgentRow(row));
+    row.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        selectAgentRow(row);
+      }
     });
   });
 

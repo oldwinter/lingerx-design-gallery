@@ -685,25 +685,25 @@ const PLATFORM_INSTALLS: Record<
   macos: {
     label: 'MACOS APPLE SILICON (.DMG) · ONE-LINE CLI',
     stableCmd: 'curl -fsSL https://lingerx.oldwinter.top/install.sh | sh',
-    portableCmd: 'curl -fsSLO https://lingerx.oldwinter.top/releases/v0.13.0/LingerX-0.13.0-arm64.dmg',
+    portableCmd: 'LINGERX_DRY_RUN=1 curl -fsSL https://lingerx.oldwinter.top/install.sh | sh',
     note: '免 sudo · Apple Silicon 原生 · 强制 SHA-256 · 升级保留 ~/.lingerx',
   },
   windows: {
     label: 'WINDOWS X64 (SETUP.EXE / PORTABLE.ZIP) · NO WSL NEEDED',
     stableCmd: 'powershell -c "irm https://lingerx.oldwinter.top/install.ps1 | iex"',
-    portableCmd: 'powershell -c "irm https://lingerx.oldwinter.top/releases/v0.13.0/LingerX-0.13.0-portable.zip -OutFile LingerX.zip"',
+    portableCmd: '$env:LINGERX_DRY_RUN=1; powershell -c "irm https://lingerx.oldwinter.top/install.ps1 | iex"',
     note: '免 UAC · 内置 PowerShell & Git Bash（无需 WSL）· 升级保留 ~/.lingerx',
   },
   linux: {
     label: 'LINUX X64 (.TAR.GZ / DOCKER COMPOSE) · ONE-LINE CLI',
     stableCmd: 'curl -fsSL https://lingerx.oldwinter.top/install.sh | sh',
-    portableCmd: 'docker compose -f https://lingerx.oldwinter.top/docker-compose.yml up -d',
+    portableCmd: 'LINGERX_DRY_RUN=1 curl -fsSL https://lingerx.oldwinter.top/install.sh | sh',
     note: '免 sudo · 支持 .tar.gz 与 Docker Compose · 强制 SHA-256 校验',
   },
   mobile: {
     label: 'ANDROID (.APK) & IOS TESTFLIGHT · REMOTE LIVE CENTER',
-    stableCmd: '# Android APK: https://lingerx.oldwinter.top/download/android-v0.13.0.apk\n# iOS TestFlight: https://lingerx.oldwinter.top/testflight',
-    portableCmd: 'lingerx pair --mobile-qr --ed25519-pin ' + PINNED_ED25519.slice(0, 16),
+    stableCmd: '# 前往官方发布页获取 Android (.apk) 与 iOS TestFlight：\n# https://github.com/oldwinter/linger/releases',
+    portableCmd: '# 官方入口与移动端配对指引：\n# https://lingerx.oldwinter.top',
     note: 'Android .apk + iOS TestFlight 原生远程审批与 Live Center 旁观',
   },
 };

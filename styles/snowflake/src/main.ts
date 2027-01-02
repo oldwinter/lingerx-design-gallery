@@ -133,11 +133,26 @@ function initHeroGridCanvas(): void {
 
   draw(0);
 
+  let rafId = 0;
+  const loop = (now: number) => {
+    if (paused) {
+      rafId = 0;
+      return;
+    }
+    elapsed += (now - lastTs) * 0.001;
+    draw(elapsed);
+    lastTs = now;
+    rafId = requestAnimationFrame(loop);
+  };
+
   pauseBtn?.addEventListener('click', () => {
     paused = !paused;
     pauseBtn.setAttribute('aria-pressed', paused ? 'true' : 'false');
     if (pauseGlyph) pauseGlyph.textContent = paused ? '▶' : '❚❚';
-    lastTs = performance.now();
+    if (!paused && !rafId) {
+      lastTs = performance.now();
+      rafId = requestAnimationFrame(loop);
+    }
   });
 
   if (prefersReduced && pauseGlyph) {
@@ -145,15 +160,9 @@ function initHeroGridCanvas(): void {
     pauseBtn?.setAttribute('aria-pressed', 'true');
   }
 
-  const loop = (now: number) => {
-    if (!paused) {
-      elapsed += (now - lastTs) * 0.001;
-      draw(elapsed);
-    }
-    lastTs = now;
-    requestAnimationFrame(loop);
-  };
-  requestAnimationFrame(loop);
+  if (!paused) {
+    rafId = requestAnimationFrame(loop);
+  }
 }
 
 /* ==========================================================================

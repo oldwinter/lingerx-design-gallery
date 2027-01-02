@@ -1,16 +1,44 @@
 #!/usr/bin/env node
+import { execFileSync } from 'node:child_process';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
-import { compileStyle, countExternalScripts } from './build-style.mjs';
+import {
+  auditBuiltHtml,
+  compileStyle,
+  isDirectRun,
+  normalizeLf,
+} from './build-style.mjs';
+import { CATEGORY_MAP, DISPLAY_TITLE_OVERRIDES } from './rebuild-catalog.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, '..');
 const DESIGN_MDS_DIR = path.join(REPO_ROOT, 'design-mds');
 const STYLES_DIR = path.join(REPO_ROOT, 'styles');
+const SCRIPTS_DIR = path.join(REPO_ROOT, 'scripts');
+
+const VALID_POLARITIES = new Set(['light', 'dark', 'dual']);
+const VALID_RADII = new Set(['sharp', 'tight', 'rounded', 'pill']);
+const VALID_CATEGORIES = new Set([
+  'ai-dev',
+  'editorial',
+  'fintech',
+  'hardware-auto',
+  'consumer',
+  'enterprise',
+  'retro',
+]);
+const VALID_HUES = new Set(['blue', 'orange-red', 'green-teal', 'purple', 'neutral', 'amber-gold']);
+const HEX_COLOR_RE = /^#[0-9a-f]{6}$/;
+const PINNED_ED25519 = 'a567f3d300e29dcfae274629069c93f36d3f33f96fb941ef67596518fb151f2c';
+
+function compareCodePoint(a, b) {
+  return a < b ? -1 : a > b ? 1 : 0;
+}
 
 async function isNonEmptyFile(relPath) {
+  if (typeof relPath !== 'string' || !relPath) return false;
   const fullPath = path.resolve(REPO_ROOT, relPath);
   if (!fullPath.startsWith(REPO_ROOT + path.sep)) {
     return false;
@@ -20,6 +48,55 @@ async function isNonEmptyFile(relPath) {
     return stat.isFile() && stat.size > 0;
   } catch {
     return false;
+  }
+}
+
+async function isValidWebp(relPath) {
+  if (typeof relPath !== 'string' || !relPath) return false;
+  const fullPath = path.resolve(REPO_ROOT, relPath);
+  if (!fullPath.startsWith(REPO_ROOT + path.sep)) return false;
+  let fh;
+  try {
+    fh = await fs.open(fullPath, 'r');
+    const buf = Buffer.alloc(12);
+    const { bytesRead } = await fh.read(buf, 0, 12, 0);
+    if (bytesRead < 12) return false;
+    return buf.subarray(0, 4).toString('ascii') === 'RIFF' && buf.subarray(8, 12).toString('ascii') === 'WEBP';
+  } catch {
+    return false;
+  } finally {
+    if (fh) await fh.close().catch(() => {});
+  }
+}
+
+async function collectFiles(dir, ext) {
+  const out = [];
+  const entries = await fs.readdir(dir, { withFileTypes: true }).catch(() => []);
+  for (const ent of entries) {
+    const full = path.join(dir, ent.name);
+    if (ent.isDirectory()) {
+      out.push(...(await collectFiles(full, ext)));
+    } else if (ent.name.endsWith(ext)) {
+      out.push(full);
+    }
+  }
+  return out;
+}
+
+async function verifyScriptsSyntax(errors) {
+  const entries = await fs.readdir(SCRIPTS_DIR, { withFileTypes: true });
+  const mjsFiles = entries
+    .filter((e) => e.isFile() && e.name.endsWith('.mjs'))
+    .map((e) => e.name)
+    .sort(compareCodePoint);
+  for (const file of mjsFiles) {
+    const full = path.join(SCRIPTS_DIR, file);
+    try {
+      execFileSync(process.execPath, ['--check', full], { stdio: 'pipe' });
+    } catch (err) {
+      const detail = err.stderr ? String(err.stderr).trim() : err.message;
+      errors.push(`scripts/${file}: syntax check failed (${detail})`);
+    }
   }
 }
 
@@ -37,9 +114,8 @@ async function verifyRootGallery(errors) {
     return;
   }
 
-  const { count: extCount, matches } = countExternalScripts(html);
-  if (extCount > 0) {
-    errors.push(`root index.html has ${extCount} external script(s): ${matches.join(', ')}`);
+  for (const issue of auditBuiltHtml(html, { isRoot: true })) {
+    errors.push(`root index.html ${issue}`);
   }
 
   const inlineScripts = [...html.matchAll(/<script\b(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/gi)];
@@ -54,9 +130,91 @@ async function verifyRootGallery(errors) {
       errors.push(`root index.html inline script #${i} syntax error: ${err.message}`);
     }
   }
+
+  if (!(await isValidWebp('gallery-preview.webp'))) {
+    errors.push('gallery-preview.webp is missing or not a valid RIFF/WEBP image');
+  }
+}
+
+function verifyBuiltStyleContent(html, slug, errors) {
+  for (const issue of auditBuiltHtml(html, { isRoot: false })) {
+    errors.push(`${slug}: committed index.html ${issue}`);
+  }
+
+  const requiredSnippets = [
+    { label: 'version 0.13.0', test: (h) => h.includes('0.13.0') },
+    { label: 'install.sh URL', test: (h) => h.includes('lingerx.oldwinter.top/install.sh') },
+    { label: 'install.ps1 URL', test: (h) => h.includes('lingerx.oldwinter.top/install.ps1') },
+    { label: 'pinned Ed25519 pubkey', test: (h) => h.includes(PINNED_ED25519) },
+    { label: 'Modified Apache 2.0 license', test: (h) => /Modified Apache 2\.0/i.test(h) },
+    { label: 'SIMPLEX AI TECHNOLOGIES attribution', test: (h) => /SIMPLEX\s+AI\s+TECHNOLOGIES/i.test(h) },
+    { label: 'awesome-design-md attribution', test: (h) => /awesome-design-md/i.test(h) },
+  ];
+  for (const req of requiredSnippets) {
+    if (!req.test(html)) {
+      errors.push(`${slug}: committed index.html missing required ${req.label}`);
+    }
+  }
+
+  for (const anchor of ['polystrata', 'airlock', 'benchmarks', 'install']) {
+    const idRe = new RegExp(`(?:\\s|^)id\\s*=\\s*["']${anchor}["']`, 'i');
+    // Also permit dynamically mounted client-rendered styles (e.g., mintlify) that inject id="..." from script
+    if (!idRe.test(html)) {
+      errors.push(`${slug}: committed index.html missing interactive section anchor #${anchor}`);
+    }
+  }
+}
+
+async function verifyStyleSourceGuards(slug, errors) {
+  const srcDir = path.join(STYLES_DIR, slug, 'src');
+
+  // Disallow orphaned per-style src/tsconfig.json that shadows root tsconfig.json
+  const nestedTsconfig = path.join(srcDir, 'tsconfig.json');
+  try {
+    await fs.access(nestedTsconfig);
+    errors.push(`${slug}: stray styles/${slug}/src/tsconfig.json should be removed (root tsconfig.json covers styles/*/src)`);
+  } catch {
+    // Expected absent
+  }
+
+  // Guard against overflow-x: hidden on html/body breaking position: sticky
+  const cssFiles = await collectFiles(srcDir, '.css');
+  let combinedCss = '';
+  for (const f of cssFiles) {
+    combinedCss += '\n' + (await fs.readFile(f, 'utf8'));
+  }
+  const hasSticky = /position\s*:\s*sticky\b/.test(combinedCss);
+  if (hasSticky) {
+    // Match top-level html or body blocks (excluding comments)
+    const cssNoComments = combinedCss.replace(/\/\*[\s\S]*?\*\//g, '');
+    const htmlBodyBlocks = [...cssNoComments.matchAll(/(?:^|[}\s,])(?:html|body)(?:\s*,\s*(?:html|body))*\s*\{([^}]*)\}/gm)];
+    for (const m of htmlBodyBlocks) {
+      if (/overflow-x\s*:\s*hidden\b/.test(m[1])) {
+        errors.push(`${slug}: html/body uses overflow-x: hidden with position: sticky (use overflow-x: clip instead)`);
+        break;
+      }
+    }
+  }
+
+  // Guard against ScrollTrigger gsap.from(..., { opacity: 0 }) trapping cards invisible
+  const tsFiles = await collectFiles(srcDir, '.ts');
+  for (const f of tsFiles) {
+    const src = await fs.readFile(f, 'utf8');
+    // Inspect each gsap.from(...) call body up to its closing brace
+    const calls = [...src.matchAll(/gsap\.from\([^,]+,\s*\{([\s\S]*?)\}\s*\)/g)];
+    for (const m of calls) {
+      const body = m[1];
+      if (/scrollTrigger\s*:/.test(body) && /\bopacity\s*:\s*0(?:\s*,|\s*$|\s*\})/m.test(body)) {
+        errors.push(`${slug}: ${path.relative(REPO_ROOT, f).replace(/\\/g, '/')} uses gsap.from(..., { opacity: 0, scrollTrigger }) — use opacity >= 0.9 to avoid stuck invisible elements`);
+        break;
+      }
+    }
+  }
 }
 
 async function verifyCatalogAndAssets(errors) {
+  const pkg = JSON.parse(await fs.readFile(path.join(REPO_ROOT, 'package.json'), 'utf8'));
+
   const designEntries = await fs.readdir(DESIGN_MDS_DIR, { withFileTypes: true });
   const designSlugs = [];
   for (const entry of designEntries) {
@@ -67,14 +225,29 @@ async function verifyCatalogAndAssets(errors) {
       errors.push(`design-mds/${entry.name}/DESIGN.md missing or empty`);
     }
   }
-  designSlugs.sort((a, b) => a.localeCompare(b));
+  designSlugs.sort(compareCodePoint);
   const designSlugSet = new Set(designSlugs);
+
+  // Verify rebuild-catalog.mjs lookup maps stay in 1:1 parity with design-mds/
+  for (const mapName of ['CATEGORY_MAP', 'DISPLAY_TITLE_OVERRIDES']) {
+    const mapObj = mapName === 'CATEGORY_MAP' ? CATEGORY_MAP : DISPLAY_TITLE_OVERRIDES;
+    for (const key of Object.keys(mapObj)) {
+      if (!designSlugSet.has(key)) {
+        errors.push(`scripts/rebuild-catalog.mjs ${mapName} has unknown slug "${key}"`);
+      }
+    }
+    for (const slug of designSlugs) {
+      if (!Object.prototype.hasOwnProperty.call(mapObj, slug)) {
+        errors.push(`scripts/rebuild-catalog.mjs ${mapName} missing slug "${slug}"`);
+      }
+    }
+  }
 
   const styleEntries = await fs.readdir(STYLES_DIR, { withFileTypes: true });
   const styleSlugs = styleEntries
     .filter((entry) => entry.isDirectory())
     .map((entry) => entry.name)
-    .sort((a, b) => a.localeCompare(b));
+    .sort(compareCodePoint);
 
   for (const slug of styleSlugs) {
     if (!designSlugSet.has(slug)) {
@@ -90,12 +263,17 @@ async function verifyCatalogAndAssets(errors) {
     return { totalCount: 0, readyCount: 0, buildSlugs: [] };
   }
 
+  if (catalog.version !== pkg.version) {
+    errors.push(`catalog.json version="${catalog.version}" != package.json version="${pkg.version}"`);
+  }
+
   if (!Array.isArray(catalog.items)) {
     errors.push('catalog.json items must be an array');
     return { totalCount: 0, readyCount: 0, buildSlugs: [] };
   }
 
   const seenSlugs = new Set();
+  const seenOrders = new Map();
   for (const item of catalog.items) {
     if (!item || typeof item.slug !== 'string' || !item.slug) {
       errors.push('catalog.json contains item without valid slug');
@@ -107,6 +285,41 @@ async function verifyCatalogAndAssets(errors) {
     seenSlugs.add(item.slug);
     if (!designSlugSet.has(item.slug)) {
       errors.push(`catalog.json references unknown slug: ${item.slug}`);
+    }
+
+    // Enum & schema contract checks
+    if (!VALID_POLARITIES.has(item.polarity)) {
+      errors.push(`catalog.json ${item.slug}: invalid polarity "${item.polarity}"`);
+    }
+    if (!VALID_RADII.has(item.radius)) {
+      errors.push(`catalog.json ${item.slug}: invalid radius "${item.radius}"`);
+    }
+    if (!VALID_CATEGORIES.has(item.category)) {
+      errors.push(`catalog.json ${item.slug}: invalid category "${item.category}"`);
+    }
+    if (!VALID_HUES.has(item.hue)) {
+      errors.push(`catalog.json ${item.slug}: invalid hue "${item.hue}"`);
+    }
+    if (!Array.isArray(item.palette) || item.palette.length < 3 || item.palette.length > 5) {
+      errors.push(`catalog.json ${item.slug}: palette must have 3-5 colors (got ${item.palette?.length})`);
+    } else if (item.palette.some((hex) => typeof hex !== 'string' || !HEX_COLOR_RE.test(hex))) {
+      errors.push(`catalog.json ${item.slug}: palette contains invalid hex color(s): ${JSON.stringify(item.palette)}`);
+    }
+    if (!Array.isArray(item.fonts) || item.fonts.length === 0) {
+      errors.push(`catalog.json ${item.slug}: fonts must be a non-empty array`);
+    }
+    if (typeof item.title !== 'string' || !item.title.trim()) {
+      errors.push(`catalog.json ${item.slug}: missing title`);
+    }
+    if (typeof item.summary !== 'string' || !item.summary.trim()) {
+      errors.push(`catalog.json ${item.slug}: missing summary`);
+    }
+    if (typeof item.order === 'number') {
+      if (seenOrders.has(item.order)) {
+        errors.push(`catalog.json duplicate order=${item.order} on "${seenOrders.get(item.order)}" and "${item.slug}"`);
+      } else {
+        seenOrders.set(item.order, item.slug);
+      }
     }
   }
 
@@ -130,18 +343,38 @@ async function verifyCatalogAndAssets(errors) {
 
   for (const item of readyItems) {
     const slug = item.slug;
+
+    // Mandatory fields — NEVER silently drop falsy entries with .filter(Boolean)
+    const expectedIndexUrl = `styles/${slug}/index.html`;
+    const expectedDesignUrl = `styles/${slug}/DESIGN.md`;
+    if (item.indexUrl !== expectedIndexUrl) {
+      errors.push(`${slug}: catalog indexUrl="${item.indexUrl}" (expected "${expectedIndexUrl}")`);
+    }
+    if (item.designMdUrl !== expectedDesignUrl) {
+      errors.push(`${slug}: catalog designMdUrl="${item.designMdUrl}" (expected "${expectedDesignUrl}")`);
+    }
+
+    const shotKeys = ['hero', 'poly', 'airlock', 'mobile'];
+    for (const key of shotKeys) {
+      const expectedShot = `styles/${slug}/screenshots/${key}.webp`;
+      const actualShot = item.screenshots?.[key];
+      if (actualShot !== expectedShot) {
+        errors.push(`${slug}: catalog screenshots.${key}="${actualShot}" (expected "${expectedShot}")`);
+      } else if (!(await isValidWebp(actualShot))) {
+        errors.push(`${slug}: invalid or missing WebP screenshot ${actualShot}`);
+      }
+    }
+
     const requiredFiles = [
-      item.indexUrl,
-      item.designMdUrl,
-      item.reportUrl,
-      item.screenshots?.hero,
-      item.screenshots?.poly,
-      item.screenshots?.airlock,
-      item.screenshots?.mobile,
+      expectedIndexUrl,
+      expectedDesignUrl,
       `styles/${slug}/meta.json`,
       `styles/${slug}/qa.json`,
       `styles/${slug}/src/index.html`,
-    ].filter(Boolean);
+    ];
+    if (item.reportUrl) {
+      requiredFiles.push(item.reportUrl);
+    }
 
     for (const relPath of requiredFiles) {
       if (!(await isNonEmptyFile(relPath))) {
@@ -150,21 +383,20 @@ async function verifyCatalogAndAssets(errors) {
     }
 
     try {
-      const builtHtml = await fs.readFile(path.join(STYLES_DIR, slug, 'index.html'), 'utf8');
-      const { count, matches } = countExternalScripts(builtHtml);
-      if (count > 0) {
-        errors.push(`${slug}: committed index.html has ${count} external script(s): ${matches.join(', ')}`);
-      }
+      const builtHtml = normalizeLf(await fs.readFile(path.join(STYLES_DIR, slug, 'index.html'), 'utf8'));
+      verifyBuiltStyleContent(builtHtml, slug, errors);
     } catch {
       // Reported by requiredFiles check above.
     }
+
+    await verifyStyleSourceGuards(slug, errors);
 
     try {
       const [srcMd, syncedMd] = await Promise.all([
         fs.readFile(path.join(DESIGN_MDS_DIR, slug, 'DESIGN.md'), 'utf8'),
         fs.readFile(path.join(STYLES_DIR, slug, 'DESIGN.md'), 'utf8'),
       ]);
-      if (srcMd !== syncedMd) {
+      if (normalizeLf(srcMd) !== normalizeLf(syncedMd)) {
         errors.push(`${slug}: styles/${slug}/DESIGN.md drifted from design-mds/${slug}/DESIGN.md`);
       }
     } catch {
@@ -172,19 +404,75 @@ async function verifyCatalogAndAssets(errors) {
     }
 
     try {
-      JSON.parse(await fs.readFile(path.join(STYLES_DIR, slug, 'meta.json'), 'utf8'));
+      const meta = JSON.parse(await fs.readFile(path.join(STYLES_DIR, slug, 'meta.json'), 'utf8'));
+      if (meta.slug && meta.slug !== slug) {
+        errors.push(`${slug}: meta.json slug="${meta.slug}" mismatches directory`);
+      }
+      if (meta.hue && !VALID_HUES.has(meta.hue)) {
+        errors.push(`${slug}: meta.json hue="${meta.hue}" is not a canonical gallery hue`);
+      }
+      if (Array.isArray(meta.palette) && (meta.palette.length < 3 || meta.palette.length > 5)) {
+        errors.push(`${slug}: meta.json palette length=${meta.palette.length} (expected 3-5)`);
+      }
     } catch (err) {
       errors.push(`${slug}: invalid meta.json (${err.message})`);
     }
 
     try {
       const qa = JSON.parse(await fs.readFile(path.join(STYLES_DIR, slug, 'qa.json'), 'utf8'));
-      if (qa.passed !== true) {
-        errors.push(`${slug}: qa.json passed=${qa.passed} (expected true)`);
+      if (qa.slug !== slug) errors.push(`${slug}: qa.json slug="${qa.slug}" mismatch`);
+      if (qa.passed !== true) errors.push(`${slug}: qa.json passed=${qa.passed} (expected true)`);
+      if (qa.externalScriptCount !== 0) errors.push(`${slug}: qa.json externalScriptCount=${qa.externalScriptCount}`);
+      if (qa.consoleErrors !== 0) errors.push(`${slug}: qa.json consoleErrors=${qa.consoleErrors}`);
+      if (qa.pageErrors !== 0) errors.push(`${slug}: qa.json pageErrors=${qa.pageErrors}`);
+      if (qa.local404s !== 0) errors.push(`${slug}: qa.json local404s=${qa.local404s}`);
+      if (qa.desktopOverflowPx !== 0) errors.push(`${slug}: qa.json desktopOverflowPx=${qa.desktopOverflowPx}`);
+      if (qa.mobileOverflowPx !== 0) errors.push(`${slug}: qa.json mobileOverflowPx=${qa.mobileOverflowPx}`);
+      if (typeof qa.heroOpacity !== 'number' || qa.heroOpacity < 0.9) {
+        errors.push(`${slug}: qa.json heroOpacity=${qa.heroOpacity} (expected >= 0.9)`);
+      }
+      if (qa.stuckSectionCount !== 0) errors.push(`${slug}: qa.json stuckSectionCount=${qa.stuckSectionCount}`);
+
+      // Verify catalog.json mirrors qa.json faithfully
+      const mirroredKeys = [
+        'passed',
+        'htmlBytes',
+        'consoleErrors',
+        'pageErrors',
+        'local404s',
+        'desktopOverflowPx',
+        'mobileOverflowPx',
+        'verifiedAt',
+      ];
+      for (const k of mirroredKeys) {
+        if (!item.qa || item.qa[k] !== qa[k]) {
+          errors.push(`${slug}: catalog.json qa.${k}=${JSON.stringify(item.qa?.[k])} != qa.json ${JSON.stringify(qa[k])}`);
+        }
       }
     } catch (err) {
       errors.push(`${slug}: invalid qa.json (${err.message})`);
     }
+  }
+
+  // Verify README.md table matches catalog ready items
+  try {
+    const readme = await fs.readFile(path.join(REPO_ROOT, 'README.md'), 'utf8');
+    const rowSlugs = [...readme.matchAll(/^\|\s*\d+\s*\|\s*\*\*[^*]+\*\*\s*\(`([^`]+)`\)/gm)].map(
+      (m) => m[1]
+    );
+    const expectedRowSlugs = readyItems.map((i) => i.slug);
+    if (rowSlugs.length !== expectedRowSlugs.length) {
+      errors.push(`README.md lists ${rowSlugs.length} ready styles != catalog.json readyCount=${expectedRowSlugs.length}`);
+    } else {
+      for (let i = 0; i < expectedRowSlugs.length; i++) {
+        if (rowSlugs[i] !== expectedRowSlugs[i]) {
+          errors.push(`README.md row #${i + 1} slug="${rowSlugs[i]}" != catalog.json "${expectedRowSlugs[i]}" (run npm run catalog)`);
+          break;
+        }
+      }
+    }
+  } catch (err) {
+    errors.push(`README.md unreadable: ${err.message}`);
   }
 
   const buildSlugs = [];
@@ -205,7 +493,15 @@ async function verifyStyleBuilds(slugs, errors) {
   let builtCount = 0;
   for (const slug of slugs) {
     try {
-      await compileStyle(slug, { logLevel: 'error' });
+      const { html: builtHtml } = await compileStyle(slug, { logLevel: 'error' });
+      const committedHtml = normalizeLf(
+        await fs.readFile(path.join(STYLES_DIR, slug, 'index.html'), 'utf8')
+      );
+      if (builtHtml !== committedHtml) {
+        errors.push(
+          `${slug}: committed styles/${slug}/index.html is stale relative to styles/${slug}/src/ (run npm run build:style -- ${slug})`
+        );
+      }
       builtCount++;
     } catch (err) {
       errors.push(`${slug}: Vite build failed (${err.message})`);
@@ -219,6 +515,7 @@ export async function verifyRepo() {
   const startedAt = Date.now();
   const errors = [];
 
+  await verifyScriptsSyntax(errors);
   await verifyRootGallery(errors);
   const { totalCount, readyCount, buildSlugs } = await verifyCatalogAndAssets(errors);
   const builtCount = await verifyStyleBuilds(buildSlugs, errors);
@@ -233,11 +530,11 @@ export async function verifyRepo() {
   }
 
   console.log(
-    `[verify] OK: root index.html, catalog.json (${readyCount}/${totalCount} ready), ${builtCount} style builds (0 external scripts) in ${elapsedSec}s`
+    `[verify] OK: scripts syntax, root index.html, catalog.json & README (${readyCount}/${totalCount} ready), WebP & QA parity, ${builtCount} fresh singlefile builds in ${elapsedSec}s`
   );
 }
 
-if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+if (isDirectRun(import.meta.url)) {
   verifyRepo().catch((err) => {
     console.error(`[verify] ERROR: ${err.message}`);
     process.exit(1);

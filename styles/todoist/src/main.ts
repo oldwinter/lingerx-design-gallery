@@ -505,7 +505,7 @@ const TD_PLATFORMS: Record<string, { label: string; cmd: string; note: string }>
   },
   mobile: {
     label: 'Android (.apk) + iOS TestFlight · 移动远程控制',
-    cmd: '# Android APK: https://lingerx.oldwinter.top/download/android-v0.13.0.apk\n# iOS TestFlight: https://lingerx.oldwinter.top/testflight',
+    cmd: '# 前往官方发布页获取 Android (.apk) 与 iOS TestFlight：\n# https://github.com/oldwinter/linger/releases',
     note: '移动端实时查看 Live Center 并审批 SHA-256 载荷哈希锁',
   },
 };

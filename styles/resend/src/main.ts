@@ -746,7 +746,7 @@ if (!reducedMotion) {
   document.querySelectorAll<HTMLElement>('.feature-card-bordered, .white-inset-card').forEach((el) => {
     gsap.from(el, {
       y: 22,
-      opacity: 0,
+      opacity: 0.92,
       duration: 0.55,
       ease: 'power2.out',
       clearProps: 'transform,opacity',

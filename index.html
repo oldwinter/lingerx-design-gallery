@@ -13,37 +13,47 @@
       type="image/svg+xml"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23111216'/%3E%3Crect x='6' y='6' width='9' height='9' rx='2' fill='%232251ff'/%3E%3Crect x='17' y='6' width='9' height='9' rx='2' fill='%2300d4a4'/%3E%3Crect x='6' y='17' width='9' height='9' rx='2' fill='%23ff3e00'/%3E%3Crect x='17' y='17' width='9' height='9' rx='2' fill='%237132f5'/%3E%3C/svg%3E"
     />
+    <link rel="preload" href="./catalog.json" as="fetch" crossorigin />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
+      media="print"
+      onload="this.media='all'"
     />
+    <noscript>
+      <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet"
+      />
+    </noscript>
     <style>
       :root {
         --bg: #f6f6f4;
         --bg-elev: #ffffff;
         --bg-subtle: #efefe9;
-        --bg-glass: rgba(255, 255, 255, 0.88);
+        --bg-glass: rgba(255, 255, 255, 0.9);
         --border: rgba(17, 18, 22, 0.09);
         --border-strong: rgba(17, 18, 22, 0.18);
         --ink: #111216;
-        --ink-2: #4a4d57;
-        --ink-3: #767a86;
+        --ink-2: #434650;
+        --ink-3: #595d69;
         --accent: #2251ff;
         --accent-soft: rgba(34, 81, 255, 0.1);
         --accent-ink: #ffffff;
-        --star: #d97706;
-        --star-soft: rgba(217, 119, 6, 0.12);
-        --green: #0f9d68;
-        --green-soft: rgba(15, 157, 104, 0.12);
+        --star: #9a4d04;
+        --star-soft: rgba(154, 77, 4, 0.12);
+        --green: #0a7b50;
+        --green-soft: rgba(10, 123, 80, 0.11);
+        --warn: #b45309;
         --shadow-card: 0 1px 2px rgba(16, 18, 24, 0.04), 0 8px 24px rgba(16, 18, 24, 0.04);
         --shadow-hover: 0 2px 6px rgba(16, 18, 24, 0.06), 0 16px 36px rgba(16, 18, 24, 0.09);
         --shadow-float: 0 16px 48px rgba(12, 14, 20, 0.22);
         --radius-sm: 6px;
         --radius-md: 10px;
         --radius-lg: 14px;
-        --font-sans: 'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Segoe UI', sans-serif;
         --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       }
 
@@ -51,19 +61,20 @@
         --bg: #0b0c0f;
         --bg-elev: #13151a;
         --bg-subtle: #1b1e25;
-        --bg-glass: rgba(15, 17, 22, 0.9);
-        --border: rgba(255, 255, 255, 0.08);
-        --border-strong: rgba(255, 255, 255, 0.18);
+        --bg-glass: rgba(15, 17, 22, 0.92);
+        --border: rgba(255, 255, 255, 0.09);
+        --border-strong: rgba(255, 255, 255, 0.2);
         --ink: #f3f4f7;
-        --ink-2: #b4b9c5;
-        --ink-3: #7d8392;
-        --accent: #5e82ff;
-        --accent-soft: rgba(94, 130, 255, 0.16);
+        --ink-2: #b9beca;
+        --ink-3: #959cae;
+        --accent: #7b9aff;
+        --accent-soft: rgba(123, 154, 255, 0.16);
         --accent-ink: #0b0c0f;
-        --star: #f59e0b;
-        --star-soft: rgba(245, 158, 11, 0.16);
-        --green: #22c58b;
-        --green-soft: rgba(34, 197, 139, 0.16);
+        --star: #fbbf24;
+        --star-soft: rgba(251, 191, 36, 0.16);
+        --green: #34d399;
+        --green-soft: rgba(52, 211, 153, 0.16);
+        --warn: #fbbf24;
         --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.35), 0 8px 24px rgba(0, 0, 0, 0.28);
         --shadow-hover: 0 4px 12px rgba(0, 0, 0, 0.45), 0 18px 40px rgba(0, 0, 0, 0.42);
         --shadow-float: 0 20px 60px rgba(0, 0, 0, 0.65);
@@ -100,9 +111,56 @@
         cursor: pointer;
       }
 
+      button:disabled {
+        opacity: 0.48;
+        cursor: not-allowed;
+      }
+
       a {
         color: inherit;
         text-decoration: none;
+      }
+
+      /* Accessible Focus Indicators */
+      :focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+      }
+
+      .palette-seg:focus-visible,
+      .card-stage-btn:focus-visible {
+        outline-offset: -2px;
+      }
+
+      /* Skip Link */
+      .skip-link {
+        position: fixed;
+        top: -100px;
+        left: 14px;
+        z-index: 120;
+        padding: 8px 14px;
+        border-radius: var(--radius-sm);
+        background: var(--ink);
+        color: var(--bg-elev);
+        font-size: 13px;
+        font-weight: 600;
+        box-shadow: var(--shadow-float);
+      }
+
+      .skip-link:focus {
+        top: 10px;
+      }
+
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
       }
 
       /* Top Sticky Control Bar */
@@ -150,7 +208,13 @@
         display: block;
       }
 
+      .brand-mark-c1 { background: #2251ff; }
+      .brand-mark-c2 { background: #00d4a4; }
+      .brand-mark-c3 { background: #ff3e00; }
+      .brand-mark-c4 { background: #7132f5; }
+
       .brand-title {
+        margin: 0;
         font-weight: 700;
         font-size: 15px;
         letter-spacing: -0.02em;
@@ -199,6 +263,7 @@
 
       .progress-bar-fill {
         height: 100%;
+        width: 0%;
         background: linear-gradient(90deg, var(--green), var(--accent));
         border-radius: 999px;
         transition: width 0.35s ease;
@@ -287,6 +352,17 @@
         flex-wrap: wrap;
       }
 
+      .sort-select {
+        height: 32px;
+        padding: 0 8px;
+        border-radius: var(--radius-sm);
+        border: 1px solid var(--border);
+        background: var(--bg-elev);
+        color: var(--ink);
+        font-size: 12px;
+        font-weight: 500;
+      }
+
       .seg-group {
         display: inline-flex;
         background: var(--bg-subtle);
@@ -304,7 +380,7 @@
         font-weight: 500;
         padding: 4px 8px;
         border-radius: 4px;
-        transition: background 0.15s, color 0.15s;
+        transition: background-color 0.15s, color 0.15s;
         white-space: nowrap;
       }
 
@@ -326,7 +402,7 @@
         display: inline-flex;
         align-items: center;
         gap: 6px;
-        transition: border-color 0.15s, background 0.15s;
+        transition: border-color 0.15s, background-color 0.15s;
         white-space: nowrap;
       }
 
@@ -336,7 +412,7 @@
       }
 
       .ctrl-btn.is-starred {
-        border-color: rgba(217, 119, 6, 0.4);
+        border-color: rgba(154, 77, 4, 0.4);
         background: var(--star-soft);
         color: var(--star);
       }
@@ -388,7 +464,7 @@
         display: inline-flex;
         align-items: center;
         gap: 5px;
-        transition: all 0.14s ease;
+        transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
         white-space: nowrap;
       }
 
@@ -406,7 +482,12 @@
       .chip-count {
         font-family: var(--font-mono);
         font-size: 10.5px;
-        opacity: 0.7;
+        color: var(--ink-3);
+      }
+
+      .chip.is-active .chip-count,
+      .ctrl-btn.is-starred .chip-count {
+        color: inherit;
       }
 
       .hue-dot {
@@ -414,8 +495,15 @@
         height: 8px;
         border-radius: 50%;
         display: inline-block;
-        border: 1px solid rgba(0, 0, 0, 0.15);
+        border: 1px solid rgba(0, 0, 0, 0.18);
       }
+
+      .hue-blue { background: #2563eb; }
+      .hue-orange-red { background: #ea4335; }
+      .hue-green-teal { background: #10b981; }
+      .hue-purple { background: #7c3aed; }
+      .hue-neutral { background: #222326; }
+      .hue-amber-gold { background: #eab308; }
 
       .filter-reset-btn {
         border: none;
@@ -436,7 +524,7 @@
       .gallery-shell {
         max-width: 1640px;
         margin: 0 auto;
-        padding: 18px 20px 110px;
+        padding: 18px 20px 128px;
       }
 
       .result-bar {
@@ -488,42 +576,6 @@
         gap: 14px;
       }
 
-      @media (max-width: 1280px) {
-        .gallery-grid[data-density='4'] {
-          grid-template-columns: repeat(3, minmax(0, 1fr));
-        }
-      }
-
-      @media (max-width: 980px) {
-        .gallery-grid,
-        .gallery-grid[data-density='2'],
-        .gallery-grid[data-density='3'],
-        .gallery-grid[data-density='4'] {
-          grid-template-columns: repeat(2, minmax(0, 1fr));
-        }
-      }
-
-      @media (max-width: 640px) {
-        .topbar-main {
-          padding: 10px 14px;
-        }
-        .filter-ribbon {
-          padding: 8px 14px;
-        }
-        .gallery-shell {
-          padding: 14px 14px 110px;
-        }
-        .gallery-grid,
-        .gallery-grid[data-density='2'],
-        .gallery-grid[data-density='3'],
-        .gallery-grid[data-density='4'] {
-          grid-template-columns: 1fr;
-        }
-        .density-control {
-          display: none;
-        }
-      }
-
       /* Style Card */
       .style-card {
         background: var(--bg-elev);
@@ -533,6 +585,8 @@
         display: flex;
         flex-direction: column;
         box-shadow: var(--shadow-card);
+        content-visibility: auto;
+        contain-intrinsic-size: auto 420px;
         transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
       }
 
@@ -554,7 +608,15 @@
         background: var(--bg-subtle);
         overflow: hidden;
         border-bottom: 1px solid var(--border);
-        cursor: pointer;
+      }
+
+      .card-stage-btn {
+        display: block;
+        width: 100%;
+        height: 100%;
+        padding: 0;
+        border: none;
+        background: transparent;
       }
 
       .card-stage img {
@@ -566,7 +628,7 @@
         transition: transform 0.28s ease;
       }
 
-      .card-stage[data-shot='mobile'] {
+      .card-stage[data-shot='mobile'] .card-stage-btn {
         background: linear-gradient(135deg, var(--bg-subtle), var(--bg));
         display: flex;
         align-items: center;
@@ -579,7 +641,7 @@
         height: 100%;
         max-width: 55%;
         object-fit: contain;
-        border-radius: 10px;
+        border-radius: var(--radius-md);
         box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
       }
 
@@ -603,10 +665,8 @@
 
       .shot-pills {
         display: inline-flex;
-        background: rgba(15, 17, 22, 0.72);
-        backdrop-filter: blur(8px);
-        -webkit-backdrop-filter: blur(8px);
-        border: 1px solid rgba(255, 255, 255, 0.14);
+        background: rgba(15, 17, 22, 0.86);
+        border: 1px solid rgba(255, 255, 255, 0.16);
         border-radius: 7px;
         padding: 2px;
         gap: 2px;
@@ -616,12 +676,12 @@
       .shot-btn {
         border: none;
         background: transparent;
-        color: rgba(255, 255, 255, 0.78);
+        color: rgba(255, 255, 255, 0.86);
         font-size: 11px;
         font-weight: 500;
         padding: 3px 7px;
         border-radius: 5px;
-        transition: background 0.12s, color 0.12s;
+        transition: background-color 0.12s, color 0.12s;
       }
 
       .shot-btn:hover,
@@ -632,10 +692,9 @@
 
       .qa-pill {
         pointer-events: auto;
-        background: rgba(15, 17, 22, 0.74);
-        backdrop-filter: blur(8px);
+        background: rgba(15, 17, 22, 0.86);
         color: #6ee7b7;
-        border: 1px solid rgba(110, 231, 183, 0.3);
+        border: 1px solid rgba(110, 231, 183, 0.35);
         border-radius: 7px;
         padding: 3px 7px;
         font-family: var(--font-mono);
@@ -643,6 +702,11 @@
         display: inline-flex;
         align-items: center;
         gap: 4px;
+      }
+
+      .qa-pill.is-warn {
+        color: #fcd34d;
+        border-color: rgba(252, 211, 77, 0.4);
       }
 
       /* Queued Card Specimen Stage */
@@ -671,7 +735,6 @@
         padding: 2px 7px;
         border-radius: 5px;
         background: rgba(17, 18, 22, 0.14);
-        backdrop-filter: blur(4px);
       }
 
       .queued-specimen-name {
@@ -685,7 +748,7 @@
       .queued-specimen-font {
         font-family: var(--font-mono);
         font-size: 11px;
-        opacity: 0.78;
+        opacity: 0.85;
         margin-top: 4px;
       }
 
@@ -759,7 +822,7 @@
         justify-content: center;
         flex-shrink: 0;
         font-size: 14px;
-        transition: all 0.14s;
+        transition: background-color 0.14s, color 0.14s, border-color 0.14s;
       }
 
       .star-icon-btn:hover {
@@ -769,7 +832,7 @@
 
       .star-icon-btn.is-active {
         background: var(--star-soft);
-        border-color: rgba(217, 119, 6, 0.45);
+        border-color: rgba(154, 77, 4, 0.45);
         color: var(--star);
       }
 
@@ -793,7 +856,7 @@
       .meta-badge.is-ready {
         background: var(--green-soft);
         color: var(--green);
-        border-color: rgba(15, 157, 104, 0.25);
+        border-color: rgba(10, 123, 80, 0.25);
       }
 
       .card-desc {
@@ -857,11 +920,11 @@
         align-items: center;
         justify-content: center;
         gap: 4px;
-        transition: all 0.14s;
+        transition: background-color 0.14s, color 0.14s, border-color 0.14s, opacity 0.14s;
         white-space: nowrap;
       }
 
-      .btn:hover {
+      .btn:hover:not(:disabled) {
         border-color: var(--border-strong);
         background: var(--bg-subtle);
       }
@@ -872,7 +935,7 @@
         border-color: var(--ink);
       }
 
-      .btn-primary:hover {
+      .btn-primary:hover:not(:disabled) {
         opacity: 0.9;
         background: var(--ink);
         color: var(--bg-elev);
@@ -884,7 +947,7 @@
         border-color: var(--accent);
       }
 
-      .btn-accent:hover {
+      .btn-accent:hover:not(:disabled) {
         opacity: 0.92;
         background: var(--accent);
         color: var(--accent-ink);
@@ -918,6 +981,12 @@
 
       .compare-tray.is-open {
         transform: translateX(-50%) translateY(0);
+      }
+
+      .tray-label {
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--ink-2);
       }
 
       .tray-chips {
@@ -964,15 +1033,16 @@
       }
 
       .modal-bar {
-        height: 50px;
-        padding: 0 16px;
+        min-height: 50px;
+        padding: 7px 14px;
         background: var(--bg-elev);
         border-bottom: 1px solid var(--border);
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 10px;
+        gap: 8px 12px;
         flex-shrink: 0;
+        flex-wrap: wrap;
       }
 
       .modal-bar-left,
@@ -981,6 +1051,25 @@
         display: flex;
         align-items: center;
         gap: 8px;
+        flex-wrap: wrap;
+        min-width: 0;
+      }
+
+      .modal-heading-wrap {
+        display: flex;
+        align-items: baseline;
+        gap: 6px;
+        min-width: 0;
+      }
+
+      .modal-title {
+        margin: 0;
+        font-size: 14px;
+        font-weight: 700;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: min(320px, 42vw);
       }
 
       .viewer-body {
@@ -1003,8 +1092,8 @@
       }
 
       .viewer-frame-wrap.is-mobile {
-        width: 390px;
-        height: min(844px, calc(100% - 28px));
+        width: min(390px, calc(100% - 16px));
+        height: min(844px, calc(100% - 24px));
         border-radius: 22px;
         border: 6px solid #262932;
         box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55);
@@ -1044,7 +1133,7 @@
       .compare-pane {
         background: var(--bg-elev);
         border: 1px solid var(--border);
-        border-radius: 10px;
+        border-radius: var(--radius-md);
         overflow: hidden;
         display: flex;
         flex-direction: column;
@@ -1052,8 +1141,8 @@
       }
 
       .compare-pane-head {
-        height: 40px;
-        padding: 0 10px;
+        min-height: 40px;
+        padding: 6px 10px;
         border-bottom: 1px solid var(--border);
         display: flex;
         align-items: center;
@@ -1061,6 +1150,7 @@
         gap: 8px;
         background: var(--bg-elev);
         flex-shrink: 0;
+        flex-wrap: wrap;
       }
 
       .compare-select {
@@ -1071,7 +1161,16 @@
         background: var(--bg-subtle);
         font-size: 12px;
         font-weight: 600;
-        max-width: 210px;
+        max-width: 220px;
+        min-width: 0;
+        flex: 1 1 130px;
+      }
+
+      .inline-actions {
+        display: flex;
+        gap: 5px;
+        align-items: center;
+        flex-shrink: 0;
       }
 
       .compare-pane-frame {
@@ -1129,12 +1228,31 @@
         align-items: center;
         justify-content: space-between;
         gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .drawer-heading {
+        min-width: 0;
+        overflow-wrap: anywhere;
+      }
+
+      .drawer-title {
+        margin: 0;
+        font-size: 15px;
+        font-weight: 700;
       }
 
       .drawer-body {
         flex: 1;
         overflow-y: auto;
         padding: 16px 18px 28px;
+      }
+
+      .shortlist-toolbar {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-bottom: 14px;
       }
 
       .md-pre {
@@ -1147,19 +1265,41 @@
         color: var(--ink);
         background: var(--bg-subtle);
         border: 1px solid var(--border);
-        border-radius: 10px;
+        border-radius: var(--radius-md);
         padding: 14px;
       }
 
       .shortlist-item {
         padding: 12px;
-        border-radius: 10px;
+        border-radius: var(--radius-md);
         border: 1px solid var(--border);
         background: var(--bg-subtle);
         margin-bottom: 10px;
         display: flex;
         flex-direction: column;
         gap: 8px;
+      }
+
+      .shortlist-item-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      .shortlist-item-meta {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        flex-wrap: wrap;
+        min-width: 0;
+      }
+
+      .shortlist-empty {
+        color: var(--ink-3);
+        font-size: 13px;
+        margin: 0;
       }
 
       .shortlist-note {
@@ -1173,7 +1313,7 @@
         resize: vertical;
       }
 
-      /* Empty State */
+      /* Empty / Error State */
       .empty-state {
         grid-column: 1 / -1;
         padding: 56px 20px;
@@ -1184,11 +1324,22 @@
         color: var(--ink-2);
       }
 
+      .empty-state-title {
+        font-size: 15px;
+        font-weight: 600;
+        margin: 0 0 8px;
+        color: var(--ink);
+      }
+
+      .empty-state-desc {
+        margin: 0 0 14px;
+      }
+
       /* Toast */
       .toast {
         position: fixed;
         right: 20px;
-        bottom: 20px;
+        top: 20px;
         z-index: 95;
         background: var(--ink);
         color: var(--bg-elev);
@@ -1198,7 +1349,7 @@
         font-weight: 500;
         box-shadow: var(--shadow-float);
         opacity: 0;
-        transform: translateY(12px);
+        transform: translateY(-10px);
         pointer-events: none;
         transition: opacity 0.18s, transform 0.18s;
       }
@@ -1207,30 +1358,140 @@
         opacity: 1;
         transform: translateY(0);
       }
+
+      /* Responsive Breakpoints */
+      @media (max-width: 1280px) {
+        .gallery-grid[data-density='4'] {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+      }
+
+      @media (max-width: 980px) {
+        .gallery-grid,
+        .gallery-grid[data-density='2'],
+        .gallery-grid[data-density='3'],
+        .gallery-grid[data-density='4'] {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .compare-subtitle {
+          display: none;
+        }
+      }
+
+      @media (max-width: 900px) {
+        .compare-stage {
+          overflow-y: auto;
+        }
+        .compare-stage[data-count='3'] {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .compare-stage[data-count='3'] .compare-pane,
+        .compare-stage[data-count='4'] .compare-pane {
+          min-height: 55vh;
+        }
+        .compare-stage[data-count='4'] {
+          grid-template-rows: auto;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .topbar {
+          position: static;
+        }
+      }
+
+      @media (max-width: 640px) {
+        .topbar-main {
+          padding: 10px 14px;
+        }
+        .filter-ribbon {
+          padding: 8px 14px;
+        }
+        .filter-row {
+          flex-wrap: nowrap;
+          overflow-x: auto;
+          padding-bottom: 2px;
+          -webkit-overflow-scrolling: touch;
+        }
+        .filter-group {
+          flex-wrap: nowrap;
+          flex-shrink: 0;
+        }
+        .gallery-shell {
+          padding: 14px 14px 132px;
+        }
+        .gallery-grid,
+        .gallery-grid[data-density='2'],
+        .gallery-grid[data-density='3'],
+        .gallery-grid[data-density='4'] {
+          grid-template-columns: 1fr;
+        }
+        .density-control {
+          display: none;
+        }
+        .compare-stage[data-count='2'],
+        .compare-stage[data-count='3'],
+        .compare-stage[data-count='4'] {
+          grid-template-columns: 1fr;
+          grid-template-rows: auto;
+        }
+        .compare-pane {
+          min-height: 60vh;
+        }
+        .compare-select {
+          max-width: none;
+        }
+      }
+
+      /* Reduced Motion Support */
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+          scroll-behavior: auto !important;
+        }
+        .style-card:hover,
+        .style-card:hover .card-stage:not([data-shot='mobile']) img {
+          transform: none;
+        }
+      }
     </style>
   </head>
   <body>
-    <header class="topbar">
+    <a class="skip-link" href="#main-content">跳至画廊列表</a>
+
+    <header class="topbar" id="appHeader">
       <div class="topbar-main">
         <a class="brand" href="./" aria-label="LingerX Design Gallery 首页">
           <span class="brand-mark" aria-hidden="true">
-            <span style="background: #2251ff"></span>
-            <span style="background: #00d4a4"></span>
-            <span style="background: #ff3e00"></span>
-            <span style="background: #7132f5"></span>
+            <span class="brand-mark-c1"></span>
+            <span class="brand-mark-c2"></span>
+            <span class="brand-mark-c3"></span>
+            <span class="brand-mark-c4"></span>
           </span>
           <div>
-            <div class="brand-title">
+            <h1 class="brand-title">
               LingerX Design Gallery
-              <span class="brand-sub">v0.13.0</span>
-            </div>
+              <span class="brand-sub" id="galleryVersionBadge">v0.13.0</span>
+            </h1>
           </div>
         </a>
 
-        <div class="progress-widget" aria-label="整体制作进度">
+        <div class="progress-widget">
           <div class="progress-text" id="progressText"><strong>0</strong> / 134 已交付</div>
-          <div class="progress-bar-track">
-            <div class="progress-bar-fill" id="progressBarFill" style="width: 0%"></div>
+          <div
+            class="progress-bar-track"
+            id="progressBarTrack"
+            role="progressbar"
+            aria-label="整体制作进度"
+            aria-valuemin="0"
+            aria-valuemax="134"
+            aria-valuenow="0"
+          >
+            <div class="progress-bar-fill" id="progressBarFill"></div>
           </div>
         </div>
 
@@ -1256,18 +1517,31 @@
             autocomplete="off"
             aria-label="搜索设计风格"
           />
-          <span class="search-kbd">/</span>
+          <span class="search-kbd" aria-hidden="true">/</span>
           <button type="button" class="search-clear" id="searchClear" aria-label="清空搜索">×</button>
         </div>
 
         <div class="topbar-actions">
+          <select id="sortSelect" class="sort-select" aria-label="排序方式">
+            <option value="default">排序：画廊精选</option>
+            <option value="az">排序：名称 A–Z</option>
+            <option value="starred">排序：已收藏优先</option>
+            <option value="size">排序：体积从小到大</option>
+          </select>
+
           <div class="seg-group density-control" role="group" aria-label="网格密度切换">
-            <button type="button" class="seg-btn" data-density="2">2 列大图</button>
-            <button type="button" class="seg-btn is-active" data-density="3">3 列标准</button>
-            <button type="button" class="seg-btn" data-density="4">4 列全览</button>
+            <button type="button" class="seg-btn" data-density="2" aria-pressed="false">2 列大图</button>
+            <button type="button" class="seg-btn is-active" data-density="3" aria-pressed="true">3 列标准</button>
+            <button type="button" class="seg-btn" data-density="4" aria-pressed="false">4 列全览</button>
           </div>
 
-          <button type="button" class="ctrl-btn" id="openShortlistBtn">
+          <button
+            type="button"
+            class="ctrl-btn"
+            id="openShortlistBtn"
+            aria-expanded="false"
+            aria-controls="shortlistDrawer"
+          >
             <span>★ 收藏清单</span>
             <span class="chip-count" id="shortlistCountBadge">0</span>
           </button>
@@ -1278,85 +1552,87 @@
         </div>
       </div>
 
-      <div class="filter-ribbon" aria-label="多维视觉筛选栏">
+      <div class="filter-ribbon" role="region" aria-label="多维视觉筛选栏">
         <div class="filter-row">
-          <div class="filter-group" data-filter-group="status">
-            <span class="filter-label">状态</span>
-            <button type="button" class="chip is-active" data-filter="status" data-val="all">
+          <div class="filter-group" data-filter-group="status" role="group" aria-labelledby="filterLabelStatus">
+            <span class="filter-label" id="filterLabelStatus">状态</span>
+            <button type="button" class="chip is-active" data-filter="status" data-val="all" aria-pressed="true">
               全部 <span class="chip-count" id="countAll">134</span>
             </button>
-            <button type="button" class="chip" data-filter="status" data-val="ready">
+            <button type="button" class="chip" data-filter="status" data-val="ready" aria-pressed="false">
               已完成可体验 <span class="chip-count" id="countReady">0</span>
             </button>
-            <button type="button" class="chip" data-filter="status" data-val="queued">
+            <button type="button" class="chip" data-filter="status" data-val="queued" aria-pressed="false">
               排队制作中 <span class="chip-count" id="countQueued">0</span>
             </button>
-            <button type="button" class="chip" data-filter="status" data-val="starred">
+            <button type="button" class="chip" data-filter="status" data-val="starred" aria-pressed="false">
               ★ 已收藏 <span class="chip-count" id="countStarred">0</span>
             </button>
           </div>
 
-          <div class="filter-group" data-filter-group="polarity">
-            <span class="filter-label">极性</span>
-            <button type="button" class="chip" data-filter="polarity" data-val="light">浅色 Light</button>
-            <button type="button" class="chip" data-filter="polarity" data-val="dark">深色 Dark</button>
-            <button type="button" class="chip" data-filter="polarity" data-val="dual">双模态 Dual</button>
+          <div class="filter-group" data-filter-group="polarity" role="group" aria-labelledby="filterLabelPolarity">
+            <span class="filter-label" id="filterLabelPolarity">极性</span>
+            <button type="button" class="chip" data-filter="polarity" data-val="light" aria-pressed="false">浅色 Light</button>
+            <button type="button" class="chip" data-filter="polarity" data-val="dark" aria-pressed="false">深色 Dark</button>
+            <button type="button" class="chip" data-filter="polarity" data-val="dual" aria-pressed="false">双模态 Dual</button>
           </div>
 
-          <div class="filter-group" data-filter-group="radius">
-            <span class="filter-label">圆角</span>
-            <button type="button" class="chip" data-filter="radius" data-val="sharp">0px 锐角</button>
-            <button type="button" class="chip" data-filter="radius" data-val="tight">紧致 2–6px</button>
-            <button type="button" class="chip" data-filter="radius" data-val="rounded">柔和 8–16px</button>
-            <button type="button" class="chip" data-filter="radius" data-val="pill">胶囊 Pill</button>
+          <div class="filter-group" data-filter-group="radius" role="group" aria-labelledby="filterLabelRadius">
+            <span class="filter-label" id="filterLabelRadius">圆角</span>
+            <button type="button" class="chip" data-filter="radius" data-val="sharp" aria-pressed="false">0px 锐角</button>
+            <button type="button" class="chip" data-filter="radius" data-val="tight" aria-pressed="false">紧致 2–6px</button>
+            <button type="button" class="chip" data-filter="radius" data-val="rounded" aria-pressed="false">柔和 8–16px</button>
+            <button type="button" class="chip" data-filter="radius" data-val="pill" aria-pressed="false">胶囊 Pill</button>
           </div>
 
           <button type="button" class="filter-reset-btn" id="resetFiltersBtn">重置全部筛选</button>
         </div>
 
         <div class="filter-row">
-          <div class="filter-group" data-filter-group="category">
-            <span class="filter-label">气质</span>
-            <button type="button" class="chip" data-filter="category" data-val="ai-dev">AI &amp; 开发工具</button>
-            <button type="button" class="chip" data-filter="category" data-val="editorial">咨询与出版</button>
-            <button type="button" class="chip" data-filter="category" data-val="fintech">金融与加密</button>
-            <button type="button" class="chip" data-filter="category" data-val="hardware-auto">硬件与汽车</button>
-            <button type="button" class="chip" data-filter="category" data-val="consumer">消费与品牌</button>
-            <button type="button" class="chip" data-filter="category" data-val="enterprise">企业云基建</button>
-            <button type="button" class="chip" data-filter="category" data-val="retro">复古与实验</button>
+          <div class="filter-group" data-filter-group="category" role="group" aria-labelledby="filterLabelCategory">
+            <span class="filter-label" id="filterLabelCategory">气质</span>
+            <button type="button" class="chip" data-filter="category" data-val="ai-dev" aria-pressed="false">AI &amp; 开发工具</button>
+            <button type="button" class="chip" data-filter="category" data-val="editorial" aria-pressed="false">咨询与出版</button>
+            <button type="button" class="chip" data-filter="category" data-val="fintech" aria-pressed="false">金融与加密</button>
+            <button type="button" class="chip" data-filter="category" data-val="hardware-auto" aria-pressed="false">硬件与汽车</button>
+            <button type="button" class="chip" data-filter="category" data-val="consumer" aria-pressed="false">消费与品牌</button>
+            <button type="button" class="chip" data-filter="category" data-val="enterprise" aria-pressed="false">企业云基建</button>
+            <button type="button" class="chip" data-filter="category" data-val="retro" aria-pressed="false">复古与实验</button>
           </div>
 
-          <div class="filter-group" data-filter-group="hue">
-            <span class="filter-label">色系</span>
-            <button type="button" class="chip" data-filter="hue" data-val="blue">
-              <span class="hue-dot" style="background: #2563eb"></span>蓝
+          <div class="filter-group" data-filter-group="hue" role="group" aria-labelledby="filterLabelHue">
+            <span class="filter-label" id="filterLabelHue">色系</span>
+            <button type="button" class="chip" data-filter="hue" data-val="blue" aria-pressed="false">
+              <span class="hue-dot hue-blue" aria-hidden="true"></span>蓝
             </button>
-            <button type="button" class="chip" data-filter="hue" data-val="orange-red">
-              <span class="hue-dot" style="background: #ea4335"></span>橙红
+            <button type="button" class="chip" data-filter="hue" data-val="orange-red" aria-pressed="false">
+              <span class="hue-dot hue-orange-red" aria-hidden="true"></span>橙红
             </button>
-            <button type="button" class="chip" data-filter="hue" data-val="green-teal">
-              <span class="hue-dot" style="background: #10b981"></span>绿青
+            <button type="button" class="chip" data-filter="hue" data-val="green-teal" aria-pressed="false">
+              <span class="hue-dot hue-green-teal" aria-hidden="true"></span>绿青
             </button>
-            <button type="button" class="chip" data-filter="hue" data-val="purple">
-              <span class="hue-dot" style="background: #7c3aed"></span>紫
+            <button type="button" class="chip" data-filter="hue" data-val="purple" aria-pressed="false">
+              <span class="hue-dot hue-purple" aria-hidden="true"></span>紫
             </button>
-            <button type="button" class="chip" data-filter="hue" data-val="neutral">
-              <span class="hue-dot" style="background: #222326"></span>中性黑白
+            <button type="button" class="chip" data-filter="hue" data-val="neutral" aria-pressed="false">
+              <span class="hue-dot hue-neutral" aria-hidden="true"></span>中性黑白
             </button>
-            <button type="button" class="chip" data-filter="hue" data-val="amber-gold">
-              <span class="hue-dot" style="background: #eab308"></span>金黄
+            <button type="button" class="chip" data-filter="hue" data-val="amber-gold" aria-pressed="false">
+              <span class="hue-dot hue-amber-gold" aria-hidden="true"></span>金黄
             </button>
           </div>
         </div>
       </div>
     </header>
 
-    <main class="gallery-shell">
+    <main class="gallery-shell" id="main-content">
       <div class="result-bar">
-        <div class="result-summary" id="resultSummary">正在载入 134 套 DESIGN.md 索引…</div>
+        <div class="result-summary" id="resultSummary" aria-live="polite" aria-atomic="true">
+          正在载入 DESIGN.md 索引…
+        </div>
         <div class="quick-hint">
-          <span>悬浮卡片顶栏秒切 Hero / PolyStrata / Airlock / Mobile 4 图</span>
-          <span>·</span>
+          <span>点击/悬浮卡片顶栏秒切 Hero / PolyStrata / Airlock / Mobile 4 图</span>
+          <span aria-hidden="true">·</span>
           <span>按 <kbd>/</kbd> 搜索 · 弹窗内 <kbd>←</kbd>/<kbd>→</kbd> 连续翻阅</span>
         </div>
       </div>
@@ -1365,37 +1641,37 @@
     </main>
 
     <!-- Floating Bottom Compare Tray -->
-    <div class="compare-tray" id="compareTray" role="region" aria-label="多屏对比托盘">
-      <span style="font-size: 12px; font-weight: 600; color: var(--ink-2)">同屏对比 (<span id="compareTrayCount">0</span>/4)</span>
+    <div class="compare-tray" id="compareTray" role="region" aria-label="多屏对比托盘" aria-hidden="true" inert>
+      <span class="tray-label">同屏对比 (<span id="compareTrayCount">0</span>/4)</span>
       <div class="tray-chips" id="compareTrayChips"></div>
       <button type="button" class="btn btn-accent" id="openCompareModalBtn">打开实时对比</button>
       <button type="button" class="btn" id="clearCompareBtn">清空</button>
     </div>
 
     <!-- Fullscreen Live Viewer Modal -->
-    <div class="overlay" id="viewerModal" role="dialog" aria-modal="true" aria-label="全屏实时活页体验">
+    <div class="overlay" id="viewerModal" role="dialog" aria-modal="true" aria-labelledby="viewerTitle">
       <div class="modal-bar">
         <div class="modal-bar-left">
-          <button type="button" class="btn" id="viewerPrevBtn" title="上一套 (←)">←</button>
-          <button type="button" class="btn" id="viewerNextBtn" title="下一套 (→)">→</button>
-          <div>
-            <strong id="viewerTitle" style="font-size: 14px">Style</strong>
-            <span id="viewerCounter" class="brand-sub" style="margin-left: 6px">1 / 5</span>
+          <button type="button" class="btn" id="viewerPrevBtn" title="上一套 (←)" aria-label="上一套风格">←</button>
+          <button type="button" class="btn" id="viewerNextBtn" title="下一套 (→)" aria-label="下一套风格">→</button>
+          <div class="modal-heading-wrap">
+            <h2 id="viewerTitle" class="modal-title">Style</h2>
+            <span id="viewerCounter" class="brand-sub"></span>
           </div>
         </div>
 
         <div class="modal-bar-center">
           <div class="seg-group" role="group" aria-label="预览视口切换">
-            <button type="button" class="seg-btn is-active" id="viewerDesktopBtn">桌面 100%</button>
-            <button type="button" class="seg-btn" id="viewerMobileBtn">移动 390px</button>
+            <button type="button" class="seg-btn is-active" id="viewerDesktopBtn" aria-pressed="true">桌面 100%</button>
+            <button type="button" class="seg-btn" id="viewerMobileBtn" aria-pressed="false">移动 390px</button>
           </div>
         </div>
 
         <div class="modal-bar-right">
           <button type="button" class="btn" id="viewerDesignBtn">DESIGN.md</button>
-          <button type="button" class="btn" id="viewerStarBtn">★ 收藏</button>
-          <button type="button" class="btn" id="viewerCompareBtn">+ 对比</button>
-          <a class="btn" id="viewerExternalLink" href="#" target="_blank" rel="noopener">新标签 ↗</a>
+          <button type="button" class="btn" id="viewerStarBtn" aria-pressed="false">★ 收藏</button>
+          <button type="button" class="btn" id="viewerCompareBtn" aria-pressed="false">+ 对比</button>
+          <a class="btn" id="viewerExternalLink" href="#" target="_blank" rel="noopener noreferrer">新标签 ↗</a>
           <button type="button" class="btn btn-primary" id="viewerCloseBtn">关闭 (Esc)</button>
         </div>
       </div>
@@ -1408,17 +1684,17 @@
     </div>
 
     <!-- Side-by-Side Live Compare Modal (2–4 Panes) -->
-    <div class="overlay" id="compareModal" role="dialog" aria-modal="true" aria-label="多屏同屏实时对比">
+    <div class="overlay" id="compareModal" role="dialog" aria-modal="true" aria-labelledby="compareModalTitle">
       <div class="modal-bar">
         <div class="modal-bar-left">
-          <strong style="font-size: 14px">同屏实时对比模式</strong>
-          <span class="brand-sub" id="compareModalSubtitle">实时交互 iframe · 可在任意格自由切换风格</span>
+          <h2 id="compareModalTitle" class="modal-title">同屏实时对比模式</h2>
+          <span class="brand-sub compare-subtitle">实时交互 iframe · 可在任意格自由切换风格</span>
         </div>
 
         <div class="modal-bar-center">
           <div class="seg-group" role="group" aria-label="对比视口模式">
-            <button type="button" class="seg-btn is-active" id="compareDesktopBtn">桌面对比</button>
-            <button type="button" class="seg-btn" id="compareMobileBtn">移动 390px 对比</button>
+            <button type="button" class="seg-btn is-active" id="compareDesktopBtn" aria-pressed="true">桌面对比</button>
+            <button type="button" class="seg-btn" id="compareMobileBtn" aria-pressed="false">移动 390px 对比</button>
           </div>
         </div>
 
@@ -1432,16 +1708,16 @@
     </div>
 
     <!-- Slide-over DESIGN.md Drawer -->
-    <div class="drawer-backdrop" id="designDrawer" role="dialog" aria-modal="true" aria-label="DESIGN.md 规范阅读器">
+    <div class="drawer-backdrop" id="designDrawer" role="dialog" aria-modal="true" aria-labelledby="designDrawerTitle">
       <div class="drawer-panel">
         <div class="drawer-head">
-          <div>
-            <strong id="designDrawerTitle" style="font-size: 15px">DESIGN.md</strong>
+          <div class="drawer-heading">
+            <h2 id="designDrawerTitle" class="drawer-title">DESIGN.md</h2>
             <div class="brand-sub" id="designDrawerPath">design-mds/...</div>
           </div>
-          <div style="display: flex; gap: 6px; align-items: center">
-            <button type="button" class="btn" id="copyDesignMdBtn">复制原文</button>
-            <a class="btn" id="designDrawerGitHub" href="#" target="_blank" rel="noopener">原仓 ↗</a>
+          <div class="inline-actions">
+            <button type="button" class="btn" id="copyDesignMdBtn" disabled>复制原文</button>
+            <a class="btn" id="designDrawerGitHub" href="#" target="_blank" rel="noopener noreferrer">原仓 ↗</a>
             <button type="button" class="btn btn-primary" id="closeDesignDrawerBtn">关闭</button>
           </div>
         </div>
@@ -1452,17 +1728,17 @@
     </div>
 
     <!-- Slide-over Shortlist & Export Drawer -->
-    <div class="drawer-backdrop" id="shortlistDrawer" role="dialog" aria-modal="true" aria-label="收藏与筛选清单导出">
+    <div class="drawer-backdrop" id="shortlistDrawer" role="dialog" aria-modal="true" aria-labelledby="shortlistDrawerTitle">
       <div class="drawer-panel">
         <div class="drawer-head">
-          <div>
-            <strong style="font-size: 15px">★ 已收藏优选清单</strong>
+          <div class="drawer-heading">
+            <h2 id="shortlistDrawerTitle" class="drawer-title">★ 已收藏优选清单</h2>
             <div class="brand-sub">自动持久化保存在本地浏览器 localStorage</div>
           </div>
           <button type="button" class="btn btn-primary" id="closeShortlistDrawerBtn">关闭</button>
         </div>
         <div class="drawer-body">
-          <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px">
+          <div class="shortlist-toolbar">
             <button type="button" class="btn btn-accent" id="copyShortlistMdBtn">复制 Markdown 清单</button>
             <button type="button" class="btn" id="downloadShortlistMdBtn">下载 .md</button>
             <button type="button" class="btn" id="downloadShortlistJsonBtn">下载 .json</button>
@@ -1479,6 +1755,7 @@
       (() => {
         const STORAGE_KEY = 'lingerx_gallery_shortlist_v1';
         const THEME_KEY = 'lingerx_gallery_theme_v1';
+        const DENSITY_KEY = 'lingerx_gallery_density_v1';
 
         const LABELS = {
           polarity: { light: '浅色 Light', dark: '深色 Dark', dual: '双模态 Dual' },
@@ -1509,8 +1786,12 @@
         };
 
         const state = {
-          catalog: { totalCount: 134, readyCount: 0, queuedCount: 134, items: [] },
+          catalog: { version: '0.13.0', totalCount: 0, readyCount: 0, queuedCount: 0, items: [] },
+          itemBySlug: new Map(),
+          readyItems: [],
           batchBySlug: {},
+          designCache: new Map(),
+          designReqId: 0,
           filters: {
             status: 'all',
             polarity: null,
@@ -1519,21 +1800,105 @@
             hue: null,
             q: '',
           },
+          sort: 'default',
           density: '3',
-          shortlist: {}, // { [slug]: { note: string, starredAt: string } }
+          shortlist: {},
           compareSlugs: [],
           viewerSlug: null,
           viewerViewport: 'desktop',
           compareViewport: 'desktop',
           currentDesignRaw: '',
+          dialogStack: [],
         };
 
         const $ = (id) => document.getElementById(id);
 
+        const FOCUSABLE_SELECTOR =
+          'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+        function getActiveDialogs() {
+          return ['viewerModal', 'compareModal', 'designDrawer', 'shortlistDrawer']
+            .map((id) => $(id))
+            .filter((el) => el && el.classList.contains('is-open'));
+        }
+
+        function getTopDialog() {
+          const order = ['designDrawer', 'shortlistDrawer', 'compareModal', 'viewerModal'];
+          for (const id of order) {
+            const el = $(id);
+            if (el && el.classList.contains('is-open')) return el;
+          }
+          return null;
+        }
+
+        function syncBodyScrollAndInert() {
+          const hasOpen = getActiveDialogs().length > 0;
+          document.body.style.overflow = hasOpen ? 'hidden' : '';
+          ['appHeader', 'main-content'].forEach((id) => {
+            const el = $(id);
+            if (el) el.inert = hasOpen;
+          });
+          const tray = $('compareTray');
+          if (tray) {
+            const trayOpen = state.compareSlugs.length > 0 && !hasOpen;
+            tray.inert = !trayOpen;
+            tray.setAttribute('aria-hidden', String(!trayOpen));
+          }
+        }
+
+        function openDialog(el, initialFocusEl) {
+          const alreadyOpen = el.classList.contains('is-open');
+          if (!alreadyOpen) {
+            state.dialogStack.push({
+              el,
+              returnFocus: document.activeElement instanceof HTMLElement ? document.activeElement : null,
+            });
+          }
+          el.classList.add('is-open');
+          syncBodyScrollAndInert();
+          const target = initialFocusEl || el.querySelector(FOCUSABLE_SELECTOR);
+          if (target && typeof target.focus === 'function') {
+            target.focus({ preventScroll: true });
+          }
+        }
+
+        function closeDialog(el) {
+          if (!el.classList.contains('is-open')) return;
+          el.classList.remove('is-open');
+          syncBodyScrollAndInert();
+          let entry = null;
+          for (let i = state.dialogStack.length - 1; i >= 0; i--) {
+            if (state.dialogStack[i].el === el) {
+              entry = state.dialogStack.splice(i, 1)[0];
+              break;
+            }
+          }
+          const top = getTopDialog();
+          if (top) {
+            const focusTarget = top.querySelector(FOCUSABLE_SELECTOR);
+            if (focusTarget && typeof focusTarget.focus === 'function') {
+              focusTarget.focus({ preventScroll: true });
+            }
+          } else if (entry?.returnFocus && entry.returnFocus.isConnected) {
+            entry.returnFocus.focus({ preventScroll: true });
+          }
+        }
+
         function loadShortlist() {
           try {
             const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
-            if (parsed && typeof parsed === 'object') state.shortlist = parsed;
+            if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+              const clean = {};
+              for (const [slug, val] of Object.entries(parsed)) {
+                if (typeof slug === 'string' && val && typeof val === 'object' && !Array.isArray(val)) {
+                  clean[slug] = {
+                    note: typeof val.note === 'string' ? val.note : '',
+                    starredAt: typeof val.starredAt === 'string' ? val.starredAt : null,
+                  };
+                }
+              }
+              state.shortlist = clean;
+            }
           } catch {
             state.shortlist = {};
           }
@@ -1542,13 +1907,60 @@
         function saveShortlist() {
           try {
             localStorage.setItem(STORAGE_KEY, JSON.stringify(state.shortlist));
+            return true;
           } catch {
-            // ignore quota errors
+            showToast('本地存储空间不足，收藏变更未能持久化');
+            return false;
           }
+        }
+
+        let saveNoteTimer = null;
+        function scheduleSaveShortlist() {
+          clearTimeout(saveNoteTimer);
+          saveNoteTimer = setTimeout(() => {
+            saveNoteTimer = null;
+            saveShortlist();
+          }, 220);
+        }
+
+        function flushPendingShortlistSave() {
+          if (saveNoteTimer !== null) {
+            clearTimeout(saveNoteTimer);
+            saveNoteTimer = null;
+            saveShortlist();
+          }
+        }
+
+        function getValidShortlistSlugs() {
+          const slugs = Object.keys(state.shortlist);
+          if (state.itemBySlug.size === 0) return slugs;
+          return slugs.filter((s) => state.itemBySlug.has(s));
         }
 
         function isStarred(slug) {
           return Object.prototype.hasOwnProperty.call(state.shortlist, slug);
+        }
+
+        function patchCardDom(slug) {
+          const card = $('galleryGrid')?.querySelector(`.style-card[data-slug="${CSS.escape(slug)}"]`);
+          if (!card) return;
+          const starred = isStarred(slug);
+          const compared = state.compareSlugs.includes(slug);
+
+          card.classList.toggle('is-compared', compared);
+
+          const starBtn = card.querySelector('.star-icon-btn');
+          if (starBtn) {
+            starBtn.classList.toggle('is-active', starred);
+            starBtn.setAttribute('aria-pressed', String(starred));
+          }
+
+          const compBtn = card.querySelector('[data-toggle-compare]');
+          if (compBtn) {
+            compBtn.classList.toggle('btn-active-compare', compared);
+            compBtn.setAttribute('aria-pressed', String(compared));
+            compBtn.textContent = compared ? '✓ 已选对比' : '+ 对比';
+          }
         }
 
         function toggleStar(slug) {
@@ -1561,9 +1973,15 @@
           }
           saveShortlist();
           updateCounts();
-          renderGrid();
+          if (state.filters.status === 'starred' || state.sort === 'starred') {
+            renderGrid();
+          } else {
+            patchCardDom(slug);
+          }
           syncViewerControls();
-          renderShortlistDrawer();
+          if ($('shortlistDrawer').classList.contains('is-open')) {
+            renderShortlistDrawer();
+          }
         }
 
         let toastTimer = null;
@@ -1572,7 +1990,7 @@
           el.textContent = msg;
           el.classList.add('is-show');
           clearTimeout(toastTimer);
-          toastTimer = setTimeout(() => el.classList.remove('is-show'), 2100);
+          toastTimer = setTimeout(() => el.classList.remove('is-show'), 2200);
         }
 
         function escapeHtml(str) {
@@ -1583,45 +2001,137 @@
             .replace(/"/g, '&quot;');
         }
 
-        function hexLuminance(hex) {
+        function relativeLuminance(hex) {
           const m = String(hex || '').match(/^#([0-9a-f]{6})$/i);
           if (!m) return 0.5;
           const n = parseInt(m[1], 16);
-          const r = (n >> 16) & 255;
-          const g = (n >> 8) & 255;
-          const b = n & 255;
-          return (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+          const toLin = (c) => {
+            const v = c / 255;
+            return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+          };
+          const r = toLin((n >> 16) & 255);
+          const g = toLin((n >> 8) & 255);
+          const b = toLin(n & 255);
+          return 0.2126 * r + 0.7152 * g + 0.0722 * b;
         }
 
-        function applyTheme(theme) {
+        function pickContrastForeground(bgHex) {
+          const bgL = relativeLuminance(bgHex);
+          const lightL = relativeLuminance('#f7f8fa');
+          const darkL = relativeLuminance('#111216');
+          const crLight = (Math.max(bgL, lightL) + 0.05) / (Math.min(bgL, lightL) + 0.05);
+          const crDark = (Math.max(bgL, darkL) + 0.05) / (Math.min(bgL, darkL) + 0.05);
+          return crLight >= crDark ? { fg: '#f7f8fa', isDarkBg: true } : { fg: '#111216', isDarkBg: false };
+        }
+
+        function applyTheme(theme, persist = true) {
           document.documentElement.setAttribute('data-theme', theme);
           $('themeToggleLabel').textContent = theme === 'dark' ? '浅色画廊' : '深色画廊';
-          try {
-            localStorage.setItem(THEME_KEY, theme);
-          } catch {
-            // ignore
+          if (persist) {
+            try {
+              localStorage.setItem(THEME_KEY, theme);
+            } catch {
+              // ignore storage errors
+            }
           }
         }
 
         function initTheme() {
-          let saved = 'light';
+          let saved = null;
           try {
-            saved = localStorage.getItem(THEME_KEY) || 'light';
+            saved = localStorage.getItem(THEME_KEY);
           } catch {
-            saved = 'light';
+            saved = null;
           }
-          applyTheme(saved === 'dark' ? 'dark' : 'light');
+          if (saved === 'dark' || saved === 'light') {
+            applyTheme(saved, false);
+          } else {
+            const prefersDark =
+              window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+            applyTheme(prefersDark ? 'dark' : 'light', false);
+          }
+        }
+
+        function applyDensity(density, persist = true) {
+          const safe = ['2', '3', '4'].includes(String(density)) ? String(density) : '3';
+          state.density = safe;
+          $('galleryGrid').dataset.density = safe;
+          document.querySelectorAll('.seg-btn[data-density]').forEach((b) => {
+            const active = b.dataset.density === safe;
+            b.classList.toggle('is-active', active);
+            b.setAttribute('aria-pressed', String(active));
+          });
+          if (persist) {
+            try {
+              localStorage.setItem(DENSITY_KEY, safe);
+            } catch {
+              // ignore
+            }
+          }
+        }
+
+        function hydrateStateFromUrlAndStorage() {
+          try {
+            const savedDensity = localStorage.getItem(DENSITY_KEY);
+            if (savedDensity) applyDensity(savedDensity, false);
+          } catch {
+            // ignore
+          }
+
+          const params = new URLSearchParams(window.location.search);
+          const status = params.get('status');
+          if (['all', 'ready', 'queued', 'starred'].includes(status)) state.filters.status = status;
+          const polarity = params.get('polarity');
+          if (polarity && LABELS.polarity[polarity]) state.filters.polarity = polarity;
+          const radius = params.get('radius');
+          if (radius && LABELS.radius[radius]) state.filters.radius = radius;
+          const category = params.get('category');
+          if (category && LABELS.category[category]) state.filters.category = category;
+          const hue = params.get('hue');
+          if (hue && LABELS.hue[hue]) state.filters.hue = hue;
+          const q = params.get('q');
+          if (q) {
+            state.filters.q = q;
+            $('searchInput').value = q;
+            $('searchWrap').classList.add('has-value');
+          }
+          const sort = params.get('sort');
+          if (['default', 'az', 'starred', 'size'].includes(sort)) {
+            state.sort = sort;
+            $('sortSelect').value = sort;
+          }
+          const density = params.get('density');
+          if (density) applyDensity(density, false);
+        }
+
+        function syncUrlState() {
+          try {
+            const params = new URLSearchParams();
+            if (state.filters.status !== 'all') params.set('status', state.filters.status);
+            if (state.filters.polarity) params.set('polarity', state.filters.polarity);
+            if (state.filters.radius) params.set('radius', state.filters.radius);
+            if (state.filters.category) params.set('category', state.filters.category);
+            if (state.filters.hue) params.set('hue', state.filters.hue);
+            if (state.filters.q.trim()) params.set('q', state.filters.q.trim());
+            if (state.sort !== 'default') params.set('sort', state.sort);
+            if (state.density !== '3') params.set('density', state.density);
+            const qs = params.toString();
+            const nextUrl = `${window.location.pathname}${qs ? `?${qs}` : ''}${window.location.hash}`;
+            window.history.replaceState(null, '', nextUrl);
+          } catch {
+            // ignore on restricted origins
+          }
         }
 
         function getReadyItems() {
-          return state.catalog.items.filter((i) => i.status === 'ready');
+          return state.readyItems;
         }
 
         function getFilteredItems() {
           const { status, polarity, category, radius, hue, q } = state.filters;
           const query = q.trim().toLowerCase();
 
-          return state.catalog.items.filter((item) => {
+          const filtered = state.catalog.items.filter((item) => {
             if (status === 'ready' && item.status !== 'ready') return false;
             if (status === 'queued' && item.status !== 'queued') return false;
             if (status === 'starred' && !isStarred(item.slug)) return false;
@@ -1629,36 +2139,47 @@
             if (category && item.category !== category) return false;
             if (radius && item.radius !== radius) return false;
             if (hue && item.hue !== hue) return false;
-            if (query) {
-              const hay = [
-                item.slug,
-                item.title,
-                item.tagline,
-                item.summary,
-                ...(item.fonts || []),
-                ...(item.palette || []),
-                LABELS.category[item.category] || '',
-                LABELS.polarity[item.polarity] || '',
-                LABELS.radius[item.radius] || '',
-                LABELS.hue[item.hue] || '',
-              ]
-                .join(' ')
-                .toLowerCase();
-              if (!hay.includes(query)) return false;
-            }
+            if (query && !item._searchText.includes(query)) return false;
             return true;
           });
+
+          if (state.sort === 'az') {
+            return filtered.slice().sort((a, b) => a.title.localeCompare(b.title));
+          }
+          if (state.sort === 'starred') {
+            return filtered.slice().sort((a, b) => {
+              const sa = isStarred(a.slug) ? 0 : 1;
+              const sb = isStarred(b.slug) ? 0 : 1;
+              return sa !== sb ? sa - sb : 0;
+            });
+          }
+          if (state.sort === 'size') {
+            return filtered.slice().sort((a, b) => (a.qa?.htmlBytes || 9e9) - (b.qa?.htmlBytes || 9e9));
+          }
+          return filtered;
+        }
+
+        function getViewerPlaylist() {
+          const filteredReady = getFilteredItems().filter((i) => i.status === 'ready');
+          if (state.viewerSlug && filteredReady.some((i) => i.slug === state.viewerSlug)) {
+            return filteredReady;
+          }
+          return state.readyItems;
         }
 
         function updateCounts() {
           const total = state.catalog.totalCount || state.catalog.items.length;
-          const ready = state.catalog.readyCount || getReadyItems().length;
+          const ready = state.catalog.readyCount || state.readyItems.length;
           const queued = Math.max(0, total - ready);
-          const starred = Object.keys(state.shortlist).length;
+          const starred = getValidShortlistSlugs().length;
           const pct = total ? Math.round((ready / total) * 1000) / 10 : 0;
 
           $('progressText').innerHTML = `<strong>${ready}</strong> / ${total} 已交付 (${pct}%)`;
           $('progressBarFill').style.width = `${Math.max(pct, ready > 0 ? 4 : 0)}%`;
+          const track = $('progressBarTrack');
+          track.setAttribute('aria-valuemax', String(total));
+          track.setAttribute('aria-valuenow', String(ready));
+
           $('countAll').textContent = String(total);
           $('countReady').textContent = String(ready);
           $('countQueued').textContent = String(queued);
@@ -1672,7 +2193,8 @@
             Boolean(state.filters.category) ||
             Boolean(state.filters.radius) ||
             Boolean(state.filters.hue) ||
-            Boolean(state.filters.q.trim());
+            Boolean(state.filters.q.trim()) ||
+            state.sort !== 'default';
           $('resetFiltersBtn').classList.toggle('is-visible', hasActiveFilter);
         }
 
@@ -1686,26 +2208,38 @@
             .join('');
         }
 
-        function renderReadyCard(item) {
+        function renderReadyCard(item, cardIndex) {
           const starred = isStarred(item.slug);
           const compared = state.compareSlugs.includes(item.slug);
           const heroSrc = `./${item.screenshots.hero}`;
           const shotButtons = LABELS.shots
             .map(
               (s, idx) =>
-                `<button type="button" class="shot-btn${idx === 0 ? ' is-active' : ''}" data-shot-key="${s.key}" data-shot-src="./${escapeHtml(item.screenshots[s.key])}">${s.label}</button>`
+                `<button type="button" class="shot-btn${idx === 0 ? ' is-active' : ''}" data-shot-key="${s.key}" data-shot-src="./${escapeHtml(item.screenshots[s.key])}" aria-pressed="${idx === 0 ? 'true' : 'false'}">${s.label}</button>`
             )
             .join('');
           const kb = item.qa?.htmlBytes ? `${Math.round(item.qa.htmlBytes / 1024)} KB` : 'Singlefile';
+          const qaPassed = item.qa?.passed === true;
+          const qaErrs = item.qa?.consoleErrors ?? 0;
+          const qaOv = Math.max(item.qa?.desktopOverflowPx ?? 0, item.qa?.mobileOverflowPx ?? 0);
+          const qaTitle = qaPassed
+            ? `${qaErrs} console errors · ${qaOv}px overflow · ${kb}`
+            : `QA 未通过或待复检 · ${kb}`;
+          const imgAttrs =
+            cardIndex < 6
+              ? 'fetchpriority="high" decoding="async" width="1440" height="900"'
+              : 'loading="lazy" decoding="async" width="1440" height="900"';
 
           return `
             <article class="style-card${compared ? ' is-compared' : ''}" data-slug="${escapeHtml(item.slug)}">
-              <div class="card-stage" data-shot="hero" data-open-viewer="${escapeHtml(item.slug)}">
+              <div class="card-stage" data-shot="hero">
                 <div class="shot-switcher">
                   <div class="shot-pills" role="group" aria-label="切换截图视图">${shotButtons}</div>
-                  <span class="qa-pill" title="0 console errors · 0 overflow · ${kb}">● QA PASS</span>
+                  <span class="qa-pill${qaPassed ? '' : ' is-warn'}" title="${escapeHtml(qaTitle)}">${qaPassed ? '● QA PASS' : '● QA WARN'}</span>
                 </div>
-                <img src="${escapeHtml(heroSrc)}" alt="${escapeHtml(item.title)} LingerX 实拍预览" loading="lazy" />
+                <button type="button" class="card-stage-btn" data-open-viewer="${escapeHtml(item.slug)}" aria-label="全屏活页预览 ${escapeHtml(item.title)}">
+                  <img src="${escapeHtml(heroSrc)}" alt="${escapeHtml(item.title)} LingerX 实拍预览" ${imgAttrs} />
+                </button>
               </div>
               <div class="palette-strip">${renderPaletteStrip(item.palette)}</div>
               <div class="card-body">
@@ -1716,7 +2250,7 @@
                       <span class="card-slug">${escapeHtml(item.slug)}</span>
                     </h2>
                   </div>
-                  <button type="button" class="star-icon-btn${starred ? ' is-active' : ''}" data-star="${escapeHtml(item.slug)}" aria-label="收藏 ${escapeHtml(item.title)}" title="收藏 / 取消收藏">★</button>
+                  <button type="button" class="star-icon-btn${starred ? ' is-active' : ''}" data-star="${escapeHtml(item.slug)}" aria-label="收藏 ${escapeHtml(item.title)}" aria-pressed="${starred ? 'true' : 'false'}" title="收藏 / 取消收藏">★</button>
                 </div>
 
                 <div class="card-badges">
@@ -1740,9 +2274,9 @@
 
                 <div class="card-actions">
                   <button type="button" class="btn btn-primary" data-open-viewer="${escapeHtml(item.slug)}">活页体验</button>
-                  <button type="button" class="btn${compared ? ' btn-active-compare' : ''}" data-toggle-compare="${escapeHtml(item.slug)}">${compared ? '✓ 已选对比' : '+ 对比'}</button>
+                  <button type="button" class="btn${compared ? ' btn-active-compare' : ''}" data-toggle-compare="${escapeHtml(item.slug)}" aria-pressed="${compared ? 'true' : 'false'}">${compared ? '✓ 已选对比' : '+ 对比'}</button>
                   <button type="button" class="btn" data-open-design="${escapeHtml(item.slug)}">DESIGN.md</button>
-                  <a class="btn" href="./${escapeHtml(item.indexUrl)}" target="_blank" rel="noopener">新标签 ↗</a>
+                  <a class="btn" href="./${escapeHtml(item.indexUrl)}" target="_blank" rel="noopener noreferrer">新标签 ↗</a>
                 </div>
               </div>
             </article>
@@ -1754,9 +2288,8 @@
           const pal = item.palette && item.palette.length ? item.palette : ['#f4f4f2', '#111216', '#3b82f6'];
           const bg = pal[0];
           const accent = pal[1] || pal[0];
-          const isDarkBg = hexLuminance(bg) < 0.42;
-          const fg = isDarkBg ? '#f7f8fa' : '#111216';
-          const badgeBg = isDarkBg ? 'rgba(255,255,255,0.14)' : 'rgba(17,18,22,0.09)';
+          const { fg, isDarkBg } = pickContrastForeground(bg);
+          const badgeBg = isDarkBg ? 'rgba(255,255,255,0.16)' : 'rgba(17,18,22,0.1)';
           const batchInfo = state.batchBySlug[item.slug] ? `待波次 · ${state.batchBySlug[item.slug]}` : '待波次生成';
 
           return `
@@ -1780,7 +2313,7 @@
                       <span class="card-slug">${escapeHtml(item.slug)}</span>
                     </h2>
                   </div>
-                  <button type="button" class="star-icon-btn${starred ? ' is-active' : ''}" data-star="${escapeHtml(item.slug)}" aria-label="收藏 ${escapeHtml(item.title)}" title="提前收藏以便优先筛选">★</button>
+                  <button type="button" class="star-icon-btn${starred ? ' is-active' : ''}" data-star="${escapeHtml(item.slug)}" aria-label="收藏 ${escapeHtml(item.title)}" aria-pressed="${starred ? 'true' : 'false'}" title="提前收藏以便优先筛选">★</button>
                 </div>
 
                 <div class="card-badges">
@@ -1803,7 +2336,7 @@
 
                 <div class="card-actions">
                   <button type="button" class="btn" data-open-design="${escapeHtml(item.slug)}">查看 DESIGN.md</button>
-                  <a class="btn" href="${escapeHtml(item.sourceUrl)}" target="_blank" rel="noopener">原仓 ↗</a>
+                  <a class="btn" href="${escapeHtml(item.sourceUrl)}" target="_blank" rel="noopener noreferrer">原仓 ↗</a>
                 </div>
               </div>
             </article>
@@ -1819,8 +2352,8 @@
           if (list.length === 0) {
             grid.innerHTML = `
               <div class="empty-state">
-                <p style="font-size:15px;font-weight:600;margin:0 0 8px">没有匹配当前筛选条件的设计风格</p>
-                <p style="margin:0 0 14px">试试放宽颜色、极性或圆角筛选，或清空搜索关键字。</p>
+                <p class="empty-state-title">没有匹配当前筛选条件的设计风格</p>
+                <p class="empty-state-desc">试试放宽颜色、极性或圆角筛选，或清空搜索关键字。</p>
                 <button type="button" class="btn btn-primary" id="emptyResetBtn">重置全部筛选</button>
               </div>
             `;
@@ -1830,16 +2363,20 @@
           }
 
           grid.innerHTML = list
-            .map((item) => (item.status === 'ready' ? renderReadyCard(item) : renderQueuedCard(item)))
+            .map((item, idx) => (item.status === 'ready' ? renderReadyCard(item, idx) : renderQueuedCard(item)))
             .join('');
         }
 
         function resetFilters() {
+          clearTimeout(searchDebounceTimer);
           state.filters = { status: 'all', polarity: null, category: null, radius: null, hue: null, q: '' };
+          state.sort = 'default';
           $('searchInput').value = '';
           $('searchWrap').classList.remove('has-value');
+          $('sortSelect').value = 'default';
           syncFilterChips();
           updateCounts();
+          syncUrlState();
           renderGrid();
         }
 
@@ -1850,12 +2387,13 @@
             const active =
               key === 'status' ? state.filters.status === val : state.filters[key] === val;
             btn.classList.toggle('is-active', active);
+            btn.setAttribute('aria-pressed', String(active));
           });
         }
 
         /* Compare Tray & Modal */
         function toggleCompare(slug) {
-          const item = state.catalog.items.find((i) => i.slug === slug);
+          const item = state.itemBySlug.get(slug);
           if (!item || item.status !== 'ready') {
             showToast('仅已完成风格支持实时活页对比');
             return;
@@ -1871,7 +2409,7 @@
             state.compareSlugs.push(slug);
           }
           renderCompareTray();
-          renderGrid();
+          patchCardDom(slug);
           syncViewerControls();
         }
 
@@ -1882,13 +2420,82 @@
           tray.classList.toggle('is-open', count > 0);
           $('compareTrayChips').innerHTML = state.compareSlugs
             .map((slug) => {
-              const item = state.catalog.items.find((i) => i.slug === slug);
+              const item = state.itemBySlug.get(slug);
               const title = item ? item.title : slug;
               return `<span class="tray-chip">${escapeHtml(title)}<button type="button" data-remove-compare="${escapeHtml(slug)}" aria-label="移除 ${escapeHtml(title)}">×</button></span>`;
             })
             .join('');
           $('openCompareModalBtn').textContent =
             count >= 2 ? `打开 ${count} 屏实时对比` : '打开双屏实时对比';
+          syncBodyScrollAndInert();
+        }
+
+        function buildComparePaneHtml(item, slotIdx, totalSlots) {
+          const ready = getReadyItems();
+          const options = ready
+            .map(
+              (r) =>
+                `<option value="${escapeHtml(r.slug)}"${r.slug === item.slug ? ' selected' : ''}>${escapeHtml(r.title)} (${escapeHtml(r.slug)})</option>`
+            )
+            .join('');
+          return `
+            <div class="compare-pane" data-slot="${slotIdx}">
+              <div class="compare-pane-head">
+                <select class="compare-select" data-slot-select="${slotIdx}" aria-label="切换第 ${slotIdx + 1} 格风格">${options}</select>
+                <div class="inline-actions">
+                  <button type="button" class="btn" data-open-design="${escapeHtml(item.slug)}">DESIGN.md</button>
+                  <a class="btn" data-pane-external href="./${escapeHtml(item.indexUrl)}" target="_blank" rel="noopener noreferrer" aria-label="在新标签页打开 ${escapeHtml(item.title)}">↗</a>
+                  ${totalSlots > 1 ? `<button type="button" class="btn" data-slot-remove="${slotIdx}" title="移除此格" aria-label="移除第 ${slotIdx + 1} 格">×</button>` : ''}
+                </div>
+              </div>
+              <div class="compare-pane-frame">
+                <iframe src="./${escapeHtml(item.indexUrl)}" title="${escapeHtml(item.title)} 对比视图"></iframe>
+              </div>
+            </div>
+          `;
+        }
+
+        function syncCompareStageMeta() {
+          const stage = $('compareStage');
+          const ready = getReadyItems();
+          const count = Math.max(1, state.compareSlugs.length);
+          stage.dataset.count = String(count);
+          stage.classList.toggle('is-mobile', state.compareViewport === 'mobile');
+          $('compareDesktopBtn').classList.toggle('is-active', state.compareViewport === 'desktop');
+          $('compareDesktopBtn').setAttribute('aria-pressed', String(state.compareViewport === 'desktop'));
+          $('compareMobileBtn').classList.toggle('is-active', state.compareViewport === 'mobile');
+          $('compareMobileBtn').setAttribute('aria-pressed', String(state.compareViewport === 'mobile'));
+          $('compareAddSlotBtn').disabled =
+            state.compareSlugs.length >= 4 || state.compareSlugs.length >= ready.length;
+
+          // Sync slot indices and remove button visibility without reloading iframes
+          const panes = stage.querySelectorAll('.compare-pane');
+          panes.forEach((pane, idx) => {
+            pane.dataset.slot = String(idx);
+            const sel = pane.querySelector('[data-slot-select]');
+            if (sel) {
+              sel.dataset.slotSelect = String(idx);
+              sel.setAttribute('aria-label', `切换第 ${idx + 1} 格风格`);
+            }
+            const actions = pane.querySelector('.inline-actions');
+            let rmBtn = pane.querySelector('[data-slot-remove]');
+            if (panes.length > 1) {
+              if (!rmBtn && actions) {
+                rmBtn = document.createElement('button');
+                rmBtn.type = 'button';
+                rmBtn.className = 'btn';
+                rmBtn.title = '移除此格';
+                rmBtn.textContent = '×';
+                actions.appendChild(rmBtn);
+              }
+              if (rmBtn) {
+                rmBtn.dataset.slotRemove = String(idx);
+                rmBtn.setAttribute('aria-label', `移除第 ${idx + 1} 格`);
+              }
+            } else if (rmBtn) {
+              rmBtn.remove();
+            }
+          });
         }
 
         function openCompareModal() {
@@ -1896,144 +2503,185 @@
           if (ready.length === 0) return;
           if (state.compareSlugs.length === 1 && ready.length >= 2) {
             const second = ready.find((r) => r.slug !== state.compareSlugs[0]);
-            if (second) state.compareSlugs.push(second.slug);
-            renderCompareTray();
+            if (second) {
+              state.compareSlugs.push(second.slug);
+              patchCardDom(second.slug);
+              renderCompareTray();
+            }
           } else if (state.compareSlugs.length === 0) {
             state.compareSlugs = ready.slice(0, Math.min(2, ready.length)).map((r) => r.slug);
+            state.compareSlugs.forEach(patchCardDom);
             renderCompareTray();
           }
           renderCompareStage();
-          $('compareModal').classList.add('is-open');
-          document.body.style.overflow = 'hidden';
+          openDialog($('compareModal'), $('compareCloseBtn'));
         }
 
         function closeCompareModal() {
-          $('compareModal').classList.remove('is-open');
+          const prevSlugs = [...state.compareSlugs];
           $('compareStage').innerHTML = '';
-          document.body.style.overflow = '';
-          renderGrid();
+          closeDialog($('compareModal'));
+          prevSlugs.forEach(patchCardDom);
         }
 
         function renderCompareStage() {
           const stage = $('compareStage');
           const ready = getReadyItems();
           const slugs = state.compareSlugs.slice(0, 4);
-          stage.dataset.count = String(Math.max(1, slugs.length));
-          stage.classList.toggle('is-mobile', state.compareViewport === 'mobile');
-          $('compareAddSlotBtn').disabled = slugs.length >= 4 || slugs.length >= ready.length;
-
           stage.innerHTML = slugs
             .map((slug, idx) => {
-              const item = ready.find((r) => r.slug === slug) || ready[0];
-              const options = ready
-                .map(
-                  (r) =>
-                    `<option value="${escapeHtml(r.slug)}"${r.slug === item.slug ? ' selected' : ''}>${escapeHtml(r.title)} (${escapeHtml(r.slug)})</option>`
-                )
-                .join('');
-              return `
-                <div class="compare-pane" data-slot="${idx}">
-                  <div class="compare-pane-head">
-                    <select class="compare-select" data-slot-select="${idx}" aria-label="切换第 ${idx + 1} 格风格">${options}</select>
-                    <div style="display:flex;gap:5px;align-items:center">
-                      <button type="button" class="btn" data-open-design="${escapeHtml(item.slug)}">DESIGN.md</button>
-                      <a class="btn" href="./${escapeHtml(item.indexUrl)}" target="_blank" rel="noopener">↗</a>
-                      ${slugs.length > 1 ? `<button type="button" class="btn" data-slot-remove="${idx}" title="移除此格">×</button>` : ''}
-                    </div>
-                  </div>
-                  <div class="compare-pane-frame">
-                    <iframe src="./${escapeHtml(item.indexUrl)}" title="${escapeHtml(item.title)} 对比视图"></iframe>
-                  </div>
-                </div>
-              `;
+              const item = state.itemBySlug.get(slug) || ready[0];
+              return buildComparePaneHtml(item, idx, slugs.length);
             })
             .join('');
+          syncCompareStageMeta();
         }
 
         /* Live Fullscreen Viewer */
+        function bindIframeEscape(iframe) {
+          try {
+            const win = iframe.contentWindow;
+            if (!win || !win.document) return;
+            win.document.addEventListener('keydown', (e) => {
+              if (e.key === 'Escape' && !e.isComposing) {
+                if ($('designDrawer').classList.contains('is-open')) {
+                  closeDesignDrawer();
+                } else if ($('viewerModal').classList.contains('is-open')) {
+                  closeViewer();
+                }
+              }
+            });
+          } catch {
+            // cross-origin safeguard
+          }
+        }
+
         function openViewer(slug) {
-          const ready = getReadyItems();
-          const item = ready.find((r) => r.slug === slug);
-          if (!item) return;
+          const item = state.itemBySlug.get(slug);
+          if (!item || item.status !== 'ready') return;
+          const wasOpen = $('viewerModal').classList.contains('is-open');
           state.viewerSlug = slug;
           $('viewerIframe').src = `./${item.indexUrl}`;
-          $('viewerModal').classList.add('is-open');
-          document.body.style.overflow = 'hidden';
+          if (!wasOpen) {
+            openDialog($('viewerModal'), $('viewerCloseBtn'));
+          }
           syncViewerControls();
         }
 
         function closeViewer() {
-          $('viewerModal').classList.remove('is-open');
           $('viewerIframe').src = 'about:blank';
           state.viewerSlug = null;
-          document.body.style.overflow = '';
+          closeDialog($('viewerModal'));
         }
 
         function stepViewer(delta) {
-          const ready = getReadyItems();
-          if (!ready.length || !state.viewerSlug) return;
-          const idx = ready.findIndex((r) => r.slug === state.viewerSlug);
-          const next = ready[(idx + delta + ready.length) % ready.length];
+          const playlist = getViewerPlaylist();
+          if (!playlist.length || !state.viewerSlug) return;
+          const idx = playlist.findIndex((r) => r.slug === state.viewerSlug);
+          const next = playlist[(idx + delta + playlist.length) % playlist.length];
           openViewer(next.slug);
         }
 
         function syncViewerControls() {
           if (!state.viewerSlug) return;
-          const ready = getReadyItems();
-          const idx = ready.findIndex((r) => r.slug === state.viewerSlug);
-          const item = ready[idx];
+          const playlist = getViewerPlaylist();
+          const idx = playlist.findIndex((r) => r.slug === state.viewerSlug);
+          const item = playlist[idx] || state.itemBySlug.get(state.viewerSlug);
           if (!item) return;
 
           $('viewerTitle').textContent = `${item.title} (${item.slug})`;
-          $('viewerCounter').textContent = `${idx + 1} / ${ready.length}`;
+          $('viewerCounter').textContent = idx >= 0 ? `${idx + 1} / ${playlist.length}` : '';
           $('viewerExternalLink').href = `./${item.indexUrl}`;
-          $('viewerStarBtn').textContent = isStarred(item.slug) ? '★ 已收藏' : '☆ 收藏';
-          $('viewerStarBtn').classList.toggle('btn-active-compare', isStarred(item.slug));
+          const starred = isStarred(item.slug);
+          $('viewerStarBtn').textContent = starred ? '★ 已收藏' : '☆ 收藏';
+          $('viewerStarBtn').classList.toggle('btn-active-compare', starred);
+          $('viewerStarBtn').setAttribute('aria-pressed', String(starred));
           const inComp = state.compareSlugs.includes(item.slug);
           $('viewerCompareBtn').textContent = inComp ? '✓ 已在对比' : '+ 对比';
           $('viewerCompareBtn').classList.toggle('btn-active-compare', inComp);
+          $('viewerCompareBtn').setAttribute('aria-pressed', String(inComp));
           $('viewerFrameWrap').classList.toggle('is-mobile', state.viewerViewport === 'mobile');
           $('viewerDesktopBtn').classList.toggle('is-active', state.viewerViewport === 'desktop');
+          $('viewerDesktopBtn').setAttribute('aria-pressed', String(state.viewerViewport === 'desktop'));
           $('viewerMobileBtn').classList.toggle('is-active', state.viewerViewport === 'mobile');
+          $('viewerMobileBtn').setAttribute('aria-pressed', String(state.viewerViewport === 'mobile'));
         }
 
         /* DESIGN.md Slide-Over Drawer */
         async function openDesignDrawer(slug) {
-          const item = state.catalog.items.find((i) => i.slug === slug);
+          const item = state.itemBySlug.get(slug);
           if (!item) return;
+          const reqId = ++state.designReqId;
+          state.currentDesignRaw = '';
+          $('copyDesignMdBtn').disabled = true;
           $('designDrawerTitle').textContent = `${item.title} · DESIGN.md`;
           $('designDrawerPath').textContent = item.designMdUrl;
           $('designDrawerGitHub').href = item.sourceUrl;
+          openDialog($('designDrawer'), $('closeDesignDrawerBtn'));
+
+          if (state.designCache.has(item.designMdUrl)) {
+            const cached = state.designCache.get(item.designMdUrl);
+            state.currentDesignRaw = cached;
+            $('designDrawerContent').textContent = cached;
+            $('copyDesignMdBtn').disabled = false;
+            return;
+          }
+
           $('designDrawerContent').textContent = '正在加载 DESIGN.md 原文…';
-          $('designDrawer').classList.add('is-open');
           try {
             const res = await fetch(`./${item.designMdUrl}`);
             if (!res.ok) throw new Error(`HTTP ${res.status}`);
             const text = await res.text();
+            state.designCache.set(item.designMdUrl, text);
+            if (reqId !== state.designReqId || !$('designDrawer').classList.contains('is-open')) return;
             state.currentDesignRaw = text;
             $('designDrawerContent').textContent = text;
+            $('copyDesignMdBtn').disabled = false;
           } catch (err) {
+            if (reqId !== state.designReqId) return;
             state.currentDesignRaw = '';
+            $('copyDesignMdBtn').disabled = true;
             $('designDrawerContent').textContent = `加载失败：${err.message}`;
           }
         }
 
         function closeDesignDrawer() {
-          $('designDrawer').classList.remove('is-open');
+          state.designReqId++;
+          closeDialog($('designDrawer'));
+        }
+
+        function openShortlistDrawer() {
+          renderShortlistDrawer();
+          $('openShortlistBtn').setAttribute('aria-expanded', 'true');
+          openDialog($('shortlistDrawer'), $('closeShortlistDrawerBtn'));
+        }
+
+        function closeShortlistDrawer() {
+          flushPendingShortlistSave();
+          $('openShortlistBtn').setAttribute('aria-expanded', 'false');
+          closeDialog($('shortlistDrawer'));
         }
 
         /* Shortlist Drawer & Export */
         function renderShortlistDrawer() {
           const body = $('shortlistBody');
-          const slugs = Object.keys(state.shortlist);
-          if (!slugs.length) {
+          const slugs = getValidShortlistSlugs();
+          const hasItems = slugs.length > 0;
+          const hasReadyStarred = slugs.some((s) => state.itemBySlug.get(s)?.status === 'ready');
+
+          $('copyShortlistMdBtn').disabled = !hasItems;
+          $('downloadShortlistMdBtn').disabled = !hasItems;
+          $('downloadShortlistJsonBtn').disabled = !hasItems;
+          $('compareStarredBtn').disabled = !hasReadyStarred;
+
+          if (!hasItems) {
             body.innerHTML =
-              '<p style="color:var(--ink-3);font-size:13px">暂无收藏风格。点击任意卡片右上角的 ★ 即可收藏并添加备注，支持一键导出 Markdown 或 JSON 清单。</p>';
+              '<p class="shortlist-empty">暂无收藏风格。点击任意卡片右上角的 ★ 即可收藏并添加备注，支持一键导出 Markdown 或 JSON 清单。</p>';
             return;
           }
           body.innerHTML = slugs
             .map((slug) => {
-              const item = state.catalog.items.find((i) => i.slug === slug) || {
+              const item = state.itemBySlug.get(slug) || {
                 slug,
                 title: slug,
                 status: 'queued',
@@ -2042,18 +2690,18 @@
               const note = state.shortlist[slug]?.note || '';
               return `
                 <div class="shortlist-item" data-shortlist-slug="${escapeHtml(slug)}">
-                  <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
-                    <div>
+                  <div class="shortlist-item-head">
+                    <div class="shortlist-item-meta">
                       <strong>${escapeHtml(item.title)}</strong>
-                      <span class="card-slug" style="margin-left:5px">${escapeHtml(slug)}</span>
-                      <span class="meta-badge${item.status === 'ready' ? ' is-ready' : ''}" style="margin-left:6px">${item.status === 'ready' ? '已完成' : '待生成'}</span>
+                      <span class="card-slug">${escapeHtml(slug)}</span>
+                      <span class="meta-badge${item.status === 'ready' ? ' is-ready' : ''}">${item.status === 'ready' ? '已完成' : '待生成'}</span>
                     </div>
-                    <div style="display:flex;gap:5px">
+                    <div class="inline-actions">
                       ${item.status === 'ready' ? `<button type="button" class="btn" data-open-viewer="${escapeHtml(slug)}">预览</button>` : ''}
                       <button type="button" class="btn" data-star="${escapeHtml(slug)}">移除</button>
                     </div>
                   </div>
-                  <textarea class="shortlist-note" data-note-slug="${escapeHtml(slug)}" placeholder="写下你的筛选评价或偏好备注…">${escapeHtml(note)}</textarea>
+                  <textarea class="shortlist-note" data-note-slug="${escapeHtml(slug)}" aria-label="${escapeHtml(item.title)} 筛选备注" placeholder="写下你的筛选评价或偏好备注…">${escapeHtml(note)}</textarea>
                 </div>
               `;
             })
@@ -2061,7 +2709,7 @@
         }
 
         function buildShortlistMarkdown() {
-          const slugs = Object.keys(state.shortlist);
+          const slugs = getValidShortlistSlugs();
           const lines = [
             `# LingerX Design Gallery 优选收藏清单 (${slugs.length} 套)`,
             '',
@@ -2069,7 +2717,7 @@
             '',
           ];
           slugs.forEach((slug, i) => {
-            const item = state.catalog.items.find((x) => x.slug === slug);
+            const item = state.itemBySlug.get(slug);
             const note = state.shortlist[slug]?.note?.trim();
             const title = item ? item.title : slug;
             const status = item?.status === 'ready' ? '已完成' : '排队中';
@@ -2078,23 +2726,25 @@
               : '';
             lines.push(`${i + 1}. **${title}** (\`${slug}\`) — ${status}${meta ? ` · ${meta}` : ''}`);
             if (item?.indexUrl) {
-              lines.push(`   - 在线预览：https://oldwinter.github.io/lingerx-design-gallery/${item.indexUrl}`);
+              const liveUrl = new URL(item.indexUrl, window.location.href).href;
+              lines.push(`   - 在线预览：${liveUrl}`);
             }
             if (note) {
-              lines.push(`   - 备注：${note}`);
+              const formattedNote = note.replace(/\r?\n/g, '\n     ');
+              lines.push(`   - 备注：${formattedNote}`);
             }
           });
           return lines.join('\n') + '\n';
         }
 
         function buildShortlistJson() {
-          const slugs = Object.keys(state.shortlist);
+          const slugs = getValidShortlistSlugs();
           return JSON.stringify(
             {
               exportedAt: new Date().toISOString(),
               count: slugs.length,
               items: slugs.map((slug) => {
-                const item = state.catalog.items.find((x) => x.slug === slug);
+                const item = state.itemBySlug.get(slug);
                 return {
                   slug,
                   title: item?.title || slug,
@@ -2129,49 +2779,77 @@
           try {
             await navigator.clipboard.writeText(text);
             showToast(successMsg);
+            return true;
           } catch {
             const ta = document.createElement('textarea');
             ta.value = text;
+            ta.setAttribute('readonly', '');
+            ta.style.position = 'fixed';
+            ta.style.inset = '0';
+            ta.style.opacity = '0';
+            ta.style.pointerEvents = 'none';
             document.body.appendChild(ta);
             ta.select();
-            document.execCommand('copy');
+            let ok = false;
+            try {
+              ok = document.execCommand('copy');
+            } catch {
+              ok = false;
+            }
             ta.remove();
-            showToast(successMsg);
+            showToast(ok ? successMsg : '复制失败，请手动选中复制');
+            return ok;
           }
         }
 
+        let searchDebounceTimer = null;
+
         /* Event Wiring */
         function wireEvents() {
+          window.addEventListener('beforeunload', flushPendingShortlistSave);
+          $('viewerIframe').addEventListener('load', () => bindIframeEscape($('viewerIframe')));
+
           // Theme toggle
           $('themeToggleBtn').addEventListener('click', () => {
             const cur = document.documentElement.getAttribute('data-theme');
             applyTheme(cur === 'dark' ? 'light' : 'dark');
           });
 
-          // Density toggle
-          document.querySelectorAll('.seg-btn[data-density]').forEach((btn) => {
-            btn.addEventListener('click', () => {
-              state.density = btn.dataset.density;
-              $('galleryGrid').dataset.density = state.density;
-              document
-                .querySelectorAll('.seg-btn[data-density]')
-                .forEach((b) => b.classList.toggle('is-active', b === btn));
-            });
-          });
-
-          // Search
-          $('searchInput').addEventListener('input', (e) => {
-            state.filters.q = e.target.value;
-            $('searchWrap').classList.toggle('has-value', Boolean(state.filters.q));
+          // Sort select
+          $('sortSelect').addEventListener('change', (e) => {
+            state.sort = e.target.value;
             updateCounts();
+            syncUrlState();
             renderGrid();
           });
 
+          // Density toggle
+          document.querySelectorAll('.seg-btn[data-density]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              applyDensity(btn.dataset.density);
+              syncUrlState();
+            });
+          });
+
+          // Search (debounced 80ms for smooth typing while staying snappy)
+          $('searchInput').addEventListener('input', (e) => {
+            state.filters.q = e.target.value;
+            $('searchWrap').classList.toggle('has-value', Boolean(state.filters.q));
+            clearTimeout(searchDebounceTimer);
+            searchDebounceTimer = setTimeout(() => {
+              updateCounts();
+              syncUrlState();
+              renderGrid();
+            }, 80);
+          });
+
           $('searchClear').addEventListener('click', () => {
+            clearTimeout(searchDebounceTimer);
             state.filters.q = '';
             $('searchInput').value = '';
             $('searchWrap').classList.remove('has-value');
             updateCounts();
+            syncUrlState();
             renderGrid();
             $('searchInput').focus();
           });
@@ -2188,13 +2866,14 @@
               }
               syncFilterChips();
               updateCounts();
+              syncUrlState();
               renderGrid();
             });
           });
 
           $('resetFiltersBtn').addEventListener('click', resetFilters);
 
-          // Delegated hover & click on gallery grid (4-shot preview, star, viewer, compare, design.md, hex copy)
+          // Delegated hover & click on gallery grid
           const grid = $('galleryGrid');
 
           function activateShot(btn) {
@@ -2207,20 +2886,30 @@
               img.setAttribute('src', src);
             }
             stage.dataset.shot = key;
-            stage
-              .querySelectorAll('.shot-btn')
-              .forEach((b) => b.classList.toggle('is-active', b === btn));
+            stage.querySelectorAll('.shot-btn').forEach((b) => {
+              const active = b === btn;
+              b.classList.toggle('is-active', active);
+              b.setAttribute('aria-pressed', String(active));
+            });
           }
 
-          grid.addEventListener('mouseover', (e) => {
+          let hoverShotTimer = null;
+          grid.addEventListener('pointerover', (e) => {
+            if (e.pointerType !== 'mouse') return;
             const shotBtn = e.target.closest('.shot-btn');
-            if (shotBtn) activateShot(shotBtn);
+            if (!shotBtn) return;
+            clearTimeout(hoverShotTimer);
+            hoverShotTimer = setTimeout(() => activateShot(shotBtn), 50);
+          });
+          grid.addEventListener('pointerout', (e) => {
+            if (e.target.closest('.shot-btn')) clearTimeout(hoverShotTimer);
           });
 
           grid.addEventListener('click', (e) => {
             const shotBtn = e.target.closest('.shot-btn');
             if (shotBtn) {
               e.stopPropagation();
+              clearTimeout(hoverShotTimer);
               activateShot(shotBtn);
               return;
             }
@@ -2257,9 +2946,10 @@
           });
           $('openCompareModalBtn').addEventListener('click', openCompareModal);
           $('clearCompareBtn').addEventListener('click', () => {
+            const prev = [...state.compareSlugs];
             state.compareSlugs = [];
             renderCompareTray();
-            renderGrid();
+            prev.forEach(patchCardDom);
             syncViewerControls();
           });
 
@@ -2285,43 +2975,75 @@
             if (state.viewerSlug) toggleCompare(state.viewerSlug);
           });
 
-          // Compare modal events
+          // Compare modal events (in-place DOM mutations — zero unnecessary iframe reloads!)
           $('compareCloseBtn').addEventListener('click', closeCompareModal);
           $('compareDesktopBtn').addEventListener('click', () => {
             state.compareViewport = 'desktop';
-            $('compareDesktopBtn').classList.add('is-active');
-            $('compareMobileBtn').classList.remove('is-active');
-            renderCompareStage();
+            syncCompareStageMeta();
           });
           $('compareMobileBtn').addEventListener('click', () => {
             state.compareViewport = 'mobile';
-            $('compareMobileBtn').classList.add('is-active');
-            $('compareDesktopBtn').classList.remove('is-active');
-            renderCompareStage();
+            syncCompareStageMeta();
           });
           $('compareAddSlotBtn').addEventListener('click', () => {
             const ready = getReadyItems();
-            const next = ready.find((r) => !state.compareSlugs.includes(r.slug)) || ready[0];
+            const next = ready.find((r) => !state.compareSlugs.includes(r.slug));
             if (next && state.compareSlugs.length < 4) {
+              const slotIdx = state.compareSlugs.length;
               state.compareSlugs.push(next.slug);
+              $('compareStage').insertAdjacentHTML(
+                'beforeend',
+                buildComparePaneHtml(next, slotIdx, state.compareSlugs.length)
+              );
+              patchCardDom(next.slug);
               renderCompareTray();
-              renderCompareStage();
+              syncCompareStageMeta();
             }
           });
           $('compareStage').addEventListener('change', (e) => {
             const sel = e.target.closest('[data-slot-select]');
             if (!sel) return;
             const slot = Number(sel.dataset.slotSelect);
-            state.compareSlugs[slot] = sel.value;
+            const nextSlug = sel.value;
+            const prevSlug = state.compareSlugs[slot];
+            if (nextSlug === prevSlug) return;
+            if (state.compareSlugs.includes(nextSlug)) {
+              showToast('该风格已在其他对比格中打开');
+              sel.value = prevSlug;
+              return;
+            }
+            const item = state.itemBySlug.get(nextSlug);
+            if (!item) return;
+            state.compareSlugs[slot] = nextSlug;
+            const pane = sel.closest('.compare-pane');
+            if (pane) {
+              const iframe = pane.querySelector('iframe');
+              if (iframe) {
+                iframe.src = `./${item.indexUrl}`;
+                iframe.title = `${item.title} 对比视图`;
+              }
+              const designBtn = pane.querySelector('[data-open-design]');
+              if (designBtn) designBtn.dataset.openDesign = item.slug;
+              const extLink = pane.querySelector('[data-pane-external]');
+              if (extLink) {
+                extLink.href = `./${item.indexUrl}`;
+                extLink.setAttribute('aria-label', `在新标签页打开 ${item.title}`);
+              }
+            }
+            patchCardDom(prevSlug);
+            patchCardDom(nextSlug);
             renderCompareTray();
-            renderCompareStage();
           });
           $('compareStage').addEventListener('click', (e) => {
             const rm = e.target.closest('[data-slot-remove]');
             if (rm) {
-              state.compareSlugs.splice(Number(rm.dataset.slotRemove), 1);
+              const slot = Number(rm.dataset.slotRemove);
+              const [removedSlug] = state.compareSlugs.splice(slot, 1);
+              const pane = rm.closest('.compare-pane');
+              if (pane) pane.remove();
+              if (removedSlug) patchCardDom(removedSlug);
               renderCompareTray();
-              renderCompareStage();
+              syncCompareStageMeta();
               return;
             }
             const designBtn = e.target.closest('[data-open-design]');
@@ -2338,15 +3060,10 @@
           });
 
           // Shortlist drawer events
-          $('openShortlistBtn').addEventListener('click', () => {
-            renderShortlistDrawer();
-            $('shortlistDrawer').classList.add('is-open');
-          });
-          $('closeShortlistDrawerBtn').addEventListener('click', () => {
-            $('shortlistDrawer').classList.remove('is-open');
-          });
+          $('openShortlistBtn').addEventListener('click', openShortlistDrawer);
+          $('closeShortlistDrawerBtn').addEventListener('click', closeShortlistDrawer);
           $('shortlistDrawer').addEventListener('click', (e) => {
-            if (e.target === $('shortlistDrawer')) $('shortlistDrawer').classList.remove('is-open');
+            if (e.target === $('shortlistDrawer')) closeShortlistDrawer();
           });
           $('shortlistBody').addEventListener('input', (e) => {
             const ta = e.target.closest('[data-note-slug]');
@@ -2354,9 +3071,10 @@
             const slug = ta.dataset.noteSlug;
             if (state.shortlist[slug]) {
               state.shortlist[slug].note = ta.value;
-              saveShortlist();
+              scheduleSaveShortlist();
             }
           });
+          $('shortlistBody').addEventListener('change', flushPendingShortlistSave);
           $('shortlistBody').addEventListener('click', (e) => {
             const star = e.target.closest('[data-star]');
             if (star) {
@@ -2365,41 +3083,74 @@
             }
             const viewer = e.target.closest('[data-open-viewer]');
             if (viewer) {
-              $('shortlistDrawer').classList.remove('is-open');
+              closeShortlistDrawer();
               openViewer(viewer.dataset.openViewer);
             }
           });
           $('copyShortlistMdBtn').addEventListener('click', () => {
+            if (!getValidShortlistSlugs().length) return;
             copyText(buildShortlistMarkdown(), '已复制 Markdown 优选清单');
           });
           $('downloadShortlistMdBtn').addEventListener('click', () => {
+            if (!getValidShortlistSlugs().length) return;
             downloadFile('lingerx-shortlist.md', buildShortlistMarkdown(), 'text/markdown;charset=utf-8');
             showToast('已下载 lingerx-shortlist.md');
           });
           $('downloadShortlistJsonBtn').addEventListener('click', () => {
+            if (!getValidShortlistSlugs().length) return;
             downloadFile('lingerx-shortlist.json', buildShortlistJson(), 'application/json;charset=utf-8');
             showToast('已下载 lingerx-shortlist.json');
           });
           $('compareStarredBtn').addEventListener('click', () => {
-            const starredReady = Object.keys(state.shortlist).filter((slug) =>
-              getReadyItems().some((r) => r.slug === slug)
+            const starredReady = getValidShortlistSlugs().filter(
+              (slug) => state.itemBySlug.get(slug)?.status === 'ready'
             );
             if (starredReady.length === 0) {
               showToast('收藏夹中暂无已完成的可对比风格');
               return;
             }
+            const prev = [...state.compareSlugs];
             state.compareSlugs = starredReady.slice(0, 4);
-            $('shortlistDrawer').classList.remove('is-open');
+            prev.forEach(patchCardDom);
+            state.compareSlugs.forEach(patchCardDom);
+            closeShortlistDrawer();
             renderCompareTray();
             openCompareModal();
           });
 
-          // Global keyboard shortcuts
+          // Global keyboard shortcuts & modal focus trap
           document.addEventListener('keydown', (e) => {
-            const tag = (document.activeElement?.tagName || '').toLowerCase();
-            const typing = tag === 'input' || tag === 'textarea' || tag === 'select';
+            if (e.isComposing) return;
 
-            if (e.key === '/' && !typing) {
+            const topDialog = getTopDialog();
+            if (e.key === 'Tab' && topDialog) {
+              const focusables = Array.from(topDialog.querySelectorAll(FOCUSABLE_SELECTOR)).filter(
+                (el) => el.offsetParent !== null
+              );
+              if (focusables.length > 0) {
+                const first = focusables[0];
+                const last = focusables[focusables.length - 1];
+                if (e.shiftKey && (document.activeElement === first || !topDialog.contains(document.activeElement))) {
+                  e.preventDefault();
+                  last.focus();
+                } else if (!e.shiftKey && (document.activeElement === last || !topDialog.contains(document.activeElement))) {
+                  e.preventDefault();
+                  first.focus();
+                }
+              }
+              return;
+            }
+
+            const activeEl = document.activeElement;
+            const tag = (activeEl?.tagName || '').toLowerCase();
+            const typing =
+              tag === 'input' ||
+              tag === 'textarea' ||
+              tag === 'select' ||
+              Boolean(activeEl?.isContentEditable);
+            const hasMod = e.ctrlKey || e.metaKey || e.altKey;
+
+            if (e.key === '/' && !typing && !hasMod && !topDialog) {
               e.preventDefault();
               $('searchInput').focus();
               return;
@@ -2408,17 +3159,22 @@
               if ($('designDrawer').classList.contains('is-open')) {
                 closeDesignDrawer();
               } else if ($('shortlistDrawer').classList.contains('is-open')) {
-                $('shortlistDrawer').classList.remove('is-open');
+                closeShortlistDrawer();
               } else if ($('compareModal').classList.contains('is-open')) {
                 closeCompareModal();
               } else if ($('viewerModal').classList.contains('is-open')) {
                 closeViewer();
-              } else if (document.activeElement === $('searchInput')) {
+              } else if (activeEl === $('searchInput')) {
                 $('searchInput').blur();
               }
               return;
             }
-            if ($('viewerModal').classList.contains('is-open') && !$('designDrawer').classList.contains('is-open')) {
+            if (
+              !hasMod &&
+              $('viewerModal').classList.contains('is-open') &&
+              !$('designDrawer').classList.contains('is-open') &&
+              !$('shortlistDrawer').classList.contains('is-open')
+            ) {
               if (e.key === 'ArrowLeft') {
                 e.preventDefault();
                 stepViewer(-1);
@@ -2430,35 +3186,90 @@
           });
         }
 
-        async function bootstrap() {
-          initTheme();
-          loadShortlist();
-          wireEvents();
+        function indexCatalog(catalog) {
+          state.catalog = catalog;
+          state.itemBySlug = new Map();
+          state.readyItems = [];
+          for (const item of catalog.items || []) {
+            item._searchText = [
+              item.slug,
+              item.title,
+              item.tagline,
+              item.summary,
+              ...(item.fonts || []),
+              ...(item.palette || []),
+              LABELS.category[item.category] || '',
+              LABELS.polarity[item.polarity] || '',
+              LABELS.radius[item.radius] || '',
+              LABELS.hue[item.hue] || '',
+            ]
+              .join(' ')
+              .toLowerCase();
+            state.itemBySlug.set(item.slug, item);
+            if (item.status === 'ready') state.readyItems.push(item);
+          }
 
+          if (catalog.version) {
+            $('galleryVersionBadge').textContent = `v${catalog.version}`;
+          }
+          if (catalog.totalCount) {
+            document.title = `LingerX Design Gallery · ${catalog.totalCount} × DESIGN.md 全量可视化筛选画廊`;
+          }
+        }
+
+        function renderLoadError(message) {
+          $('resultSummary').textContent = `加载 catalog.json 失败：${message}`;
+          const fileHint =
+            window.location.protocol === 'file:'
+              ? '检测到通过 file:// 直接打开，请通过本地 HTTP 服务预览（例如 npx serve .）。'
+              : '请检查网络连接或确认 catalog.json 可访问。';
+          $('galleryGrid').innerHTML = `
+            <div class="empty-state">
+              <p class="empty-state-title">无法加载画廊索引（catalog.json）</p>
+              <p class="empty-state-desc">${escapeHtml(message)} · ${escapeHtml(fileHint)}</p>
+              <button type="button" class="btn btn-primary" id="retryCatalogBtn">重试加载</button>
+            </div>
+          `;
+          const retryBtn = $('retryCatalogBtn');
+          if (retryBtn) retryBtn.addEventListener('click', loadCatalogAndRender);
+        }
+
+        async function loadCatalogAndRender() {
           try {
-            const [catRes, batchRes] = await Promise.all([
-              fetch('./catalog.json'),
-              fetch('./batches/manifest.json').catch(() => null),
-            ]);
+            const catRes = await fetch('./catalog.json');
             if (!catRes.ok) throw new Error(`catalog.json HTTP ${catRes.status}`);
-            state.catalog = await catRes.json();
+            const catalog = await catRes.json();
+            indexCatalog(catalog);
 
-            if (batchRes && batchRes.ok) {
-              const manifest = await batchRes.json();
-              for (const b of manifest.batches || []) {
-                for (const s of b.slugs || []) {
-                  state.batchBySlug[s] = b.batchId;
+            // Only fetch batches/manifest.json (59.5 KB) when queued items actually exist
+            if ((catalog.queuedCount || 0) > 0) {
+              const batchRes = await fetch('./batches/manifest.json').catch(() => null);
+              if (batchRes && batchRes.ok) {
+                const manifest = await batchRes.json();
+                for (const b of manifest.batches || []) {
+                  for (const s of b.slugs || []) {
+                    state.batchBySlug[s] = b.batchId;
+                  }
                 }
               }
             }
           } catch (err) {
-            $('resultSummary').textContent = `加载 catalog.json 失败：${err.message}`;
+            renderLoadError(err.message);
             return;
           }
 
+          syncFilterChips();
           updateCounts();
           renderCompareTray();
           renderGrid();
+        }
+
+        function bootstrap() {
+          initTheme();
+          loadShortlist();
+          hydrateStateFromUrlAndStorage();
+          wireEvents();
+          loadCatalogAndRender();
         }
 
         bootstrap();

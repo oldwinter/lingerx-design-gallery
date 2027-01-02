@@ -9,7 +9,7 @@
 - **在线可视化筛选画廊（GitHub Pages）**：https://oldwinter.github.io/lingerx-design-gallery/
 - **LingerX 产品事实源**：[LINGERX_BRIEF.md](./LINGERX_BRIEF.md)
 - **原版 134 份 DESIGN.md 总库**：[`design-mds/`](./design-mds/)
-- **43 批跨行业混排制作计划**：[`batches/manifest.json`](./batches/manifest.json)
+- **跨行业混排制作计划归档**：[`batches/manifest.json`](./batches/manifest.json)
 
 ![LingerX Design Gallery Preview](./gallery-preview.webp)
 
@@ -90,7 +90,7 @@
 | 71 | **Hugging Face** (`huggingface`) | `light` / `pill` | `#ffffff` `#000000` `#0b0f19` `#1e2939` `#5ee9b5` | Source Sans 3, IBM Plex Mono | PASS (0 err / 0 overflow) | [在线体验](https://oldwinter.github.io/lingerx-design-gallery/styles/huggingface/) · [DESIGN.md](./styles/huggingface/DESIGN.md) |
 | 72 | **IBM** (`ibm`) | `light` / `sharp` | `#ffffff` `#0f62fe` `#161616` `#262626` `#f4f4f4` | IBM Plex Sans, IBM Plex Mono | PASS (0 err / 0 overflow) | [在线体验](https://oldwinter.github.io/lingerx-design-gallery/styles/ibm/) · [DESIGN.md](./styles/ibm/DESIGN.md) |
 | 73 | **Intercom** (`intercom`) | `light` / `rounded` | `#f5f1ec` `#111111` `#ffffff` `#ff5600` `#000000` | Inter, JetBrains Mono | PASS (0 err / 0 overflow) | [在线体验](https://oldwinter.github.io/lingerx-design-gallery/styles/intercom/) · [DESIGN.md](./styles/intercom/DESIGN.md) |
-| 74 | **Jenkins** (`jenkins`) | `light` / `rounded` | `#ffffff` `#006cf6` `#e5f0fe` `#eceff3` `#212529` `#1077ad` | Georgia, system-ui | PASS (0 err / 0 overflow) | [在线体验](https://oldwinter.github.io/lingerx-design-gallery/styles/jenkins/) · [DESIGN.md](./styles/jenkins/DESIGN.md) |
+| 74 | **Jenkins** (`jenkins`) | `light` / `rounded` | `#ffffff` `#006cf6` `#e5f0fe` `#eceff3` `#212529` | Georgia, system-ui | PASS (0 err / 0 overflow) | [在线体验](https://oldwinter.github.io/lingerx-design-gallery/styles/jenkins/) · [DESIGN.md](./styles/jenkins/DESIGN.md) |
 | 75 | **Lamborghini** (`lamborghini`) | `dark` / `sharp` | `#000000` `#ffc000` `#ffffff` `#202020` `#7d7d7d` | Barlow Condensed, Chakra Petch | PASS (0 err / 0 overflow) | [在线体验](https://oldwinter.github.io/lingerx-design-gallery/styles/lamborghini/) · [DESIGN.md](./styles/lamborghini/DESIGN.md) |
 | 76 | **LangChain** (`langchain`) | `dark` / `pill` | `#030710` `#e5f4ff` `#7fc8ff` `#006ddd` `#f2faff` | Inter, JetBrains Mono | PASS (0 err / 0 overflow) | [在线体验](https://oldwinter.github.io/lingerx-design-gallery/styles/langchain/) · [DESIGN.md](./styles/langchain/DESIGN.md) |
 | 77 | **Loom** (`loom`) | `light` / `rounded` | `#ffffff` `#1868db` `#e9f2fe` `#4d8ced` `#f8eefe` | Plus Jakarta Sans, Inter | PASS (0 err / 0 overflow) | [在线体验](https://oldwinter.github.io/lingerx-design-gallery/styles/loom/) · [DESIGN.md](./styles/loom/DESIGN.md) |
@@ -156,19 +156,25 @@
 
 ```bash
 # 安装根目录共享工具链（vite / typescript / gsap / vite-plugin-singlefile / playwright / sharp）
-npm install
+npm ci
+
+# 类型检查全部 134 套 TypeScript 源码
+npm run typecheck
+
+# 全量校验画廊完整性、Schema/QA 契约、单文件门禁与全部风格 Vite 构建新鲜度
+npm run verify
 
 # 构建单套风格为自包含单文件 styles/<slug>/index.html
-node scripts/build-style.mjs <slug>
+npm run build:style -- <slug>
 
 # 无头 Chromium 自动化质检 + 生成 4 张高清 WebP 截图与 qa.json
-node scripts/qa-style.mjs <slug>
+npm run qa:style -- <slug>
+
+# 无头 Chromium 根目录画廊交互质检（传 --update-preview 可刷新 gallery-preview.webp）
+npm run qa:gallery
 
 # 重新扫描 134 份 DESIGN.md 与已完成成品，刷新 catalog.json 与本 README.md
-node scripts/rebuild-catalog.mjs
-
-# 重新生成剩余风格的 43 批跨行业/跨极性混排队列
-node scripts/generate-batches.mjs
+npm run catalog
 ```
 
 ## 仓库结构
@@ -179,9 +185,9 @@ lingerx-design-gallery/
 ├── catalog.json            # 全量 134 套元数据与构建/QA 状态索引（由 scripts/rebuild-catalog.mjs 生成）
 ├── LINGERX_BRIEF.md        # LingerX v0.13.0 唯一权威产品文案与 4 大交互组件验收规范
 ├── design-mds/<slug>/      # 全部 134 份原版 DESIGN.md（完整保留署名与协议头）
-├── styles/<slug>/          # 每套已完成落地页：index.html、DESIGN.md、REPORT.md、meta.json、qa.json、screenshots/*.webp、src/
-├── batches/manifest.json   # 43 批 × 3 套跨行业/跨明暗轮转排期清单
-└── scripts/                # 共享单文件打包、无头 Chromium 质检、目录索引与批次生成脚本
+├── styles/<slug>/          # 每套已完成落地页：index.html、DESIGN.md、meta.json、qa.json、screenshots/*.webp、src/（基线 5 套另含 REPORT.md）
+├── batches/manifest.json   # 历史 43 批 × 3 套跨行业/跨明暗轮转排期清单
+└── scripts/                # 共享单文件打包、无头 Chromium 质检、目录索引、批次生成与 CI 校验脚本
 ```
 
 ---

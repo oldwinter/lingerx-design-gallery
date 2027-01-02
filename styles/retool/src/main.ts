@@ -21,6 +21,10 @@ function initHeroCanvas(): void {
   let height = 0;
 
   const pauseBtn = document.getElementById('hero-pause-btn');
+  if (pauseBtn && paused) {
+    pauseBtn.classList.add('is-paused');
+    pauseBtn.setAttribute('aria-pressed', 'true');
+  }
   pauseBtn?.addEventListener('click', () => {
     paused = !paused;
     pauseBtn.classList.toggle('is-paused', paused);

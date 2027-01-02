@@ -303,7 +303,10 @@ function initBcPolyStrata(): void {
   };
 
   rows.forEach((row) => {
-    row.addEventListener('click', () => updateTier(row.dataset.polyTier || 'rtx12'));
+    const radio = row.querySelector<HTMLInputElement>('input[type="radio"]');
+    radio?.addEventListener('change', () => {
+      if (radio.checked) updateTier(row.dataset.polyTier || 'rtx12');
+    });
   });
   dflashInput?.addEventListener('change', () => updateTier(activeKey));
 
