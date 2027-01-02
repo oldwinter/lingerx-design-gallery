@@ -1,5 +1,6 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { mountCanvasLoop } from '@shared/motion';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -79,7 +80,6 @@ function initSignatureHero(): void {
   };
 
   resize();
-  window.addEventListener('resize', resize);
   const heroEl = document.getElementById('hero');
   heroEl?.addEventListener('pointermove', (e) => {
     const rect = canvas.getBoundingClientRect();
@@ -121,13 +121,9 @@ function initSignatureHero(): void {
       ctx.stroke();
       ctx.restore();
     }
-
-    if (!prefersReducedMotion) {
-      requestAnimationFrame(draw);
-    }
   };
 
-  draw(0);
+  mountCanvasLoop(canvas, ({ elapsedMs }) => draw(elapsedMs), { onResize: resize });
 }
 
 /* ==========================================================================
@@ -534,13 +530,9 @@ function initPolyStrata(): void {
     ctx.font = '400 10px "DM Mono", monospace';
     ctx.textAlign = 'left';
     ctx.fillText('BASINKV SPARSE ATTENTION CURVE (128K–256K)', 20, h - 8);
-
-    if (!prefersReducedMotion) {
-      requestAnimationFrame(drawRouter);
-    }
   };
 
-  drawRouter(0);
+  mountCanvasLoop(canvas, ({ elapsedMs }) => drawRouter(elapsedMs));
 }
 
 /* ==========================================================================
@@ -802,13 +794,9 @@ function initAirlock(): void {
       20,
       h - 14
     );
-
-    if (!prefersReducedMotion) {
-      requestAnimationFrame(drawAirlock);
-    }
   };
 
-  drawAirlock(0);
+  mountCanvasLoop(canvas, ({ elapsedMs }) => drawAirlock(elapsedMs));
 }
 
 /* ==========================================================================

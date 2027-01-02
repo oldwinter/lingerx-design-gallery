@@ -1,5 +1,6 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { manageInfiniteTween, mountCanvasLoop } from '@shared/motion';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -42,10 +43,9 @@ function initHeroCosmos(): void {
   }
 
   resize();
-  window.addEventListener('resize', resize);
 
   let tick = 0;
-  function render() {
+  function render(isStatic = true) {
     ctx!.clearRect(0, 0, width, height);
 
     // Subtle deep-space background vignette
@@ -130,13 +130,12 @@ function initHeroCosmos(): void {
     ctx!.lineTo(cx, cy + radius * 1.65);
     ctx!.stroke();
 
-    if (!prefersReduced) {
+    if (!isStatic) {
       tick += 1;
-      requestAnimationFrame(render);
     }
   }
 
-  render();
+  mountCanvasLoop(canvas, ({ isStatic }) => render(isStatic), { onResize: resize });
 }
 
 /* ─── 2. PolyStrata MoE + BasinKV Interactive Router ─── */
@@ -280,17 +279,25 @@ function initPolyStrata(): void {
     if (barWarmPct) barWarmPct.textContent = `${tier.warm}%`;
     if (barColdPct) barColdPct.textContent = `${tier.cold}%`;
 
-    gsap.to(animState, {
-      speed: targetSpeed,
-      hot: tier.hot,
-      warm: tier.warm,
-      cold: tier.cold,
-      duration: prefersReduced ? 0.01 : 0.55,
-      ease: 'power2.out',
-      onUpdate: () => {
-        if (speedEl) speedEl.textContent = animState.speed.toFixed(1);
-      },
-    });
+    if (prefersReduced) {
+      animState.speed = targetSpeed;
+      animState.hot = tier.hot;
+      animState.warm = tier.warm;
+      animState.cold = tier.cold;
+      if (speedEl) speedEl.textContent = animState.speed.toFixed(1);
+    } else {
+      gsap.to(animState, {
+        speed: targetSpeed,
+        hot: tier.hot,
+        warm: tier.warm,
+        cold: tier.cold,
+        duration: 0.55,
+        ease: 'power2.out',
+        onUpdate: () => {
+          if (speedEl) speedEl.textContent = animState.speed.toFixed(1);
+        },
+      });
+    }
   }
 
   buttons.forEach((btn) => {
@@ -320,9 +327,8 @@ function initPolyStrata(): void {
       ctx!.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
     resizePoly();
-    window.addEventListener('resize', resizePoly);
 
-    function drawPoly() {
+    function drawPoly(isStatic = true) {
       const w = canvas!.width / dpr;
       const h = canvas!.height / dpr;
       ctx!.clearRect(0, 0, w, h);
@@ -438,13 +444,12 @@ function initPolyStrata(): void {
       ctx!.fillText('128K', gx + gw * 0.5 - 12, h - 18);
       ctx!.fillText('256K', gx + gw - 28, h - 18);
 
-      if (!prefersReduced) {
+      if (!isStatic) {
         t += 1;
-        requestAnimationFrame(drawPoly);
       }
     }
 
-    drawPoly();
+    mountCanvasLoop(canvas, ({ isStatic }) => drawPoly(isStatic), { onResize: resizePoly });
   }
 }
 
@@ -504,10 +509,18 @@ function initAirlock(): void {
   let sceneIdx = 0;
   let airgapLocked = false;
 
-  if (!prefersReduced && pulseOut && pulseIn) {
-    gsap.to(pulseOut, { attr: { cx: 100 }, duration: 1.4, repeat: -1, ease: 'none' });
-    gsap.to(pulseIn, { attr: { cx: 20 }, duration: 1.4, repeat: -1, ease: 'none' });
-  }
+  const pulseOutTween = pulseOut
+    ? manageInfiniteTween(
+        pulseOut,
+        gsap.to(pulseOut, { attr: { cx: 100 }, duration: 1.4, repeat: -1, ease: 'none' })
+      )
+    : null;
+  const pulseInTween = pulseIn
+    ? manageInfiniteTween(
+        pulseIn,
+        gsap.to(pulseIn, { attr: { cx: 20 }, duration: 1.4, repeat: -1, ease: 'none' })
+      )
+    : null;
 
   function renderAirlock() {
     const s = AIRLOCK_SCENES[sceneIdx];
@@ -544,6 +557,8 @@ function initAirlock(): void {
       returnPath?.setAttribute('stroke', '#212327');
       pulseOut?.setAttribute('opacity', '0');
       pulseIn?.setAttribute('opacity', '0');
+      pulseOutTween?.setPaused(true);
+      pulseInTween?.setPaused(true);
       lockMark?.setAttribute('opacity', '1');
       if (auditBadge) {
         auditBadge.textContent = 'AIR-GAP 0 B LOCKED';
@@ -567,6 +582,8 @@ function initAirlock(): void {
       returnPath?.setAttribute('stroke', '#a0c3ec');
       pulseOut?.setAttribute('opacity', '1');
       pulseIn?.setAttribute('opacity', '1');
+      pulseOutTween?.setPaused(false);
+      pulseInTween?.setPaused(false);
       lockMark?.setAttribute('opacity', '0');
       if (auditBadge) {
         auditBadge.textContent = 'HYBRID REDACTED';

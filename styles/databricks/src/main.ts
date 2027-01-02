@@ -1,5 +1,6 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { mountCanvasLoop } from '@shared/motion';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -144,7 +145,7 @@ function initHeroStrataCanvas(): void {
     ctx!.restore();
   }
 
-  function render(): void {
+  function render(isStatic = true): void {
     ctx!.clearRect(0, 0, width, height);
 
     // Subtle architectural dot grid
@@ -203,15 +204,13 @@ function initHeroStrataCanvas(): void {
     ctx!.font = '500 14px "DM Mono", monospace';
     ctx!.fillText('0 B · LOCAL', width - 138, 52);
 
-    if (!prefersReducedMotion) {
+    if (!isStatic) {
       t += 0.018;
-      requestAnimationFrame(render);
     }
   }
 
   resize();
-  window.addEventListener('resize', resize);
-  render();
+  mountCanvasLoop(canvas, ({ isStatic }) => render(isStatic), { onResize: resize });
 }
 
 /* ---------- 3. PolyStrata MoE + BasinKV Interactive Router (#polystrata) ---------- */
@@ -428,7 +427,7 @@ function initPolyStrataSection(): void {
     ctx!.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
 
-  function draw(): void {
+  function draw(isStatic = true): void {
     ctx!.clearRect(0, 0, w, h);
 
     // Top Half: 16 MoE Expert Slots across 3 Strata Rows
@@ -541,15 +540,13 @@ function initPolyStrataSection(): void {
     ctx!.textAlign = 'right';
     ctx!.fillText('256K', chartRight, chartBottom + 16);
 
-    if (!prefersReducedMotion) {
+    if (!isStatic) {
       phase += 0.025;
-      requestAnimationFrame(draw);
     }
   }
 
   resize();
-  window.addEventListener('resize', resize);
-  draw();
+  mountCanvasLoop(canvas, ({ isStatic }) => draw(isStatic), { onResize: resize });
 }
 
 /* ---------- 4. Privacy Airlock Sandbox & Air-Gap 0 B Hard Lock (#airlock) ---------- */

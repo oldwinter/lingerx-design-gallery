@@ -1,5 +1,6 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { mountCanvasLoop } from '@shared/motion';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -114,7 +115,6 @@ function initHeroCanvas() {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   };
   resize();
-  window.addEventListener('resize', resize);
 
   const nodes = [
     { rx: 0.14, ry: 0.28, label: 'PolyStrata', sub: '125B MoE', color: '#00db75' },
@@ -134,7 +134,7 @@ function initHeroCanvas() {
   ];
 
   let t = 0;
-  const draw = () => {
+  const draw = (isStatic = true) => {
     ctx.clearRect(0, 0, width, height);
 
     // Subtle engineering grid
@@ -223,13 +223,12 @@ function initHeroCanvas() {
       ctx.fillText(n.sub, x, y + 50);
     });
 
-    if (!prefersReducedMotion) {
+    if (!isStatic) {
       t += 1;
-      requestAnimationFrame(draw);
     }
   };
 
-  draw();
+  mountCanvasLoop(heroCanvas, ({ isStatic }) => draw(isStatic), { onResize: resize });
 }
 initHeroCanvas();
 
@@ -411,7 +410,6 @@ function initPolyCanvas() {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   };
   resize();
-  window.addEventListener('resize', resize);
 
   let tick = 0;
   const experts = Array.from({ length: 18 }, (_, i) => ({
@@ -419,7 +417,7 @@ function initPolyCanvas() {
     phase: i * 0.65,
   }));
 
-  const render = () => {
+  const render = (isStatic = true) => {
     const tier = polyTiers[activeTierKey];
     const boost = activeTierKey === '24gb' && dflashEnabled ? 1.7 : 1.0;
     const speed = tier.speedScale * boost;
@@ -531,12 +529,11 @@ function initPolyCanvas() {
     ctx.textAlign = 'right';
     ctx.fillText(`BasinKV 稳态显存 (${tier.kvSave})`, chartRight, chartBottom - 14);
 
-    if (!prefersReducedMotion) {
+    if (!isStatic) {
       tick += 1;
-      requestAnimationFrame(render);
     }
   };
-  render();
+  mountCanvasLoop(canvas, ({ isStatic }) => render(isStatic), { onResize: resize });
 }
 initPolyCanvas();
 renderPolyTier();

@@ -1,6 +1,7 @@
 import './styles.css';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { mountCanvasLoop } from '@shared/motion';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -77,7 +78,6 @@ function initHeroCanvas() {
   };
 
   resize();
-  window.addEventListener('resize', resize);
 
   const drawFrame = (t: number) => {
     ctx.clearRect(0, 0, width, height);
@@ -135,13 +135,9 @@ function initHeroCanvas() {
       ctx.arc(n.x, n.y, n.r * pulse, 0, Math.PI * 2);
       ctx.fill();
     }
-
-    if (!prefersReducedMotion) {
-      requestAnimationFrame(drawFrame);
-    }
   };
 
-  requestAnimationFrame(drawFrame);
+  mountCanvasLoop(canvas, ({ elapsedMs }) => drawFrame(elapsedMs), { onResize: resize });
 }
 initHeroCanvas();
 
@@ -395,7 +391,6 @@ function initPolyCanvas() {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   };
   resize();
-  window.addEventListener('resize', resize);
 
   const render = (time: number) => {
     const t = prefersReducedMotion ? 0 : time * 0.001;
@@ -465,12 +460,8 @@ function initPolyCanvas() {
     ctx.fillStyle = '#fa6e39';
     ctx.font = '600 10px "Source Code Pro", monospace';
     ctx.fillText(`BASINKV SPARSE KV CURVE · ${currentTier === '24gb' || currentTier === 'm5' ? '256K' : '128K'}`, 22, h - 6);
-
-    if (!prefersReducedMotion) {
-      requestAnimationFrame(render);
-    }
   };
-  requestAnimationFrame(render);
+  mountCanvasLoop(canvas, ({ elapsedMs }) => render(elapsedMs), { onResize: resize });
 }
 initPolyCanvas();
 

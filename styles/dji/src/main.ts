@@ -1,5 +1,6 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { mountCanvasLoop } from '@shared/motion';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -81,10 +82,9 @@ function initHeroGimbalCanvas(): void {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   };
   resize();
-  window.addEventListener('resize', resize);
 
   let t = 0;
-  const draw = () => {
+  const draw = (isStatic = true) => {
     const w = canvas.clientWidth || 1200;
     const h = canvas.clientHeight || 600;
     ctx.clearRect(0, 0, w, h);
@@ -173,10 +173,11 @@ function initHeroGimbalCanvas(): void {
       ctx.fill();
     }
 
-    t++;
-    if (!prefersReducedMotion) requestAnimationFrame(draw);
+    if (!isStatic) {
+      t++;
+    }
   };
-  draw();
+  mountCanvasLoop(canvas, ({ isStatic }) => draw(isStatic), { onResize: resize });
 }
 initHeroGimbalCanvas();
 
@@ -356,10 +357,9 @@ function initDjiPolyCanvas(): void {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   };
   resize();
-  window.addEventListener('resize', resize);
 
   let frame = 0;
-  const draw = () => {
+  const draw = (isStatic = true) => {
     const w = canvas.clientWidth || 600;
     const h = canvas.clientHeight || 310;
     ctx.clearRect(0, 0, w, h);
@@ -456,10 +456,11 @@ function initDjiPolyCanvas(): void {
       ctx.fillText(`BasinKV Sparse Curve · ${tier.kv}`, pad, 22);
     }
 
-    frame++;
-    if (!prefersReducedMotion) requestAnimationFrame(draw);
+    if (!isStatic) {
+      frame++;
+    }
   };
-  draw();
+  mountCanvasLoop(canvas, ({ isStatic }) => draw(isStatic), { onResize: resize });
 }
 applyDjiTier('gpu8');
 initDjiPolyCanvas();

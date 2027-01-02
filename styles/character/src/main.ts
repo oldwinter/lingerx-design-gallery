@@ -1,5 +1,6 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { mountCanvasLoop } from '@shared/motion';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -44,7 +45,7 @@ function initHeroCanvas() {
     ctx!.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
 
-  function render() {
+  function render(isStatic = true) {
     if (!ctx) return;
     ctx.clearRect(0, 0, width, height);
 
@@ -140,15 +141,13 @@ function initHeroCanvas() {
       ctx.fillText(p.label, p.px, p.py);
     }
 
-    if (!prefersReduced) {
+    if (!isStatic) {
       t += 0.016;
-      requestAnimationFrame(render);
     }
   }
 
   resize();
-  window.addEventListener('resize', resize);
-  render();
+  mountCanvasLoop(canvas, ({ isStatic }) => render(isStatic), { onResize: resize });
 }
 
 /* --------------------------------------------------------------------------
@@ -324,7 +323,7 @@ function initPolyStrata() {
     const ctx = canvas.getContext('2d');
     if (ctx) {
       let frame = 0;
-      const drawPoly = () => {
+      const drawPoly = (isStatic = true) => {
         const rect = canvas.getBoundingClientRect();
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
         const w = Math.max(260, rect.width);
@@ -398,12 +397,11 @@ function initPolyStrata() {
         }
         ctx.stroke();
 
-        if (!prefersReduced) {
+        if (!isStatic) {
           frame += 1;
-          requestAnimationFrame(drawPoly);
         }
       };
-      drawPoly();
+      mountCanvasLoop(canvas, ({ isStatic }) => drawPoly(isStatic));
     }
   }
 
@@ -654,7 +652,7 @@ function initSparkleCanvas() {
     ctx!.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
 
-  function draw() {
+  function draw(isStatic = true) {
     if (!ctx) return;
     ctx.clearRect(0, 0, w, h);
     for (const s of sparkles) {
@@ -674,15 +672,13 @@ function initSparkleCanvas() {
       ctx.quadraticCurveTo(px, py, px, py - s.r * 1.6);
       ctx.fill();
     }
-    if (!prefersReduced) {
+    if (!isStatic) {
       tick += 1;
-      requestAnimationFrame(draw);
     }
   }
 
   resize();
-  window.addEventListener('resize', resize);
-  draw();
+  mountCanvasLoop(canvas, ({ isStatic }) => draw(isStatic), { onResize: resize });
 }
 
 /* --------------------------------------------------------------------------

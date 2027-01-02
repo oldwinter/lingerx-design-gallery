@@ -1,15 +1,27 @@
 #!/usr/bin/env node
 import { execFileSync } from 'node:child_process';
+import crypto from 'node:crypto';
 import fs from 'node:fs/promises';
+import os from 'node:os';
 import path from 'node:path';
 import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
+import sharp from 'sharp';
 import {
   auditBuiltHtml,
-  compileStyle,
   isDirectRun,
   normalizeLf,
+  runStyleWorkerPool,
 } from './build-style.mjs';
+import {
+  MANIFEST_ABS_PATH,
+  MANIFEST_REL_PATH,
+  SHOT_KEYS,
+  THUMB_RECIPE,
+  THUMB_SPECS,
+  getSourceRelPath,
+  getThumbRelPath,
+} from './generate-thumbnails.mjs';
 import { CATEGORY_MAP, DISPLAY_TITLE_OVERRIDES } from './rebuild-catalog.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -35,6 +47,18 @@ const PINNED_ED25519 = 'a567f3d300e29dcfae274629069c93f36d3f33f96fb941ef67596518
 
 function compareCodePoint(a, b) {
   return a < b ? -1 : a > b ? 1 : 0;
+}
+
+async function runPool(items, concurrency, worker) {
+  const limit = Math.max(1, Math.min(concurrency, items.length || 1));
+  let idx = 0;
+  const runners = Array.from({ length: limit }, async () => {
+    while (idx < items.length) {
+      const current = items[idx++];
+      await worker(current);
+    }
+  });
+  await Promise.all(runners);
 }
 
 async function isNonEmptyFile(relPath) {
@@ -197,18 +221,39 @@ async function verifyStyleSourceGuards(slug, errors) {
   }
 
   // Guard against ScrollTrigger gsap.from(..., { opacity: 0 }) trapping cards invisible
+  // and verify animated canvases / infinite GSAP tweens use @shared/motion lifecycle hooks
   const tsFiles = await collectFiles(srcDir, '.ts');
+  let styleHasCanvas = false;
+  let styleUsesSharedMotion = false;
   for (const f of tsFiles) {
+    if (path.basename(f) === 'vite.config.ts') continue;
     const src = await fs.readFile(f, 'utf8');
+    const rel = path.relative(REPO_ROOT, f).replace(/\\/g, '/');
+    if (src.includes('@shared/motion')) styleUsesSharedMotion = true;
+    if (src.includes('.getContext(')) styleHasCanvas = true;
+
     // Inspect each gsap.from(...) call body up to its closing brace
     const calls = [...src.matchAll(/gsap\.from\([^,]+,\s*\{([\s\S]*?)\}\s*\)/g)];
     for (const m of calls) {
       const body = m[1];
       if (/scrollTrigger\s*:/.test(body) && /\bopacity\s*:\s*0(?:\s*,|\s*$|\s*\})/m.test(body)) {
-        errors.push(`${slug}: ${path.relative(REPO_ROOT, f).replace(/\\/g, '/')} uses gsap.from(..., { opacity: 0, scrollTrigger }) — use opacity >= 0.9 to avoid stuck invisible elements`);
+        errors.push(`${slug}: ${rel} uses gsap.from(..., { opacity: 0, scrollTrigger }) — use opacity >= 0.9 to avoid stuck invisible elements`);
         break;
       }
     }
+
+    // Disallow unmanaged infinite GSAP tweens (must use manageInfiniteTween from @shared/motion)
+    if (/\brepeat\s*:\s*-1\b/.test(src) && !src.includes('manageInfiniteTween')) {
+      errors.push(`${slug}: ${rel} uses GSAP repeat: -1 without manageInfiniteTween from @shared/motion`);
+    }
+
+    // Disallow raw continuous RAF loops in canvas files (must use mountCanvasLoop from @shared/motion)
+    if (src.includes('.getContext(') && /\brequestAnimationFrame\s*\(\s*[A-Za-z_$][\w$]*\s*\)/.test(src)) {
+      errors.push(`${slug}: ${rel} uses raw requestAnimationFrame loop in a canvas module — use mountCanvasLoop from @shared/motion`);
+    }
+  }
+  if (styleHasCanvas && !styleUsesSharedMotion) {
+    errors.push(`${slug}: canvas module does not import @shared/motion offscreen/reduced-motion lifecycle hooks`);
   }
 }
 
@@ -363,6 +408,12 @@ async function verifyCatalogAndAssets(errors) {
       } else if (!(await isValidWebp(actualShot))) {
         errors.push(`${slug}: invalid or missing WebP screenshot ${actualShot}`);
       }
+
+      const expectedThumb = getThumbRelPath(slug, key);
+      const actualThumb = item.thumbs?.[key];
+      if (actualThumb !== expectedThumb) {
+        errors.push(`${slug}: catalog thumbs.${key}="${actualThumb}" (expected "${expectedThumb}")`);
+      }
     }
 
     const requiredFiles = [
@@ -485,29 +536,103 @@ async function verifyCatalogAndAssets(errors) {
   return {
     totalCount: catalog.totalCount,
     readyCount: catalog.readyCount,
+    readySlugs: readyItems.map((i) => i.slug),
     buildSlugs,
   };
 }
 
-async function verifyStyleBuilds(slugs, errors) {
-  let builtCount = 0;
-  for (const slug of slugs) {
-    try {
-      const { html: builtHtml } = await compileStyle(slug, { logLevel: 'error' });
-      const committedHtml = normalizeLf(
-        await fs.readFile(path.join(STYLES_DIR, slug, 'index.html'), 'utf8')
-      );
-      if (builtHtml !== committedHtml) {
-        errors.push(
-          `${slug}: committed styles/${slug}/index.html is stale relative to styles/${slug}/src/ (run npm run build:style -- ${slug})`
-        );
-      }
-      builtCount++;
-    } catch (err) {
-      errors.push(`${slug}: Vite build failed (${err.message})`);
+async function verifyThumbnails(readySlugs, errors) {
+  let manifest;
+  try {
+    manifest = JSON.parse(await fs.readFile(MANIFEST_ABS_PATH, 'utf8'));
+  } catch (err) {
+    errors.push(`${MANIFEST_REL_PATH} missing or invalid JSON (${err.message}); run node scripts/generate-thumbnails.mjs`);
+    return 0;
+  }
+
+  if (manifest.recipe !== THUMB_RECIPE) {
+    errors.push(
+      `${MANIFEST_REL_PATH} recipe="${manifest.recipe}" != "${THUMB_RECIPE}" (run node scripts/generate-thumbnails.mjs --force)`
+    );
+  }
+
+  const entries = manifest.entries && typeof manifest.entries === 'object' ? manifest.entries : {};
+  const expectedKeys = new Set();
+  const jobs = [];
+  for (const slug of readySlugs) {
+    for (const key of SHOT_KEYS) {
+      const srcRel = getSourceRelPath(slug, key);
+      expectedKeys.add(srcRel);
+      jobs.push({ slug, key, srcRel, thumbRel: getThumbRelPath(slug, key) });
     }
   }
-  await fs.rmdir(path.join(REPO_ROOT, 'tmp')).catch(() => {});
+
+  for (const existingKey of Object.keys(entries)) {
+    if (!expectedKeys.has(existingKey)) {
+      errors.push(`${MANIFEST_REL_PATH} has orphaned thumbnail entry "${existingKey}"`);
+    }
+  }
+
+  const concurrency = Math.min(4, Math.max(2, os.availableParallelism ? os.availableParallelism() : 4));
+  let verifiedCount = 0;
+  await runPool(jobs, concurrency, async ({ slug, key, srcRel, thumbRel }) => {
+    const entry = entries[srcRel];
+    if (!entry) {
+      errors.push(`${slug}: missing thumbnail manifest entry for ${srcRel} (run node scripts/generate-thumbnails.mjs)`);
+      return;
+    }
+    if (entry.thumb !== thumbRel) {
+      errors.push(`${slug}: manifest thumb="${entry.thumb}" != "${thumbRel}"`);
+      return;
+    }
+    if (!(await isValidWebp(thumbRel))) {
+      errors.push(`${slug}: missing or invalid RIFF/WEBP thumbnail ${thumbRel}`);
+      return;
+    }
+    const srcAbs = path.join(REPO_ROOT, srcRel);
+    const thumbAbs = path.join(REPO_ROOT, thumbRel);
+    const [srcBuf, thumbBuf] = await Promise.all([fs.readFile(srcAbs), fs.readFile(thumbAbs)]);
+    if (thumbBuf.length === 0 || thumbBuf.length >= srcBuf.length) {
+      errors.push(
+        `${slug}: thumbnail ${thumbRel} (${thumbBuf.length} B) must be smaller than source (${srcBuf.length} B)`
+      );
+    }
+    const actualSrcSha = crypto.createHash('sha256').update(srcBuf).digest('hex');
+    if (actualSrcSha !== entry.srcSha256) {
+      errors.push(`${slug}: thumbnail ${thumbRel} is stale relative to ${srcRel} (run node scripts/generate-thumbnails.mjs)`);
+    }
+    const actualThumbSha = crypto.createHash('sha256').update(thumbBuf).digest('hex');
+    if (actualThumbSha !== entry.thumbSha256) {
+      errors.push(`${slug}: thumbnail ${thumbRel} checksum drifted from ${MANIFEST_REL_PATH}`);
+    }
+    const spec = THUMB_SPECS[key];
+    const meta = await sharp(thumbBuf).metadata();
+    if (meta.format !== 'webp' || meta.width !== spec.width || meta.height !== spec.height) {
+      errors.push(
+        `${slug}: thumbnail ${thumbRel} metadata ${meta.format} ${meta.width}x${meta.height} != webp ${spec.width}x${spec.height}`
+      );
+    }
+    verifiedCount++;
+  });
+  return verifiedCount;
+}
+
+async function verifyStyleBuilds(slugs, errors) {
+  const results = await runStyleWorkerPool(slugs, { mode: 'verify' });
+  let builtCount = 0;
+  for (const res of results) {
+    if (!res) continue;
+    if (!res.ok) {
+      errors.push(`${res.slug}: Vite build failed (${res.error})`);
+      continue;
+    }
+    if (!res.match) {
+      errors.push(
+        `${res.slug}: committed styles/${res.slug}/index.html is stale relative to styles/${res.slug}/src/ (run npm run build:style -- ${res.slug})`
+      );
+    }
+    builtCount++;
+  }
   return builtCount;
 }
 
@@ -517,7 +642,8 @@ export async function verifyRepo() {
 
   await verifyScriptsSyntax(errors);
   await verifyRootGallery(errors);
-  const { totalCount, readyCount, buildSlugs } = await verifyCatalogAndAssets(errors);
+  const { totalCount, readyCount, readySlugs, buildSlugs } = await verifyCatalogAndAssets(errors);
+  const thumbCount = await verifyThumbnails(readySlugs, errors);
   const builtCount = await verifyStyleBuilds(buildSlugs, errors);
 
   const elapsedSec = ((Date.now() - startedAt) / 1000).toFixed(1);
@@ -530,7 +656,7 @@ export async function verifyRepo() {
   }
 
   console.log(
-    `[verify] OK: scripts syntax, root index.html, catalog.json & README (${readyCount}/${totalCount} ready), WebP & QA parity, ${builtCount} fresh singlefile builds in ${elapsedSec}s`
+    `[verify] OK: scripts syntax, root index.html, catalog.json & README (${readyCount}/${totalCount} ready), ${thumbCount} WebP thumbnails & QA parity, ${builtCount} fresh singlefile builds in ${elapsedSec}s`
   );
 }
 

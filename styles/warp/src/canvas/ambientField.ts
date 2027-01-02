@@ -1,3 +1,5 @@
+import { mountCanvasLoop } from '@shared/motion';
+
 /**
  * Ambient Warm-Charcoal Film Micro-Particles & Cursor Precision Studio Light
  * Strictly adheres to Warp DESIGN.md: zero neon, zero chromatic glow,
@@ -7,11 +9,9 @@ export function initAmbientField(canvas: HTMLCanvasElement): () => void {
   const ctx = canvas.getContext('2d');
   if (!ctx) return () => {};
 
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let width = 0;
   let height = 0;
   let dpr = 1;
-  let rafId = 0;
 
   const pointer = { x: -9999, y: -9999, active: false };
 
@@ -58,15 +58,12 @@ export function initAmbientField(canvas: HTMLCanvasElement): () => void {
   };
 
   resize();
-  window.addEventListener('resize', resize, { passive: true });
-  window.addEventListener('pointermove', onPointerMove, { passive: true });
-  window.addEventListener('pointerleave', onPointerLeave, { passive: true });
 
-  const renderFrame = (time: number) => {
+  const renderFrame = (time: number, isStatic: boolean) => {
     ctx.clearRect(0, 0, width, height);
 
     // Whisper-soft warm studio pointer lamp (strictly monochrome warm parchment, max 4.5% alpha)
-    if (pointer.active && !reducedMotion) {
+    if (pointer.active && !isStatic) {
       const grad = ctx.createRadialGradient(
         pointer.x,
         pointer.y,
@@ -94,7 +91,7 @@ export function initAmbientField(canvas: HTMLCanvasElement): () => void {
 
     // Microscopic warm ivory dust motes
     for (const m of motes) {
-      if (!reducedMotion) {
+      if (!isStatic) {
         m.x += m.vx;
         m.y += m.vy;
         if (m.y < -8) m.y = height + 8;
@@ -102,7 +99,7 @@ export function initAmbientField(canvas: HTMLCanvasElement): () => void {
         if (m.x > width + 8) m.x = -8;
       }
 
-      const flicker = reducedMotion
+      const flicker = isStatic
         ? m.alpha
         : m.alpha * (0.7 + 0.3 * Math.sin(time * 0.0012 + m.phase));
 
@@ -111,18 +108,24 @@ export function initAmbientField(canvas: HTMLCanvasElement): () => void {
       ctx.fillStyle = `rgba(247, 245, 240, ${flicker.toFixed(3)})`;
       ctx.fill();
     }
-
-    if (!reducedMotion) {
-      rafId = requestAnimationFrame(renderFrame);
-    }
   };
 
-  rafId = requestAnimationFrame(renderFrame);
+  const ambientLoop = mountCanvasLoop(
+    canvas,
+    ({ elapsedMs, isStatic }) => renderFrame(elapsedMs, isStatic),
+    { onResize: resize, observeViewport: false, interactiveRoot: false }
+  );
+
+  const guardedPointerMove = (e: PointerEvent) => {
+    if (!ambientLoop.isRunning()) return;
+    onPointerMove(e);
+  };
+  window.addEventListener('pointermove', guardedPointerMove, { passive: true });
+  window.addEventListener('pointerleave', onPointerLeave, { passive: true });
 
   return () => {
-    cancelAnimationFrame(rafId);
-    window.removeEventListener('resize', resize);
-    window.removeEventListener('pointermove', onPointerMove);
+    ambientLoop.destroy();
+    window.removeEventListener('pointermove', guardedPointerMove);
     window.removeEventListener('pointerleave', onPointerLeave);
   };
 }

@@ -1,5 +1,6 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { mountCanvasLoop } from '@shared/motion';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -81,10 +82,9 @@ function initHeroCanvas() {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   };
   resize();
-  window.addEventListener('resize', resize);
 
   let t = 0;
-  const draw = () => {
+  const draw = (isStatic = true) => {
     ctx.clearRect(0, 0, w, h);
 
     // Subtle cool-gray grid
@@ -146,12 +146,11 @@ function initHeroCanvas() {
       ctx.fill();
     }
 
-    if (!prefersReducedMotion) {
+    if (!isStatic) {
       t += 1;
-      requestAnimationFrame(draw);
     }
   };
-  draw();
+  mountCanvasLoop(canvas, ({ isStatic }) => draw(isStatic), { onResize: resize });
 }
 initHeroCanvas();
 
@@ -314,10 +313,9 @@ function initMdPolyCanvas() {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   };
   resize();
-  window.addEventListener('resize', resize);
 
   let tick = 0;
-  const draw = () => {
+  const draw = (isStatic = true) => {
     const t = mdPolyTiers[activeMdTier];
     const mult = activeMdTier === '24gb' && mdDflash ? 1.8 : 1.0;
     const speed = t.speed * mult;
@@ -411,12 +409,11 @@ function initMdPolyCanvas() {
     ctx.fillStyle = '#197e25';
     ctx.fillText(`BasinKV 稳态 (${t.save})`, cRight, cBot - 12);
 
-    if (!prefersReducedMotion) {
+    if (!isStatic) {
       tick += 1;
-      requestAnimationFrame(draw);
     }
   };
-  draw();
+  mountCanvasLoop(canvas, ({ isStatic }) => draw(isStatic), { onResize: resize });
 }
 initMdPolyCanvas();
 renderMdPoly();

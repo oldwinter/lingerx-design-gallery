@@ -1,5 +1,6 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { mountCanvasLoop } from '@shared/motion';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -91,13 +92,9 @@ function initNetlifyHeroCanvas() {
       }
       ctx.stroke();
     }
-
-    if (!prefersReducedMotion) {
-      requestAnimationFrame(render);
-    }
   }
 
-  render(0);
+  mountCanvasLoop(canvas, ({ elapsedMs }) => render(elapsedMs));
 }
 
 /* -------------------------------------------------------------------------- */
@@ -368,13 +365,9 @@ function initNetlifyPolyStrata() {
       else ctx.lineTo(x, y);
     }
     ctx.stroke();
-
-    if (!prefersReducedMotion) {
-      requestAnimationFrame(render);
-    }
   }
 
-  render(0);
+  mountCanvasLoop(canvas, ({ elapsedMs }) => render(elapsedMs));
 }
 
 /* -------------------------------------------------------------------------- */

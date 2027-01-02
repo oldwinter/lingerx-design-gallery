@@ -1,6 +1,7 @@
 import './styles.css';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { mountCanvasLoop } from '@shared/motion';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -31,7 +32,6 @@ function initAppleHeroCanvas(): void {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   };
   resize();
-  window.addEventListener('resize', resize, { passive: true });
 
   canvas.addEventListener('pointermove', (e) => {
     const r = canvas.getBoundingClientRect();
@@ -41,7 +41,7 @@ function initAppleHeroCanvas(): void {
     targetMx = 0.5;
   });
 
-  const render = () => {
+  const render = (isStatic = true) => {
     mx += (targetMx - mx) * 0.08;
     ctx.clearRect(0, 0, w, h);
 
@@ -166,12 +166,11 @@ function initAppleHeroCanvas(): void {
     }
     ctx.textAlign = 'left';
 
-    if (!prefersReduced()) {
+    if (!isStatic) {
       t += 0.016;
-      requestAnimationFrame(render);
     }
   };
-  render();
+  mountCanvasLoop(canvas, ({ isStatic }) => render(isStatic), { onResize: resize });
 }
 
 /* -------------------------------------------------------------------------- */
@@ -322,9 +321,8 @@ function initApPolyStrata(): void {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   };
   resize();
-  window.addEventListener('resize', resize, { passive: true });
 
-  const draw = () => {
+  const draw = (isStatic = true) => {
     const cfg = AP_TIERS[activeId] || AP_TIERS.rtx12;
     ctx.clearRect(0, 0, w, h);
 
@@ -389,12 +387,11 @@ function initApPolyStrata(): void {
     }
     ctx.stroke();
 
-    if (!prefersReduced()) {
+    if (!isStatic) {
       animT += 0.018;
-      requestAnimationFrame(draw);
     }
   };
-  draw();
+  mountCanvasLoop(canvas, ({ isStatic }) => draw(isStatic), { onResize: resize });
 }
 
 /* -------------------------------------------------------------------------- */

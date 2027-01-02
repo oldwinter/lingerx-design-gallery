@@ -1,11 +1,11 @@
+import { createVisibleInterval, mountCanvasLoop } from '@shared/motion';
+
 export function initHeroCanvas(): void {
   const canvas = document.getElementById('hero-canvas') as HTMLCanvasElement | null;
   if (!canvas) return;
 
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
-
-  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   let width = 0;
   let height = 0;
@@ -26,16 +26,6 @@ export function initHeroCanvas(): void {
   };
 
   resize();
-  window.addEventListener('resize', resize, { passive: true });
-
-  window.addEventListener(
-    'pointermove',
-    (ev) => {
-      targetX = ev.clientX / Math.max(1, window.innerWidth);
-      targetY = Math.min(1, ev.clientY / Math.max(1, height));
-    },
-    { passive: true },
-  );
 
   interface TelemetryPulse {
     x: number;
@@ -66,10 +56,12 @@ export function initHeroCanvas(): void {
     );
   };
 
-  const drawFrame = (timeMs: number) => {
+  const drawFrame = (timeMs: number, isStatic: boolean) => {
     const t = timeMs * 0.001;
-    pointerX += (targetX - pointerX) * 0.05;
-    pointerY += (targetY - pointerY) * 0.05;
+    if (!isStatic) {
+      pointerX += (targetX - pointerX) * 0.05;
+      pointerY += (targetY - pointerY) * 0.05;
+    }
 
     ctx.clearRect(0, 0, width, height);
 
@@ -140,7 +132,7 @@ export function initHeroCanvas(): void {
 
     // 4. Streaming Token & Ed25519 Verification Nodes along the waveforms
     for (const p of pulses) {
-      if (!prefersReduced) {
+      if (!isStatic) {
         p.x = (p.x + p.speed) % 1;
       }
       const px = p.x * width;
@@ -156,26 +148,40 @@ export function initHeroCanvas(): void {
       ctx.fillStyle = p.isGreen ? '#149e61' : '#7132f5';
       ctx.fill();
     }
-
-    if (!prefersReduced) {
-      requestAnimationFrame(drawFrame);
-    }
   };
 
-  drawFrame(0);
+  const heroLoop = mountCanvasLoop(
+    canvas,
+    ({ elapsedMs, isStatic }) => drawFrame(elapsedMs, isStatic),
+    { onResize: resize }
+  );
+
+  window.addEventListener(
+    'pointermove',
+    (ev) => {
+      if (!heroLoop.isRunning()) return;
+      targetX = ev.clientX / Math.max(1, window.innerWidth);
+      targetY = Math.min(1, ev.clientY / Math.max(1, height));
+    },
+    { passive: true },
+  );
 
   // Animate the live Hero Telemetry Sparkline readout subtly (anchored on 399 tok/s DFlash2 Peak)
   const liveTpsEl = document.getElementById('hero-live-tps');
   const sparkDot = document.getElementById('hero-spark-dot');
-  if (liveTpsEl && !prefersReduced) {
+  if (liveTpsEl) {
     const seq = [399, 399, 398, 399, 396, 399];
     let idx = 0;
-    window.setInterval(() => {
-      idx = (idx + 1) % seq.length;
-      liveTpsEl.textContent = String(seq[idx]);
-      if (sparkDot) {
-        sparkDot.setAttribute('cy', String(11 + (399 - seq[idx]) * 1.4));
-      }
-    }, 2400);
+    createVisibleInterval(
+      canvas,
+      () => {
+        idx = (idx + 1) % seq.length;
+        liveTpsEl.textContent = String(seq[idx]);
+        if (sparkDot) {
+          sparkDot.setAttribute('cy', String(11 + (399 - seq[idx]) * 1.4));
+        }
+      },
+      2400
+    );
   }
 }

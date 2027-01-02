@@ -1,3 +1,4 @@
+import { mountCanvasLoop } from '@shared/motion';
 import gsap from 'gsap';
 import { POLYSTRATA_TIERS, type PolyStrataTier } from '../data/content';
 
@@ -18,9 +19,7 @@ export function initPolyStrataDemo(): void {
 
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let activeTier: PolyStrataTier = POLYSTRATA_TIERS[0];
-  let animTime = 0;
-  let rafId = 0;
-  let isVisible = true;
+  let redrawPoly: (() => void) | null = null;
 
   const packets: Packet[] = Array.from({ length: 16 }, (_, i) => ({
     lane: (i % 3) as 0 | 1 | 2,
@@ -152,6 +151,7 @@ export function initPolyStrataDemo(): void {
     });
 
     updateSvgChart(tier);
+    redrawPoly?.();
   };
 
   tabsEl.addEventListener('click', (e) => {
@@ -174,7 +174,7 @@ export function initPolyStrataDemo(): void {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   };
 
-  const drawCanvas = (t: number) => {
+  const drawCanvas = (t: number, isStatic: boolean) => {
     ctx.clearRect(0, 0, cw, ch);
 
     // Subtle dark architectural grid
@@ -302,7 +302,7 @@ export function initPolyStrataDemo(): void {
     for (const p of packets) {
       const tr = tiers[p.lane];
       if (tr.pct <= 0) continue;
-      if (!prefersReduced) {
+      if (!isStatic) {
         p.progress = (p.progress + p.speed * speedFactor) % 1;
       }
 
@@ -333,37 +333,11 @@ export function initPolyStrataDemo(): void {
     }
   };
 
-  const loop = () => {
-    if (!isVisible) return;
-    animTime += 0.016;
-    drawCanvas(animTime);
-    rafId = requestAnimationFrame(loop);
-  };
-
   applyTier(POLYSTRATA_TIERS[0]);
-  resizeCanvas();
-  drawCanvas(0.5);
-
-  if (!prefersReduced) {
-    const io = new IntersectionObserver(
-      (entries) => {
-        isVisible = entries[0]?.isIntersecting ?? true;
-        if (isVisible) {
-          cancelAnimationFrame(rafId);
-          rafId = requestAnimationFrame(loop);
-        } else {
-          cancelAnimationFrame(rafId);
-        }
-      },
-      { threshold: 0.05 },
-    );
-    io.observe(canvas);
-    rafId = requestAnimationFrame(loop);
-  }
-
-  const ro = new ResizeObserver(() => {
-    resizeCanvas();
-    drawCanvas(animTime || 0.5);
-  });
-  ro.observe(canvas);
+  const polyLoop = mountCanvasLoop(
+    canvas,
+    ({ elapsedMs, isStatic }) => drawCanvas(elapsedMs * 0.001, isStatic),
+    { onResize: resizeCanvas, useResizeObserver: true, initialTimeMs: 500 }
+  );
+  redrawPoly = () => polyLoop.redraw();
 }

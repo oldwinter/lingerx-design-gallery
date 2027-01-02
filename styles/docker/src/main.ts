@@ -1,5 +1,6 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { manageInfiniteTween, mountCanvasLoop } from '@shared/motion';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -93,7 +94,6 @@ function initHeroCanvas() {
   }
 
   resize();
-  window.addEventListener('resize', resize);
   window.addEventListener(
     'pointermove',
     (e) => {
@@ -205,13 +205,9 @@ function initHeroCanvas() {
         }
       }
     }
-
-    if (!prefersReduced) {
-      requestAnimationFrame(drawFrame);
-    }
   }
 
-  drawFrame();
+  mountCanvasLoop(canvas, () => drawFrame(), { onResize: resize });
 }
 
 /* -------------------------------------------------------------------------- */
@@ -484,13 +480,9 @@ function initPolyStrata() {
     ctx!.fillText(`${p.ctxK}K`, padX + chartW - 26, chartBottom + 16);
     ctx!.fillStyle = '#adb6ff';
     ctx!.fillText('BasinKV 稀疏压降', padX + chartW - 110, chartBottom - 54);
-
-    if (!prefersReduced) {
-      requestAnimationFrame(drawPoly);
-    }
   }
 
-  drawPoly();
+  mountCanvasLoop(canvas, () => drawPoly());
 }
 
 /* -------------------------------------------------------------------------- */
@@ -612,23 +604,24 @@ function initAirlock() {
     });
   });
 
+  const packetTween = packetDot
+    ? manageInfiniteTween(
+        packetDot,
+        gsap.fromTo(
+          packetDot,
+          { attr: { cx: 112 } },
+          { attr: { cx: 206 }, duration: 1.4, repeat: -1, ease: 'none' }
+        )
+      )
+    : null;
+
   toggleBtn?.addEventListener('click', () => {
     airGapLocked = !airGapLocked;
+    packetTween?.setPaused(airGapLocked);
     updateAirlock();
   });
 
   updateAirlock();
-
-  // Animate packet along wire
-  if (!prefersReduced && packetDot) {
-    gsap.to(packetDot, {
-      attr: { cx: 206 },
-      duration: 1.4,
-      repeat: -1,
-      ease: 'none',
-      from: { attr: { cx: 112 } },
-    });
-  }
 }
 
 /* -------------------------------------------------------------------------- */

@@ -1,5 +1,6 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { mountCanvasLoop } from '@shared/motion';
 
 gsap.registerPlugin(ScrollTrigger);
 const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -16,7 +17,6 @@ function initMercuryOrbCanvas(): void {
   let w = 0;
   let h = 0;
   let t = 0;
-  let raf = 0;
 
   const resize = () => {
     const rect = canvas.getBoundingClientRect();
@@ -28,7 +28,7 @@ function initMercuryOrbCanvas(): void {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   };
 
-  const draw = () => {
+  const draw = (isStatic = true) => {
     ctx.fillStyle = '#171721';
     ctx.fillRect(0, 0, w, h);
 
@@ -73,16 +73,13 @@ function initMercuryOrbCanvas(): void {
       ctx.fill();
     }
 
-    if (!prefersReduced) {
+    if (!isStatic) {
       t += 0.014;
-      raf = requestAnimationFrame(draw);
     }
   };
 
   resize();
-  draw();
-  window.addEventListener('resize', resize);
-  window.addEventListener('pagehide', () => cancelAnimationFrame(raf));
+  mountCanvasLoop(canvas, ({ isStatic }) => draw(isStatic), { onResize: resize });
 }
 
 /* =========================================================================
@@ -336,7 +333,7 @@ function initPolyStrata(): void {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   };
 
-  const render = () => {
+  const render = (isStatic = true) => {
     ctx.fillStyle = '#171721';
     ctx.fillRect(0, 0, w, h);
 
@@ -418,17 +415,15 @@ function initPolyStrata(): void {
     drawOrbNode(sx, cy, 'MOE', 'GATE');
     drawOrbNode(ex, cy, active.tok, 'TOK/S');
 
-    if (!prefersReduced) {
+    if (!isStatic) {
       phase += 0.02;
       void phase;
-      requestAnimationFrame(render);
     }
   };
 
   applyTier(TIERS[0]);
   resize();
-  render();
-  window.addEventListener('resize', resize);
+  mountCanvasLoop(canvas, ({ isStatic }) => render(isStatic), { onResize: resize });
 }
 
 /* =========================================================================

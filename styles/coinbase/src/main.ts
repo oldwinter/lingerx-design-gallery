@@ -1,5 +1,6 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { mountCanvasLoop } from '@shared/motion';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -43,12 +44,11 @@ function initCbHeroCanvas(): void {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   };
   resize();
-  window.addEventListener('resize', resize);
 
   const pts = Array.from({ length: 42 }, (_, i) => 0.45 + 0.25 * Math.sin(i * 0.35) + (i / 42) * 0.2);
   let tick = 0;
 
-  const draw = () => {
+  const draw = (isStatic = true) => {
     const w = canvas.clientWidth || 440;
     const h = canvas.clientHeight || 136;
     ctx.clearRect(0, 0, w, h);
@@ -103,10 +103,11 @@ function initCbHeroCanvas(): void {
     ctx.arc(lastX, lastY, 4.5, 0, Math.PI * 2);
     ctx.fill();
 
-    tick++;
-    if (!prefersReducedMotion) requestAnimationFrame(draw);
+    if (!isStatic) {
+      tick++;
+    }
   };
-  draw();
+  mountCanvasLoop(canvas, ({ isStatic }) => draw(isStatic), { onResize: resize });
 }
 initCbHeroCanvas();
 
@@ -270,10 +271,9 @@ function initCbPolyCanvas(): void {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   };
   resize();
-  window.addEventListener('resize', resize);
 
   let tick = 0;
-  const draw = () => {
+  const draw = (isStatic = true) => {
     const w = canvas.clientWidth || 540;
     const h = canvas.clientHeight || 230;
     ctx.clearRect(0, 0, w, h);
@@ -347,10 +347,11 @@ function initCbPolyCanvas(): void {
     ctx.fillStyle = '#05b169';
     ctx.fillText(`BASINKV SPARSE SAVINGS: ${tier.kv}`, padX, topY + 6);
 
-    tick++;
-    if (!prefersReducedMotion) requestAnimationFrame(draw);
+    if (!isStatic) {
+      tick++;
+    }
   };
-  draw();
+  mountCanvasLoop(canvas, ({ isStatic }) => draw(isStatic), { onResize: resize });
 }
 applyCbTier('gpu8');
 initCbPolyCanvas();

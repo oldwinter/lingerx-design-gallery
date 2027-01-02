@@ -1,5 +1,6 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { mountCanvasLoop } from '@shared/motion';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -100,10 +101,9 @@ function initHeroCanvas(): void {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   };
   resize();
-  window.addEventListener('resize', resize);
 
   let frame = 0;
-  const render = () => {
+  const render = (isStatic = true) => {
     const w = canvas.clientWidth || 500;
     const h = canvas.clientHeight || 176;
     ctx.clearRect(0, 0, w, h);
@@ -158,12 +158,11 @@ function initHeroCanvas(): void {
       tokLabel.textContent = `${val} tok/s`;
     }
 
-    frame++;
-    if (!prefersReducedMotion) {
-      requestAnimationFrame(render);
+    if (!isStatic) {
+      frame++;
     }
   };
-  render();
+  mountCanvasLoop(canvas, ({ isStatic }) => render(isStatic), { onResize: resize });
 }
 initHeroCanvas();
 
@@ -376,7 +375,6 @@ function initPolyCanvas(): void {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   };
   resize();
-  window.addEventListener('resize', resize);
 
   const packets = Array.from({ length: 28 }, (_, i) => ({
     lane: i % 3,
@@ -385,7 +383,7 @@ function initPolyCanvas(): void {
   }));
 
   let tick = 0;
-  const draw = () => {
+  const draw = (isStatic = true) => {
     const w = canvas.clientWidth || 640;
     const h = canvas.clientHeight || 310;
     ctx.clearRect(0, 0, w, h);
@@ -484,12 +482,11 @@ function initPolyCanvas(): void {
     ctx.fillStyle = 'rgba(34, 197, 94, 0.12)';
     ctx.fill();
 
-    tick++;
-    if (!prefersReducedMotion) {
-      requestAnimationFrame(draw);
+    if (!isStatic) {
+      tick++;
     }
   };
-  draw();
+  mountCanvasLoop(canvas, ({ isStatic }) => draw(isStatic), { onResize: resize });
 }
 applyPolyTier('gpu8');
 initPolyCanvas();

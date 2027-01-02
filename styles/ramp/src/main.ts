@@ -1,5 +1,6 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { mountCanvasLoop } from '@shared/motion';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -115,15 +116,10 @@ function initHeroCaptureAndCanvas() {
     ctx.fillText('LOCAL TOK/S (PEAK 399)', pad, 18);
     ctx.fillStyle = '#6d6c6b';
     ctx.fillText('CLOUD API SPEND: ¥0.00', Math.max(pad + 170, w - 175), 18);
-
-    if (!REDUCED_MOTION) {
-      requestAnimationFrame(render);
-    }
   }
 
   resize();
-  render();
-  window.addEventListener('resize', resize);
+  mountCanvasLoop(canvas, () => render(), { onResize: resize });
 }
 
 /* -------------------------------------------------------------------------- */
@@ -335,16 +331,11 @@ function initRampPolyStrata() {
         ctx.fillRect(px, row.y + 1, 8, 10);
       }
     });
-
-    if (!REDUCED_MOTION) {
-      requestAnimationFrame(draw);
-    }
   }
 
   sync();
   resize();
-  draw();
-  window.addEventListener('resize', resize);
+  mountCanvasLoop(canvas, () => draw(), { onResize: resize });
 }
 
 /* -------------------------------------------------------------------------- */

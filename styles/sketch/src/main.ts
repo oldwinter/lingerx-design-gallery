@@ -1,5 +1,6 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { manageInfiniteTween, mountCanvasLoop } from '@shared/motion';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -56,7 +57,6 @@ function initHeroArtboard() {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   };
   resize();
-  window.addEventListener('resize', resize);
 
   canvas.addEventListener('pointermove', (e) => {
     const rect = canvas.getBoundingClientRect();
@@ -326,13 +326,9 @@ function initHeroArtboard() {
       ctx.fillText(tg.sub, x + 13, tg.y + 13);
       ctx.restore();
     });
-
-    if (!prefersReducedMotion) {
-      requestAnimationFrame(render);
-    }
   };
 
-  render();
+  mountCanvasLoop(canvas, () => render(), { onResize: resize });
 }
 
 /* ==========================================================================
@@ -516,7 +512,6 @@ function initPolyStrata() {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   };
   resize();
-  window.addEventListener('resize', resize);
 
   let phase = 0;
   const drawPoly = () => {
@@ -578,12 +573,8 @@ function initPolyStrata() {
     ctx.strokeStyle = 'rgba(33, 33, 35, 0.25)';
     ctx.lineWidth = 1.5;
     ctx.stroke();
-
-    if (!prefersReducedMotion) {
-      requestAnimationFrame(drawPoly);
-    }
   };
-  drawPoly();
+  mountCanvasLoop(canvas, () => drawPoly(), { onResize: resize });
 }
 
 /* ==========================================================================
@@ -719,6 +710,22 @@ function initAirlock() {
     });
   });
 
+  // Animate conduit pulses with GSAP (paused offscreen, hidden, reduced-motion, or air-gapped)
+  const conduitPulses = document.querySelectorAll('.conduit-pulse');
+  const conduitTween =
+    conduitPulses.length > 0
+      ? manageInfiniteTween(
+          workbench || conduitPulses[0],
+          gsap.to(conduitPulses, {
+            attr: { cx: 404 },
+            duration: 2.2,
+            stagger: 0.72,
+            repeat: -1,
+            ease: 'none',
+          })
+        )
+      : null;
+
   if (airgapBtn && airgapLabel && workbench) {
     airgapBtn.addEventListener('click', () => {
       airGapOn = !airGapOn;
@@ -726,23 +733,13 @@ function initAirlock() {
       airgapBtn.setAttribute('aria-pressed', String(airGapOn));
       workbench.classList.toggle('is-airgap', airGapOn);
       airgapLabel.textContent = airGapOn ? 'Air-Gap 0 B 纯本地硬锁：已锁死' : 'Air-Gap 0 B 纯本地硬锁：关闭';
+      conduitTween?.setPaused(airGapOn);
       renderScene(true);
     });
   }
 
   if (replayBtn) {
     replayBtn.addEventListener('click', () => renderScene(true));
-  }
-
-  // Animate conduit pulses with GSAP
-  if (!prefersReducedMotion) {
-    gsap.to('.conduit-pulse', {
-      attr: { cx: 404 },
-      duration: 2.2,
-      stagger: 0.72,
-      repeat: -1,
-      ease: 'none',
-    });
   }
 
   renderScene(false);

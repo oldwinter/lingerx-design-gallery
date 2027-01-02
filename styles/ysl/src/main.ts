@@ -1,5 +1,6 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { mountCanvasLoop } from '@shared/motion';
 
 gsap.registerPlugin(ScrollTrigger);
 const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -16,7 +17,6 @@ function initYslCampaignCanvas(): void {
   let w = 0;
   let h = 0;
   let t = 0;
-  let raf = 0;
 
   const resize = () => {
     const rect = canvas.getBoundingClientRect();
@@ -28,7 +28,7 @@ function initYslCampaignCanvas(): void {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   };
 
-  const render = () => {
+  const render = (isStatic = true) => {
     ctx.fillStyle = '#000000';
     ctx.fillRect(0, 0, w, h);
 
@@ -73,16 +73,13 @@ function initYslCampaignCanvas(): void {
     ctx.lineTo(w - padX, scanY);
     ctx.stroke();
 
-    if (!prefersReduced) {
+    if (!isStatic) {
       t += 0.014;
-      raf = requestAnimationFrame(render);
     }
   };
 
   resize();
-  render();
-  window.addEventListener('resize', resize);
-  window.addEventListener('pagehide', () => cancelAnimationFrame(raf));
+  mountCanvasLoop(canvas, ({ isStatic }) => render(isStatic), { onResize: resize });
 }
 
 /* =========================================================================
@@ -354,16 +351,11 @@ function initPolyStrata(): void {
 
     drawSq(sx, midY, 'MOE');
     drawSq(ex, midY, 'OUT');
-
-    if (!prefersReduced) {
-      requestAnimationFrame(render);
-    }
   };
 
   selectTier(YSL_TIERS[0]);
   resize();
-  render();
-  window.addEventListener('resize', resize);
+  mountCanvasLoop(canvas, () => render(), { onResize: resize });
 }
 
 /* =========================================================================

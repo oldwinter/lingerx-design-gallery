@@ -1,3 +1,4 @@
+import { manageInfiniteTween, type ManagedTweenHandle } from '@shared/motion';
 import gsap from 'gsap';
 import { AIRLOCK_PRESETS, type AirlockPreset } from '../data/content';
 
@@ -33,6 +34,14 @@ export function initAirlockDemo(): void {
   let airGapLocked = false;
   let takeoverActive = false;
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let conduitTweens: ManagedTweenHandle[] = [];
+
+  const clearConduitTweens = () => {
+    for (const handle of conduitTweens) {
+      handle.destroy();
+    }
+    conduitTweens = [];
+  };
 
   presetsEl.innerHTML = AIRLOCK_PRESETS.map(
     (p, idx) => `
@@ -49,6 +58,7 @@ export function initAirlockDemo(): void {
   ).join('');
 
   const renderConduitSvg = () => {
+    clearConduitTweens();
     if (airGapLocked) {
       conduitSvg.innerHTML = `
         <rect x="8" y="16" width="84" height="122" fill="#08263b" stroke="#00a9f4" stroke-width="1.5" />
@@ -92,19 +102,23 @@ export function initAirlockDemo(): void {
         <text x="265" y="98" text-anchor="middle" fill="rgba(255,255,255,0.72)" font-size="9" font-family="JetBrains Mono, monospace">原词可见: 0 B</text>
       `;
 
-      if (!prefersReduced) {
-        gsap.to(conduitSvg.querySelector('.airlock-packet-out'), {
-          x: 84,
-          duration: 1.15,
-          repeat: -1,
-          ease: 'none',
-        });
-        gsap.to(conduitSvg.querySelector('.airlock-packet-in'), {
-          x: -84,
-          duration: 1.15,
-          repeat: -1,
-          ease: 'none',
-        });
+      const outEl = conduitSvg.querySelector('.airlock-packet-out');
+      const inEl = conduitSvg.querySelector('.airlock-packet-in');
+      if (outEl) {
+        conduitTweens.push(
+          manageInfiniteTween(
+            conduitSvg,
+            gsap.to(outEl, { x: 84, duration: 1.15, repeat: -1, ease: 'none' })
+          )
+        );
+      }
+      if (inEl) {
+        conduitTweens.push(
+          manageInfiniteTween(
+            conduitSvg,
+            gsap.to(inEl, { x: -84, duration: 1.15, repeat: -1, ease: 'none' })
+          )
+        );
       }
     }
   };

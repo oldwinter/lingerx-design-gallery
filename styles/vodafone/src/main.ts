@@ -1,3 +1,4 @@
+import { mountCanvasLoop } from '@shared/motion';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
@@ -105,22 +106,22 @@ function initHeroSignalCanvas() {
     ctx.fill();
   };
 
-  const loop = () => {
-    drawFrame();
-    if (!paused) {
-      t += 0.018;
-      requestAnimationFrame(loop);
-    }
-  };
+  const heroLoop = mountCanvasLoop(
+    canvas,
+    ({ isStatic }) => {
+      if (!isStatic) t += 0.018;
+      drawFrame();
+    },
+    { paused }
+  );
 
+  toggleBtn?.setAttribute('aria-pressed', String(paused));
   toggleBtn?.addEventListener('click', () => {
     paused = !paused;
+    toggleBtn.setAttribute('aria-pressed', String(paused));
     if (toggleIcon) toggleIcon.textContent = paused ? '▶' : '❚❚';
-    if (!paused) loop();
+    heroLoop.setPaused(paused);
   });
-
-  loop();
-  window.addEventListener('resize', drawFrame);
 }
 
 /* ============================================================================
@@ -259,7 +260,7 @@ function initPolystrata() {
   syncUI('gpu12');
 
   let frame = 0;
-  const render = () => {
+  const render = (isStatic = true) => {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const rect = canvas.getBoundingClientRect();
     const w = Math.max(300, Math.round(rect.width));
@@ -349,13 +350,12 @@ function initPolystrata() {
     }
     ctx.stroke();
 
-    if (!prefersReducedMotion) {
+    if (!isStatic) {
       frame += 1;
-      requestAnimationFrame(render);
     }
   };
 
-  render();
+  mountCanvasLoop(canvas, ({ isStatic }) => render(isStatic));
 }
 
 /* ============================================================================

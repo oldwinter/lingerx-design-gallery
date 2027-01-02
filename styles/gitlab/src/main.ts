@@ -1,6 +1,7 @@
 import './styles.css';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { mountCanvasLoop } from '@shared/motion';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -38,7 +39,6 @@ function initHeroDitherCanvas() {
 
   let width = 0;
   let height = 0;
-  let rafId = 0;
 
   const resize = () => {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -50,7 +50,6 @@ function initHeroDitherCanvas() {
   };
 
   resize();
-  window.addEventListener('resize', resize);
 
   const drawFrame = (timeMs: number) => {
     const t = timeMs * 0.00055;
@@ -92,13 +91,9 @@ function initHeroDitherCanvas() {
     }
 
     ctx.globalAlpha = 1;
-    if (!prefersReducedMotion) {
-      rafId = requestAnimationFrame(drawFrame);
-    }
   };
 
-  drawFrame(0);
-  window.addEventListener('beforeunload', () => cancelAnimationFrame(rafId));
+  mountCanvasLoop(canvas, ({ elapsedMs }) => drawFrame(elapsedMs), { onResize: resize });
 }
 
 /* --------------------------------------------------------------------------
@@ -322,7 +317,6 @@ function initPolyStrata() {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   };
   resize();
-  window.addEventListener('resize', resize);
 
   const particles = Array.from({ length: 34 }, (_, i) => ({
     lane: i % 3,
@@ -330,8 +324,6 @@ function initPolyStrata() {
     speed: 0.0022 + (i % 5) * 0.0007,
     size: 5 + (i % 3) * 2,
   }));
-
-  let rafId = 0;
   const drawPoly = (timeMs: number) => {
     const t = timeMs * 0.001;
     const tier = POLY_TIERS[activeKey];
@@ -410,14 +402,9 @@ function initPolyStrata() {
     ctx.strokeStyle = '#fc6d26';
     ctx.lineWidth = 2;
     ctx.stroke();
-
-    if (!prefersReducedMotion) {
-      rafId = requestAnimationFrame(drawPoly);
-    }
   };
 
-  drawPoly(0);
-  window.addEventListener('beforeunload', () => cancelAnimationFrame(rafId));
+  mountCanvasLoop(canvas, ({ elapsedMs }) => drawPoly(elapsedMs), { onResize: resize });
 }
 
 /* --------------------------------------------------------------------------

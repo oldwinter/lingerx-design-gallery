@@ -1,6 +1,7 @@
 import './styles.css';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { mountCanvasLoop } from '@shared/motion';
 
 gsap.registerPlugin(ScrollTrigger);
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -53,7 +54,6 @@ function initHeroCanvas() {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   };
   resize();
-  window.addEventListener('resize', resize);
 
   const colors = ['#3cffd0', '#5200ff', '#ffffff', '#ffe600'];
 
@@ -113,10 +113,8 @@ function initHeroCanvas() {
       }
     }
     ctx.stroke();
-
-    if (!prefersReducedMotion) requestAnimationFrame(draw);
   };
-  requestAnimationFrame(draw);
+  mountCanvasLoop(canvas, ({ elapsedMs }) => draw(elapsedMs), { onResize: resize });
 }
 initHeroCanvas();
 
@@ -279,7 +277,6 @@ function initPolyCanvas() {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   };
   resize();
-  window.addEventListener('resize', resize);
 
   const render = (ms: number) => {
     const t = prefersReducedMotion ? 0 : ms * 0.001;
@@ -340,10 +337,8 @@ function initPolyCanvas() {
     ctx.fillStyle = '#ffffff';
     ctx.font = '700 10px "Space Mono", monospace';
     ctx.fillText(`BASINKV SPARSE KV · ${activeTier === '24gb' || activeTier === 'm5' ? '256K' : '128K'}`, pad, h - 6);
-
-    if (!prefersReducedMotion) requestAnimationFrame(render);
   };
-  requestAnimationFrame(render);
+  mountCanvasLoop(canvas, ({ elapsedMs }) => render(elapsedMs), { onResize: resize });
 }
 initPolyCanvas();
 

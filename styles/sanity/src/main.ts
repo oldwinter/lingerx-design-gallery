@@ -1,5 +1,6 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { manageInfiniteTween, mountCanvasLoop } from '@shared/motion';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -86,7 +87,6 @@ function initHeroCanvas(): void {
 
   resize();
   seedPulses();
-  window.addEventListener('resize', resize);
 
   let frame = 0;
   function render(): void {
@@ -171,13 +171,9 @@ function initHeroCanvas(): void {
         ctx.fillText(n.label, nx + 12, ny + 4);
       });
     }
-
-    if (!prefersReducedMotion) {
-      requestAnimationFrame(render);
-    }
   }
 
-  render();
+  mountCanvasLoop(canvas, () => render(), { onResize: resize });
 }
 
 /* --------------------------------------------------------------------------
@@ -484,13 +480,9 @@ function initPolyStrata(): void {
       padX + chartW - 134,
       chartBottom - 10
     );
-
-    if (!prefersReducedMotion) {
-      requestAnimationFrame(drawPoly);
-    }
   }
 
-  drawPoly();
+  mountCanvasLoop(canvas, () => drawPoly());
 }
 
 /* --------------------------------------------------------------------------
@@ -613,11 +605,21 @@ function initAirlock(): void {
   let currentScenario = 'apikey';
   let airgapOn = false;
 
-  // Animate conduit packets continuously
-  if (!prefersReducedMotion) {
-    gsap.fromTo('.san-packet--in', { attr: { cx: 80 } }, { attr: { cx: 550 }, duration: 1.8, repeat: -1, ease: 'none' });
-    gsap.fromTo('.san-packet--out', { attr: { cx: 570 } }, { attr: { cx: 1040 }, duration: 1.8, repeat: -1, ease: 'none' });
-  }
+  // Animate conduit packets only while visible, foregrounded, and not reduced-motion
+  const packetInEl = document.querySelector('.san-packet--in');
+  const packetOutEl = document.querySelector('.san-packet--out');
+  const packetInTween = packetInEl
+    ? manageInfiniteTween(
+        packetInEl,
+        gsap.fromTo(packetInEl, { attr: { cx: 80 } }, { attr: { cx: 550 }, duration: 1.8, repeat: -1, ease: 'none' })
+      )
+    : null;
+  const packetOutTween = packetOutEl
+    ? manageInfiniteTween(
+        packetOutEl,
+        gsap.fromTo(packetOutEl, { attr: { cx: 570 } }, { attr: { cx: 1040 }, duration: 1.8, repeat: -1, ease: 'none' })
+      )
+    : null;
 
   function renderAirlock(animateFlash = false): void {
     const s = AIRLOCK_SCENARIOS[currentScenario];
@@ -640,6 +642,8 @@ function initAirlock(): void {
       trafficBadge.className = `san-mono-micro ${airgapOn ? 'san-text-coral' : 'san-text-blue'}`;
     }
     if (wanPacket) wanPacket.style.display = airgapOn ? 'none' : 'block';
+    packetInTween?.setPaused(airgapOn);
+    packetOutTween?.setPaused(airgapOn);
     if (auditNetVal) {
       auditNetVal.textContent = airgapOn
         ? '公网出站 0 B · 4 进程纯本地回环锁死 (Air-Gapped)'

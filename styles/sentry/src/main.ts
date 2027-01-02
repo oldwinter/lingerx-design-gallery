@@ -1,5 +1,6 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { manageInfiniteTween, mountCanvasLoop } from '@shared/motion';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -81,7 +82,6 @@ function initHeroStarfield() {
   };
 
   resize();
-  window.addEventListener('resize', resize);
 
   let frame = 0;
   const draw = () => {
@@ -132,12 +132,8 @@ function initHeroStarfield() {
       ctx.fill();
       ctx.globalAlpha = 1;
     }
-
-    if (!prefersReduced) {
-      requestAnimationFrame(draw);
-    }
   };
-  draw();
+  mountCanvasLoop(canvas, () => draw(), { onResize: resize });
 }
 
 /* ==========================================================================
@@ -389,12 +385,8 @@ function initPolyStrata() {
       else ctx.lineTo(x, y);
     }
     ctx.stroke();
-
-    if (!prefersReduced) {
-      requestAnimationFrame(renderCanvas);
-    }
   };
-  renderCanvas();
+  mountCanvasLoop(canvas, () => renderCanvas());
 }
 
 /* ==========================================================================
@@ -529,17 +521,27 @@ function initAirlock() {
     });
   });
 
+  const dot1Tween = dot1
+    ? manageInfiniteTween(
+        dot1,
+        gsap.to(dot1, { attr: { cx: 104 }, duration: 1.6, repeat: -1, ease: 'none' })
+      )
+    : null;
+  const dot2Tween = dot2
+    ? manageInfiniteTween(
+        dot2,
+        gsap.to(dot2, { attr: { cx: 16 }, duration: 1.6, repeat: -1, ease: 'none' })
+      )
+    : null;
+
   toggleBtn?.addEventListener('click', () => {
     airGapOn = !airGapOn;
+    dot1Tween?.setPaused(airGapOn);
+    dot2Tween?.setPaused(airGapOn);
     renderAirlock();
   });
 
   renderAirlock();
-
-  if (!prefersReduced && dot1 && dot2) {
-    gsap.to(dot1, { attr: { cx: 104 }, duration: 1.6, repeat: -1, ease: 'none' });
-    gsap.to(dot2, { attr: { cx: 16 }, duration: 1.6, repeat: -1, ease: 'none' });
-  }
 }
 
 /* ==========================================================================
@@ -890,24 +892,36 @@ function initInstallAndApproval() {
 function initScrollMotion() {
   if (prefersReduced) return;
 
-  // Floating sticker mascots parallax drift
-  gsap.to('.sticker-astronaut', {
-    y: -14,
-    rotation: 4,
-    duration: 3.2,
-    repeat: -1,
-    yoyo: true,
-    ease: 'sine.inOut',
-  });
+  // Floating sticker mascots parallax drift (paused when offscreen or hidden)
+  const astroEl = document.querySelector('.sticker-astronaut');
+  if (astroEl) {
+    manageInfiniteTween(
+      astroEl,
+      gsap.to(astroEl, {
+        y: -14,
+        rotation: 4,
+        duration: 3.2,
+        repeat: -1,
+        yoyo: true,
+        ease: 'sine.inOut',
+      })
+    );
+  }
 
-  gsap.to('.sticker-cone', {
-    y: -10,
-    rotation: -5,
-    duration: 2.8,
-    repeat: -1,
-    yoyo: true,
-    ease: 'sine.inOut',
-  });
+  const coneEl = document.querySelector('.sticker-cone');
+  if (coneEl) {
+    manageInfiniteTween(
+      coneEl,
+      gsap.to(coneEl, {
+        y: -10,
+        rotation: -5,
+        duration: 2.8,
+        repeat: -1,
+        yoyo: true,
+        ease: 'sine.inOut',
+      })
+    );
+  }
 
   // Animate inner cards subtly while keeping every <section> at opacity 1
   gsap.utils.toArray<HTMLElement>('.runtime-card, .guard-card, .bench-chart-card').forEach((el) => {

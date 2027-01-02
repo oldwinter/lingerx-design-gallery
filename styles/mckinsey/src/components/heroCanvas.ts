@@ -1,3 +1,5 @@
+import { mountCanvasLoop } from '@shared/motion';
+
 interface PulseNode {
   x: number;
   y: number;
@@ -12,17 +14,13 @@ export function initHeroCanvas(canvas: HTMLCanvasElement): void {
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
 
-  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let width = 0;
   let height = 0;
   let dpr = Math.min(window.devicePixelRatio || 1, 2);
-  let rafId = 0;
-  let isVisible = true;
   let pointerX = 0.65;
   let pointerY = 0.45;
   let smoothX = 0.65;
   let smoothY = 0.45;
-  let time = 0;
 
   const pulses: PulseNode[] = [];
 
@@ -54,11 +52,13 @@ export function initHeroCanvas(canvas: HTMLCanvasElement): void {
     seedPulses();
   };
 
-  const drawFrame = (t: number) => {
+  const drawFrame = (t: number, isStatic: boolean) => {
     ctx.clearRect(0, 0, width, height);
 
-    smoothX += (pointerX - smoothX) * 0.05;
-    smoothY += (pointerY - smoothY) * 0.05;
+    if (!isStatic) {
+      smoothX += (pointerX - smoothX) * 0.05;
+      smoothY += (pointerY - smoothY) * 0.05;
+    }
     const shiftX = (smoothX - 0.5) * 28;
     const shiftY = (smoothY - 0.5) * 18;
 
@@ -129,7 +129,7 @@ export function initHeroCanvas(canvas: HTMLCanvasElement): void {
 
     // 4. Orthogonal Token Flow Pulses (Zero-radius geometric telemetry nodes)
     for (const p of pulses) {
-      if (!prefersReduced) {
+      if (!isStatic) {
         p.x += p.vx;
         p.y += p.vy;
         if (p.x > width + 10) p.x = -10;
@@ -158,46 +158,24 @@ export function initHeroCanvas(canvas: HTMLCanvasElement): void {
     }
   };
 
-  const loop = () => {
-    if (!isVisible) return;
-    time += 0.016;
-    drawFrame(time);
-    rafId = requestAnimationFrame(loop);
-  };
+  const heroLoop = mountCanvasLoop(
+    canvas,
+    ({ elapsedMs, isStatic }) => drawFrame(elapsedMs * 0.001, isStatic),
+    { onResize: resize, useResizeObserver: true, initialTimeMs: 800 }
+  );
 
-  resize();
-  drawFrame(0.8);
-
-  if (!prefersReduced) {
-    const heroEl = canvas.closest('section');
-    if (heroEl) {
-      heroEl.addEventListener('pointermove', (e: Event) => {
+  const heroEl = canvas.closest('section');
+  if (heroEl) {
+    heroEl.addEventListener(
+      'pointermove',
+      (e: Event) => {
+        if (!heroLoop.isRunning()) return;
         const pe = e as PointerEvent;
         const rect = heroEl.getBoundingClientRect();
         pointerX = (pe.clientX - rect.left) / Math.max(rect.width, 1);
         pointerY = (pe.clientY - rect.top) / Math.max(rect.height, 1);
-      });
-
-      const io = new IntersectionObserver(
-        (entries) => {
-          isVisible = entries[0]?.isIntersecting ?? true;
-          if (isVisible) {
-            cancelAnimationFrame(rafId);
-            rafId = requestAnimationFrame(loop);
-          } else {
-            cancelAnimationFrame(rafId);
-          }
-        },
-        { threshold: 0.05 },
-      );
-      io.observe(heroEl);
-    }
-    rafId = requestAnimationFrame(loop);
+      },
+      { passive: true },
+    );
   }
-
-  const ro = new ResizeObserver(() => {
-    resize();
-    drawFrame(time || 0.8);
-  });
-  ro.observe(canvas);
 }

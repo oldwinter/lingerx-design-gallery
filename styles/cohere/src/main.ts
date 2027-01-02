@@ -1,5 +1,6 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { createVisibleInterval, mountCanvasLoop } from '@shared/motion';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -58,7 +59,6 @@ function initHeroCanvas(): void {
   };
 
   resize();
-  window.addEventListener('resize', resize);
 
   let tick = 0;
   const drawFrame = () => {
@@ -128,13 +128,9 @@ function initHeroCanvas(): void {
       ctx.fillStyle = n.coral ? '#ff7759' : '#edfce9';
       ctx.fill();
     }
-
-    if (!prefersReducedMotion) {
-      requestAnimationFrame(drawFrame);
-    }
   };
 
-  drawFrame();
+  mountCanvasLoop(canvas, () => drawFrame(), { onResize: resize });
 }
 
 /* ==========================================================================
@@ -353,7 +349,6 @@ function initPolyStrata(): void {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   };
   resize();
-  window.addEventListener('resize', resize);
 
   interface Packet {
     lane: number;
@@ -466,13 +461,9 @@ function initPolyStrata(): void {
       else ctx.lineTo(x, y);
     }
     ctx.stroke();
-
-    if (!prefersReducedMotion) {
-      requestAnimationFrame(renderCanvas);
-    }
   };
 
-  renderCanvas();
+  mountCanvasLoop(canvas, () => renderCanvas(), { onResize: resize });
 }
 
 /* ==========================================================================
@@ -910,10 +901,14 @@ function initMotion(): void {
   if (heroTps) {
     const vals = ['45.5 tok/s', '45.8 tok/s', '45.3 tok/s', '45.6 tok/s'];
     let idx = 0;
-    window.setInterval(() => {
-      idx = (idx + 1) % vals.length;
-      heroTps.textContent = vals[idx];
-    }, 2400);
+    createVisibleInterval(
+      heroTps,
+      () => {
+        idx = (idx + 1) % vals.length;
+        heroTps.textContent = vals[idx];
+      },
+      2400
+    );
   }
 }
 

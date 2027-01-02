@@ -1,5 +1,6 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { mountCanvasLoop } from '@shared/motion';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -56,7 +57,7 @@ function initHeroWhiteboard(): void {
     ctx!.roundRect(x, y, rw, rh, r);
   }
 
-  function render(): void {
+  function render(isStatic = true): void {
     ctx!.fillStyle = '#fafbfc';
     ctx!.fillRect(0, 0, w, h);
 
@@ -190,15 +191,13 @@ function initHeroWhiteboard(): void {
     }
 
     if (pulseBoost > 0) pulseBoost = Math.max(0, pulseBoost - 0.02);
-    if (!reducedMotion) {
+    if (!isStatic) {
       tick += 0.018;
-      requestAnimationFrame(render);
     }
   }
 
   resize();
-  window.addEventListener('resize', resize);
-  render();
+  mountCanvasLoop(canvas, ({ isStatic }) => render(isStatic), { onResize: resize });
 }
 
 /* ---------- 3. PolyStrata Whiteboard Studio (#polystrata) ---------- */
@@ -398,7 +397,7 @@ function initPolyStrata(): void {
     ctx!.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
 
-  function draw(): void {
+  function draw(isStatic = true): void {
     ctx!.fillStyle = '#ffffff';
     ctx!.fillRect(0, 0, w, h);
 
@@ -511,15 +510,13 @@ function initPolyStrata(): void {
     ctx!.textAlign = 'right';
     ctx!.fillText('256K', chartRight, h - 12);
 
-    if (!reducedMotion) {
+    if (!isStatic) {
       phase += 0.024;
-      requestAnimationFrame(draw);
     }
   }
 
   resize();
-  window.addEventListener('resize', resize);
-  draw();
+  mountCanvasLoop(canvas, ({ isStatic }) => draw(isStatic), { onResize: resize });
 }
 
 /* ---------- 4. Privacy Airlock Sandbox (#airlock) ---------- */

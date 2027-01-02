@@ -1,5 +1,6 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { mountCanvasLoop } from '@shared/motion';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -55,7 +56,6 @@ function initHeroCircuitCanvas(): void {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
   resize();
-  window.addEventListener('resize', resize);
 
   const verts: [number, number, number][] = [
     [-1, -1, -1], [1, -1, -1], [1, 1, -1], [-1, 1, -1],
@@ -126,10 +126,8 @@ function initHeroCircuitCanvas(): void {
         ctx.fillRect(px - 2.5, py - 2.5, 5, 5);
       }
     }
-
-    if (!prefersReducedMotion) requestAnimationFrame(draw);
   }
-  draw();
+  mountCanvasLoop(canvas, () => draw(), { onResize: resize });
 }
 
 /* --------------------------------------------------------------------------
@@ -344,10 +342,8 @@ function initPolyConsole(): void {
     ctx.fillText('DENSE KV (OOM)', padX + span - 92, topY + 14);
     ctx.fillStyle = '#ecab37';
     ctx.fillText('BASINKV SPARSE TRACE OK', padX + span - 144, botY - 6);
-
-    if (!prefersReducedMotion) requestAnimationFrame(draw);
   }
-  draw();
+  mountCanvasLoop(canvas, () => draw());
 }
 
 /* --------------------------------------------------------------------------

@@ -2208,15 +2208,30 @@
             .join('');
         }
 
+        function getCardShotSrc(item, key) {
+          const rel = item.thumbs?.[key] || item.screenshots?.[key];
+          return rel ? `./${rel}` : '';
+        }
+
+        function getShotDims(item, key) {
+          const hasThumb = Boolean(item.thumbs?.[key]);
+          if (key === 'mobile') {
+            return hasThumb ? { w: 390, h: 844 } : { w: 780, h: 1688 };
+          }
+          return hasThumb ? { w: 720, h: 450 } : { w: 1440, h: 900 };
+        }
+
         function renderReadyCard(item, cardIndex) {
           const starred = isStarred(item.slug);
           const compared = state.compareSlugs.includes(item.slug);
-          const heroSrc = `./${item.screenshots.hero}`;
+          const heroSrc = getCardShotSrc(item, 'hero');
+          const heroFullSrc = `./${item.screenshots.hero}`;
+          const heroDims = getShotDims(item, 'hero');
           const shotButtons = LABELS.shots
-            .map(
-              (s, idx) =>
-                `<button type="button" class="shot-btn${idx === 0 ? ' is-active' : ''}" data-shot-key="${s.key}" data-shot-src="./${escapeHtml(item.screenshots[s.key])}" aria-pressed="${idx === 0 ? 'true' : 'false'}">${s.label}</button>`
-            )
+            .map((s, idx) => {
+              const shotDims = getShotDims(item, s.key);
+              return `<button type="button" class="shot-btn${idx === 0 ? ' is-active' : ''}" data-shot-key="${s.key}" data-shot-src="${escapeHtml(getCardShotSrc(item, s.key))}" data-full-src="./${escapeHtml(item.screenshots[s.key])}" data-shot-w="${shotDims.w}" data-shot-h="${shotDims.h}" aria-pressed="${idx === 0 ? 'true' : 'false'}">${s.label}</button>`;
+            })
             .join('');
           const kb = item.qa?.htmlBytes ? `${Math.round(item.qa.htmlBytes / 1024)} KB` : 'Singlefile';
           const qaPassed = item.qa?.passed === true;
@@ -2227,8 +2242,8 @@
             : `QA 未通过或待复检 · ${kb}`;
           const imgAttrs =
             cardIndex < 6
-              ? 'fetchpriority="high" decoding="async" width="1440" height="900"'
-              : 'loading="lazy" decoding="async" width="1440" height="900"';
+              ? `fetchpriority="high" decoding="async" width="${heroDims.w}" height="${heroDims.h}"`
+              : `loading="lazy" decoding="async" width="${heroDims.w}" height="${heroDims.h}"`;
 
           return `
             <article class="style-card${compared ? ' is-compared' : ''}" data-slug="${escapeHtml(item.slug)}">
@@ -2238,7 +2253,7 @@
                   <span class="qa-pill${qaPassed ? '' : ' is-warn'}" title="${escapeHtml(qaTitle)}">${qaPassed ? '● QA PASS' : '● QA WARN'}</span>
                 </div>
                 <button type="button" class="card-stage-btn" data-open-viewer="${escapeHtml(item.slug)}" aria-label="全屏活页预览 ${escapeHtml(item.title)}">
-                  <img src="${escapeHtml(heroSrc)}" alt="${escapeHtml(item.title)} LingerX 实拍预览" ${imgAttrs} />
+                  <img src="${escapeHtml(heroSrc)}" data-full-src="${escapeHtml(heroFullSrc)}" alt="${escapeHtml(item.title)} LingerX 实拍预览" ${imgAttrs} />
                 </button>
               </div>
               <div class="palette-strip">${renderPaletteStrip(item.palette)}</div>
@@ -2884,6 +2899,11 @@
             const key = btn.dataset.shotKey;
             if (img && src && img.getAttribute('src') !== src) {
               img.setAttribute('src', src);
+            }
+            if (img) {
+              if (btn.dataset.fullSrc) img.dataset.fullSrc = btn.dataset.fullSrc;
+              if (btn.dataset.shotW) img.setAttribute('width', btn.dataset.shotW);
+              if (btn.dataset.shotH) img.setAttribute('height', btn.dataset.shotH);
             }
             stage.dataset.shot = key;
             stage.querySelectorAll('.shot-btn').forEach((b) => {

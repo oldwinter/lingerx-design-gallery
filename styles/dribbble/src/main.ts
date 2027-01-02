@@ -1,5 +1,6 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { createVisibleInterval, mountCanvasLoop } from '@shared/motion';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -57,17 +58,21 @@ document.querySelectorAll<HTMLButtonElement>('[data-hero-mode]').forEach((btn) =
   });
 });
 
-if (!prefersReducedMotion && heroRotatingWord) {
-  window.setInterval(() => {
-    const list = heroMode === 'local' ? heroWordsLocal : heroWordsAirgap;
-    wordIdx = (wordIdx + 1) % list.length;
-    gsap.fromTo(
-      heroRotatingWord,
-      { y: 8, opacity: 0.2 },
-      { y: 0, opacity: 1, duration: 0.35, ease: 'power2.out' }
-    );
-    heroRotatingWord.textContent = list[wordIdx];
-  }, 3200);
+if (heroRotatingWord) {
+  createVisibleInterval(
+    heroRotatingWord,
+    () => {
+      const list = heroMode === 'local' ? heroWordsLocal : heroWordsAirgap;
+      wordIdx = (wordIdx + 1) % list.length;
+      gsap.fromTo(
+        heroRotatingWord,
+        { y: 8, opacity: 0.2 },
+        { y: 0, opacity: 1, duration: 0.35, ease: 'power2.out' }
+      );
+      heroRotatingWord.textContent = list[wordIdx];
+    },
+    3200
+  );
 }
 
 /* 3. Hero Media Frame 60fps Colorful Shot Showcase Canvas */
@@ -132,7 +137,7 @@ if (heroGalleryCanvas) {
   const ctx = heroGalleryCanvas.getContext('2d');
   let frame = 0;
 
-  const drawHeroArt = () => {
+  const drawHeroArt = (isStatic = true) => {
     if (!ctx) return;
     const w = heroGalleryCanvas.width;
     const h = heroGalleryCanvas.height;
@@ -194,12 +199,11 @@ if (heroGalleryCanvas) {
     ctx.fillText('LoCoMo 95.0%', 276, 330);
     ctx.fillText('¥0.00 Cloud', 466, 330);
 
-    if (!prefersReducedMotion) {
+    if (!isStatic) {
       frame += 1;
-      requestAnimationFrame(drawHeroArt);
     }
   };
-  drawHeroArt();
+  mountCanvasLoop(heroGalleryCanvas, ({ isStatic }) => drawHeroArt(isStatic));
 }
 
 /* 4. Module 1: PolyStrata MoE + BasinKV Search, Chips & 4-Column Shot Grid */
@@ -390,7 +394,7 @@ if (polyRouteCanvas) {
   const ctx = polyRouteCanvas.getContext('2d');
   let tick = 0;
 
-  const drawPolyRoute = () => {
+  const drawPolyRoute = (isStatic = true) => {
     if (!ctx) return;
     const w = polyRouteCanvas.width;
     const h = polyRouteCanvas.height;
@@ -448,12 +452,11 @@ if (polyRouteCanvas) {
       226
     );
 
-    if (!prefersReducedMotion) {
+    if (!isStatic) {
       tick += 1;
-      requestAnimationFrame(drawPolyRoute);
     }
   };
-  drawPolyRoute();
+  mountCanvasLoop(polyRouteCanvas, ({ isStatic }) => drawPolyRoute(isStatic));
 }
 
 /* 5. 24 GB 4-Tier Safe Relief Widget */

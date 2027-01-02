@@ -1,5 +1,6 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { mountCanvasLoop } from '@shared/motion';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -45,7 +46,7 @@ function initHeroBaseCanvas(): void {
     ctx!.closePath();
   }
 
-  function render(): void {
+  function render(isStatic = true): void {
     if (!canvas || !ctx) return;
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const rect = canvas.getBoundingClientRect();
@@ -130,11 +131,12 @@ function initHeroBaseCanvas(): void {
     ctx.font = '500 11px "JetBrains Mono", monospace';
     ctx.fillText('LOCAL OS', cx - 28, cy + 4);
 
-    tick += 1;
-    if (!prefersReduced) requestAnimationFrame(render);
+    if (!isStatic) {
+      tick += 1;
+    }
   }
 
-  render();
+  mountCanvasLoop(canvas, ({ isStatic }) => render(isStatic));
 }
 
 /* =========================================================
@@ -293,7 +295,7 @@ function initPolyWorkbench(): void {
 
   if (canvas && ctx) {
     let f = 0;
-    const draw = (): void => {
+    const draw = (isStatic = true): void => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       const rect = canvas.getBoundingClientRect();
       const w = Math.max(300, Math.round(rect.width));
@@ -354,10 +356,11 @@ function initPolyWorkbench(): void {
       ctx.lineWidth = 2;
       ctx.stroke();
 
-      f += 1;
-      if (!prefersReduced) requestAnimationFrame(draw);
+      if (!isStatic) {
+        f += 1;
+      }
     };
-    draw();
+    mountCanvasLoop(canvas, ({ isStatic }) => draw(isStatic));
   }
 }
 

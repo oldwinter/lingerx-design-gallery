@@ -1,5 +1,6 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { mountCanvasLoop } from '@shared/motion';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -27,7 +28,6 @@ function initHeroCanvas() {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   };
   resize();
-  window.addEventListener('resize', resize);
 
   let frame = 0;
   const draw = () => {
@@ -134,12 +134,8 @@ function initHeroCanvas() {
     }
     ctx.fillStyle = '#00482f';
     ctx.fillText('LingerX 云端账单: ¥0.00 (128K–256K BasinKV)', padL + 4, h - 10);
-
-    if (!prefersReducedMotion) {
-      requestAnimationFrame(draw);
-    }
   };
-  draw();
+  mountCanvasLoop(canvas, () => draw(), { onResize: resize });
 }
 initHeroCanvas();
 
@@ -293,7 +289,6 @@ function initPolyCanvas() {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   };
   resize();
-  window.addEventListener('resize', resize);
 
   let tick = 0;
   const render = () => {
@@ -399,12 +394,8 @@ function initPolyCanvas() {
       ctx.fillStyle = '#006642';
       ctx.fillText(`─── BasinKV 稀疏卸载 (-${spec.kvSave}%)`, rx + 12, ry + rh - 18);
     }
-
-    if (!prefersReducedMotion) {
-      requestAnimationFrame(render);
-    }
   };
-  render();
+  mountCanvasLoop(canvas, () => render(), { onResize: resize });
 }
 initPolyCanvas();
 

@@ -1,3 +1,4 @@
+import { mountCanvasLoop } from '@shared/motion';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
@@ -48,7 +49,6 @@ function initHeroMesh(): void {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   };
   resize();
-  window.addEventListener('resize', resize);
 
   let t = 0.8;
   const draw = (time: number) => {
@@ -132,15 +132,14 @@ function initHeroMesh(): void {
     ctx.restore();
   };
 
-  draw(t);
-  if (!prefersReducedMotion) {
-    const loop = () => {
-      t += 0.015;
+  mountCanvasLoop(
+    canvas,
+    ({ isStatic }) => {
+      if (!isStatic) t += 0.015;
       draw(t);
-      requestAnimationFrame(loop);
-    };
-    requestAnimationFrame(loop);
-  }
+    },
+    { onResize: resize }
+  );
 }
 
 /* =========================================================================
@@ -310,7 +309,6 @@ function initPoly(): void {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   };
   resize();
-  window.addEventListener('resize', resize);
 
   let tick = 0;
   const draw = () => {
@@ -381,15 +379,14 @@ function initPoly(): void {
     ctx.fillText(`BASINKV SPARSE KV · ${active === '24gb' || active === 'm5' ? '256K' : '128K'} WINDOW`, 16, h - 6);
   };
 
-  draw();
-  if (!prefersReducedMotion) {
-    const loop = () => {
-      tick += 1;
+  mountCanvasLoop(
+    canvas,
+    ({ isStatic }) => {
+      if (!isStatic) tick += 1;
       draw();
-      requestAnimationFrame(loop);
-    };
-    requestAnimationFrame(loop);
-  }
+    },
+    { onResize: resize }
+  );
 }
 
 /* =========================================================================

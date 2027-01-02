@@ -1,6 +1,7 @@
 import './styles.css';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { mountCanvasLoop } from '@shared/motion';
 
 gsap.registerPlugin(ScrollTrigger);
 const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -42,10 +43,9 @@ function initShHeroCanvas() {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   };
   resize();
-  window.addEventListener('resize', resize);
 
   let t = 0;
-  const draw = () => {
+  const draw = (isStatic = true) => {
     const w = canvas.clientWidth || 600;
     const h = canvas.clientHeight || 360;
     ctx.clearRect(0, 0, w, h);
@@ -132,12 +132,11 @@ function initShHeroCanvas() {
     ctx.fillStyle = '#ffffff';
     ctx.fill();
 
-    if (!prefersReduced) {
+    if (!isStatic) {
       t += 0.015;
-      requestAnimationFrame(draw);
     }
   };
-  draw();
+  mountCanvasLoop(canvas, ({ isStatic }) => draw(isStatic), { onResize: resize });
 }
 
 /* ─── 2. PolyStrata MoE + BasinKV Cinematic Router ─── */
@@ -297,10 +296,9 @@ function initShPolyCanvas() {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   };
   resize();
-  window.addEventListener('resize', resize);
 
   let f = 0;
-  const draw = () => {
+  const draw = (isStatic = true) => {
     const w = canvas.clientWidth || 640;
     const h = canvas.clientHeight || 305;
     ctx.clearRect(0, 0, w, h);
@@ -400,12 +398,11 @@ function initShPolyCanvas() {
     ctx.fillText('128K', rx + rw * 0.45, botY + 18);
     ctx.fillText('256K', rx + rw - 28, botY + 18);
 
-    if (!prefersReduced) {
+    if (!isStatic) {
       f += 1;
-      requestAnimationFrame(draw);
     }
   };
-  draw();
+  mountCanvasLoop(canvas, ({ isStatic }) => draw(isStatic), { onResize: resize });
 }
 
 /* ─── 3. 24 GB Memory Safe Relief ─── */

@@ -1,5 +1,6 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { mountCanvasLoop } from '@shared/motion';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -47,7 +48,6 @@ function initHeroOrbitCanvas(): void {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   };
   resize();
-  window.addEventListener('resize', resize);
 
   const kickerEl = document.getElementById('hero-orbit-kicker');
   const metricEl = document.getElementById('hero-orbit-metric');
@@ -153,11 +153,9 @@ function initHeroOrbitCanvas(): void {
 
       ctx.restore();
     });
-
-    if (!prefersReduced) requestAnimationFrame(draw);
   };
 
-  draw();
+  mountCanvasLoop(canvas, () => draw(), { onResize: resize });
 }
 
 /* --------------------------------------------------------------------------
@@ -347,7 +345,6 @@ function initMcPolyStrata(): void {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   };
   resize();
-  window.addEventListener('resize', resize);
 
   let phase = 0;
 
@@ -421,11 +418,9 @@ function initMcPolyStrata(): void {
     ctx.fillStyle = '#F37338';
     ctx.font = '700 11px "Sofia Sans", Arial, sans-serif';
     ctx.fillText(`BASINKV SPARSE · ${active.ctxBadge}`, bx, by);
-
-    if (!prefersReduced) requestAnimationFrame(renderOrbit);
   };
 
-  renderOrbit();
+  mountCanvasLoop(canvas, () => renderOrbit(), { onResize: resize });
 }
 
 /* --------------------------------------------------------------------------

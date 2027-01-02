@@ -1,5 +1,6 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { mountCanvasLoop } from '@shared/motion';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -115,7 +116,6 @@ function initHeroCodeWindow(): void {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   };
   resize();
-  window.addEventListener('resize', resize);
 
   const pillars = [
     { x: 0.14, y: 0.5, tag: 'VRAM HOT' },
@@ -133,7 +133,7 @@ function initHeroCodeWindow(): void {
   ];
 
   let time = 0;
-  const draw = () => {
+  const draw = (isStatic = true) => {
     const w = canvas.getBoundingClientRect().width;
     const h = canvas.getBoundingClientRect().height;
     if (w < 10 || h < 10) return;
@@ -209,12 +209,11 @@ function initHeroCodeWindow(): void {
       ctx.fillText(n.tag, nx, ny + 0.5);
     });
 
-    if (!REDUCED) {
+    if (!isStatic) {
       time += 0.016;
-      requestAnimationFrame(draw);
     }
   };
-  draw();
+  mountCanvasLoop(canvas, ({ isStatic }) => draw(isStatic), { onResize: resize });
 }
 
 /* --------------------------------------------------------------------------
@@ -395,10 +394,9 @@ function initPolystrata(): void {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   };
   resize();
-  window.addEventListener('resize', resize);
 
   let tick = 0;
-  const draw = () => {
+  const draw = (isStatic = true) => {
     const w = canvas.getBoundingClientRect().width;
     const h = canvas.getBoundingClientRect().height;
     if (w < 10 || h < 10) return;
@@ -496,12 +494,11 @@ function initPolystrata(): void {
     ctx.textAlign = 'right';
     ctx.fillText('Recent Window', gx + gw, h - 14);
 
-    if (!REDUCED) {
+    if (!isStatic) {
       tick += 0.016;
-      requestAnimationFrame(draw);
     }
   };
-  draw();
+  mountCanvasLoop(canvas, ({ isStatic }) => draw(isStatic), { onResize: resize });
 }
 
 /* --------------------------------------------------------------------------

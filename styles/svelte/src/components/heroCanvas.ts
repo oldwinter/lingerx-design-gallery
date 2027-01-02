@@ -1,3 +1,5 @@
+import { mountCanvasLoop } from '@shared/motion';
+
 /**
  * Hero Mechanical MoE Routing & Compiler Schematic Canvas
  * Drawn in Svelte editorial blueprint aesthetic on misty paper (#ebf3f9 -> #d6dee4)
@@ -25,7 +27,6 @@ export function initHeroCanvas(): void {
   const strataEl = document.getElementById('hero-live-strata');
   const pulseBtn = document.getElementById('hero-pulse-btn');
 
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const logicalW = 540;
   const logicalH = 380;
 
@@ -90,9 +91,12 @@ export function initHeroCanvas(): void {
     if (packets[i]) packets[i].t = Math.random() * 0.85;
   }
 
+  let redrawHero: (() => void) | null = null;
+
   function triggerBurst() {
     burstEnergy = 1;
     for (let i = 0; i < 10; i++) spawnPacket(true);
+    redrawHero?.();
     if (toksEl) toksEl.textContent = '131.4 tok/s (BURST)';
     if (strataEl) strataEl.textContent = 'DFlash2 + BasinKV ACTIVE';
     window.setTimeout(() => {
@@ -103,25 +107,18 @@ export function initHeroCanvas(): void {
 
   pulseBtn?.addEventListener('click', triggerBurst);
 
-  canvas.addEventListener('pointermove', (e) => {
-    const rect = canvas.getBoundingClientRect();
-    pointer = {
-      x: ((e.clientX - rect.left) / rect.width) * logicalW,
-      y: ((e.clientY - rect.top) / rect.height) * logicalH,
-      active: true,
-    };
-  });
-
   canvas.addEventListener('pointerleave', () => {
     pointer.active = false;
   });
 
   canvas.addEventListener('click', triggerBurst);
 
-  function drawFrame() {
+  function drawFrame(isStatic: boolean) {
     if (!ctx) return;
-    frameTick += 1;
-    burstEnergy = Math.max(0, burstEnergy - 0.016);
+    if (!isStatic) {
+      frameTick += 1;
+      burstEnergy = Math.max(0, burstEnergy - 0.016);
+    }
 
     ctx.clearRect(0, 0, logicalW, logicalH);
 
@@ -186,7 +183,7 @@ export function initHeroCanvas(): void {
       ctx.fillStyle = p.color;
       ctx.fill();
 
-      if (!reducedMotion) {
+      if (!isStatic) {
         p.t += p.speed;
         if (p.t >= 1) {
           hotSlots.add(`${p.toLayer}-${p.toSlot}`);
@@ -200,7 +197,7 @@ export function initHeroCanvas(): void {
     }
 
     // Keep continuous ambient routing alive
-    if (!reducedMotion && frameTick % 16 === 0 && packets.length < 14) {
+    if (!isStatic && frameTick % 16 === 0 && packets.length < 14) {
       spawnPacket(false);
     }
 
@@ -259,11 +256,26 @@ export function initHeroCanvas(): void {
     ctx.font = '400 10px "Fira Mono", monospace';
     ctx.fillStyle = '#808080';
     ctx.fillText('LOCAL LOOPBACK · 127.0.0.1', 354, 24);
-
-    if (!reducedMotion) {
-      requestAnimationFrame(drawFrame);
-    }
   }
 
-  drawFrame();
+  const heroLoop = mountCanvasLoop(
+    canvas,
+    ({ isStatic }) => drawFrame(isStatic),
+    { onResize: setupDpr }
+  );
+  redrawHero = () => heroLoop.redraw();
+
+  canvas.addEventListener(
+    'pointermove',
+    (e) => {
+      if (!heroLoop.isRunning()) return;
+      const rect = canvas.getBoundingClientRect();
+      pointer = {
+        x: ((e.clientX - rect.left) / rect.width) * logicalW,
+        y: ((e.clientY - rect.top) / rect.height) * logicalH,
+        active: true,
+      };
+    },
+    { passive: true },
+  );
 }

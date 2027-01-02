@@ -1,3 +1,4 @@
+import { mountCanvasLoop } from '@shared/motion';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
@@ -35,12 +36,6 @@ let angleY = 0.65;
 let pointerX = 0;
 let pointerY = 0;
 
-prismCanvas.addEventListener('mousemove', (e) => {
-  const rect = prismCanvas.getBoundingClientRect();
-  pointerX = ((e.clientX - rect.left) / rect.width - 0.5) * 0.6;
-  pointerY = ((e.clientY - rect.top) / rect.height - 0.5) * 0.6;
-});
-
 const CUBE_VERTS: [number, number, number][] = [
   [-1, -1, -1], [1, -1, -1], [1, 1, -1], [-1, 1, -1],
   [-1, -1, 1], [1, -1, 1], [1, 1, 1], [-1, 1, 1],
@@ -64,7 +59,7 @@ function projectVertex(v: [number, number, number], ax: number, ay: number, scal
   return { x: cx + x1 * scale * depth, y: cy + y2 * scale * depth, z: z2 };
 }
 
-function drawPrism() {
+function drawPrism(isStatic = true) {
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
   const w = prismCanvas.clientWidth || 480;
   const h = prismCanvas.clientHeight || 248;
@@ -75,7 +70,7 @@ function drawPrism() {
   pCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
   pCtx.clearRect(0, 0, w, h);
 
-  if (!reducedMotion) {
+  if (!isStatic) {
     angleY += 0.0065;
     angleX += 0.0022;
   }
@@ -142,11 +137,19 @@ function drawPrism() {
   pCtx.moveTo(0, cy);
   pCtx.lineTo(w, cy);
   pCtx.stroke();
-
-  if (!reducedMotion) requestAnimationFrame(drawPrism);
 }
 
-drawPrism();
+const prismLoop = mountCanvasLoop(prismCanvas, ({ isStatic }) => drawPrism(isStatic));
+prismCanvas.addEventListener(
+  'mousemove',
+  (e) => {
+    if (!prismLoop.isRunning()) return;
+    const rect = prismCanvas.getBoundingClientRect();
+    pointerX = ((e.clientX - rect.left) / rect.width - 0.5) * 0.6;
+    pointerY = ((e.clientY - rect.top) / rect.height - 0.5) * 0.6;
+  },
+  { passive: true },
+);
 
 /* ==================== 3. HERO CODE WINDOW TABS ==================== */
 const HERO_SNIPPETS: Record<string, string> = {
@@ -270,15 +273,19 @@ function applyRTier(key: string) {
   rValWarm.textContent = `${t.warm}%`;
   rValCold.textContent = `${t.cold}%`;
 
-  const obj = { v: parseFloat(rPolyTps.textContent || '45.5') };
-  gsap.to(obj, {
-    v: target,
-    duration: reducedMotion ? 0.01 : 0.55,
-    ease: 'power2.out',
-    onUpdate: () => {
-      rPolyTps.textContent = obj.v.toFixed(1);
-    },
-  });
+  if (reducedMotion) {
+    rPolyTps.textContent = target.toFixed(1);
+  } else {
+    const obj = { v: parseFloat(rPolyTps.textContent || '45.5') };
+    gsap.to(obj, {
+      v: target,
+      duration: 0.55,
+      ease: 'power2.out',
+      onUpdate: () => {
+        rPolyTps.textContent = obj.v.toFixed(1);
+      },
+    });
+  }
 }
 
 document.querySelectorAll<HTMLButtonElement>('[data-tier]').forEach((btn) => {
@@ -303,7 +310,7 @@ const rPolyCanvas = document.getElementById('r-poly-canvas') as HTMLCanvasElemen
 const rpCtx = rPolyCanvas.getContext('2d')!;
 let rTick = 0;
 
-function drawROscilloscope() {
+function drawROscilloscope(isStatic = true) {
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
   const w = rPolyCanvas.clientWidth || 540;
   const h = rPolyCanvas.clientHeight || 318;
@@ -316,7 +323,7 @@ function drawROscilloscope() {
 
   const spec = R_TIERS[rActiveTier];
   const speed = rDflashOn ? 2.5 : spec.tps / 60;
-  if (!reducedMotion) rTick += 0.025 * Math.max(0.7, speed);
+  if (!isStatic) rTick += 0.025 * Math.max(0.7, speed);
 
   /* Subtle dark hairline grid */
   rpCtx.strokeStyle = 'rgba(255,255,255,0.045)';
@@ -384,10 +391,8 @@ function drawROscilloscope() {
   rpCtx.strokeStyle = rDflashOn ? '#11ff99' : '#3b9eff';
   rpCtx.lineWidth = 1.6;
   rpCtx.stroke();
-
-  if (!reducedMotion) requestAnimationFrame(drawROscilloscope);
 }
-drawROscilloscope();
+mountCanvasLoop(rPolyCanvas, ({ isStatic }) => drawROscilloscope(isStatic));
 
 /* 24 GB OOM Relief Button */
 let rOomRelieved = false;

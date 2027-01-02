@@ -1,3 +1,4 @@
+import { mountCanvasLoop } from '@shared/motion';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
@@ -52,7 +53,6 @@ function initHeroRibbonCanvas(): void {
   let width = 0;
   let height = 0;
   let dpr = 1;
-  let t = 0;
 
   const resize = () => {
     const rect = canvas.getBoundingClientRect();
@@ -65,7 +65,6 @@ function initHeroRibbonCanvas(): void {
   };
 
   resize();
-  window.addEventListener('resize', resize);
 
   const particles = Array.from({ length: 26 }, (_, i) => ({
     u: i / 26,
@@ -74,7 +73,7 @@ function initHeroRibbonCanvas(): void {
     size: 2.2 + (i % 3) * 1.1,
   }));
 
-  const drawFrame = (time: number) => {
+  const drawFrame = (time: number, isStatic: boolean) => {
     ctx.clearRect(0, 0, width, height);
 
     // Subtle coordinate grid on #010120
@@ -152,7 +151,7 @@ function initHeroRibbonCanvas(): void {
     // Token pulse particles along the ribbon
     ctx.globalAlpha = 1;
     for (const p of particles) {
-      if (!prefersReducedMotion) {
+      if (!isStatic) {
         p.u = (p.u + p.speed) % 1;
       }
       const ratio = p.strand / 4;
@@ -170,16 +169,11 @@ function initHeroRibbonCanvas(): void {
     }
   };
 
-  drawFrame(0.6);
-
-  if (!prefersReducedMotion) {
-    const loop = () => {
-      t += 0.016;
-      drawFrame(t);
-      requestAnimationFrame(loop);
-    };
-    requestAnimationFrame(loop);
-  }
+  mountCanvasLoop(
+    canvas,
+    ({ elapsedMs, isStatic }) => drawFrame(elapsedMs * 0.001, isStatic),
+    { onResize: resize, initialTimeMs: 600 }
+  );
 }
 
 /* =========================================================================
@@ -395,7 +389,6 @@ function initPolyStrata(): void {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   };
   resize();
-  window.addEventListener('resize', resize);
 
   let tick = 0;
   const drawPoly = () => {
@@ -475,15 +468,14 @@ function initPolyStrata(): void {
     ctx.fillText(`BASINKV SPARSE KV-CACHE · ${activeTier.id === '24gb' || activeTier.id === 'm5' ? '256K' : '128K'} WINDOW`, 16, h - 8);
   };
 
-  drawPoly();
-  if (!prefersReducedMotion) {
-    const animate = () => {
-      tick += 1;
+  mountCanvasLoop(
+    canvas,
+    ({ isStatic }) => {
+      if (!isStatic) tick += 1;
       drawPoly();
-      requestAnimationFrame(animate);
-    };
-    requestAnimationFrame(animate);
-  }
+    },
+    { onResize: resize }
+  );
 }
 
 /* =========================================================================

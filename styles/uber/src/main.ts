@@ -1,5 +1,6 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { manageInfiniteTween, mountCanvasLoop } from '@shared/motion';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -236,12 +237,8 @@ function initCityCanvas() {
       ctx.textAlign = 'center';
       ctx.fillText(h.label, h.x, h.y + 31);
     }
-
-    if (!prefersReduced) {
-      requestAnimationFrame(draw);
-    }
   };
-  draw();
+  mountCanvasLoop(canvas, () => draw());
 }
 
 /* ==========================================================================
@@ -474,10 +471,8 @@ function initPolyStrata() {
       else ctx.lineTo(x, y);
     }
     ctx.stroke();
-
-    if (!prefersReduced) requestAnimationFrame(drawPoly);
   };
-  drawPoly();
+  mountCanvasLoop(canvas, () => drawPoly());
 }
 
 /* ==========================================================================
@@ -577,17 +572,27 @@ function initAirlock() {
     });
   });
 
+  const car1Tween = car1
+    ? manageInfiniteTween(
+        car1,
+        gsap.to(car1, { attr: { cx: 92 }, duration: 1.5, repeat: -1, ease: 'none' })
+      )
+    : null;
+  const car2Tween = car2
+    ? manageInfiniteTween(
+        car2,
+        gsap.to(car2, { attr: { x: 14 }, duration: 1.5, repeat: -1, ease: 'none' })
+      )
+    : null;
+
   toggleBtn?.addEventListener('click', () => {
     locked = !locked;
+    car1Tween?.setPaused(locked);
+    car2Tween?.setPaused(locked);
     render();
   });
 
   render();
-
-  if (!prefersReduced && car1 && car2) {
-    gsap.to(car1, { attr: { cx: 92 }, duration: 1.5, repeat: -1, ease: 'none' });
-    gsap.to(car2, { attr: { x: 14 }, duration: 1.5, repeat: -1, ease: 'none' });
-  }
 }
 
 /* ==========================================================================

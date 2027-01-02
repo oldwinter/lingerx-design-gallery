@@ -1,5 +1,6 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { createVisibleInterval, mountCanvasLoop } from '@shared/motion';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -26,7 +27,6 @@ function initHeroCanvas(): void {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   };
   resize();
-  window.addEventListener('resize', resize);
 
   let t = 0;
   const draw = () => {
@@ -55,12 +55,8 @@ function initHeroCanvas(): void {
       ctx.arc(w * 0.52, h * 0.45, r, t * (0.4 + i * 0.12), t * (0.4 + i * 0.12) + Math.PI * 1.15);
       ctx.stroke();
     }
-
-    if (!reducedMotion) {
-      requestAnimationFrame(draw);
-    }
   };
-  draw();
+  mountCanvasLoop(canvas, () => draw(), { onResize: resize });
 }
 
 /* ==========================================================================
@@ -242,7 +238,6 @@ function initPolyStrata(): void {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   };
   resize();
-  window.addEventListener('resize', resize);
 
   let phase = 0;
   const draw = () => {
@@ -318,12 +313,8 @@ function initPolyStrata(): void {
       else ctx.lineTo(x, y);
     }
     ctx.stroke();
-
-    if (!reducedMotion) {
-      requestAnimationFrame(draw);
-    }
   };
-  draw();
+  mountCanvasLoop(canvas, () => draw(), { onResize: resize });
 }
 
 /* ==========================================================================
@@ -710,10 +701,14 @@ function initMotion(): void {
   if (heroTps) {
     const samples = ['45.5 tok/s', '45.7 tok/s', '45.4 tok/s', '45.6 tok/s'];
     let i = 0;
-    window.setInterval(() => {
-      i = (i + 1) % samples.length;
-      heroTps.textContent = samples[i];
-    }, 2200);
+    createVisibleInterval(
+      heroTps,
+      () => {
+        i = (i + 1) % samples.length;
+        heroTps.textContent = samples[i];
+      },
+      2200
+    );
   }
 }
 

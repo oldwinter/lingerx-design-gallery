@@ -139,6 +139,7 @@ export async function runGalleryQa({ updatePreview = false } = {}) {
     const readyFilterCount = await page.locator('.style-card').count();
 
     // 2. Test 4-shot preview micro-switcher on first card
+    const initialHeroSrc = await page.getAttribute('.style-card[data-slug="mckinsey"] .card-stage img', 'src');
     await page.click('.style-card[data-slug="mckinsey"] .shot-btn[data-shot-key="airlock"]');
     await page.waitForTimeout(250);
     const switchedShotSrc = await page.getAttribute('.style-card[data-slug="mckinsey"] .card-stage img', 'src');
@@ -223,11 +224,14 @@ export async function runGalleryQa({ updatePreview = false } = {}) {
     );
     await mCtx.close();
 
+    const expectsThumbs = Boolean(catalogJson.items.find((i) => i.slug === 'mckinsey')?.thumbs);
     const checks = {
       initialTotalMatchesCatalog: initial.totalCards === expectedTotal,
       initialReadyMatchesCatalog: initial.readyCards === expectedReady,
       readyFilterMatchesCatalog: readyFilterCount === expectedReady,
+      initialHeroUsesThumb: !expectsThumbs || Boolean(initialHeroSrc && initialHeroSrc.includes('screenshots/thumbs/hero.webp')),
       shotSwitchAirlock: Boolean(switchedShotSrc && switchedShotSrc.includes('airlock.webp')),
+      shotSwitchUsesThumb: !expectsThumbs || Boolean(switchedShotSrc && switchedShotSrc.includes('screenshots/thumbs/airlock.webp')),
       searchKraken1: searchCount === 1,
       viewerStepped: Boolean(viewerTitle1 && viewerTitle2 && viewerTitle1 !== viewerTitle2),
       viewerMobileToggle: Boolean(isMobileFrame),

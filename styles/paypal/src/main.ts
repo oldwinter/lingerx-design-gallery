@@ -1,5 +1,6 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { mountCanvasLoop } from '@shared/motion';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -60,7 +61,7 @@ function initHeroVitrine(): void {
     { name: 'Antigravity', role: 'Privacy Airlock', rate: '0 B Egress', color: '#002991' },
   ];
 
-  const draw = () => {
+  const draw = (isStatic = true) => {
     ctx.clearRect(0, 0, W, H);
     ctx.fillStyle = '#f0f2f9';
     ctx.fillRect(0, 0, W, H);
@@ -202,13 +203,12 @@ function initHeroVitrine(): void {
     ctx.font = '700 12px "JetBrains Mono", monospace';
     ctx.fillText('VRAM: 68%  RAM: 26%  CLOUD COST: ¥0.00', 714, 232);
 
-    if (!prefersReducedMotion) {
+    if (!isStatic) {
       t += 1;
-      requestAnimationFrame(draw);
     }
   };
 
-  draw();
+  mountCanvasLoop(canvas, ({ isStatic }) => draw(isStatic));
 }
 
 /* ============================================================================
@@ -380,7 +380,7 @@ function initPolyVitrine(): void {
   canvas.height = H * dpr;
   ctx.scale(dpr, dpr);
 
-  const render = () => {
+  const render = (isStatic = true) => {
     const spec = TIERS[activeTier];
     ctx.clearRect(0, 0, W, H);
     ctx.fillStyle = '#f0f2f9';
@@ -476,13 +476,12 @@ function initPolyVitrine(): void {
     ctx.font = '700 12px "JetBrains Mono", monospace';
     ctx.fillText(`BasinKV: ${currentTps.toFixed(1)} tok/s`, gx + 38, gy + gh - 60);
 
-    if (!prefersReducedMotion) {
+    if (!isStatic) {
       frame += 1;
-      requestAnimationFrame(render);
     }
   };
 
-  render();
+  mountCanvasLoop(canvas, ({ isStatic }) => render(isStatic));
 }
 
 /* ============================================================================

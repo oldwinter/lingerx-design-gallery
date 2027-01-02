@@ -1,5 +1,6 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { mountCanvasLoop } from '@shared/motion';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -53,7 +54,6 @@ function initSquareHeroCanvas() {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   };
   resize();
-  window.addEventListener('resize', resize);
 
   let t = 0;
   const render = () => {
@@ -109,12 +109,8 @@ function initSquareHeroCanvas() {
       ctx.fillStyle = '#006aff';
       ctx.fillRect(x + 6, rowY - 2.5, 5, 5);
     }
-
-    if (!prefersReducedMotion) {
-      requestAnimationFrame(render);
-    }
   };
-  render();
+  mountCanvasLoop(canvas, () => render(), { onResize: resize });
 }
 
 /* ==========================================================================
@@ -259,7 +255,6 @@ function initSqPolyStrata() {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   };
   resize();
-  window.addEventListener('resize', resize);
 
   let tick = 0;
   const draw = () => {
@@ -320,10 +315,8 @@ function initSqPolyStrata() {
     ctx.strokeStyle = '#0bb634';
     ctx.lineWidth = 1.6;
     ctx.stroke();
-
-    if (!prefersReducedMotion) requestAnimationFrame(draw);
   };
-  draw();
+  mountCanvasLoop(canvas, () => draw(), { onResize: resize });
 }
 
 /* ==========================================================================

@@ -1,4 +1,5 @@
 import './styles.css';
+import { mountCanvasLoop } from '@shared/motion';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
@@ -83,7 +84,6 @@ function initHeroMeshCanvas(): void {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   };
   resize();
-  window.addEventListener('resize', resize);
 
   const orbs = [
     { x: 0.18, y: 0.25, r: 0.62, color: '#ffea8f', vx: 0.14, vy: 0.11 },
@@ -149,14 +149,7 @@ function initHeroMeshCanvas(): void {
     ctx.restore();
   };
 
-  drawFrame(0);
-  if (!prefersReducedMotion) {
-    const loop = (now: number) => {
-      drawFrame(now);
-      requestAnimationFrame(loop);
-    };
-    requestAnimationFrame(loop);
-  }
+  mountCanvasLoop(canvas, ({ elapsedMs }) => drawFrame(elapsedMs), { onResize: resize });
 }
 
 /* ==========================================================================
@@ -302,15 +295,26 @@ function initPolyStrata(): void {
       }
     }
 
-    gsap.to(animState, {
-      hot: tier.hotRatio,
-      warm: tier.warmRatio,
-      cold: tier.coldRatio,
-      speedFactor: effectiveDflash ? 2.4 : currentKey === 'rtx24' ? 1.6 : currentKey === 'm5' ? 1.3 : 1,
-      duration: prefersReducedMotion ? 0 : 0.6,
-      ease: 'power2.out',
-    });
+    const nextSpeedFactor = effectiveDflash ? 2.4 : currentKey === 'rtx24' ? 1.6 : currentKey === 'm5' ? 1.3 : 1;
+    if (prefersReducedMotion) {
+      animState.hot = tier.hotRatio;
+      animState.warm = tier.warmRatio;
+      animState.cold = tier.coldRatio;
+      animState.speedFactor = nextSpeedFactor;
+      redrawPoly?.();
+    } else {
+      gsap.to(animState, {
+        hot: tier.hotRatio,
+        warm: tier.warmRatio,
+        cold: tier.coldRatio,
+        speedFactor: nextSpeedFactor,
+        duration: 0.6,
+        ease: 'power2.out',
+      });
+    }
   };
+
+  let redrawPoly: (() => void) | null = null;
 
   tabs.forEach((tab) => {
     tab.addEventListener('click', () => {
@@ -360,7 +364,6 @@ function initPolyStrata(): void {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   };
   resize();
-  window.addEventListener('resize', resize);
 
   const particles = Array.from({ length: 28 }, (_, i) => ({
     x: (i / 28) * 1.0,
@@ -462,14 +465,10 @@ function initPolyStrata(): void {
     ctx.stroke();
   };
 
-  drawPoly(0);
-  if (!prefersReducedMotion) {
-    const tick = (ms: number) => {
-      drawPoly(ms);
-      requestAnimationFrame(tick);
-    };
-    requestAnimationFrame(tick);
-  }
+  const polyLoop = mountCanvasLoop(canvas, ({ elapsedMs }) => drawPoly(elapsedMs), {
+    onResize: resize,
+  });
+  redrawPoly = () => polyLoop.redraw();
 }
 
 /* ==========================================================================

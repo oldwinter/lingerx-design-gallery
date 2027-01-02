@@ -1,5 +1,6 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { mountCanvasLoop } from '@shared/motion';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -59,7 +60,6 @@ function initHeroCanvas(): void {
   };
 
   resize();
-  window.addEventListener('resize', resize);
 
   for (let i = 0; i < 24; i++) {
     const horizontal = i % 2 === 0;
@@ -122,13 +122,9 @@ function initHeroCanvas(): void {
       ctx.arc(p.x, p.y, 2, 0, Math.PI * 2);
       ctx.fill();
     }
-
-    if (!prefersReducedMotion) {
-      requestAnimationFrame(drawFrame);
-    }
   };
 
-  drawFrame();
+  mountCanvasLoop(canvas, () => drawFrame(), { onResize: resize });
 }
 
 /* --------------------------------------------------------------------------
@@ -403,7 +399,6 @@ function initPolyStrata(): void {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   };
   resize();
-  window.addEventListener('resize', resize);
 
   interface Packet {
     t: number;
@@ -538,13 +533,9 @@ function initPolyStrata(): void {
     ctx.fillStyle = '#33d17a';
     ctx.font = '11px "JetBrains Mono", monospace';
     ctx.fillText(`BasinKV Sparse (${activeProfile.ctxLabel})`, curveLeft, curveBase - 22);
-
-    if (!prefersReducedMotion) {
-      requestAnimationFrame(render);
-    }
   };
 
-  render();
+  mountCanvasLoop(canvas, () => render(), { onResize: resize });
 }
 
 /* --------------------------------------------------------------------------

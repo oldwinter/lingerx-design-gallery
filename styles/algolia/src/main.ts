@@ -1,5 +1,6 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { createVisibleInterval, mountCanvasLoop } from '@shared/motion';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -55,7 +56,7 @@ function initHeroCanvas(): void {
     }
   }
 
-  function draw(): void {
+  function draw(isStatic = true): void {
     if (!canvas || !ctx) return;
     resize();
     const w = canvas.getBoundingClientRect().width;
@@ -156,13 +157,12 @@ function initHeroCanvas(): void {
       ctx.fillText(node.label, lx, ly);
     });
 
-    t += 1;
-    if (!prefersReduced) {
-      requestAnimationFrame(draw);
+    if (!isStatic) {
+      t += 1;
     }
   }
 
-  draw();
+  mountCanvasLoop(canvas, ({ isStatic }) => draw(isStatic));
 
   // Command ticker rotation
   const ticker = document.getElementById('heroTickerText');
@@ -173,11 +173,15 @@ function initHeroCanvas(): void {
     'lingerx verify --ed25519 a567f3d300e29dcf --fail-closed',
   ];
   let ci = 0;
-  if (ticker && !prefersReduced) {
-    setInterval(() => {
-      ci = (ci + 1) % cmds.length;
-      ticker.textContent = cmds[ci];
-    }, 3400);
+  if (ticker) {
+    createVisibleInterval(
+      canvas,
+      () => {
+        ci = (ci + 1) % cmds.length;
+        ticker.textContent = cmds[ci];
+      },
+      3400
+    );
   }
 }
 
@@ -370,7 +374,7 @@ function initPolyStrata(): void {
   // Live PolyStrata Canvas 2D: 3-tier expert routing + BasinKV sparsity waveform
   if (canvas && ctx) {
     let frame = 0;
-    const renderPoly = (): void => {
+    const renderPoly = (isStatic = true): void => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       const rect = canvas.getBoundingClientRect();
       const w = Math.max(300, Math.round(rect.width));
@@ -443,12 +447,11 @@ function initPolyStrata(): void {
       ctx.lineWidth = 2;
       ctx.stroke();
 
-      frame += 1;
-      if (!prefersReduced) {
-        requestAnimationFrame(renderPoly);
+      if (!isStatic) {
+        frame += 1;
       }
     };
-    renderPoly();
+    mountCanvasLoop(canvas, ({ isStatic }) => renderPoly(isStatic));
   }
 }
 
@@ -873,9 +876,8 @@ function initParticles(): void {
       ctx.fillStyle = 'rgba(118, 160, 255, 0.35)';
       ctx.fill();
     });
-    if (!prefersReduced) requestAnimationFrame(render);
   }
-  render();
+  mountCanvasLoop(canvas, () => render());
 }
 
 function initScrollAnimations(): void {

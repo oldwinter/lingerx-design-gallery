@@ -1,5 +1,6 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { mountCanvasLoop } from '@shared/motion';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -290,7 +291,7 @@ function initHeroWorkbench() {
   };
 
   let t = 0;
-  const renderFrame = () => {
+  const renderFrame = (isStatic = true) => {
     const { w, h } = resizeCanvas();
     ctx.clearRect(0, 0, w, h);
 
@@ -512,16 +513,12 @@ function initHeroWorkbench() {
       });
     }
 
-    if (!prefersReducedMotion) {
+    if (!isStatic) {
       t += 0.02;
-      requestAnimationFrame(renderFrame);
     }
   };
 
-  renderFrame();
-  window.addEventListener('resize', () => {
-    if (prefersReducedMotion) renderFrame();
-  });
+  mountCanvasLoop(canvas, ({ isStatic }) => renderFrame(isStatic));
 }
 
 /* ============================================================================
@@ -590,7 +587,7 @@ function initPolystrata() {
   updateTierUI('gpu12');
 
   let tick = 0;
-  const draw = () => {
+  const draw = (isStatic = true) => {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const rect = canvas.getBoundingClientRect();
     const w = Math.max(300, Math.round(rect.width));
@@ -711,13 +708,12 @@ function initPolystrata() {
       h - 10
     );
 
-    if (!prefersReducedMotion) {
+    if (!isStatic) {
       tick += 0.04;
-      requestAnimationFrame(draw);
     }
   };
 
-  draw();
+  mountCanvasLoop(canvas, ({ isStatic }) => draw(isStatic));
 }
 
 /* ============================================================================

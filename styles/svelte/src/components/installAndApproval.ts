@@ -1,3 +1,4 @@
+import { prefersReducedMotion } from '@shared/motion';
 import { INSTALL_PLATFORMS, type InstallPlatform } from '../data/content';
 
 /**
@@ -162,6 +163,13 @@ function initInstallWorkbench(): void {
     if (dryrunBadge) {
       dryrunBadge.textContent = 'VERIFYING...';
       dryrunBadge.classList.add('accent-text');
+    }
+
+    if (prefersReducedMotion()) {
+      dryrunOutput.textContent = lines.join('\n');
+      dryrunOutput.scrollTop = dryrunOutput.scrollHeight;
+      if (dryrunBadge) dryrunBadge.textContent = 'ED25519 PASS';
+      return;
     }
 
     dryRunTimer = window.setInterval(() => {

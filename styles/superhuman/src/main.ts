@@ -1,5 +1,6 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { createVisibleInterval, mountCanvasLoop } from '@shared/motion';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -102,10 +103,9 @@ function initTwilightHero() {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   };
   resize();
-  window.addEventListener('resize', resize);
 
   let t = 0;
-  const draw = () => {
+  const draw = (isStatic = true) => {
     ctx.clearRect(0, 0, w, h);
 
     const driftX = prefersReducedMotion ? 0 : Math.sin(t * 0.012) * 32;
@@ -133,18 +133,23 @@ function initTwilightHero() {
       ctx.stroke();
     }
 
-    t++;
-    if (!prefersReducedMotion) requestAnimationFrame(draw);
+    if (!isStatic) {
+      t++;
+    }
   };
-  draw();
+  mountCanvasLoop(canvas, ({ isStatic }) => draw(isStatic), { onResize: resize });
 
-  if (liveEl && !prefersReducedMotion) {
+  if (liveEl) {
     let k = 0;
-    setInterval(() => {
-      k++;
-      const v = (396.8 + Math.sin(k * 0.8) * 2.2).toFixed(1);
-      liveEl.textContent = `${v} tok/s · DFlash2`;
-    }, 1500);
+    createVisibleInterval(
+      canvas,
+      () => {
+        k++;
+        const v = (396.8 + Math.sin(k * 0.8) * 2.2).toFixed(1);
+        liveEl.textContent = `${v} tok/s · DFlash2`;
+      },
+      1500
+    );
   }
 }
 
@@ -311,7 +316,6 @@ function initPolyStrata() {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   };
   resize();
-  window.addEventListener('resize', resize);
 
   const pulses = Array.from({ length: 18 }, (_, i) => ({
     lane: i % 3,
@@ -320,7 +324,7 @@ function initPolyStrata() {
   }));
 
   let frame = 0;
-  const render = () => {
+  const render = (isStatic = true) => {
     ctx.clearRect(0, 0, w, h);
 
     // Subtle editorial horizontal rules
@@ -463,10 +467,11 @@ function initPolyStrata() {
       ctx.fillText(`Sparse ${cur.kvSave}`, gx + 6, gy - 58);
     }
 
-    frame++;
-    if (!prefersReducedMotion) requestAnimationFrame(render);
+    if (!isStatic) {
+      frame++;
+    }
   };
-  render();
+  mountCanvasLoop(canvas, ({ isStatic }) => render(isStatic), { onResize: resize });
 }
 
 /* ==========================================================================

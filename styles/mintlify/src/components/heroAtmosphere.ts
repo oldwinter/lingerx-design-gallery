@@ -1,3 +1,5 @@
+import { createVisibleInterval, mountCanvasLoop } from '@shared/motion';
+
 /**
  * Hero Atmospheric Sky Cloud + Mintlify Mint Telemetry Particle Engine
  * Renders multi-layer volumetric clouds drifting across #87a8c8 -> #f5e9d8
@@ -29,11 +31,9 @@ export function initHeroAtmosphere(
   const ctx = canvas.getContext('2d');
   if (!ctx) return () => {};
 
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let width = 0;
   let height = 0;
   let dpr = Math.min(window.devicePixelRatio || 1, 2);
-  let rafId = 0;
   let mouseX = 0;
   let mouseY = 0;
   let targetMouseX = 0;
@@ -74,9 +74,11 @@ export function initHeroAtmosphere(
     targetMouseY = (e.clientY / Math.max(rect.height, 1) - 0.5) * 2;
   };
 
-  const renderFrame = (time: number) => {
-    mouseX += (targetMouseX - mouseX) * 0.06;
-    mouseY += (targetMouseY - mouseY) * 0.06;
+  const renderFrame = (time: number, isStatic: boolean) => {
+    if (!isStatic) {
+      mouseX += (targetMouseX - mouseX) * 0.06;
+      mouseY += (targetMouseY - mouseY) * 0.06;
+    }
 
     ctx.clearRect(0, 0, width, height);
 
@@ -98,7 +100,7 @@ export function initHeroAtmosphere(
     // Layered drifting volumetric clouds
     for (let i = 0; i < clouds.length; i++) {
       const c = clouds[i];
-      if (!reducedMotion) {
+      if (!isStatic) {
         c.x += c.speed * 16;
         if (c.x > 1.35) c.x = -0.35;
       }
@@ -124,7 +126,7 @@ export function initHeroAtmosphere(
     // Mintlify mint subtle telemetry motes + hairlines
     const motePositions: Array<{ px: number; py: number; alpha: number }> = [];
     for (const m of motes) {
-      if (!reducedMotion) {
+      if (!isStatic) {
         m.x += m.vx * 16;
         m.y += m.vy * 16;
         if (m.x < -0.02) m.x = 1.02;
@@ -161,26 +163,28 @@ export function initHeroAtmosphere(
     }
 
     // Subtle 3D perspective tilt on hero product mockup (desktop only)
-    if (mockupEl && !reducedMotion && window.innerWidth >= 1024) {
+    if (mockupEl && !isStatic && window.innerWidth >= 1024) {
       const rotX = -mouseY * 2.2;
       const rotY = mouseX * 2.8;
       mockupEl.style.transform = `rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg)`;
     }
-
-    if (!reducedMotion) {
-      rafId = requestAnimationFrame(renderFrame);
-    }
   };
 
-  resize();
-  window.addEventListener('resize', resize);
-  window.addEventListener('pointermove', onPointerMove, { passive: true });
-  rafId = requestAnimationFrame(renderFrame);
+  const heroLoop = mountCanvasLoop(
+    canvas,
+    ({ elapsedMs, isStatic }) => renderFrame(elapsedMs, isStatic),
+    { onResize: resize }
+  );
+
+  const guardedPointerMove = (e: PointerEvent) => {
+    if (!heroLoop.isRunning()) return;
+    onPointerMove(e);
+  };
+  window.addEventListener('pointermove', guardedPointerMove, { passive: true });
 
   return () => {
-    cancelAnimationFrame(rafId);
-    window.removeEventListener('resize', resize);
-    window.removeEventListener('pointermove', onPointerMove);
+    heroLoop.destroy();
+    window.removeEventListener('pointermove', guardedPointerMove);
   };
 }
 
@@ -276,19 +280,20 @@ export function initHeroMockupTabs(root: HTMLElement): () => void {
   renderMode(0);
 
   // Gentle auto-highlight pulse on events
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let step = 0;
-  const intervalId = reducedMotion
-    ? 0
-    : window.setInterval(() => {
-        step = (step + 1) % 3;
-        const rows = root.querySelectorAll('.agent-event-row');
-        rows.forEach((r, idx) => r.classList.toggle('is-highlighted', idx === step));
-      }, 2600);
+  const intervalHandle = createVisibleInterval(
+    root,
+    () => {
+      step = (step + 1) % 3;
+      const rows = root.querySelectorAll('.agent-event-row');
+      rows.forEach((r, idx) => r.classList.toggle('is-highlighted', idx === step));
+    },
+    2600
+  );
 
   void activeIdx;
   return () => {
     listeners.forEach((off) => off());
-    if (intervalId) window.clearInterval(intervalId);
+    intervalHandle.destroy();
   };
 }

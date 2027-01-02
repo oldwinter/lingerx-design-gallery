@@ -1,5 +1,6 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { mountCanvasLoop } from '@shared/motion';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -107,7 +108,6 @@ function initMetaHeroCanvas(): void {
     ctx!.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
   resize();
-  window.addEventListener('resize', resize);
 
   document.querySelectorAll<HTMLButtonElement>('[data-hero-lens]').forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -209,13 +209,9 @@ function initMetaHeroCanvas(): void {
       ctx!.fillStyle = idx % 3 === 0 ? cfg.primary : 'rgba(255, 255, 255, 0.72)';
       ctx!.fill();
     });
-
-    if (!prefersReducedMotion) {
-      requestAnimationFrame(frame);
-    }
   }
 
-  requestAnimationFrame(frame);
+  mountCanvasLoop(canvas, ({ elapsedMs }) => frame(elapsedMs), { onResize: resize });
 }
 
 /* ==========================================================================
@@ -340,7 +336,6 @@ function initMetaPoly(): void {
     ctx!.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
   resize();
-  window.addEventListener('resize', resize);
 
   const counter = { v: 45.5 };
 
@@ -479,13 +474,9 @@ function initMetaPoly(): void {
     ctx!.strokeStyle = '#31a24c';
     ctx!.lineWidth = 2;
     ctx!.stroke();
-
-    if (!prefersReducedMotion) {
-      requestAnimationFrame(renderPoly);
-    }
   }
 
-  requestAnimationFrame(renderPoly);
+  mountCanvasLoop(canvas, ({ elapsedMs }) => renderPoly(elapsedMs), { onResize: resize });
 }
 
 /* ==========================================================================

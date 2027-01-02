@@ -1,5 +1,6 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { mountCanvasLoop } from '@shared/motion';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -27,7 +28,6 @@ function initFerrariHeroCanvas() {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   };
   resize();
-  window.addEventListener('resize', resize);
 
   const particles = Array.from({ length: 42 }, (_, i) => ({
     x: ((i * 73) % 100) / 100,
@@ -132,12 +132,8 @@ function initFerrariHeroCanvas() {
     ctx.fillText('MARANELLO LOCAL TELEMETRY // POLYSTRATA + BASINKV', Math.max(24, w - 380), 34);
     ctx.fillStyle = '#da291c';
     ctx.fillText('● LIVE ENGINE READY · ¥0.00 CLOUD FEE', Math.max(24, w - 380), 52);
-
-    if (!prefersReducedMotion) {
-      requestAnimationFrame(draw);
-    }
   };
-  draw();
+  mountCanvasLoop(canvas, () => draw(), { onResize: resize });
 }
 initFerrariHeroCanvas();
 
@@ -304,7 +300,6 @@ function initFerrariPolyCanvas() {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   };
   resize();
-  window.addEventListener('resize', resize);
 
   let frame = 0;
   const render = () => {
@@ -426,12 +421,8 @@ function initFerrariPolyCanvas() {
       ctx.fillStyle = '#da291c';
       ctx.fillText(`─── BasinKV (-${tier.kvSave}%)`, gx + 10, gy + 32);
     }
-
-    if (!prefersReducedMotion) {
-      requestAnimationFrame(render);
-    }
   };
-  render();
+  mountCanvasLoop(canvas, () => render(), { onResize: resize });
 }
 initFerrariPolyCanvas();
 

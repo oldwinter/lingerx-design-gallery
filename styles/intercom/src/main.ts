@@ -1,5 +1,6 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { mountCanvasLoop } from '@shared/motion';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -83,16 +84,18 @@ function initHeroProductCanvas() {
     ctx.font = '11px "JetBrains Mono", monospace';
     ctx.fillStyle = '#626260';
     ctx.fillText('LOCAL TELEMETRY · 0 CLOUD TOKENS', 16, 22);
-
-    if (!prefersReduced) {
-      tick += 1;
-      requestAnimationFrame(render);
-    }
   }
 
-  resize();
-  window.addEventListener('resize', resize);
-  render();
+  mountCanvasLoop(
+    canvas,
+    ({ isStatic }) => {
+      render();
+      if (!isStatic) {
+        tick += 1;
+      }
+    },
+    { onResize: resize }
+  );
 }
 
 /* --------------------------------------------------------------------------
@@ -158,6 +161,7 @@ function initPolyStrata() {
   let key = '12gb';
   let dflash = false;
   let liveSpeed = 45.5;
+  let polyLoop: ReturnType<typeof mountCanvasLoop> | null = null;
   const speedObj = { val: 45.5 };
 
   const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('#polystrata [data-hw]'));
@@ -217,6 +221,7 @@ function initPolyStrata() {
         },
       });
     }
+    polyLoop?.redraw();
   }
 
   tabs.forEach((b) => {
@@ -249,74 +254,80 @@ function initPolyStrata() {
   if (canvas) {
     const ctx = canvas.getContext('2d');
     if (ctx) {
+      let w = 260;
+      let h = 240;
       let frame = 0;
-      const draw = () => {
+      const resize = () => {
         const rect = canvas.getBoundingClientRect();
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        const w = Math.max(260, rect.width);
-        const h = Math.max(240, rect.height);
+        w = Math.max(260, rect.width);
+        h = Math.max(240, rect.height);
         if (canvas.width !== Math.floor(w * dpr) || canvas.height !== Math.floor(h * dpr)) {
           canvas.width = Math.floor(w * dpr);
           canvas.height = Math.floor(h * dpr);
         }
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        ctx.clearRect(0, 0, w, h);
-
-        ctx.fillStyle = '#faf8f5';
-        ctx.fillRect(0, 0, w, h);
-
-        const p = IC_PROFILES[key];
-        const vel = Math.min(3, Math.max(0.7, liveSpeed / 70));
-
-        const rows = [
-          { y: h * 0.22, pct: p.vram, color: '#65b5ff', label: 'GPU VRAM 热专家' },
-          { y: h * 0.48, pct: p.ram, color: '#03b2cb', label: '系统 RAM 温专家' },
-          { y: h * 0.72, pct: p.nvme, color: '#b3e01c', label: 'NVMe 冷专家' },
-        ];
-
-        rows.forEach((row, rIdx) => {
-          ctx.fillStyle = '#626260';
-          ctx.font = '11px "Inter", system-ui, sans-serif';
-          ctx.fillText(row.label, 16, row.y - 12);
-
-          const count = 9;
-          const lit = Math.max(1, Math.round((row.pct / 100) * count));
-          const gap = (w - 36) / count;
-          for (let i = 0; i < count; i++) {
-            const x = 18 + i * gap;
-            const beat = Math.sin(frame * 0.06 * vel + i * 0.7 + rIdx) > 0.25;
-            ctx.fillStyle = i < lit ? (beat ? row.color : `${row.color}99`) : '#ebe7e1';
-            ctx.beginPath();
-            ctx.roundRect(x, row.y - 5, gap - 6, 12, 4);
-            ctx.fill();
-          }
-
-          const dotX = 18 + ((frame * 2.0 * vel + rIdx * 130) % (w - 36));
-          ctx.fillStyle = '#111111';
-          ctx.beginPath();
-          ctx.arc(dotX, row.y + 1, 3.5, 0, Math.PI * 2);
-          ctx.fill();
-        });
-
-        // BasinKV sparse efficiency curve in report-green
-        ctx.strokeStyle = '#0bdf50';
-        ctx.lineWidth = 2;
-        ctx.beginPath();
-        for (let x = 16; x <= w - 16; x += 4) {
-          const nx = (x - 16) / (w - 32);
-          const curve = 1 - Math.sin(nx * Math.PI) * 0.65;
-          const y = h - 14 - curve * 22 + Math.sin(nx * 14 + frame * 0.05 * vel) * 2;
-          if (x === 16) ctx.moveTo(x, y);
-          else ctx.lineTo(x, y);
-        }
-        ctx.stroke();
-
-        if (!prefersReduced) {
-          frame += 1;
-          requestAnimationFrame(draw);
-        }
       };
-      draw();
+      polyLoop = mountCanvasLoop(
+        canvas,
+        ({ isStatic }) => {
+          ctx.clearRect(0, 0, w, h);
+
+          ctx.fillStyle = '#faf8f5';
+          ctx.fillRect(0, 0, w, h);
+
+          const p = IC_PROFILES[key];
+          const vel = Math.min(3, Math.max(0.7, liveSpeed / 70));
+
+          const rows = [
+            { y: h * 0.22, pct: p.vram, color: '#65b5ff', label: 'GPU VRAM 热专家' },
+            { y: h * 0.48, pct: p.ram, color: '#03b2cb', label: '系统 RAM 温专家' },
+            { y: h * 0.72, pct: p.nvme, color: '#b3e01c', label: 'NVMe 冷专家' },
+          ];
+
+          rows.forEach((row, rIdx) => {
+            ctx.fillStyle = '#626260';
+            ctx.font = '11px "Inter", system-ui, sans-serif';
+            ctx.fillText(row.label, 16, row.y - 12);
+
+            const count = 9;
+            const lit = Math.max(1, Math.round((row.pct / 100) * count));
+            const gap = (w - 36) / count;
+            for (let i = 0; i < count; i++) {
+              const x = 18 + i * gap;
+              const beat = Math.sin(frame * 0.06 * vel + i * 0.7 + rIdx) > 0.25;
+              ctx.fillStyle = i < lit ? (beat ? row.color : `${row.color}99`) : '#ebe7e1';
+              ctx.beginPath();
+              ctx.roundRect(x, row.y - 5, gap - 6, 12, 4);
+              ctx.fill();
+            }
+
+            const dotX = 18 + ((frame * 2.0 * vel + rIdx * 130) % (w - 36));
+            ctx.fillStyle = '#111111';
+            ctx.beginPath();
+            ctx.arc(dotX, row.y + 1, 3.5, 0, Math.PI * 2);
+            ctx.fill();
+          });
+
+          // BasinKV sparse efficiency curve in report-green
+          ctx.strokeStyle = '#0bdf50';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          for (let x = 16; x <= w - 16; x += 4) {
+            const nx = (x - 16) / (w - 32);
+            const curve = 1 - Math.sin(nx * Math.PI) * 0.65;
+            const y = h - 14 - curve * 22 + Math.sin(nx * 14 + frame * 0.05 * vel) * 2;
+            if (x === 16) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          }
+          ctx.stroke();
+
+          if (!isStatic) {
+            frame += 1;
+          }
+        },
+        { onResize: resize }
+      );
     }
   }
 

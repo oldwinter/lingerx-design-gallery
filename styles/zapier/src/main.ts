@@ -1,5 +1,6 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { mountCanvasLoop } from '@shared/motion';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -52,7 +53,6 @@ function initHeroWorkflow() {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   };
   resize();
-  window.addEventListener('resize', resize);
 
   const nodes = [
     { rx: 0.14, ry: 0.34, tag: '01', title: '--on Trigger', sub: '0 Token Idle' },
@@ -62,7 +62,7 @@ function initHeroWorkflow() {
   ];
 
   let tick = 0;
-  const draw = () => {
+  const draw = (isStatic = true) => {
     ctx.clearRect(0, 0, w, h);
 
     // Subtle warm dot grid on #fffefb
@@ -130,12 +130,11 @@ function initHeroWorkflow() {
       ctx.fillText(p.sub, p.x - bw / 2 + 8, p.y + 20);
     });
 
-    tick += 1;
-    if (!REDUCED_MOTION) {
-      requestAnimationFrame(draw);
+    if (!isStatic) {
+      tick += 1;
     }
   };
-  draw();
+  mountCanvasLoop(canvas, ({ isStatic }) => draw(isStatic), { onResize: resize });
 }
 
 /* =========================================================
@@ -296,7 +295,6 @@ function initPolyWorkbench() {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   };
   resize();
-  window.addEventListener('resize', resize);
 
   const tokens = Array.from({ length: 20 }, (_, i) => ({
     t: i / 20,
@@ -305,7 +303,7 @@ function initPolyWorkbench() {
   }));
 
   let frame = 0;
-  const render = () => {
+  const render = (isStatic = true) => {
     ctx.clearRect(0, 0, w, h);
     const pad = 18;
     const splitX = Math.max(240, w * 0.56);
@@ -412,10 +410,11 @@ function initPolyWorkbench() {
     ctx.fillStyle = '#ff4f00';
     ctx.fillText('BasinKV Sparse', cx1 - 88, cyBot - 8);
 
-    frame += 1;
-    if (!REDUCED_MOTION) requestAnimationFrame(render);
+    if (!isStatic) {
+      frame += 1;
+    }
   };
-  render();
+  mountCanvasLoop(canvas, ({ isStatic }) => render(isStatic), { onResize: resize });
 }
 
 /* =========================================================

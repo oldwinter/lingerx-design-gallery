@@ -1,4 +1,5 @@
 import './styles.css';
+import { mountCanvasLoop, prefersReducedMotion as isReducedMotion } from '@shared/motion';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
@@ -17,7 +18,7 @@ function initHeroCanvas(): void {
 
   let width = 0;
   let height = 0;
-  let paused = false;
+  let paused = isReducedMotion();
   let t = 0;
 
   interface Scrap {
@@ -55,15 +56,14 @@ function initHeroCanvas(): void {
   };
 
   resize();
-  window.addEventListener('resize', resize);
 
   const pauseBtn = document.getElementById('heroPauseBtn');
   const pauseIcon = document.getElementById('heroPauseIcon');
-  pauseBtn?.addEventListener('click', () => {
-    paused = !paused;
-    pauseBtn.setAttribute('aria-pressed', String(paused));
+  const syncPauseBtn = () => {
+    pauseBtn?.setAttribute('aria-pressed', String(paused));
     if (pauseIcon) pauseIcon.textContent = paused ? '▶' : '❚❚';
-  });
+  };
+  syncPauseBtn();
 
   const drawFrame = () => {
     ctx.fillStyle = '#141413';
@@ -131,17 +131,20 @@ function initHeroCanvas(): void {
     }
   };
 
-  drawFrame();
-  if (prefersReducedMotion) return;
-
-  const loop = () => {
-    if (!paused) {
-      t += 0.012;
+  const heroLoop = mountCanvasLoop(
+    canvas,
+    ({ isStatic }) => {
+      if (!isStatic) t += 0.012;
       drawFrame();
-    }
-    requestAnimationFrame(loop);
-  };
-  requestAnimationFrame(loop);
+    },
+    { onResize: resize, paused }
+  );
+
+  pauseBtn?.addEventListener('click', () => {
+    paused = !paused;
+    syncPauseBtn();
+    heroLoop.setPaused(paused);
+  });
 }
 
 /* --------------------------------------------------------------------------
@@ -326,7 +329,6 @@ function initPolyStrata(): void {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   };
   resize();
-  window.addEventListener('resize', resize);
 
   const draw = () => {
     const w = canvas.clientWidth || 640;
@@ -415,15 +417,14 @@ function initPolyStrata(): void {
   };
 
   syncUi();
-  draw();
-
-  if (prefersReducedMotion) return;
-  const tick = () => {
-    phase += 0.015;
-    draw();
-    requestAnimationFrame(tick);
-  };
-  requestAnimationFrame(tick);
+  mountCanvasLoop(
+    canvas,
+    ({ isStatic }) => {
+      if (!isStatic) phase += 0.015;
+      draw();
+    },
+    { onResize: resize }
+  );
 }
 
 /* --------------------------------------------------------------------------

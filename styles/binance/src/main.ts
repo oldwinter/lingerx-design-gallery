@@ -1,5 +1,6 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { mountCanvasLoop } from '@shared/motion';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -89,7 +90,7 @@ function initHeroMarketsAndKline(): void {
 
   let tick = 0;
 
-  function draw(): void {
+  function draw(isStatic = true): void {
     if (!ctx) return;
     ctx.clearRect(0, 0, W, H);
     ctx.fillStyle = '#0b0e11';
@@ -152,13 +153,12 @@ function initHeroMarketsAndKline(): void {
     const liveTok = (394 + (REDUCED_MOTION ? 5 : Math.sin(tick * 0.08) * 5)).toFixed(1);
     ctx.fillText(`${liveTok} t/s`, W - 80, 28);
 
-    tick += 1;
-    if (!REDUCED_MOTION) {
-      requestAnimationFrame(draw);
+    if (!isStatic) {
+      tick += 1;
     }
   }
 
-  draw();
+  mountCanvasLoop(canvas, ({ isStatic }) => draw(isStatic));
 }
 
 /* ==========================================================================
@@ -281,7 +281,7 @@ function initPolyDepthCanvas(): void {
 
   syncText(active);
 
-  function draw(): void {
+  function draw(isStatic = true): void {
     if (!ctx) return;
     ctx.clearRect(0, 0, W, H);
     ctx.fillStyle = '#0b0e11';
@@ -411,13 +411,12 @@ function initPolyDepthCanvas(): void {
       ctx.fillText(lbl, gx + i * (gw / 4) - (i === 4 ? 28 : 0), gy + gh + 20);
     });
 
-    tick += 1;
-    if (!REDUCED_MOTION) {
-      requestAnimationFrame(draw);
+    if (!isStatic) {
+      tick += 1;
     }
   }
 
-  draw();
+  mountCanvasLoop(canvas, ({ isStatic }) => draw(isStatic));
 }
 
 /* ==========================================================================

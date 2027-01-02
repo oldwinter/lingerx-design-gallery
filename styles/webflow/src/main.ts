@@ -1,3 +1,4 @@
+import { mountCanvasLoop } from '@shared/motion';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
@@ -166,7 +167,6 @@ function initDesignerHeroStage(): void {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   };
   resize();
-  window.addEventListener('resize', resize);
 
   // Click directly on canvas nodes
   canvas.addEventListener('click', (e) => {
@@ -288,15 +288,14 @@ function initDesignerHeroStage(): void {
     });
   };
 
-  draw();
-  if (!prefersReducedMotion) {
-    const loop = () => {
-      tick += 1;
+  mountCanvasLoop(
+    canvas,
+    ({ isStatic }) => {
+      if (!isStatic) tick += 1;
       draw();
-      requestAnimationFrame(loop);
-    };
-    requestAnimationFrame(loop);
-  }
+    },
+    { onResize: resize }
+  );
 }
 
 /* =========================================================================
@@ -460,7 +459,6 @@ function initWfPoly(): void {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   };
   resize();
-  window.addEventListener('resize', resize);
 
   let tick = 0;
   const draw = () => {
@@ -529,15 +527,14 @@ function initWfPoly(): void {
     ctx.fillText(`BASINKV SPARSE RETENTION · ${d.ctx.toUpperCase()}`, 14, h - 6);
   };
 
-  draw();
-  if (!prefersReducedMotion) {
-    const loop = () => {
-      tick += 1;
+  mountCanvasLoop(
+    canvas,
+    ({ isStatic }) => {
+      if (!isStatic) tick += 1;
       draw();
-      requestAnimationFrame(loop);
-    };
-    requestAnimationFrame(loop);
-  }
+    },
+    { onResize: resize }
+  );
 }
 
 /* =========================================================================

@@ -1,5 +1,6 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { mountCanvasLoop } from '@shared/motion';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -53,7 +54,7 @@ function initHeroTacticalCanvas(): void {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   };
 
-  const render = () => {
+  const render = (isStatic = true) => {
     ctx.fillStyle = '#1e2124';
     ctx.fillRect(0, 0, w, h);
 
@@ -111,15 +112,12 @@ function initHeroTacticalCanvas(): void {
       ctx.fill();
     });
 
-    if (!prefersReducedMotion) {
+    if (!isStatic) {
       t += 0.014;
-      requestAnimationFrame(render);
     }
   };
-
-  window.addEventListener('resize', resize);
   resize();
-  render();
+  mountCanvasLoop(canvas, ({ isStatic }) => render(isStatic), { onResize: resize });
 }
 
 /* =========================================================
@@ -268,7 +266,7 @@ function initPolyStrata(): void {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   };
 
-  const draw = () => {
+  const draw = (isStatic = true) => {
     ctx.fillStyle = '#121417';
     ctx.fillRect(0, 0, w, h);
 
@@ -333,15 +331,12 @@ function initPolyStrata(): void {
     ctx.stroke();
     ctx.lineWidth = 1;
 
-    if (!prefersReducedMotion) {
+    if (!isStatic) {
       frame += 1;
-      requestAnimationFrame(draw);
     }
   };
-
-  window.addEventListener('resize', resize);
   resize();
-  draw();
+  mountCanvasLoop(canvas, ({ isStatic }) => draw(isStatic), { onResize: resize });
 }
 
 /* =========================================================

@@ -1,5 +1,6 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { mountCanvasLoop } from '@shared/motion';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -51,7 +52,6 @@ function initHeroStripeCanvas() {
     canvas.height = Math.round(height * dpr);
   };
   resize();
-  window.addEventListener('resize', resize);
 
   const particles = Array.from({ length: 34 }, (_, i) => ({
     x: (i * 97) % 1000 / 1000,
@@ -61,7 +61,7 @@ function initHeroStripeCanvas() {
   }));
 
   let t = 0;
-  const draw = () => {
+  const draw = (isStatic = true) => {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, width, height);
 
@@ -115,13 +115,12 @@ function initHeroStripeCanvas() {
 
     ctx.restore();
 
-    if (!prefersReducedMotion) {
+    if (!isStatic) {
       t += 0.014;
-      requestAnimationFrame(draw);
     }
   };
 
-  draw();
+  mountCanvasLoop(canvas, ({ isStatic }) => draw(isStatic), { onResize: resize });
 }
 
 /* -------------------------------------------------------------------------- */
@@ -483,7 +482,7 @@ function initPolyStrata() {
     speed: 0.008 + (i % 4) * 0.003,
   }));
 
-  const render = () => {
+  const render = (isStatic = true) => {
     const rect = canvas.getBoundingClientRect();
     const w = Math.max(300, rect.width || 720);
     const h = 310;
@@ -617,13 +616,12 @@ function initPolyStrata() {
       tokValEl.textContent = (displayTok + jitter).toFixed(1);
     }
 
-    if (!prefersReducedMotion) {
+    if (!isStatic) {
       frame += 1;
-      requestAnimationFrame(render);
     }
   };
 
-  render();
+  mountCanvasLoop(canvas, ({ isStatic }) => render(isStatic));
 }
 
 /* -------------------------------------------------------------------------- */
@@ -760,7 +758,7 @@ function initPrivacyAirlock() {
   if (!ctx) return;
 
   let t = 0;
-  const drawBridge = () => {
+  const drawBridge = (isStatic = true) => {
     const w = 200;
     const h = 180;
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -854,12 +852,11 @@ function initPrivacyAirlock() {
 
     ctx.textAlign = 'left';
     pulseBoost = Math.max(0, pulseBoost - 0.02);
-    if (!prefersReducedMotion) {
+    if (!isStatic) {
       t += 1;
-      requestAnimationFrame(drawBridge);
     }
   };
-  drawBridge();
+  mountCanvasLoop(canvas, ({ isStatic }) => drawBridge(isStatic));
 }
 
 /* -------------------------------------------------------------------------- */

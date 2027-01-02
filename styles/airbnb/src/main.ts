@@ -1,6 +1,7 @@
 import './styles.css';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { mountCanvasLoop } from '@shared/motion';
 
 gsap.registerPlugin(ScrollTrigger);
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -119,7 +120,6 @@ function initHeroCanvas() {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   };
   resize();
-  window.addEventListener('resize', resize);
 
   const cards = [
     { label: 'Claude Code', sub: 'Herdr-Core · Active', rx: 0.22, ry: 0.30, accent: '#ff385c' },
@@ -209,10 +209,8 @@ function initHeroCanvas() {
       ctx.font = '400 10.5px "DM Sans", sans-serif';
       ctx.fillText(c.sub, px - pw / 2 + 28, py + 13);
     });
-
-    if (!prefersReducedMotion) requestAnimationFrame(draw);
   };
-  requestAnimationFrame(draw);
+  mountCanvasLoop(canvas, ({ elapsedMs }) => draw(elapsedMs), { onResize: resize });
 }
 initHeroCanvas();
 
@@ -377,7 +375,6 @@ function initPolyCanvas() {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   };
   resize();
-  window.addEventListener('resize', resize);
 
   const render = (ms: number) => {
     const t = prefersReducedMotion ? 0 : ms * 0.001;
@@ -440,10 +437,8 @@ function initPolyCanvas() {
     ctx.fillStyle = '#222222';
     ctx.font = '600 10.5px "DM Sans", sans-serif';
     ctx.fillText(`BasinKV 稀疏上下文曲线 · ${spec.context}`, 20, h - 5);
-
-    if (!prefersReducedMotion) requestAnimationFrame(render);
   };
-  requestAnimationFrame(render);
+  mountCanvasLoop(canvas, ({ elapsedMs }) => render(elapsedMs), { onResize: resize });
 }
 initPolyCanvas();
 

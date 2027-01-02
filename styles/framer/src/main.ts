@@ -1,5 +1,6 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { mountCanvasLoop } from '@shared/motion';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -239,13 +240,9 @@ function initHeroArtboard(): void {
     } else {
       drawSelectionBox(coreX - 4, coreY - 4, coreW + 8, coreH + 8, 'PolyStrata Core · 125B');
     }
-
-    if (!prefersReducedMotion) {
-      requestAnimationFrame(render);
-    }
   };
 
-  render(0);
+  mountCanvasLoop(canvas, ({ elapsedMs }) => render(elapsedMs));
 }
 
 /* ==========================================================================
@@ -495,13 +492,9 @@ function initFrPolyStrata(): void {
     ctx.fillStyle = '#999999';
     ctx.font = '400 10px "JetBrains Mono", monospace';
     ctx.fillText('BASINKV SPARSE KV FOOTPRINT (128K – 256K)', 18, h - 10);
-
-    if (!prefersReducedMotion) {
-      requestAnimationFrame(draw);
-    }
   };
 
-  draw(0);
+  mountCanvasLoop(canvas, ({ elapsedMs }) => draw(elapsedMs));
 }
 
 /* ==========================================================================
@@ -705,13 +698,9 @@ function initFrAirlock(): void {
       18,
       h - 14
     );
-
-    if (!prefersReducedMotion) {
-      requestAnimationFrame(draw);
-    }
   };
 
-  draw(0);
+  mountCanvasLoop(canvas, ({ elapsedMs }) => draw(elapsedMs));
 }
 
 /* ==========================================================================

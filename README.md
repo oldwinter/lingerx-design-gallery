@@ -185,9 +185,10 @@ lingerx-design-gallery/
 ├── catalog.json            # 全量 134 套元数据与构建/QA 状态索引（由 scripts/rebuild-catalog.mjs 生成）
 ├── LINGERX_BRIEF.md        # LingerX v0.13.0 唯一权威产品文案与 4 大交互组件验收规范
 ├── design-mds/<slug>/      # 全部 134 份原版 DESIGN.md（完整保留署名与协议头）
-├── styles/<slug>/          # 每套已完成落地页：index.html、DESIGN.md、meta.json、qa.json、screenshots/*.webp、src/（基线 5 套另含 REPORT.md）
+├── styles/<slug>/          # 每套已完成落地页：index.html、DESIGN.md、meta.json、qa.json、screenshots/*.webp、screenshots/thumbs/*.webp、src/（基线 5 套另含 REPORT.md）
+├── src/shared/             # 全站共享动效生命周期模块（离屏 RAF 暂停、标签页可见性暂停、减弱动态静态重绘）
 ├── batches/manifest.json   # 历史 43 批 × 3 套跨行业/跨明暗轮转排期清单
-└── scripts/                # 共享单文件打包、无头 Chromium 质检、目录索引、批次生成与 CI 校验脚本
+└── scripts/                # 共享单文件打包、WebP 缩略图生成、无头 Chromium 质检、目录索引、批次生成与 CI 校验脚本
 ```
 
 ---

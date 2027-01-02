@@ -1,5 +1,6 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { mountCanvasLoop, prefersReducedMotion } from '@shared/motion';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -50,128 +51,134 @@ function initHeroCanvas() {
     { name: 'Airlock 0 B', x: 0.82, y: 0.8 },
   ];
 
+  let w = 560;
+  const h = 220;
   let t = 0;
-  const draw = () => {
+  const resize = () => {
     const rect = canvas.getBoundingClientRect();
-    const w = Math.max(280, rect.width || 560);
-    const h = 220;
+    w = Math.max(280, rect.width || 560);
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
       canvas.width = Math.round(w * dpr);
       canvas.height = Math.round(h * dpr);
     }
-
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.fillStyle = '#ffffff';
-    ctx.fillRect(0, 0, w, h);
-
-    // Subtle dot matrix
-    ctx.fillStyle = '#e5e7eb';
-    for (let x = 16; x < w; x += 24) {
-      for (let y = 16; y < h; y += 24) {
-        ctx.fillRect(x, y, 1.5, 1.5);
-      }
-    }
-
-    const hubX = w * 0.5;
-    const hubY = h * 0.52;
-
-    // Connecting curves from Agents -> Hub -> Local Engines
-    agents.forEach((a, i) => {
-      const ax = a.x * w + 38;
-      const ay = a.y * h;
-      ctx.strokeStyle = '#e5e7eb';
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.moveTo(ax, ay);
-      ctx.bezierCurveTo(ax + 45, ay, hubX - 45, hubY, hubX - 30, hubY);
-      ctx.stroke();
-
-      // Animated mint dot traveling along curve
-      const prog = reducedMotion ? 0.5 : (t * 0.016 + i * 0.33) % 1;
-      const px = ax + (hubX - 30 - ax) * prog;
-      const py = ay + (hubY - ay) * prog;
-      ctx.fillStyle = '#00f0a0';
-      ctx.strokeStyle = '#000000';
-      ctx.lineWidth = 1.2;
-      ctx.beginPath();
-      ctx.arc(px, py, 4, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.stroke();
-    });
-
-    engines.forEach((e, i) => {
-      const ex = e.x * w - 48;
-      const ey = e.y * h;
-      ctx.strokeStyle = '#000000';
-      ctx.lineWidth = 1.5;
-      ctx.beginPath();
-      ctx.moveTo(hubX + 30, hubY);
-      ctx.bezierCurveTo(hubX + 55, hubY, ex - 35, ey, ex, ey);
-      ctx.stroke();
-
-      const prog = reducedMotion ? 0.65 : (t * 0.018 + i * 0.31 + 0.2) % 1;
-      const px = hubX + 30 + (ex - (hubX + 30)) * prog;
-      const py = hubY + (ey - hubY) * prog;
-      ctx.fillStyle = '#00f0a0';
-      ctx.beginPath();
-      ctx.arc(px, py, 4.2, 0, Math.PI * 2);
-      ctx.fill();
-    });
-
-    // Central LingerX Hub Pill
-    ctx.fillStyle = '#000000';
-    ctx.beginPath();
-    ctx.roundRect(hubX - 34, hubY - 22, 68, 44, 16);
-    ctx.fill();
-
-    ctx.fillStyle = '#00f0a0';
-    ctx.font = '700 12px "Titillium Web", sans-serif';
-    ctx.textAlign = 'center';
-    ctx.fillText('LingerX', hubX, hubY - 2);
-    ctx.fillStyle = '#ffffff';
-    ctx.font = '500 9.5px Inter, sans-serif';
-    ctx.fillText('LOCAL OS', hubX, hubY + 12);
-
-    // Left Agent Chips
-    agents.forEach((a) => {
-      const bx = Math.max(10, a.x * w - 42);
-      const by = a.y * h - 14;
-      ctx.fillStyle = '#ecffe0';
-      ctx.strokeStyle = '#000000';
-      ctx.lineWidth = 1;
-      ctx.beginPath();
-      ctx.roundRect(bx, by, 82, 26, 13);
-      ctx.fill();
-      ctx.stroke();
-      ctx.fillStyle = '#000000';
-      ctx.font = '600 10.5px Inter, sans-serif';
-      ctx.fillText(a.name, bx + 41, by + 17);
-    });
-
-    // Right Engine Chips
-    engines.forEach((e) => {
-      const bx = Math.min(w - 108, e.x * w - 48);
-      const by = e.y * h - 14;
-      ctx.fillStyle = '#ffffff';
-      ctx.strokeStyle = '#000000';
-      ctx.lineWidth = 1.2;
-      ctx.beginPath();
-      ctx.roundRect(bx, by, 98, 26, 13);
-      ctx.fill();
-      ctx.stroke();
-      ctx.fillStyle = '#000000';
-      ctx.font = '600 10.5px Inter, sans-serif';
-      ctx.fillText(e.name, bx + 49, by + 17);
-    });
-
-    ctx.textAlign = 'left';
-    if (!reducedMotion) {
-      t += 1;
-      requestAnimationFrame(draw);
-    }
   };
-  draw();
+
+  mountCanvasLoop(
+    canvas,
+    ({ isStatic }) => {
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, w, h);
+
+      // Subtle dot matrix
+      ctx.fillStyle = '#e5e7eb';
+      for (let x = 16; x < w; x += 24) {
+        for (let y = 16; y < h; y += 24) {
+          ctx.fillRect(x, y, 1.5, 1.5);
+        }
+      }
+
+      const hubX = w * 0.5;
+      const hubY = h * 0.52;
+      const isReduced = prefersReducedMotion();
+
+      // Connecting curves from Agents -> Hub -> Local Engines
+      agents.forEach((a, i) => {
+        const ax = a.x * w + 38;
+        const ay = a.y * h;
+        ctx.strokeStyle = '#e5e7eb';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(ax, ay);
+        ctx.bezierCurveTo(ax + 45, ay, hubX - 45, hubY, hubX - 30, hubY);
+        ctx.stroke();
+
+        // Animated mint dot traveling along curve
+        const prog = isReduced ? 0.5 : (t * 0.016 + i * 0.33) % 1;
+        const px = ax + (hubX - 30 - ax) * prog;
+        const py = ay + (hubY - ay) * prog;
+        ctx.fillStyle = '#00f0a0';
+        ctx.strokeStyle = '#000000';
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.arc(px, py, 4, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+      });
+
+      engines.forEach((e, i) => {
+        const ex = e.x * w - 48;
+        const ey = e.y * h;
+        ctx.strokeStyle = '#000000';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(hubX + 30, hubY);
+        ctx.bezierCurveTo(hubX + 55, hubY, ex - 35, ey, ex, ey);
+        ctx.stroke();
+
+        const prog = isReduced ? 0.65 : (t * 0.018 + i * 0.31 + 0.2) % 1;
+        const px = hubX + 30 + (ex - (hubX + 30)) * prog;
+        const py = hubY + (ey - hubY) * prog;
+        ctx.fillStyle = '#00f0a0';
+        ctx.beginPath();
+        ctx.arc(px, py, 4.2, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      // Central LingerX Hub Pill
+      ctx.fillStyle = '#000000';
+      ctx.beginPath();
+      ctx.roundRect(hubX - 34, hubY - 22, 68, 44, 16);
+      ctx.fill();
+
+      ctx.fillStyle = '#00f0a0';
+      ctx.font = '700 12px "Titillium Web", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('LingerX', hubX, hubY - 2);
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '500 9.5px Inter, sans-serif';
+      ctx.fillText('LOCAL OS', hubX, hubY + 12);
+
+      // Left Agent Chips
+      agents.forEach((a) => {
+        const bx = Math.max(10, a.x * w - 42);
+        const by = a.y * h - 14;
+        ctx.fillStyle = '#ecffe0';
+        ctx.strokeStyle = '#000000';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.roundRect(bx, by, 82, 26, 13);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = '#000000';
+        ctx.font = '600 10.5px Inter, sans-serif';
+        ctx.fillText(a.name, bx + 41, by + 17);
+      });
+
+      // Right Engine Chips
+      engines.forEach((e) => {
+        const bx = Math.min(w - 108, e.x * w - 48);
+        const by = e.y * h - 14;
+        ctx.fillStyle = '#ffffff';
+        ctx.strokeStyle = '#000000';
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.roundRect(bx, by, 98, 26, 13);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = '#000000';
+        ctx.font = '600 10.5px Inter, sans-serif';
+        ctx.fillText(e.name, bx + 49, by + 17);
+      });
+
+      ctx.textAlign = 'left';
+      if (!isStatic) {
+        t += 1;
+      }
+    },
+    { onResize: resize }
+  );
 }
 
 /* -------------------------------------------------------------------------- */
@@ -266,6 +273,7 @@ function initPolyStrata() {
   let dflashOn = false;
   let currentTok = 45.5;
   let targetTok = 45.5;
+  let polyLoop: ReturnType<typeof mountCanvasLoop> | null = null;
 
   const update = (key: string) => {
     activeKey = key;
@@ -309,10 +317,11 @@ function initPolyStrata() {
       ringArc.setAttribute('stroke-dashoffset', String(169.6 * (1 - Math.max(0.25, ratio))));
     }
 
-    if (reducedMotion && tokEl) {
+    if ((prefersReducedMotion() || !polyLoop?.isRunning()) && tokEl) {
       currentTok = targetTok;
       tokEl.textContent = targetTok >= 100 ? String(Math.round(targetTok)) : targetTok.toFixed(1);
     }
+    polyLoop?.redraw();
   };
 
   tabs.forEach((t) => {
@@ -337,89 +346,95 @@ function initPolyStrata() {
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
 
+  let w = 540;
+  const h = 225;
   let frame = 0;
-  const render = () => {
+  const resize = () => {
     const rect = canvas.getBoundingClientRect();
-    const w = Math.max(280, rect.width || 540);
-    const h = 225;
+    w = Math.max(280, rect.width || 540);
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
       canvas.width = Math.round(w * dpr);
       canvas.height = Math.round(h * dpr);
     }
-
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.fillStyle = '#f2f4f5';
-    ctx.fillRect(0, 0, w, h);
+  };
 
-    const speed = activeKey === 'gb24' && dflashOn ? 2.2 : activeKey === 'gb24' ? 1.5 : 1;
+  polyLoop = mountCanvasLoop(
+    canvas,
+    ({ isStatic }) => {
+      ctx.fillStyle = '#f2f4f5';
+      ctx.fillRect(0, 0, w, h);
 
-    // 3 tier rows
-    const rows = [
-      { y: 40, name: 'VRAM Hot', color: '#00f0a0', stroke: '#000000' },
-      { y: 92, name: 'RAM Warm', color: '#000000', stroke: '#000000' },
-      { y: 144, name: 'NVMe Cold', color: '#86909c', stroke: '#86909c' },
-    ];
+      const speed = activeKey === 'gb24' && dflashOn ? 2.2 : activeKey === 'gb24' ? 1.5 : 1;
 
-    const startX = 96;
-    const endX = w - 20;
+      // 3 tier rows
+      const rows = [
+        { y: 40, name: 'VRAM Hot', color: '#00f0a0', stroke: '#000000' },
+        { y: 92, name: 'RAM Warm', color: '#000000', stroke: '#000000' },
+        { y: 144, name: 'NVMe Cold', color: '#86909c', stroke: '#86909c' },
+      ];
 
-    rows.forEach((r, idx) => {
+      const startX = 96;
+      const endX = w - 20;
+
+      rows.forEach((r, idx) => {
+        ctx.fillStyle = '#000000';
+        ctx.font = '600 11px Inter, sans-serif';
+        ctx.fillText(r.name, 14, r.y + 4);
+
+        ctx.strokeStyle = '#d1d5db';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(startX, r.y);
+        ctx.lineTo(endX, r.y);
+        ctx.stroke();
+
+        // Active expert pills
+        const count = 6;
+        const step = (endX - startX - 24) / (count - 1);
+        for (let i = 0; i < count; i++) {
+          const cx = startX + 12 + i * step;
+          const active = ((Math.floor(frame * 0.06 * speed) + i + idx) % 3) === 0;
+          ctx.fillStyle = active ? r.color : '#ffffff';
+          ctx.strokeStyle = r.stroke;
+          ctx.lineWidth = 1.2;
+          ctx.beginPath();
+          ctx.roundRect(cx - 10, r.y - 9, 20, 18, 6);
+          ctx.fill();
+          ctx.stroke();
+        }
+      });
+
+      // BasinKV bottom curve
       ctx.fillStyle = '#000000';
       ctx.font = '600 11px Inter, sans-serif';
-      ctx.fillText(r.name, 14, r.y + 4);
+      ctx.fillText('BasinKV 稀疏曲线 (128K–256K 不爆显存)', 14, 184);
 
-      ctx.strokeStyle = '#d1d5db';
-      ctx.lineWidth = 2;
+      const isReduced = prefersReducedMotion();
+      ctx.strokeStyle = '#000000';
+      ctx.lineWidth = 2.5;
       ctx.beginPath();
-      ctx.moveTo(startX, r.y);
-      ctx.lineTo(endX, r.y);
+      for (let i = 0; i <= 36; i++) {
+        const ratio = i / 36;
+        const x = 14 + ratio * (w - 28);
+        const y = 212 - Math.log1p(ratio * 4) * 11 + (isReduced ? 0 : Math.sin(ratio * 7 + frame * 0.08 * speed) * 2);
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
       ctx.stroke();
 
-      // Active expert pills
-      const count = 6;
-      const step = (endX - startX - 24) / (count - 1);
-      for (let i = 0; i < count; i++) {
-        const cx = startX + 12 + i * step;
-        const active = ((Math.floor(frame * 0.06 * speed) + i + idx) % 3) === 0;
-        ctx.fillStyle = active ? r.color : '#ffffff';
-        ctx.strokeStyle = r.stroke;
-        ctx.lineWidth = 1.2;
-        ctx.beginPath();
-        ctx.roundRect(cx - 10, r.y - 9, 20, 18, 6);
-        ctx.fill();
-        ctx.stroke();
+      if (!isStatic && tokEl) {
+        currentTok += (targetTok - currentTok) * 0.15;
+        tokEl.textContent = currentTok >= 100 ? String(Math.round(currentTok)) : currentTok.toFixed(1);
       }
-    });
 
-    // BasinKV bottom curve
-    ctx.fillStyle = '#000000';
-    ctx.font = '600 11px Inter, sans-serif';
-    ctx.fillText('BasinKV 稀疏曲线 (128K–256K 不爆显存)', 14, 184);
-
-    ctx.strokeStyle = '#000000';
-    ctx.lineWidth = 2.5;
-    ctx.beginPath();
-    for (let i = 0; i <= 36; i++) {
-      const ratio = i / 36;
-      const x = 14 + ratio * (w - 28);
-      const y = 212 - Math.log1p(ratio * 4) * 11 + (reducedMotion ? 0 : Math.sin(ratio * 7 + frame * 0.08 * speed) * 2);
-      if (i === 0) ctx.moveTo(x, y);
-      else ctx.lineTo(x, y);
-    }
-    ctx.stroke();
-
-    if (!reducedMotion && tokEl) {
-      currentTok += (targetTok - currentTok) * 0.15;
-      tokEl.textContent = currentTok >= 100 ? String(Math.round(currentTok)) : currentTok.toFixed(1);
-    }
-
-    if (!reducedMotion) {
-      frame += 1;
-      requestAnimationFrame(render);
-    }
-  };
-  render();
+      if (!isStatic) {
+        frame += 1;
+      }
+    },
+    { onResize: resize }
+  );
 }
 
 /* -------------------------------------------------------------------------- */
@@ -461,6 +476,7 @@ function initAirlock() {
 
   let scene = 'apikey';
   let locked = false;
+  let airlockLoop: ReturnType<typeof mountCanvasLoop> | null = null;
 
   const renderState = () => {
     const s = AL_SCENES[scene];
@@ -505,6 +521,7 @@ function initAirlock() {
         el.classList.remove('val-blocked');
       });
     }
+    airlockLoop?.redraw();
   };
 
   tabs.forEach((b) => {
@@ -537,97 +554,103 @@ function initAirlock() {
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
 
+  const w = 200;
+  const h = 180;
   let t = 0;
-  const draw = () => {
-    const w = 200;
-    const h = 180;
+  const resize = () => {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    if (canvas.width !== Math.round(w * dpr)) {
+    if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
       canvas.width = Math.round(w * dpr);
       canvas.height = Math.round(h * dpr);
     }
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.clearRect(0, 0, w, h);
-
-    const cx = w / 2;
-    if (locked) {
-      ctx.strokeStyle = '#cf1322';
-      ctx.lineWidth = 2;
-      ctx.setLineDash([5, 5]);
-      ctx.beginPath();
-      ctx.moveTo(10, 62);
-      ctx.lineTo(cx - 24, 62);
-      ctx.moveTo(cx + 24, 62);
-      ctx.lineTo(w - 10, 62);
-      ctx.moveTo(10, 120);
-      ctx.lineTo(cx - 24, 120);
-      ctx.moveTo(cx + 24, 120);
-      ctx.lineTo(w - 10, 120);
-      ctx.stroke();
-      ctx.setLineDash([]);
-
-      ctx.fillStyle = '#000000';
-      ctx.beginPath();
-      ctx.roundRect(cx - 34, 34, 68, 112, 18);
-      ctx.fill();
-
-      ctx.fillStyle = '#00f0a0';
-      ctx.font = '700 15px "Titillium Web", sans-serif';
-      ctx.textAlign = 'center';
-      ctx.fillText('0 B', cx, 86);
-      ctx.fillStyle = '#ffffff';
-      ctx.font = '600 10px Inter, sans-serif';
-      ctx.fillText('AIR-GAP', cx, 106);
-    } else {
-      ctx.strokeStyle = '#000000';
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.moveTo(10, 62);
-      ctx.lineTo(w - 10, 62);
-      ctx.moveTo(10, 120);
-      ctx.lineTo(w - 10, 120);
-      ctx.stroke();
-
-      ctx.fillStyle = '#00f0a0';
-      ctx.strokeStyle = '#000000';
-      ctx.lineWidth = 1.5;
-      ctx.beginPath();
-      ctx.roundRect(cx - 34, 34, 68, 112, 18);
-      ctx.fill();
-      ctx.stroke();
-
-      ctx.fillStyle = '#000000';
-      ctx.font = '700 11px "Titillium Web", sans-serif';
-      ctx.textAlign = 'center';
-      ctx.fillText('RAM 气闸', cx, 86);
-      ctx.font = '600 10px Inter, sans-serif';
-      ctx.fillText('双向脱敏', cx, 104);
-
-      const p1 = reducedMotion ? 0.25 : (t * 0.015) % 1;
-      const x1 = 12 + p1 * (w - 24);
-      ctx.fillStyle = x1 < cx ? '#000000' : '#00f0a0';
-      ctx.strokeStyle = '#000000';
-      ctx.beginPath();
-      ctx.arc(x1, 62, 5, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.stroke();
-
-      const p2 = reducedMotion ? 0.75 : (t * 0.015 + 0.5) % 1;
-      const x2 = w - 12 - p2 * (w - 24);
-      ctx.fillStyle = '#00f0a0';
-      ctx.beginPath();
-      ctx.arc(x2, 120, 5, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.stroke();
-    }
-
-    ctx.textAlign = 'left';
-    if (!reducedMotion) {
-      t += 1;
-      requestAnimationFrame(draw);
-    }
   };
-  draw();
+
+  airlockLoop = mountCanvasLoop(
+    canvas,
+    ({ isStatic }) => {
+      ctx.clearRect(0, 0, w, h);
+
+      const cx = w / 2;
+      if (locked) {
+        ctx.strokeStyle = '#cf1322';
+        ctx.lineWidth = 2;
+        ctx.setLineDash([5, 5]);
+        ctx.beginPath();
+        ctx.moveTo(10, 62);
+        ctx.lineTo(cx - 24, 62);
+        ctx.moveTo(cx + 24, 62);
+        ctx.lineTo(w - 10, 62);
+        ctx.moveTo(10, 120);
+        ctx.lineTo(cx - 24, 120);
+        ctx.moveTo(cx + 24, 120);
+        ctx.lineTo(w - 10, 120);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        ctx.fillStyle = '#000000';
+        ctx.beginPath();
+        ctx.roundRect(cx - 34, 34, 68, 112, 18);
+        ctx.fill();
+
+        ctx.fillStyle = '#00f0a0';
+        ctx.font = '700 15px "Titillium Web", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('0 B', cx, 86);
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '600 10px Inter, sans-serif';
+        ctx.fillText('AIR-GAP', cx, 106);
+      } else {
+        ctx.strokeStyle = '#000000';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(10, 62);
+        ctx.lineTo(w - 10, 62);
+        ctx.moveTo(10, 120);
+        ctx.lineTo(w - 10, 120);
+        ctx.stroke();
+
+        ctx.fillStyle = '#00f0a0';
+        ctx.strokeStyle = '#000000';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.roundRect(cx - 34, 34, 68, 112, 18);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = '#000000';
+        ctx.font = '700 11px "Titillium Web", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('RAM 气闸', cx, 86);
+        ctx.font = '600 10px Inter, sans-serif';
+        ctx.fillText('双向脱敏', cx, 104);
+
+        const isReduced = prefersReducedMotion();
+        const p1 = isReduced ? 0.25 : (t * 0.015) % 1;
+        const x1 = 12 + p1 * (w - 24);
+        ctx.fillStyle = x1 < cx ? '#000000' : '#00f0a0';
+        ctx.strokeStyle = '#000000';
+        ctx.beginPath();
+        ctx.arc(x1, 62, 5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        const p2 = isReduced ? 0.75 : (t * 0.015 + 0.5) % 1;
+        const x2 = w - 12 - p2 * (w - 24);
+        ctx.fillStyle = '#00f0a0';
+        ctx.beginPath();
+        ctx.arc(x2, 120, 5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+      }
+
+      ctx.textAlign = 'left';
+      if (!isStatic) {
+        t += 1;
+      }
+    },
+    { onResize: resize }
+  );
 }
 
 /* -------------------------------------------------------------------------- */

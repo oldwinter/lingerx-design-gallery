@@ -1,5 +1,6 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { mountCanvasLoop } from '@shared/motion';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -16,7 +17,6 @@ function initSunsetCanvas(): void {
 
   let width = 0;
   let height = 0;
-  let rafId = 0;
   let t = 0;
 
   interface SunMote {
@@ -77,7 +77,7 @@ function initSunsetCanvas(): void {
     ctx.fill();
   };
 
-  const render = () => {
+  const render = (isStatic = true) => {
     // Sunset atmospheric sky gradient
     const sky = ctx.createLinearGradient(0, 0, width * 0.85, height);
     sky.addColorStop(0, '#fff0b8');
@@ -125,16 +125,13 @@ function initSunsetCanvas(): void {
       ctx.fillRect(m.x, m.y, m.size, m.size);
     }
 
-    if (!prefersReduced) {
+    if (!isStatic) {
       t += 0.012;
-      rafId = requestAnimationFrame(render);
     }
   };
 
   resize();
-  render();
-  window.addEventListener('resize', resize);
-  window.addEventListener('pagehide', () => cancelAnimationFrame(rafId));
+  mountCanvasLoop(canvas, ({ isStatic }) => render(isStatic), { onResize: resize });
 }
 
 /* =========================================================================
@@ -386,7 +383,7 @@ function initPolyStrata(): void {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   };
 
-  const renderCanvas = () => {
+  const renderCanvas = (isStatic = true) => {
     ctx.clearRect(0, 0, width, height);
     ctx.fillStyle = '#141416';
     ctx.fillRect(0, 0, width, height);
@@ -484,16 +481,14 @@ function initPolyStrata(): void {
     drawNode(dstX, midY, `${activeTier.tokText}`, 'TOK/S OUT', '#fa520f');
     void pulse;
 
-    if (!prefersReduced) {
+    if (!isStatic) {
       tick++;
-      requestAnimationFrame(renderCanvas);
     }
   };
 
   applyTier(POLY_TIERS[0]);
   resize();
-  renderCanvas();
-  window.addEventListener('resize', resize);
+  mountCanvasLoop(canvas, ({ isStatic }) => renderCanvas(isStatic), { onResize: resize });
 }
 
 /* =========================================================================

@@ -1,4 +1,5 @@
 import './styles.css';
+import { mountCanvasLoop } from '@shared/motion';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
@@ -113,7 +114,6 @@ function initMediaPanelCanvas(): void {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   };
   resize();
-  window.addEventListener('resize', resize);
 
   const nodes = Array.from({ length: 18 }, (_, i) => ({
     ax: 0.12 + ((i * 37) % 76) / 100,
@@ -192,14 +192,7 @@ function initMediaPanelCanvas(): void {
     });
   };
 
-  render(0);
-  if (!prefersReduced) {
-    const loop = (ms: number) => {
-      render(ms);
-      requestAnimationFrame(loop);
-    };
-    requestAnimationFrame(loop);
-  }
+  mountCanvasLoop(canvas, ({ elapsedMs }) => render(elapsedMs), { onResize: resize });
 }
 
 /* ==========================================================================
@@ -321,15 +314,26 @@ function initPolyStrata(): void {
       }
     }
 
-    gsap.to(state, {
-      hot: t.hot,
-      warm: t.warm,
-      cold: t.cold,
-      pace: boost ? 2.5 : activeKey === 'rtx24' ? 1.6 : 1,
-      duration: prefersReduced ? 0 : 0.55,
-      ease: 'power2.out',
-    });
+    const nextPace = boost ? 2.5 : activeKey === 'rtx24' ? 1.6 : 1;
+    if (prefersReduced) {
+      state.hot = t.hot;
+      state.warm = t.warm;
+      state.cold = t.cold;
+      state.pace = nextPace;
+      redrawPoly?.();
+    } else {
+      gsap.to(state, {
+        hot: t.hot,
+        warm: t.warm,
+        cold: t.cold,
+        pace: nextPace,
+        duration: 0.55,
+        ease: 'power2.out',
+      });
+    }
   };
+
+  let redrawPoly: (() => void) | null = null;
 
   tabs.forEach((tab) => {
     tab.addEventListener('click', () => {
@@ -379,7 +383,6 @@ function initPolyStrata(): void {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   };
   resize();
-  window.addEventListener('resize', resize);
 
   const draw = (ms: number) => {
     const t = ms * 0.001;
@@ -452,14 +455,10 @@ function initPolyStrata(): void {
     ctx.stroke();
   };
 
-  draw(0);
-  if (!prefersReduced) {
-    const loop = (ms: number) => {
-      draw(ms);
-      requestAnimationFrame(loop);
-    };
-    requestAnimationFrame(loop);
-  }
+  const polyLoop = mountCanvasLoop(canvas, ({ elapsedMs }) => draw(elapsedMs), {
+    onResize: resize,
+  });
+  redrawPoly = () => polyLoop.redraw();
 }
 
 /* ==========================================================================

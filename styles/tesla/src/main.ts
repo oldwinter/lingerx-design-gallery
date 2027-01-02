@@ -1,5 +1,6 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { mountCanvasLoop } from '@shared/motion';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -93,7 +94,7 @@ function initHeroCarousel() {
   nextBtn?.addEventListener('click', () => setSlide(currentSlide + 1));
 
   let t = 0;
-  const draw = () => {
+  const draw = (isStatic = true) => {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const rect = canvas.getBoundingClientRect();
     const w = Math.max(360, Math.round(rect.width));
@@ -205,16 +206,12 @@ function initHeroCarousel() {
       }
     }
 
-    if (!prefersReducedMotion) {
+    if (!isStatic) {
       t += 0.016;
-      requestAnimationFrame(draw);
     }
   };
 
-  draw();
-  window.addEventListener('resize', () => {
-    if (prefersReducedMotion) draw();
-  });
+  mountCanvasLoop(canvas, ({ isStatic }) => draw(isStatic));
 }
 
 /* ============================================================================
@@ -353,7 +350,7 @@ function initPolystrata() {
   sync('gpu12');
 
   let tick = 0;
-  const draw = () => {
+  const draw = (isStatic = true) => {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const rect = canvas.getBoundingClientRect();
     const w = Math.max(300, Math.round(rect.width));
@@ -435,13 +432,12 @@ function initPolystrata() {
     }
     ctx.stroke();
 
-    if (!prefersReducedMotion) {
+    if (!isStatic) {
       tick += 1;
-      requestAnimationFrame(draw);
     }
   };
 
-  draw();
+  mountCanvasLoop(canvas, ({ isStatic }) => draw(isStatic));
 }
 
 /* ============================================================================

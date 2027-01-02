@@ -1,3 +1,4 @@
+import { mountCanvasLoop } from '@shared/motion';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
@@ -123,11 +124,11 @@ function resizeSky() {
   }
 }
 
-function drawSky() {
+function drawSky(isStatic = true) {
   skyCtx.clearRect(0, 0, skyW, skyH);
 
   for (const p of puffs) {
-    if (!reducedMotion) {
+    if (!isStatic) {
       p.x += p.vx;
       p.y += p.vy;
       if (p.x < -p.r) p.x = skyW + p.r;
@@ -152,7 +153,7 @@ function drawSky() {
 
   /* Subtle cobalt vertical grid pulses */
   for (const s of sparks) {
-    if (!reducedMotion) {
+    if (!isStatic) {
       s.y -= s.speed;
       if (s.y + s.len < 0) {
         s.y = skyH + 30;
@@ -169,15 +170,10 @@ function drawSky() {
     skyCtx.lineTo(s.x, s.y + s.len);
     skyCtx.stroke();
   }
-
-  if (!reducedMotion) {
-    requestAnimationFrame(drawSky);
-  }
 }
 
 resizeSky();
-window.addEventListener('resize', resizeSky);
-drawSky();
+mountCanvasLoop(skyCanvas, ({ isStatic }) => drawSky(isStatic), { onResize: resizeSky });
 
 /* ==================== 3. HERO PROMPT CARD INTERACTION ==================== */
 const chipDeepThink = document.getElementById('chip-deepthink')!;
@@ -332,15 +328,19 @@ function applyTier(key: string) {
   barWarm.style.width = `${spec.warm}%`;
   barCold.style.width = `${spec.cold}%`;
 
-  const counter = { val: parseFloat(polyTpsEl.textContent || '45.5') };
-  gsap.to(counter, {
-    val: targetTps,
-    duration: reducedMotion ? 0.01 : 0.65,
-    ease: 'power2.out',
-    onUpdate: () => {
-      polyTpsEl.textContent = counter.val.toFixed(1);
-    },
-  });
+  if (reducedMotion) {
+    polyTpsEl.textContent = targetTps.toFixed(1);
+  } else {
+    const counter = { val: parseFloat(polyTpsEl.textContent || '45.5') };
+    gsap.to(counter, {
+      val: targetTps,
+      duration: 0.65,
+      ease: 'power2.out',
+      onUpdate: () => {
+        polyTpsEl.textContent = counter.val.toFixed(1);
+      },
+    });
+  }
 }
 
 document.querySelectorAll<HTMLButtonElement>('.poly-tier-btn').forEach((btn) => {
@@ -364,7 +364,7 @@ dflashToggle.addEventListener('click', () => {
 
 /* Live PolyStrata Canvas 2D renderer */
 let polyTick = 0;
-function drawPolyCanvas() {
+function drawPolyCanvas(isStatic = true) {
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
   const w = polyCanvas.clientWidth || 640;
   const h = polyCanvas.clientHeight || 290;
@@ -377,7 +377,7 @@ function drawPolyCanvas() {
 
   const spec = TIERS[activeTierKey];
   const speedMul = dflashActive ? 2.4 : spec.tps / 55;
-  if (!reducedMotion) polyTick += 0.025 * Math.max(0.65, speedMul);
+  if (!isStatic) polyTick += 0.025 * Math.max(0.65, speedMul);
 
   /* Faint grid */
   polyCtx.strokeStyle = 'rgba(21, 36, 67, 0.05)';
@@ -469,13 +469,9 @@ function drawPolyCanvas() {
   cg.addColorStop(1, 'rgba(65, 118, 230, 0.02)');
   polyCtx.fillStyle = cg;
   polyCtx.fill();
-
-  if (!reducedMotion) {
-    requestAnimationFrame(drawPolyCanvas);
-  }
 }
 
-drawPolyCanvas();
+mountCanvasLoop(polyCanvas, ({ isStatic }) => drawPolyCanvas(isStatic));
 
 /* ==================== 5. PRIVACY AIRLOCK + AIR-GAP 0 B + OOM ==================== */
 interface AirlockScenario {

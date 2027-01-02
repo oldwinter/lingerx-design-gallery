@@ -1,5 +1,6 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { mountCanvasLoop } from '@shared/motion';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -60,9 +61,6 @@ function initHeroCanvas() {
   }
 
   resize();
-  window.addEventListener('resize', resize);
-
-  let rafId = 0;
   function draw(now: number) {
     if (!ctx) return;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -141,14 +139,9 @@ function initHeroCanvas() {
       ctx.fill();
       ctx.globalAlpha = 1;
     }
-
-    if (!prefersReducedMotion) {
-      rafId = requestAnimationFrame(draw);
-    }
   }
 
-  draw(0);
-  window.addEventListener('beforeunload', () => cancelAnimationFrame(rafId));
+  mountCanvasLoop(canvas, ({ elapsedMs }) => draw(elapsedMs), { onResize: resize });
 }
 
 /* -------------------------------------------------------------------------- */
@@ -485,13 +478,9 @@ function initPolyStrata() {
     ctx.fillStyle = '#5f5f5f';
     ctx.font = '500 11px "DM Sans", sans-serif';
     ctx.fillText(`BasinKV 稀疏上下文窗口：${tier.ctx} · 实时零阻塞调度`, 22, h - 8);
-
-    if (!prefersReducedMotion) {
-      requestAnimationFrame(renderCanvas);
-    }
   }
 
-  renderCanvas(0);
+  mountCanvasLoop(canvas, ({ elapsedMs }) => renderCanvas(elapsedMs));
 }
 
 /* -------------------------------------------------------------------------- */

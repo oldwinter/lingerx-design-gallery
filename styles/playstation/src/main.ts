@@ -1,5 +1,6 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { mountCanvasLoop } from '@shared/motion';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -50,7 +51,6 @@ if (psHeroCanvas) {
     psHeroCanvas.height = Math.round(h * dpr);
   };
   resize();
-  window.addEventListener('resize', resize);
 
   const symbols = [
     { x: 0.64, y: 0.24, kind: 0, s: 11, phase: 0.2 },
@@ -194,9 +194,8 @@ if (psHeroCanvas) {
     });
 
     ctx.restore();
-    if (!prefersReducedMotion) requestAnimationFrame(draw);
   };
-  draw();
+  mountCanvasLoop(psHeroCanvas, () => draw(), { onResize: resize });
 }
 
 // Hero chapter switcher
@@ -410,7 +409,6 @@ if (psPolyCanvas) {
     psPolyCanvas.height = Math.round(ch * cdpr);
   };
   resizePoly();
-  window.addEventListener('resize', resizePoly);
 
   let pt = 0;
   const drawPoly = () => {
@@ -487,9 +485,8 @@ if (psPolyCanvas) {
     pCtx.fill();
 
     pCtx.restore();
-    if (!prefersReducedMotion) requestAnimationFrame(drawPoly);
   };
-  drawPoly();
+  mountCanvasLoop(psPolyCanvas, () => drawPoly(), { onResize: resizePoly });
 }
 
 /* -------------------------------------------------------------------------- */

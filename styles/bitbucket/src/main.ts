@@ -1,5 +1,6 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { mountCanvasLoop } from '@shared/motion';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -37,7 +38,7 @@ function initHeroCanvas(): void {
 
   let tick = 0;
 
-  function draw(): void {
+  function draw(isStatic = true): void {
     if (!ctx) return;
     ctx.clearRect(0, 0, W, H);
 
@@ -156,13 +157,12 @@ function initHeroCanvas(): void {
     ctx.fillText('RAM 24% · 0 OOM ✓', 570, 366);
     ctx.textAlign = 'left';
 
-    tick += 1;
-    if (!REDUCED_MOTION) {
-      requestAnimationFrame(draw);
+    if (!isStatic) {
+      tick += 1;
     }
   }
 
-  draw();
+  mountCanvasLoop(canvas, ({ isStatic }) => draw(isStatic));
 }
 
 /* ==========================================================================
@@ -314,7 +314,7 @@ function initPolystrata(): void {
 
   applyDom(cfg);
 
-  function draw(): void {
+  function draw(isStatic = true): void {
     if (!ctx) return;
     ctx.clearRect(0, 0, W, H);
     ctx.fillStyle = '#ffffff';
@@ -466,13 +466,12 @@ function initPolystrata(): void {
       ctx.fillText(lbl, gx + idx * (gw / 4) - (idx === 4 ? 28 : 0), gy + gh + 20);
     });
 
-    tick += 1;
-    if (!REDUCED_MOTION) {
-      requestAnimationFrame(draw);
+    if (!isStatic) {
+      tick += 1;
     }
   }
 
-  draw();
+  mountCanvasLoop(canvas, ({ isStatic }) => draw(isStatic));
 }
 
 /* ==========================================================================

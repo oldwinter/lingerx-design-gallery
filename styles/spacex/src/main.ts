@@ -1,5 +1,6 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { mountCanvasLoop } from '@shared/motion';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -71,7 +72,7 @@ function initOrbitalHeroCanvas(): void {
     ctx!.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
 
-  function render(): void {
+  function render(isStatic = true): void {
     ctx!.fillStyle = '#000000';
     ctx!.fillRect(0, 0, w, h);
 
@@ -176,15 +177,13 @@ function initOrbitalHeroCanvas(): void {
       }
     }
 
-    if (!reducedMotion) {
+    if (!isStatic) {
       tick += 0.016;
-      requestAnimationFrame(render);
     }
   }
 
   resize();
-  window.addEventListener('resize', resize);
-  render();
+  mountCanvasLoop(canvas, ({ isStatic }) => render(isStatic), { onResize: resize });
 }
 
 /* ---------- 3. PolyStrata Propulsion Deck (#polystrata) ---------- */
@@ -390,7 +389,7 @@ function initPolyStrata(): void {
     ctx!.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
 
-  function draw(): void {
+  function draw(isStatic = true): void {
     ctx!.fillStyle = '#000000';
     ctx!.fillRect(0, 0, w, h);
 
@@ -500,15 +499,13 @@ function initPolyStrata(): void {
     ctx!.textAlign = 'right';
     ctx!.fillText('256K', chartRight, chartBottom + 16);
 
-    if (!reducedMotion) {
+    if (!isStatic) {
       t += 0.022;
-      requestAnimationFrame(draw);
     }
   }
 
   resize();
-  window.addEventListener('resize', resize);
-  draw();
+  mountCanvasLoop(canvas, ({ isStatic }) => draw(isStatic), { onResize: resize });
 }
 
 /* ---------- 4. Privacy Airlock Chamber (#airlock) ---------- */

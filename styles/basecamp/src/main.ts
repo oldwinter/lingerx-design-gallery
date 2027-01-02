@@ -1,6 +1,7 @@
 import './styles.css';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { mountCanvasLoop } from '@shared/motion';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -9,6 +10,12 @@ const prefersReduced = () => window.matchMedia('(prefers-reduced-motion: reduce)
 /* -------------------------------------------------------------------------- */
 /* 1. PAPER STOCK TINT SWITCHER + FIRST-CLASS DARK MODE (#ffdc74 -> #5d4186)  */
 /* -------------------------------------------------------------------------- */
+const basecampCanvasRedraws: Array<() => void> = [];
+
+function notifyBasecampThemeChange(): void {
+  for (const fn of basecampCanvasRedraws) fn();
+}
+
 function initPaperAndTheme(): void {
   const html = document.documentElement;
   const paperBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-paper-btn]'));
@@ -22,6 +29,7 @@ function initPaperAndTheme(): void {
       darkBtn?.setAttribute('aria-pressed', 'false');
       if (darkBtn) darkBtn.textContent = '深色';
       paperBtns.forEach((b) => b.classList.toggle('is-active', b === btn));
+      notifyBasecampThemeChange();
     });
   });
 
@@ -30,6 +38,7 @@ function initPaperAndTheme(): void {
     html.setAttribute('data-theme', nextDark ? 'dark' : 'light');
     darkBtn.setAttribute('aria-pressed', nextDark ? 'true' : 'false');
     darkBtn.textContent = nextDark ? '浅色' : '深色';
+    notifyBasecampThemeChange();
   });
 }
 
@@ -56,7 +65,6 @@ function initMeanderCanvas(): void {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   };
   resize();
-  window.addEventListener('resize', resize, { passive: true });
 
   const nodes = [
     { rx: 0.22, ry: 0.2, title: 'Agents', sub: 'Claude / Codex / Pi', fill: '#eff5fc', tag: '#2377d2' },
@@ -75,7 +83,7 @@ function initMeanderCanvas(): void {
     { x: w * 0.5, y: h * 0.86 },
   ];
 
-  const render = () => {
+  const render = (isStatic = true) => {
     ctx.clearRect(0, 0, w, h);
 
     // Subtle paper notebook ruled lines
@@ -157,12 +165,14 @@ function initMeanderCanvas(): void {
       ctx.fillText(n.sub, x + 12, y + 41);
     });
 
-    if (!prefersReduced()) {
+    if (!isStatic) {
       t += 0.016;
-      requestAnimationFrame(render);
     }
   };
-  render();
+  const meanderLoop = mountCanvasLoop(canvas, ({ isStatic }) => render(isStatic), {
+    onResize: resize,
+  });
+  basecampCanvasRedraws.push(() => meanderLoop.redraw());
 }
 
 /* -------------------------------------------------------------------------- */
@@ -328,9 +338,8 @@ function initBcPolyStrata(): void {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   };
   resize();
-  window.addEventListener('resize', resize, { passive: true });
 
-  const draw = () => {
+  const draw = (isStatic = true) => {
     const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
     const ink = isDark ? '#e1e5e8' : '#29353c';
     const muted = isDark ? '#9aa7b0' : '#6d767b';
@@ -407,12 +416,11 @@ function initBcPolyStrata(): void {
     }
     ctx.stroke();
 
-    if (!prefersReduced()) {
+    if (!isStatic) {
       animT += 0.018;
-      requestAnimationFrame(draw);
     }
   };
-  draw();
+  mountCanvasLoop(canvas, ({ isStatic }) => draw(isStatic), { onResize: resize });
 }
 
 /* -------------------------------------------------------------------------- */

@@ -1,5 +1,6 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { mountCanvasLoop } from '@shared/motion';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -23,7 +24,7 @@ function initHeroCrtCanvas(): void {
 
   let tick = 0;
 
-  function draw(): void {
+  function draw(isStatic = true): void {
     if (!ctx) return;
     ctx.fillStyle = '#000000';
     ctx.fillRect(0, 0, W, H);
@@ -115,13 +116,12 @@ function initHeroCrtCanvas(): void {
       ctx.fillRect(12 + i * 10, 214 - h, 7, h);
     }
 
-    tick += 1;
-    if (!REDUCED_MOTION) {
-      requestAnimationFrame(draw);
+    if (!isStatic) {
+      tick += 1;
     }
   }
 
-  draw();
+  mountCanvasLoop(canvas, ({ isStatic }) => draw(isStatic));
 }
 
 /* ==========================================================================
@@ -224,7 +224,7 @@ function initPolyCanvas(): void {
 
   sync(active);
 
-  function draw(): void {
+  function draw(isStatic = true): void {
     if (!ctx) return;
     ctx.fillStyle = '#000000';
     ctx.fillRect(0, 0, W, H);
@@ -347,13 +347,12 @@ function initPolyCanvas(): void {
       ctx.fillText(lbl, gx + idx * (gw / 4) - (idx === 4 ? 30 : 0), gy + gh + 18);
     });
 
-    tick += 1;
-    if (!REDUCED_MOTION) {
-      requestAnimationFrame(draw);
+    if (!isStatic) {
+      tick += 1;
     }
   }
 
-  draw();
+  mountCanvasLoop(canvas, ({ isStatic }) => draw(isStatic));
 }
 
 /* ==========================================================================

@@ -1,5 +1,6 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { mountCanvasLoop } from '@shared/motion';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -74,16 +75,18 @@ function initHeroDotWave() {
         ctx.fill();
       }
     }
-
-    if (!prefersReduced) {
-      t += 0.014;
-      requestAnimationFrame(render);
-    }
   }
 
-  resize();
-  window.addEventListener('resize', resize);
-  render();
+  mountCanvasLoop(
+    canvas,
+    ({ isStatic }) => {
+      render();
+      if (!isStatic) {
+        t += 0.014;
+      }
+    },
+    { onResize: resize }
+  );
 }
 
 /* --------------------------------------------------------------------------
@@ -154,6 +157,7 @@ function initPolyStrata() {
   let active = '12gb';
   let dflash = false;
   let currentSpeed = 45.5;
+  let polyLoop: ReturnType<typeof mountCanvasLoop> | null = null;
   const speedAnim = { v: 45.5 };
 
   const pills = Array.from(document.querySelectorAll<HTMLButtonElement>('#polystrata [data-tier]'));
@@ -220,6 +224,7 @@ function initPolyStrata() {
         },
       });
     }
+    polyLoop?.redraw();
   }
 
   pills.forEach((p) => {
@@ -252,95 +257,101 @@ function initPolyStrata() {
   if (canvas) {
     const ctx = canvas.getContext('2d');
     if (ctx) {
+      let w = 280;
+      let h = 240;
       let tick = 0;
-      const draw = () => {
+      const resize = () => {
         const rect = canvas.getBoundingClientRect();
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        const w = Math.max(280, rect.width);
-        const h = Math.max(240, rect.height);
+        w = Math.max(280, rect.width);
+        h = Math.max(240, rect.height);
         if (canvas.width !== Math.floor(w * dpr) || canvas.height !== Math.floor(h * dpr)) {
           canvas.width = Math.floor(w * dpr);
           canvas.height = Math.floor(h * dpr);
         }
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        ctx.clearRect(0, 0, w, h);
+      };
+      polyLoop = mountCanvasLoop(
+        canvas,
+        ({ isStatic }) => {
+          ctx.clearRect(0, 0, w, h);
 
-        ctx.fillStyle = '#040914';
-        ctx.fillRect(0, 0, w, h);
+          ctx.fillStyle = '#040914';
+          ctx.fillRect(0, 0, w, h);
 
-        // Subtle grid
-        ctx.strokeStyle = 'rgba(47, 75, 104, 0.25)';
-        ctx.lineWidth = 1;
-        for (let gx = 40; gx < w; gx += 48) {
-          ctx.beginPath();
-          ctx.moveTo(gx, 0);
-          ctx.lineTo(gx, h);
-          ctx.stroke();
-        }
-
-        const tier = LC_TIERS[active];
-        const vel = Math.min(3.2, Math.max(0.7, currentSpeed / 65));
-
-        const lanes = [
-          { y: h * 0.22, label: 'VRAM HOT', pct: tier.vram, color: '#7fc8ff' },
-          { y: h * 0.48, label: 'RAM WARM', pct: tier.ram, color: '#cce9ff' },
-          { y: h * 0.72, label: 'NVME COLD', pct: tier.nvme, color: '#006ddd' },
-        ];
-
-        lanes.forEach((lane, idx) => {
-          ctx.fillStyle = 'rgba(204, 233, 255, 0.7)';
-          ctx.font = '11px "JetBrains Mono", monospace';
-          ctx.fillText(lane.label, 14, lane.y - 12);
-
-          ctx.strokeStyle = 'rgba(153, 211, 255, 0.2)';
-          ctx.beginPath();
-          ctx.moveTo(14, lane.y);
-          ctx.lineTo(w - 14, lane.y);
-          ctx.stroke();
-
-          const slots = 10;
-          const lit = Math.max(1, Math.round((lane.pct / 100) * slots));
-          const gap = (w - 36) / slots;
-          for (let i = 0; i < slots; i++) {
-            const sx = 18 + i * gap;
-            const activePulse = Math.sin(tick * 0.06 * vel + i * 0.8 + idx) > 0.2;
-            ctx.fillStyle =
-              i < lit
-                ? activePulse
-                  ? lane.color
-                  : 'rgba(127, 200, 255, 0.35)'
-                : 'rgba(22, 31, 52, 0.75)';
-            ctx.fillRect(sx, lane.y - 5, gap - 6, 10);
+          // Subtle grid
+          ctx.strokeStyle = 'rgba(47, 75, 104, 0.25)';
+          ctx.lineWidth = 1;
+          for (let gx = 40; gx < w; gx += 48) {
+            ctx.beginPath();
+            ctx.moveTo(gx, 0);
+            ctx.lineTo(gx, h);
+            ctx.stroke();
           }
 
-          // Travelling glowing packet
-          const px = 18 + ((tick * 2.1 * vel + idx * 140) % (w - 36));
-          ctx.fillStyle = '#ffffff';
+          const tier = LC_TIERS[active];
+          const vel = Math.min(3.2, Math.max(0.7, currentSpeed / 65));
+
+          const lanes = [
+            { y: h * 0.22, label: 'VRAM HOT', pct: tier.vram, color: '#7fc8ff' },
+            { y: h * 0.48, label: 'RAM WARM', pct: tier.ram, color: '#cce9ff' },
+            { y: h * 0.72, label: 'NVME COLD', pct: tier.nvme, color: '#006ddd' },
+          ];
+
+          lanes.forEach((lane, idx) => {
+            ctx.fillStyle = 'rgba(204, 233, 255, 0.7)';
+            ctx.font = '11px "JetBrains Mono", monospace';
+            ctx.fillText(lane.label, 14, lane.y - 12);
+
+            ctx.strokeStyle = 'rgba(153, 211, 255, 0.2)';
+            ctx.beginPath();
+            ctx.moveTo(14, lane.y);
+            ctx.lineTo(w - 14, lane.y);
+            ctx.stroke();
+
+            const slots = 10;
+            const lit = Math.max(1, Math.round((lane.pct / 100) * slots));
+            const gap = (w - 36) / slots;
+            for (let i = 0; i < slots; i++) {
+              const sx = 18 + i * gap;
+              const activePulse = Math.sin(tick * 0.06 * vel + i * 0.8 + idx) > 0.2;
+              ctx.fillStyle =
+                i < lit
+                  ? activePulse
+                    ? lane.color
+                    : 'rgba(127, 200, 255, 0.35)'
+                  : 'rgba(22, 31, 52, 0.75)';
+              ctx.fillRect(sx, lane.y - 5, gap - 6, 10);
+            }
+
+            // Travelling glowing packet
+            const px = 18 + ((tick * 2.1 * vel + idx * 140) % (w - 36));
+            ctx.fillStyle = '#ffffff';
+            ctx.beginPath();
+            ctx.arc(px, lane.y, 3.2, 0, Math.PI * 2);
+            ctx.fill();
+          });
+
+          // BasinKV sparse wave curve
+          ctx.strokeStyle = '#7fc8ff';
+          ctx.lineWidth = 1.6;
           ctx.beginPath();
-          ctx.arc(px, lane.y, 3.2, 0, Math.PI * 2);
-          ctx.fill();
-        });
+          for (let x = 14; x <= w - 14; x += 4) {
+            const nx = (x - 14) / (w - 28);
+            const sink = 1 - Math.sin(nx * Math.PI) * 0.7;
+            const ripple = Math.sin(nx * 16 + tick * 0.06 * vel) * 3;
+            const y = h - 14 - sink * 22 + ripple * 0.5;
+            if (x === 14) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          }
+          ctx.stroke();
 
-        // BasinKV sparse wave curve
-        ctx.strokeStyle = '#7fc8ff';
-        ctx.lineWidth = 1.6;
-        ctx.beginPath();
-        for (let x = 14; x <= w - 14; x += 4) {
-          const nx = (x - 14) / (w - 28);
-          const sink = 1 - Math.sin(nx * Math.PI) * 0.7;
-          const ripple = Math.sin(nx * 16 + tick * 0.06 * vel) * 3;
-          const y = h - 14 - sink * 22 + ripple * 0.5;
-          if (x === 14) ctx.moveTo(x, y);
-          else ctx.lineTo(x, y);
-        }
-        ctx.stroke();
-
-        if (!prefersReduced) {
-          tick += 1;
-          requestAnimationFrame(draw);
-        }
-      };
-      draw();
+          if (!isStatic) {
+            tick += 1;
+          }
+        },
+        { onResize: resize }
+      );
     }
   }
 

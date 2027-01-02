@@ -1,5 +1,6 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { mountCanvasLoop } from '@shared/motion';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -52,7 +53,7 @@ function initHeroPrismCanvas(): void {
     { name: 'Privacy Airlock · Air-Gap', metric: '0 B 公网硬锁', wash: '#ffeeee', deep: '#8e0b29', dot: '#f34a60', y: 244 },
   ];
 
-  const draw = () => {
+  const draw = (isStatic = true) => {
     ctx.clearRect(0, 0, W, H);
     ctx.fillStyle = '#ffffff';
     ctx.fillRect(0, 0, W, H);
@@ -202,13 +203,12 @@ function initHeroPrismCanvas(): void {
     ctx.fillText('¥0.00 / Local', prismX, prismY + 59);
     ctx.textAlign = 'left';
 
-    if (!prefersReducedMotion) {
+    if (!isStatic) {
       frame += 1;
-      requestAnimationFrame(draw);
     }
   };
 
-  draw();
+  mountCanvasLoop(canvas, ({ isStatic }) => draw(isStatic));
 }
 
 /* ============================================================================
@@ -359,7 +359,7 @@ function initPrismaPoly(): void {
   canvas.height = H * dpr;
   ctx.scale(dpr, dpr);
 
-  const render = () => {
+  const render = (isStatic = true) => {
     const s = PR_TIERS[tier];
     ctx.clearRect(0, 0, W, H);
     ctx.fillStyle = '#ffffff';
@@ -455,13 +455,12 @@ function initPrismaPoly(): void {
     ctx.font = '600 12px "JetBrains Mono", monospace';
     ctx.fillText(`实时输出：${animTps.toFixed(1)} tok/s · ¥0.00`, gx + 20, gy + gh - 64);
 
-    if (!prefersReducedMotion) {
+    if (!isStatic) {
       frame += 1;
-      requestAnimationFrame(render);
     }
   };
 
-  render();
+  mountCanvasLoop(canvas, ({ isStatic }) => render(isStatic));
 }
 
 /* ============================================================================

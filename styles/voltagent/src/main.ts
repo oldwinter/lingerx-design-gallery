@@ -1,5 +1,6 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { mountCanvasLoop } from '@shared/motion';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -66,9 +67,8 @@ function initHeroIde() {
     { name: 'Privacy Airlock', sub: '0 B Air-Gap', x: 498, y: 260 },
   ];
 
-  const start = performance.now();
-  function draw(now: number) {
-    const t = prefersReduced ? 1.1 : (now - start) / 1000;
+  function draw(elapsedMs: number) {
+    const t = elapsedMs / 1000;
     const w = canvas!.width;
     const h = canvas!.height;
     ctx!.clearRect(0, 0, w, h);
@@ -193,13 +193,9 @@ function initHeroIde() {
       ctx!.font = '400 10.5px "JetBrains Mono", monospace';
       ctx!.fillText(sv.sub, sv.x - 56, sv.y + 14);
     });
-
-    if (!prefersReduced) {
-      requestAnimationFrame(draw);
-    }
   }
 
-  requestAnimationFrame(draw);
+  mountCanvasLoop(canvas, ({ elapsedMs }) => draw(elapsedMs), { initialTimeMs: 1100 });
 }
 
 /* -------------------------------------------------------------------------- */
@@ -307,16 +303,21 @@ function initPolyStrata() {
     if (logEl) logEl.textContent = dflashOn ? '[dflash2] speculative accept=92.4% · 399 tok/s @ 256K' : tier.log;
 
     if (speedEl) {
-      const obj = { v: currentSpeed };
-      gsap.to(obj, {
-        v: targetSpeed,
-        duration: prefersReduced ? 0.01 : 0.5,
-        ease: 'power2.out',
-        onUpdate: () => {
-          currentSpeed = obj.v;
-          speedEl.textContent = obj.v % 1 === 0 ? obj.v.toFixed(0) : obj.v.toFixed(1);
-        },
-      });
+      if (prefersReduced) {
+        currentSpeed = targetSpeed;
+        speedEl.textContent = targetSpeed % 1 === 0 ? targetSpeed.toFixed(0) : targetSpeed.toFixed(1);
+      } else {
+        const obj = { v: currentSpeed };
+        gsap.to(obj, {
+          v: targetSpeed,
+          duration: 0.5,
+          ease: 'power2.out',
+          onUpdate: () => {
+            currentSpeed = obj.v;
+            speedEl.textContent = obj.v % 1 === 0 ? obj.v.toFixed(0) : obj.v.toFixed(1);
+          },
+        });
+      }
     }
   }
 
@@ -341,10 +342,9 @@ function initPolyStrata() {
   sync();
 
   if (!canvas || !ctx) return;
-  const start = performance.now();
 
-  function renderCanvas(now: number) {
-    const t = prefersReduced ? 1.0 : (now - start) / 1000;
+  function renderCanvas(elapsedMs: number) {
+    const t = elapsedMs / 1000;
     const tier = VA_TIERS[activeTier];
     const w = canvas!.width;
     const h = canvas!.height;
@@ -453,13 +453,9 @@ function initPolyStrata() {
     ctx!.fillText('SINK TOKENS', bx + 18, by + bh - 14);
     ctx!.fillText('EVICTED COLD', bx + 124, by + bh - 14);
     ctx!.fillText('RECENT WINDOW', bx + 226, by + bh - 14);
-
-    if (!prefersReduced) {
-      requestAnimationFrame(renderCanvas);
-    }
   }
 
-  requestAnimationFrame(renderCanvas);
+  mountCanvasLoop(canvas, ({ elapsedMs }) => renderCanvas(elapsedMs), { initialTimeMs: 1000 });
 }
 
 /* -------------------------------------------------------------------------- */

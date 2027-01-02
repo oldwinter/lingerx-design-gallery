@@ -1,3 +1,4 @@
+import { mountCanvasLoop } from '@shared/motion';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
@@ -14,15 +15,15 @@ function initHeroVisualizer() {
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
 
-  let playing = true;
+  let playing = !prefersReducedMotion;
   let t = 0;
 
   const playBtn = document.getElementById('sp-hero-play');
   const playIcon = document.getElementById('sp-play-icon');
   const coverMode = document.getElementById('sp-cover-mode');
 
-  playBtn?.addEventListener('click', () => {
-    playing = !playing;
+  const syncPlayUi = () => {
+    playBtn?.setAttribute('aria-pressed', String(playing));
     if (playIcon) {
       playIcon.innerHTML = playing
         ? '<rect x="6" y="5" width="4.5" height="14" rx="1"/><rect x="13.5" y="5" width="4.5" height="14" rx="1"/>'
@@ -31,9 +32,10 @@ function initHeroVisualizer() {
     if (coverMode) {
       coverMode.textContent = playing ? 'LIVE · 399 TOK/S PEAK' : 'PAUSED · LOCAL IDLE';
     }
-  });
+  };
+  syncPlayUi();
 
-  const draw = () => {
+  const draw = (isStatic = true) => {
     const w = canvas.width;
     const h = canvas.height;
 
@@ -81,13 +83,22 @@ function initHeroVisualizer() {
       ctx.fill();
     }
 
-    if (!prefersReducedMotion) {
-      if (playing) t += 1;
-      requestAnimationFrame(draw);
+    if (!isStatic && playing) {
+      t += 1;
     }
   };
 
-  draw();
+  const heroLoop = mountCanvasLoop(
+    canvas,
+    ({ isStatic }) => draw(isStatic),
+    { paused: !playing }
+  );
+
+  playBtn?.addEventListener('click', () => {
+    playing = !playing;
+    syncPlayUi();
+    heroLoop.setPaused(!playing);
+  });
 }
 
 /* ============================================================================
@@ -249,7 +260,7 @@ function initPolyDeck() {
 
   sync();
 
-  const drawEq = () => {
+  const drawEq = (isStatic = true) => {
     const w = canvas.width;
     const h = canvas.height;
     ctx.fillStyle = '#121212';
@@ -311,13 +322,12 @@ function initPolyDeck() {
     ctx.font = '700 10px "JetBrains Mono", monospace';
     ctx.fillText(`BASINKV · ${active.ctx}`, w - 165, 22);
 
-    if (!prefersReducedMotion) {
+    if (!isStatic) {
       tick += 1;
-      requestAnimationFrame(drawEq);
     }
   };
 
-  drawEq();
+  mountCanvasLoop(canvas, ({ isStatic }) => drawEq(isStatic));
 }
 
 /* ============================================================================
