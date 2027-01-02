@@ -5,6 +5,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
 import { launchChromium } from './qa-style.mjs';
+import { isDirectRun } from './build-style.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, '..');
@@ -22,19 +23,28 @@ const MIME = {
 };
 
 function startSubpathServer() {
+  const rootPrefix = REPO_ROOT.endsWith(path.sep) ? REPO_ROOT : REPO_ROOT + path.sep;
   return new Promise((resolve, reject) => {
     const server = http.createServer(async (req, res) => {
       try {
         const u = new URL(req.url || '/', 'http://127.0.0.1');
-        if (!u.pathname.startsWith(SUBPATH)) {
+        if (u.pathname !== SUBPATH && !u.pathname.startsWith(`${SUBPATH}/`)) {
           res.writeHead(404);
           res.end('Outside simulated GitHub Pages subpath');
           return;
         }
-        let rel = decodeURIComponent(u.pathname.slice(SUBPATH.length)).replace(/^\/+/, '');
+        let decodedRel;
+        try {
+          decodedRel = decodeURIComponent(u.pathname.slice(SUBPATH.length));
+        } catch {
+          res.writeHead(400);
+          res.end('Bad Request');
+          return;
+        }
+        let rel = decodedRel.replace(/^\/+/, '');
         if (!rel || rel.endsWith('/')) rel += 'index.html';
         const full = path.resolve(REPO_ROOT, rel);
-        if (!full.startsWith(REPO_ROOT)) {
+        if (full !== REPO_ROOT && !full.startsWith(rootPrefix)) {
           res.writeHead(403);
           res.end('Forbidden');
           return;
@@ -48,7 +58,17 @@ function startSubpathServer() {
           return;
         }
         const target = st.isDirectory() ? path.join(full, 'index.html') : full;
-        const buf = await fs.readFile(target);
+        let buf;
+        try {
+          buf = await fs.readFile(target);
+        } catch (err) {
+          if (err && err.code === 'ENOENT') {
+            res.writeHead(404);
+            res.end('Not Found');
+            return;
+          }
+          throw err;
+        }
         const ext = path.extname(target).toLowerCase();
         res.writeHead(200, {
           'Content-Type': MIME[ext] || 'application/octet-stream',
@@ -65,7 +85,7 @@ function startSubpathServer() {
   });
 }
 
-async function runGalleryQa() {
+export async function runGalleryQa({ updatePreview = false } = {}) {
   const catalogJson = JSON.parse(
     await fs.readFile(path.join(REPO_ROOT, 'catalog.json'), 'utf8')
   );
@@ -73,13 +93,14 @@ async function runGalleryQa() {
   const expectedReady = catalogJson.readyCount;
   const { server, port } = await startSubpathServer();
   const baseUrl = `http://127.0.0.1:${port}${SUBPATH}/`;
-  const browser = await launchChromium();
+  let browser = null;
 
   const consoleErrors = [];
   const pageErrors = [];
   const local404s = [];
 
   try {
+    browser = await launchChromium();
     const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
     const page = await ctx.newPage();
 
@@ -104,11 +125,13 @@ async function runGalleryQa() {
       progressText: document.getElementById('progressText')?.textContent?.trim(),
     }));
 
-    // Capture crisp gallery-preview.webp
-    const previewPng = await page.screenshot({ type: 'png' });
-    await sharp(previewPng)
-      .webp({ quality: 86, effort: 4 })
-      .toFile(path.join(REPO_ROOT, 'gallery-preview.webp'));
+    // Capture crisp gallery-preview.webp only when explicitly requested
+    if (updatePreview) {
+      const previewPng = await page.screenshot({ type: 'png' });
+      await sharp(previewPng)
+        .webp({ quality: 86, effort: 4 })
+        .toFile(path.join(REPO_ROOT, 'gallery-preview.webp'));
+    }
 
     // 1. Test filter chip: ready only
     await page.click('.chip[data-filter="status"][data-val="ready"]');
@@ -243,12 +266,16 @@ async function runGalleryQa() {
 
     if (!allPassed) process.exit(1);
   } finally {
-    await browser.close();
-    server.close();
+    if (browser) await browser.close().catch(() => {});
+    server.closeAllConnections?.();
+    await new Promise((resolve) => server.close(() => resolve()));
   }
 }
 
-runGalleryQa().catch((err) => {
-  console.error('[qa-gallery] ERROR:', err);
-  process.exit(1);
-});
+if (isDirectRun(import.meta.url)) {
+  const updatePreview = process.argv.includes('--update-preview');
+  runGalleryQa({ updatePreview }).catch((err) => {
+    console.error('[qa-gallery] ERROR:', err);
+    process.exit(1);
+  });
+}

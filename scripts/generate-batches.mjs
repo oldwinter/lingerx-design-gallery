@@ -3,6 +3,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { rebuildCatalog } from './rebuild-catalog.mjs';
+import { isDirectRun } from './build-style.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, '..');
@@ -45,10 +46,9 @@ export async function generateBatches() {
 
   // Round-robin across categories sorted by size descending, picking next item that maximizes
   // category + polarity + hue diversity inside each batch of 3.
-  const pool = [...remaining];
   const batches = [];
   const batchSize = 3;
-  const totalBatches = Math.ceil(pool.length / batchSize);
+  const totalBatches = Math.ceil(remaining.length / batchSize);
 
   // Track category counts so large buckets (like ai-dev) spread evenly across all 43 batches
   const catOrder = Array.from(byCategory.keys()).sort(
@@ -156,7 +156,7 @@ export async function generateBatches() {
   return manifest;
 }
 
-if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+if (isDirectRun(import.meta.url)) {
   generateBatches().catch((err) => {
     console.error(`[generate-batches] ERROR: ${err.message}`);
     process.exit(1);

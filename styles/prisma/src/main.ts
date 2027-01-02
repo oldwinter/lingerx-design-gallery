@@ -15,6 +15,7 @@ function initFloatingNav(): void {
     const show = window.scrollY > 180;
     wrap.classList.toggle('is-visible', show);
     wrap.setAttribute('aria-hidden', String(!show));
+    wrap.inert = !show;
   };
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();

@@ -676,7 +676,7 @@ const PLATFORMS: Record<string, { title: string; cmd: string; note: string }> = 
   },
   mobile: {
     title: 'Android (.apk) + iOS TestFlight · 移动远程控制',
-    cmd: '# Android: https://lingerx.oldwinter.top/download/android-v0.13.0.apk\n# iOS TestFlight: https://lingerx.oldwinter.top/testflight',
+    cmd: '# 前往官方发布页获取 Android (.apk) 与 iOS TestFlight：\n# https://github.com/oldwinter/linger/releases',
     note: '原生移动端实时旁观 Live Center 与 SHA-256 外发审批',
   },
 };

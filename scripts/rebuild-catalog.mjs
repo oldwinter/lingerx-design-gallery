@@ -2,14 +2,19 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { isDirectRun } from './build-style.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, '..');
 const DESIGN_MDS_DIR = path.join(REPO_ROOT, 'design-mds');
 const STYLES_DIR = path.join(REPO_ROOT, 'styles');
 
+function compareCodePoint(a, b) {
+  return a < b ? -1 : a > b ? 1 : 0;
+}
+
 // Explicit curated category mapping for all 134 awesome-design-md brands
-const CATEGORY_MAP = {
+export const CATEGORY_MAP = {
   // AI & Dev Tools
   algolia: 'ai-dev',
   anthropic: 'ai-dev',
@@ -49,7 +54,7 @@ const CATEGORY_MAP = {
   nuxt: 'ai-dev',
   ollama: 'ai-dev',
   openai: 'ai-dev',
-  opencode: 'ai-dev',
+  'opencode.ai': 'ai-dev',
   perplexity: 'ai-dev',
   planetscale: 'ai-dev',
   posthog: 'ai-dev',
@@ -159,7 +164,7 @@ const CATEGORY_MAP = {
   'nintendo-2001': 'retro',
 };
 
-const DISPLAY_TITLE_OVERRIDES = {
+export const DISPLAY_TITLE_OVERRIDES = {
   '1win': '1win',
   airbnb: 'Airbnb',
   airtable: 'Airtable',
@@ -238,7 +243,7 @@ const DISPLAY_TITLE_OVERRIDES = {
   nvidia: 'NVIDIA',
   ollama: 'Ollama',
   openai: 'OpenAI',
-  opencode: 'OpenCode',
+  'opencode.ai': 'OpenCode',
   oracle: 'Oracle',
   oura: 'Oura',
   palantir: 'Palantir',
@@ -399,7 +404,6 @@ function extractYamlSection(yaml, key) {
 
 function parseDesignMd(slug, content) {
   const isYaml = content.trimStart().startsWith('---');
-  let rawName = slug;
   let description = '';
   let colorMap = {};
   let allHexes = [];
@@ -410,11 +414,8 @@ function parseDesignMd(slug, content) {
     const fmMatch = content.match(/^---\r?\n([\s\S]*?)\r?\n---/);
     const fm = fmMatch ? fmMatch[1] : content.slice(0, 6000);
 
-    const nameMatch = fm.match(/^name:\s*["']?(.+?)["']?\s*$/m);
-    if (nameMatch) rawName = nameMatch[1].trim();
-
-    // description can be single-line or multiline block scalar (| or >)
-    const descBlockMatch = fm.match(/^description:\s*[|>]\s*\r?\n((?:[ \t]+.+\r?\n?)+)/m);
+    // description can be single-line or multiline block scalar (|, |-, |+, >, >-, >+)
+    const descBlockMatch = fm.match(/^description:\s*[|>][+-]?\s*\r?\n((?:[ \t]+.+\r?\n?)+)/m);
     if (descBlockMatch) {
       description = descBlockMatch[1]
         .split(/\r?\n/)
@@ -452,9 +453,6 @@ function parseDesignMd(slug, content) {
       '\n' +
       extractYamlSection(fm, 'components');
   } else {
-    const h1 = content.match(/^#\s+(.+)$/m);
-    if (h1) rawName = h1[1].trim();
-
     // Grab first non-empty paragraph under first section
     const paraMatch = content.match(/##\s+[^\r\n]+\r?\n+([^#\-\n][^\r\n]+(?:\r?\n[^#\-\n][^\r\n]+)*)/);
     if (paraMatch) {
@@ -528,8 +526,9 @@ function parseDesignMd(slug, content) {
     if (palette.length >= 5) break;
     uniquePush(palette, hex);
   }
-  while (palette.length < 3) {
-    uniquePush(palette, ['#ffffff', '#111111', '#3b82f6'][palette.length]);
+  for (const fallback of ['#ffffff', '#111111', '#3b82f6']) {
+    if (palette.length >= 3) break;
+    uniquePush(palette, fallback);
   }
 
   // Polarity detection
@@ -656,7 +655,6 @@ function parseDesignMd(slug, content) {
   return {
     slug,
     title,
-    rawName,
     summary: shortSummary || `${title} design system specification from awesome-design-md.`,
     palette: palette.slice(0, 5),
     polarity,
@@ -668,12 +666,14 @@ function parseDesignMd(slug, content) {
 }
 
 async function readJsonIfExists(filePath) {
+  let raw;
   try {
-    const raw = await fs.readFile(filePath, 'utf8');
-    return JSON.parse(raw);
-  } catch {
-    return null;
+    raw = await fs.readFile(filePath, 'utf8');
+  } catch (err) {
+    if (err && err.code === 'ENOENT') return null;
+    throw err;
   }
+  return JSON.parse(raw);
 }
 
 async function exists(filePath) {
@@ -703,18 +703,18 @@ async function generateReadme(catalog) {
     ? `\n![LingerX Design Gallery Preview](./gallery-preview.webp)\n`
     : '';
 
-  const readme = `# LingerX Design Gallery — 134 × \`DESIGN.md\` 全量视觉实验画廊
+  const readme = `# LingerX Design Gallery — ${catalog.totalCount} × \`DESIGN.md\` 全量视觉实验画廊
 
 ![Progress](https://img.shields.io/badge/Progress-${catalog.readyCount}%20%2F%20${catalog.totalCount}%20(${pct}%25)-2251ff?style=flat-square)
-![LingerX](https://img.shields.io/badge/LingerX-v0.13.0-051c2c?style=flat-square)
+![LingerX](https://img.shields.io/badge/LingerX-v${catalog.version}-051c2c?style=flat-square)
 ![License](https://img.shields.io/badge/License-Modified%20Apache%202.0-149e61?style=flat-square)
 
-围绕同一份核验产品简报（**[LingerX v0.13.0](./LINGERX_BRIEF.md)**），将 [\`voltagent/awesome-design-md\`](https://github.com/voltagent/awesome-design-md) 全库 **${catalog.totalCount} 套**世界级产品设计语言逐一演绎为自包含单文件、全交互、零外部 JS CDN 依赖的旗舰级官方落地页，并在根目录提供高密度“一眼筛选”可视化画廊与多屏实时对比台。
+围绕同一份核验产品简报（**[LingerX v${catalog.version}](./LINGERX_BRIEF.md)**），将 [\`voltagent/awesome-design-md\`](https://github.com/voltagent/awesome-design-md) 全库 **${catalog.totalCount} 套**世界级产品设计语言逐一演绎为自包含单文件、全交互、零外部 JS CDN 依赖的旗舰级官方落地页，并在根目录提供高密度“一眼筛选”可视化画廊与多屏实时对比台。
 
 - **在线可视化筛选画廊（GitHub Pages）**：https://oldwinter.github.io/lingerx-design-gallery/
 - **LingerX 产品事实源**：[LINGERX_BRIEF.md](./LINGERX_BRIEF.md)
-- **原版 134 份 DESIGN.md 总库**：[\`design-mds/\`](./design-mds/)
-- **43 批跨行业混排制作计划**：[\`batches/manifest.json\`](./batches/manifest.json)
+- **原版 ${catalog.totalCount} 份 DESIGN.md 总库**：[\`design-mds/\`](./design-mds/)
+- **跨行业混排制作计划归档**：[\`batches/manifest.json\`](./batches/manifest.json)
 ${previewBlock}
 ## 已上线成品清单（${catalog.readyCount} / ${catalog.totalCount}）
 
@@ -726,19 +726,25 @@ ${rows || '| - | 暂无已上线样式 | - | - | - | - | - |'}
 
 \`\`\`bash
 # 安装根目录共享工具链（vite / typescript / gsap / vite-plugin-singlefile / playwright / sharp）
-npm install
+npm ci
+
+# 类型检查全部 ${catalog.totalCount} 套 TypeScript 源码
+npm run typecheck
+
+# 全量校验画廊完整性、Schema/QA 契约、单文件门禁与全部风格 Vite 构建新鲜度
+npm run verify
 
 # 构建单套风格为自包含单文件 styles/<slug>/index.html
-node scripts/build-style.mjs <slug>
+npm run build:style -- <slug>
 
 # 无头 Chromium 自动化质检 + 生成 4 张高清 WebP 截图与 qa.json
-node scripts/qa-style.mjs <slug>
+npm run qa:style -- <slug>
 
-# 重新扫描 134 份 DESIGN.md 与已完成成品，刷新 catalog.json 与本 README.md
-node scripts/rebuild-catalog.mjs
+# 无头 Chromium 根目录画廊交互质检（传 --update-preview 可刷新 gallery-preview.webp）
+npm run qa:gallery
 
-# 重新生成剩余风格的 43 批跨行业/跨极性混排队列
-node scripts/generate-batches.mjs
+# 重新扫描 ${catalog.totalCount} 份 DESIGN.md 与已完成成品，刷新 catalog.json 与本 README.md
+npm run catalog
 \`\`\`
 
 ## 仓库结构
@@ -746,28 +752,29 @@ node scripts/generate-batches.mjs
 \`\`\`text
 lingerx-design-gallery/
 ├── index.html              # 根目录旗舰“一眼筛选”可视化画廊（含全屏活页预览与 2-4 屏对比）
-├── catalog.json            # 全量 134 套元数据与构建/QA 状态索引（由 scripts/rebuild-catalog.mjs 生成）
-├── LINGERX_BRIEF.md        # LingerX v0.13.0 唯一权威产品文案与 4 大交互组件验收规范
-├── design-mds/<slug>/      # 全部 134 份原版 DESIGN.md（完整保留署名与协议头）
-├── styles/<slug>/          # 每套已完成落地页：index.html、DESIGN.md、REPORT.md、meta.json、qa.json、screenshots/*.webp、src/
-├── batches/manifest.json   # 43 批 × 3 套跨行业/跨明暗轮转排期清单
-└── scripts/                # 共享单文件打包、无头 Chromium 质检、目录索引与批次生成脚本
+├── catalog.json            # 全量 ${catalog.totalCount} 套元数据与构建/QA 状态索引（由 scripts/rebuild-catalog.mjs 生成）
+├── LINGERX_BRIEF.md        # LingerX v${catalog.version} 唯一权威产品文案与 4 大交互组件验收规范
+├── design-mds/<slug>/      # 全部 ${catalog.totalCount} 份原版 DESIGN.md（完整保留署名与协议头）
+├── styles/<slug>/          # 每套已完成落地页：index.html、DESIGN.md、meta.json、qa.json、screenshots/*.webp、src/（基线 5 套另含 REPORT.md）
+├── batches/manifest.json   # 历史 43 批 × 3 套跨行业/跨明暗轮转排期清单
+└── scripts/                # 共享单文件打包、无头 Chromium 质检、目录索引、批次生成与 CI 校验脚本
 \`\`\`
 
 ---
 
-*LingerX 开源遵循 Modified Apache 2.0 协议，致敬上游 Linger（© 2026 SIMPLEX AI TECHNOLOGIES PTE. LTD.）；全部 134 份 \`DESIGN.md\` 源自 [\`voltagent/awesome-design-md\`](https://github.com/voltagent/awesome-design-md)（getdesign.md）。*
+*LingerX 开源遵循 Modified Apache 2.0 协议，致敬上游 Linger（© 2026 SIMPLEX AI TECHNOLOGIES PTE. LTD.）；全部 ${catalog.totalCount} 份 \`DESIGN.md\` 源自 [\`voltagent/awesome-design-md\`](https://github.com/voltagent/awesome-design-md)（getdesign.md）。*
 `;
 
   await fs.writeFile(path.join(REPO_ROOT, 'README.md'), readme, 'utf8');
 }
 
 export async function rebuildCatalog() {
+  const pkg = JSON.parse(await fs.readFile(path.join(REPO_ROOT, 'package.json'), 'utf8'));
   const dirs = await fs.readdir(DESIGN_MDS_DIR, { withFileTypes: true });
   const slugs = dirs
     .filter((d) => d.isDirectory())
     .map((d) => d.name)
-    .sort((a, b) => a.localeCompare(b));
+    .sort(compareCodePoint);
 
   const items = [];
   for (const slug of slugs) {
@@ -788,7 +795,7 @@ export async function rebuildCatalog() {
       slug,
     };
 
-    const isReady = hasIndex && (!qaData || qaData.passed === true);
+    const isReady = hasIndex && Boolean(qaData && qaData.passed === true);
     const screenshots = isReady
       ? {
           hero: `styles/${slug}/screenshots/hero.webp`,
@@ -821,6 +828,9 @@ export async function rebuildCatalog() {
     };
     const normalizedHue =
       HUE_ALIAS[String(merged.hue || '').toLowerCase()] || parsed.hue || 'neutral';
+    const normalizedPalette = Array.isArray(merged.palette)
+      ? merged.palette.slice(0, 5)
+      : parsed.palette;
 
     items.push({
       slug: merged.slug,
@@ -828,7 +838,7 @@ export async function rebuildCatalog() {
       tagline: merged.tagline || '',
       summary: merged.summary,
       highlights: merged.highlights || [],
-      palette: merged.palette,
+      palette: normalizedPalette,
       polarity: merged.polarity,
       radius: merged.radius,
       fonts: merged.fonts,
@@ -864,12 +874,12 @@ export async function rebuildCatalog() {
       const bo = b.order ?? 9999;
       if (ao !== bo) return ao - bo;
     }
-    return a.slug.localeCompare(b.slug);
+    return compareCodePoint(a.slug, b.slug);
   });
 
   const readyCount = items.filter((i) => i.status === 'ready').length;
   const catalog = {
-    version: '0.13.0',
+    version: pkg.version || '0.13.0',
     totalCount: items.length,
     readyCount,
     queuedCount: items.length - readyCount,
@@ -890,7 +900,7 @@ export async function rebuildCatalog() {
   return catalog;
 }
 
-if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+if (isDirectRun(import.meta.url)) {
   rebuildCatalog().catch((err) => {
     console.error(`[rebuild-catalog] ERROR: ${err.message}`);
     process.exit(1);

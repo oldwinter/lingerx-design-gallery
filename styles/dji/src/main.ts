@@ -800,7 +800,7 @@ if (!prefersReducedMotion) {
   document.querySelectorAll<HTMLElement>('.reveal-item').forEach((el) => {
     gsap.from(el, {
       y: 20,
-      opacity: 0,
+      opacity: 0.92,
       duration: 0.45,
       ease: 'power2.out',
       clearProps: 'opacity,transform',

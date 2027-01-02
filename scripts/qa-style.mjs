@@ -6,7 +6,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
 import sharp from 'sharp';
-import { buildStyle, countExternalScripts, syncDesignMd } from './build-style.mjs';
+import { buildStyle, countExternalScripts, isDirectRun, normalizeLf, syncDesignMd, validateSlug } from './build-style.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, '..');
@@ -43,7 +43,7 @@ export async function findChromiumExecutable() {
       continue;
     }
     const chromiumDirs = entries
-      .filter((e) => e.isDirectory() && /^chromium-\d+$/.test(e.name))
+      .filter((e) => e.isDirectory() && /^(?:chromium|chromium_headless_shell)-\d+$/.test(e.name))
       .map((e) => ({ name: e.name, num: Number(e.name.split('-')[1]) || 0 }))
       .sort((a, b) => b.num - a.num);
 
@@ -51,7 +51,11 @@ export async function findChromiumExecutable() {
       const possible = [
         path.join(root, dir.name, 'chrome-win', 'chrome.exe'),
         path.join(root, dir.name, 'chrome-win64', 'chrome.exe'),
+        path.join(root, dir.name, 'chrome-headless-shell-win64', 'chrome-headless-shell.exe'),
         path.join(root, dir.name, 'chrome-linux', 'chrome'),
+        path.join(root, dir.name, 'chrome-linux', 'headless_shell'),
+        path.join(root, dir.name, 'chrome-mac', 'Chromium.app', 'Contents', 'MacOS', 'Chromium'),
+        path.join(root, dir.name, 'chrome-mac-arm64', 'Google Chrome for Testing.app', 'Contents', 'MacOS', 'Google Chrome for Testing'),
       ];
       for (const p of possible) {
         try {
@@ -77,14 +81,24 @@ export async function launchChromium() {
 }
 
 export function startStaticServer(rootDir) {
+  const resolvedRoot = path.resolve(rootDir);
+  const rootPrefix = resolvedRoot.endsWith(path.sep) ? resolvedRoot : resolvedRoot + path.sep;
   return new Promise((resolve, reject) => {
     const server = http.createServer(async (req, res) => {
       try {
         const reqUrl = new URL(req.url || '/', 'http://127.0.0.1');
-        let relPath = decodeURIComponent(reqUrl.pathname).replace(/^\/+/, '');
+        let decodedPath;
+        try {
+          decodedPath = decodeURIComponent(reqUrl.pathname);
+        } catch {
+          res.writeHead(400);
+          res.end('Bad Request');
+          return;
+        }
+        let relPath = decodedPath.replace(/^\/+/, '');
         if (!relPath || relPath.endsWith('/')) relPath += 'index.html';
-        const fullPath = path.resolve(rootDir, relPath);
-        if (!fullPath.startsWith(path.resolve(rootDir))) {
+        const fullPath = path.resolve(resolvedRoot, relPath);
+        if (fullPath !== resolvedRoot && !fullPath.startsWith(rootPrefix)) {
           res.writeHead(403);
           res.end('Forbidden');
           return;
@@ -98,7 +112,17 @@ export function startStaticServer(rootDir) {
           return;
         }
         const target = stat.isDirectory() ? path.join(fullPath, 'index.html') : fullPath;
-        const data = await fs.readFile(target);
+        let data;
+        try {
+          data = await fs.readFile(target);
+        } catch (err) {
+          if (err && err.code === 'ENOENT') {
+            res.writeHead(404);
+            res.end('Not found');
+            return;
+          }
+          throw err;
+        }
         const ext = path.extname(target).toLowerCase();
         res.writeHead(200, {
           'Content-Type': MIME_TYPES[ext] || 'application/octet-stream',
@@ -160,7 +184,7 @@ export async function qaStyle(slug, { skipBuild = false } = {}) {
     throw new Error('Usage: node scripts/qa-style.mjs <slug> [--skip-build]');
   }
 
-  const styleDir = path.join(REPO_ROOT, 'styles', slug);
+  const styleDir = validateSlug(slug);
   const htmlPath = path.join(styleDir, 'index.html');
   const screenshotsDir = path.join(styleDir, 'screenshots');
 
@@ -171,19 +195,20 @@ export async function qaStyle(slug, { skipBuild = false } = {}) {
     await fs.access(htmlPath);
   }
 
-  const html = await fs.readFile(htmlPath, 'utf8');
+  const html = normalizeLf(await fs.readFile(htmlPath, 'utf8'));
   const htmlBytes = Buffer.byteLength(html, 'utf8');
   const { count: externalScriptCount } = countExternalScripts(html);
 
   const { server, port } = await startStaticServer(styleDir);
   const baseUrl = `http://127.0.0.1:${port}/index.html`;
-  const browser = await launchChromium();
+  let browser = null;
 
   const consoleErrorMessages = [];
   const pageErrorMessages = [];
   const local404Urls = [];
 
   try {
+    browser = await launchChromium();
     // 1. Desktop 1440x900 pass
     const desktopCtx = await browser.newContext({
       viewport: { width: 1440, height: 900 },
@@ -360,12 +385,13 @@ export async function qaStyle(slug, { skipBuild = false } = {}) {
 
     return qaReport;
   } finally {
-    await browser.close();
-    server.close();
+    if (browser) await browser.close().catch(() => {});
+    server.closeAllConnections?.();
+    await new Promise((resolve) => server.close(() => resolve()));
   }
 }
 
-if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+if (isDirectRun(import.meta.url)) {
   const args = process.argv.slice(2);
   const slug = args.find((a) => !a.startsWith('--'));
   const skipBuild = args.includes('--skip-build');

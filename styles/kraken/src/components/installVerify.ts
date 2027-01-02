@@ -228,9 +228,11 @@ export function initInstallVerify(): void {
     const lockTitle = document.getElementById('hash-lock-title');
     const matchInd = document.getElementById('hash-match-indicator');
     const explainEl = document.getElementById('approval-explain');
+    const approveBtn = document.getElementById('btn-approve-payload') as HTMLButtonElement | null;
 
     if (agentEl) agentEl.textContent = activeAction.agent;
     if (endpointEl) endpointEl.textContent = activeAction.endpoint;
+    if (approveBtn) approveBtn.disabled = approvalState === 'tampered';
 
     lockBox?.classList.remove('verified', 'tampered');
 
@@ -345,6 +347,7 @@ export function initInstallVerify(): void {
   });
 
   document.getElementById('btn-approve-payload')?.addEventListener('click', () => {
+    if (approvalState === 'tampered') return;
     approvalState = 'approved';
     renderApproval();
   });

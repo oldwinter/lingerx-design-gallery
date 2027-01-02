@@ -58,10 +58,19 @@ const searchHwCycle = [
 let searchHwIdx = 0;
 let searchAirgapPref = false;
 
+const searchTeamCycle = [
+  'Claude Code · Codex · Pi',
+  'Antigravity · Claude Code',
+  '四进程本地共享 Memory Wiki',
+];
+let searchTeamIdx = 0;
+
 const searchSegHw = document.getElementById('searchSegHw');
 const searchHwVal = document.getElementById('searchHwVal');
 const searchSegMode = document.getElementById('searchSegMode');
 const searchModeVal = document.getElementById('searchModeVal');
+const searchSegTeam = document.getElementById('searchSegTeam');
+const searchTeamVal = document.getElementById('searchTeamVal');
 const searchOrbBtn = document.getElementById('searchOrbBtn');
 
 searchSegHw?.addEventListener('click', () => {
@@ -77,6 +86,11 @@ searchSegMode?.addEventListener('click', () => {
   }
   isAirGap = searchAirgapPref;
   renderAirlock();
+});
+
+searchSegTeam?.addEventListener('click', () => {
+  searchTeamIdx = (searchTeamIdx + 1) % searchTeamCycle.length;
+  if (searchTeamVal) searchTeamVal.textContent = searchTeamCycle[searchTeamIdx];
 });
 
 searchOrbBtn?.addEventListener('click', () => {

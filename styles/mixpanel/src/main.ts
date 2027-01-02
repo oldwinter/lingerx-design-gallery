@@ -737,7 +737,7 @@ if (!reducedMotion) {
   document.querySelectorAll<HTMLElement>('.benefit-item, .stat-cell, .quote-panel').forEach((el) => {
     gsap.from(el, {
       y: 20,
-      opacity: 0,
+      opacity: 0.92,
       duration: 0.55,
       ease: 'power2.out',
       clearProps: 'transform,opacity',
