@@ -1,5 +1,6 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { mountCanvasLoop } from '@shared/motion';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -47,7 +48,6 @@ function initHeroFlowCanvas(): void {
     canvas!.height = Math.round(h * dpr);
     ctx!.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
-  window.addEventListener('resize', resize);
   resize();
 
   const ribbons = [
@@ -90,14 +90,9 @@ function initHeroFlowCanvas(): void {
       ctx!.arc(bx, by, 4.5, 0, Math.PI * 2);
       ctx!.fill();
     }
-
-    if (!prefersReducedMotion) {
-      requestAnimationFrame(draw);
-    }
   }
 
-  if (prefersReducedMotion) draw(0);
-  else requestAnimationFrame(draw);
+  mountCanvasLoop(canvas, ({ elapsedMs }) => draw(elapsedMs), { onResize: resize });
 }
 
 /* =========================================================
@@ -284,7 +279,6 @@ function initPolyStrata(): void {
     canvas!.height = Math.round(h * dpr);
     ctx!.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
-  window.addEventListener('resize', resize);
   resize();
 
   const packets = Array.from({ length: 16 }, (_, i) => ({
@@ -386,12 +380,9 @@ function initPolyStrata(): void {
     ctx!.strokeStyle = '#054d28';
     ctx!.lineWidth = 2.2;
     ctx!.stroke();
-
-    if (!prefersReducedMotion) requestAnimationFrame(frame);
   }
 
-  if (prefersReducedMotion) frame(0);
-  else requestAnimationFrame(frame);
+  mountCanvasLoop(canvas, ({ elapsedMs }) => frame(elapsedMs), { onResize: resize });
 }
 
 function roundedRect(

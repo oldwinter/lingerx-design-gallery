@@ -1,3 +1,4 @@
+import { mountCanvasLoop } from '@shared/motion';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
@@ -103,24 +104,16 @@ function initOrangeRibbon() {
     ctx.restore();
   }
 
-  resize();
-  window.addEventListener('resize', resize);
-
-  let raf = 0;
-  let start = performance.now();
-
-  function frame(now: number) {
-    const t = prefersReducedMotion ? 0.6 : (now - start) / 1000;
+  function frame(t: number) {
     const thick = width < 768 ? 22 : 34;
     drawRibbonStrand(backCtx!, t, 0.2, height * 0.46, height * 0.22, thick, 0.92, false);
     drawRibbonStrand(frontCtx!, t, 1.35, height * 0.56, height * 0.24, thick * 0.78, 0.88, true);
-    if (!prefersReducedMotion) {
-      raf = requestAnimationFrame(frame);
-    }
   }
 
-  frame(start);
-  window.addEventListener('beforeunload', () => cancelAnimationFrame(raf));
+  mountCanvasLoop(stage, ({ elapsedMs }) => frame(elapsedMs / 1000), {
+    onResize: resize,
+    initialTimeMs: 600,
+  });
 }
 
 /* -------------------------------------------------------------------------- */
@@ -329,16 +322,21 @@ function initPolyStrata() {
     if (insightEl) insightEl.textContent = tier.insight;
 
     if (speedEl) {
-      const counter = { val: displayedSpeed };
-      gsap.to(counter, {
-        val: targetSpeed,
-        duration: prefersReducedMotion ? 0.01 : 0.55,
-        ease: 'power2.out',
-        onUpdate: () => {
-          displayedSpeed = counter.val;
-          speedEl.textContent = counter.val % 1 === 0 ? counter.val.toFixed(0) : counter.val.toFixed(1);
-        },
-      });
+      if (prefersReducedMotion) {
+        displayedSpeed = targetSpeed;
+        speedEl.textContent = targetSpeed % 1 === 0 ? targetSpeed.toFixed(0) : targetSpeed.toFixed(1);
+      } else {
+        const counter = { val: displayedSpeed };
+        gsap.to(counter, {
+          val: targetSpeed,
+          duration: 0.55,
+          ease: 'power2.out',
+          onUpdate: () => {
+            displayedSpeed = counter.val;
+            speedEl.textContent = counter.val % 1 === 0 ? counter.val.toFixed(0) : counter.val.toFixed(1);
+          },
+        });
+      }
     }
   }
 
@@ -364,9 +362,7 @@ function initPolyStrata() {
 
   if (!canvas || !ctx) return;
 
-  let start = performance.now();
-  function drawPoly(now: number) {
-    const t = prefersReducedMotion ? 1.2 : (now - start) / 1000;
+  function drawPoly(t: number) {
     const tier = POLY_TIERS[activeTierKey];
     const w = canvas!.width;
     const h = canvas!.height;
@@ -506,13 +502,11 @@ function initPolyStrata() {
     ctx!.fillText('SINK', 588, 236);
     ctx!.fillText('SPARSE', 636, 236);
     ctx!.fillText('RECENT', 688, 236);
-
-    if (!prefersReducedMotion) {
-      requestAnimationFrame(drawPoly);
-    }
   }
 
-  requestAnimationFrame(drawPoly);
+  mountCanvasLoop(canvas, ({ elapsedMs }) => drawPoly(elapsedMs / 1000), {
+    initialTimeMs: 1200,
+  });
 }
 
 /* -------------------------------------------------------------------------- */

@@ -1,5 +1,6 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { mountCanvasLoop } from '@shared/motion';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -111,10 +112,8 @@ function initHeroWorkspace() {
     ctx.fillStyle = '#25221e';
     ctx.font = '600 12px Inter, sans-serif';
     ctx.fillText('LOCAL QUIET AUTOMATION · 4 AGENTS ONLINE · 0 CLOUD TOKENS', 20, 24);
-
-    if (!prefersReduced) requestAnimationFrame(drawWave);
   };
-  drawWave();
+  mountCanvasLoop(canvas, () => drawWave());
 }
 
 /* ==========================================================================
@@ -341,10 +340,8 @@ function initPolyStrata() {
       else ctx.lineTo(x, y);
     }
     ctx.stroke();
-
-    if (!prefersReduced) requestAnimationFrame(render);
   };
-  render();
+  mountCanvasLoop(canvas, () => render());
 }
 
 /* ==========================================================================

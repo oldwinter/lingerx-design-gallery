@@ -1,5 +1,6 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { manageInfiniteTween, mountCanvasLoop } from '@shared/motion';
 
 gsap.registerPlugin(ScrollTrigger);
 const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -65,7 +66,6 @@ function initHeroCanvas() {
   }
 
   resize();
-  window.addEventListener('resize', resize);
   window.addEventListener(
     'pointermove',
     (e) => {
@@ -139,11 +139,9 @@ function initHeroCanvas() {
     fade.addColorStop(1, 'rgba(17,17,17,0.08)');
     ctx!.fillStyle = fade;
     ctx!.fillRect(0, 0, w, h);
-
-    if (!prefersReduced) requestAnimationFrame(draw);
   }
 
-  draw();
+  mountCanvasLoop(canvas, () => draw(), { onResize: resize });
 }
 
 /* -------------------------------------------------------------------------- */
@@ -377,11 +375,9 @@ function initPolyStudio() {
     ctx!.beginPath();
     ctx!.arc(sx, sy, 4.5, 0, Math.PI * 2);
     ctx!.fill();
-
-    if (!prefersReduced) requestAnimationFrame(draw);
   }
 
-  draw();
+  mountCanvasLoop(canvas, () => draw());
 }
 
 /* -------------------------------------------------------------------------- */
@@ -516,16 +512,20 @@ function initAirlock() {
     });
   });
 
+  const wireDotTween = wireDot
+    ? manageInfiniteTween(
+        wireDot,
+        gsap.fromTo(wireDot, { attr: { cx: 112 } }, { attr: { cx: 206 }, duration: 1.4, repeat: -1, ease: 'none' })
+      )
+    : null;
+
   lockBtn?.addEventListener('click', () => {
     locked = !locked;
+    wireDotTween?.setPaused(locked);
     render();
   });
 
   render();
-
-  if (!prefersReduced && wireDot) {
-    gsap.fromTo(wireDot, { attr: { cx: 112 } }, { attr: { cx: 206 }, duration: 1.4, repeat: -1, ease: 'none' });
-  }
 }
 
 /* -------------------------------------------------------------------------- */

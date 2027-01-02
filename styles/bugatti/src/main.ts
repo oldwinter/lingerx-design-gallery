@@ -1,5 +1,6 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { mountCanvasLoop } from '@shared/motion';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -41,10 +42,9 @@ if (heroAeroCanvas) {
     if (ctx) ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   };
   resizeHero();
-  window.addEventListener('resize', resizeHero);
 
   let phase = 0;
-  const renderHeroAero = () => {
+  const renderHeroAero = (isStatic = true) => {
     if (!ctx) return;
     const w = heroAeroCanvas.clientWidth;
     const h = heroAeroCanvas.clientHeight;
@@ -108,12 +108,11 @@ if (heroAeroCanvas) {
       ctx.stroke();
     }
 
-    if (!prefersReducedMotion) {
+    if (!isStatic) {
       phase += 0.014;
-      requestAnimationFrame(renderHeroAero);
     }
   };
-  renderHeroAero();
+  mountCanvasLoop(heroAeroCanvas, ({ isStatic }) => renderHeroAero(isStatic), { onResize: resizeHero });
 }
 
 /* 3. Module 1: PolyStrata MoE + BasinKV Precision Telemetry */
@@ -261,7 +260,7 @@ if (polyTelemetryCanvas) {
   const ctx = polyTelemetryCanvas.getContext('2d');
   let t = 0;
 
-  const drawTelemetry = () => {
+  const drawTelemetry = (isStatic = true) => {
     if (!ctx) return;
     const w = polyTelemetryCanvas.width;
     const h = polyTelemetryCanvas.height;
@@ -355,12 +354,11 @@ if (polyTelemetryCanvas) {
       298
     );
 
-    if (!prefersReducedMotion) {
+    if (!isStatic) {
       t += 1;
-      requestAnimationFrame(drawTelemetry);
     }
   };
-  drawTelemetry();
+  mountCanvasLoop(polyTelemetryCanvas, ({ isStatic }) => drawTelemetry(isStatic));
 }
 
 /* 4. 24 GB 4-Tier Safe Relief Toggle */

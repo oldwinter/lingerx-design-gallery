@@ -1,5 +1,6 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { mountCanvasLoop } from '@shared/motion';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -54,7 +55,6 @@ if (wdHeroCanvas) {
     wdHeroCanvas.height = Math.round(h * dpr);
   };
   resize();
-  window.addEventListener('resize', resize);
 
   let t = 0;
   const draw = () => {
@@ -141,9 +141,8 @@ if (wdHeroCanvas) {
     ctx.fillText('AIR-GAP: 0 B READY', w - 134, 30);
 
     ctx.restore();
-    if (!prefersReducedMotion) requestAnimationFrame(draw);
   };
-  draw();
+  mountCanvasLoop(wdHeroCanvas, () => draw(), { onResize: resize });
 }
 
 /* -------------------------------------------------------------------------- */
@@ -317,7 +316,6 @@ if (wdPolyCanvas) {
     wdPolyCanvas.height = Math.round(ph * pdpr);
   };
   resizePoly();
-  window.addEventListener('resize', resizePoly);
 
   let pt = 0;
   const drawPoly = () => {
@@ -408,9 +406,8 @@ if (wdPolyCanvas) {
     pCtx.stroke();
 
     pCtx.restore();
-    if (!prefersReducedMotion) requestAnimationFrame(drawPoly);
   };
-  drawPoly();
+  mountCanvasLoop(wdPolyCanvas, () => drawPoly(), { onResize: resizePoly });
 }
 
 /* -------------------------------------------------------------------------- */

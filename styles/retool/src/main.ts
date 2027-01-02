@@ -1,3 +1,4 @@
+import { mountCanvasLoop } from '@shared/motion';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
@@ -16,7 +17,6 @@ function initHeroCanvas(): void {
 
   let paused = prefersReducedMotion;
   let t = 0;
-  let rafId = 0;
   let width = 0;
   let height = 0;
 
@@ -25,12 +25,6 @@ function initHeroCanvas(): void {
     pauseBtn.classList.add('is-paused');
     pauseBtn.setAttribute('aria-pressed', 'true');
   }
-  pauseBtn?.addEventListener('click', () => {
-    paused = !paused;
-    pauseBtn.classList.toggle('is-paused', paused);
-    pauseBtn.setAttribute('aria-pressed', String(paused));
-    if (!paused) loop();
-  });
 
   const resize = () => {
     const rect = canvas.getBoundingClientRect();
@@ -40,7 +34,6 @@ function initHeroCanvas(): void {
     canvas.width = Math.round(width * dpr);
     canvas.height = Math.round(height * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    drawFrame(t);
   };
 
   const slabs = [
@@ -138,17 +131,21 @@ function initHeroCanvas(): void {
     }
   };
 
-  const loop = () => {
-    if (paused) return;
-    t += 0.016;
-    drawFrame(t);
-    rafId = requestAnimationFrame(loop);
-  };
+  const heroLoop = mountCanvasLoop(
+    canvas,
+    ({ isStatic }) => {
+      if (!isStatic) t += 0.016;
+      drawFrame(t);
+    },
+    { onResize: resize, paused }
+  );
 
-  window.addEventListener('resize', resize);
-  resize();
-  if (!paused) loop();
-  window.addEventListener('beforeunload', () => cancelAnimationFrame(rafId));
+  pauseBtn?.addEventListener('click', () => {
+    paused = !paused;
+    pauseBtn.classList.toggle('is-paused', paused);
+    pauseBtn.setAttribute('aria-pressed', String(paused));
+    heroLoop.setPaused(paused);
+  });
 }
 
 /* =========================================================
@@ -363,7 +360,7 @@ function initPolyStrata(): void {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   };
 
-  const draw = () => {
+  const draw = (isStatic = true) => {
     ctx.fillStyle = '#151515';
     ctx.fillRect(0, 0, w, h);
 
@@ -445,15 +442,12 @@ function initPolyStrata(): void {
     ctx.stroke();
     ctx.lineWidth = 1;
 
-    if (!prefersReducedMotion) {
+    if (!isStatic) {
       tick += 1;
-      requestAnimationFrame(draw);
     }
   };
 
-  window.addEventListener('resize', resize);
-  resize();
-  draw();
+  mountCanvasLoop(canvas, ({ isStatic }) => draw(isStatic), { onResize: resize });
 }
 
 /* =========================================================

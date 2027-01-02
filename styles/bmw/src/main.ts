@@ -1,3 +1,4 @@
+import { mountCanvasLoop } from '@shared/motion';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
@@ -136,16 +137,7 @@ function initBmwHeroCanvas(): void {
     ctx.fillText('CHASSIS: POLYSTRATA 125B   |   BASINKV: 256K   |   AIRLOCK: 0 B READY   |   ED25519: VERIFIED', 40, h - 41);
   };
 
-  draw(0);
-  if (!prefersReducedMotion) {
-    let raf = 0;
-    const loop = (ts: number) => {
-      draw(ts);
-      raf = requestAnimationFrame(loop);
-    };
-    raf = requestAnimationFrame(loop);
-    window.addEventListener('beforeunload', () => cancelAnimationFrame(raf));
-  }
+  mountCanvasLoop(canvas, ({ elapsedMs }) => draw(elapsedMs));
 }
 
 /* ============================================================================
@@ -288,7 +280,7 @@ function initConfigurator(): void {
 
   if (canvas && ctx) {
     const pulses = Array.from({ length: 24 }, (_, i) => ({ u: i / 24, lane: i % 3, v: 0.003 + (i % 4) * 0.0008 }));
-    const render = (ts: number) => {
+    const render = (ts: number, isStatic: boolean) => {
       const t = ts * 0.001;
       const w = canvas.width;
       const h = canvas.height;
@@ -331,7 +323,7 @@ function initConfigurator(): void {
 
       const mult = Math.max(0.7, active.speed / 95);
       pulses.forEach((p) => {
-        if (!prefersReducedMotion) p.u = (p.u + p.v * mult) % 1;
+        if (!isStatic) p.u = (p.u + p.v * mult) % 1;
         const ln = lanes[p.lane];
         const px = 178 + p.u * (w - 208);
         ctx.fillStyle = ln.color;
@@ -359,16 +351,7 @@ function initConfigurator(): void {
       ctx.stroke();
     };
 
-    render(0);
-    if (!prefersReducedMotion) {
-      let raf = 0;
-      const tick = (ts: number) => {
-        render(ts);
-        raf = requestAnimationFrame(tick);
-      };
-      raf = requestAnimationFrame(tick);
-      window.addEventListener('beforeunload', () => cancelAnimationFrame(raf));
-    }
+    mountCanvasLoop(canvas, ({ elapsedMs, isStatic }) => render(elapsedMs, isStatic));
   }
 }
 

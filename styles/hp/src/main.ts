@@ -1,6 +1,7 @@
 import './styles.css';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { mountCanvasLoop } from '@shared/motion';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -26,15 +27,12 @@ function initHpHeroCanvas() {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   };
   resize();
-  window.addEventListener('resize', resize);
 
   const pulses = Array.from({ length: 18 }, (_, i) => ({
     offset: i / 18,
     lane: i % 3,
     speed: 0.004 + (i % 4) * 0.0014,
   }));
-
-  let rafId = 0;
   const draw = (timeMs: number) => {
     const t = timeMs * 0.001;
     ctx.clearRect(0, 0, w, h);
@@ -149,14 +147,9 @@ function initHpHeroCanvas() {
     ctx.font = '11px "JetBrains Mono", monospace';
     const headerLabel = w < 440 ? 'LINGERX CORE // POLYSTRATA + BASINKV' : 'LINGERX WORKSTATION CORE // POLYSTRATA + BASINKV';
     ctx.fillText(headerLabel, 20, 26);
-
-    if (!prefersReducedMotion) {
-      rafId = requestAnimationFrame(draw);
-    }
   };
 
-  draw(0);
-  window.addEventListener('beforeunload', () => cancelAnimationFrame(rafId));
+  mountCanvasLoop(canvas, ({ elapsedMs }) => draw(elapsedMs), { onResize: resize });
 }
 
 /* --------------------------------------------------------------------------
@@ -311,9 +304,6 @@ function initHpPolyStrata() {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   };
   resize();
-  window.addEventListener('resize', resize);
-
-  let rafId = 0;
   const draw = (ms: number) => {
     const time = ms * 0.001;
     const tier = HP_POLY_TIERS[active];
@@ -376,14 +366,9 @@ function initHpPolyStrata() {
     ctx.strokeStyle = '#296ef9';
     ctx.lineWidth = 2;
     ctx.stroke();
-
-    if (!prefersReducedMotion) {
-      rafId = requestAnimationFrame(draw);
-    }
   };
 
-  draw(0);
-  window.addEventListener('beforeunload', () => cancelAnimationFrame(rafId));
+  mountCanvasLoop(canvas, ({ elapsedMs }) => draw(elapsedMs), { onResize: resize });
 }
 
 /* --------------------------------------------------------------------------

@@ -1,5 +1,6 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { createVisibleInterval, mountCanvasLoop, type ManagedTimerHandle } from '@shared/motion';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -120,19 +121,25 @@ function initHeroIde(): void {
     });
   };
 
-  let timer: number | undefined;
+  const timelineRoot = document.getElementById('heroTimelineList');
+  let timer: ManagedTimerHandle | null = null;
   const runCycle = () => {
-    if (timer) window.clearInterval(timer);
+    timer?.destroy();
+    timer = null;
     stepIdx = 0;
     highlightStep(0);
     if (REDUCED_MOTION) {
       items.forEach((it) => it.classList.remove('is-dim'));
       return;
     }
-    timer = window.setInterval(() => {
-      stepIdx = (stepIdx + 1) % items.length;
-      highlightStep(stepIdx);
-    }, 2400);
+    timer = createVisibleInterval(
+      timelineRoot,
+      () => {
+        stepIdx = (stepIdx + 1) % items.length;
+        highlightStep(stepIdx);
+      },
+      2400
+    );
   };
 
   if (replayBtn) {
@@ -145,15 +152,17 @@ function initHeroIde(): void {
   items.forEach((item, i) => {
     item.classList.toggle('is-current', i === 0);
   });
-  if (!REDUCED_MOTION) {
-    timer = window.setInterval(() => {
+  timer = createVisibleInterval(
+    timelineRoot,
+    () => {
       stepIdx = (stepIdx + 1) % items.length;
       items.forEach((item, i) => {
         item.classList.toggle('is-current', i === stepIdx);
         item.classList.remove('is-dim');
       });
-    }, 2600);
-  }
+    },
+    2600
+  );
 
   // Hero 60fps Canvas 2D: Warm Editorial Agent Dispatch Graph
   const canvas = document.getElementById('heroIdeCanvas') as HTMLCanvasElement | null;
@@ -187,10 +196,9 @@ function initHeroIde(): void {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   };
   resize();
-  window.addEventListener('resize', resize);
 
   let t = 0;
-  const draw = () => {
+  const draw = (isStatic = true) => {
     const w = canvas.getBoundingClientRect().width;
     const h = canvas.getBoundingClientRect().height;
     if (w < 10 || h < 10) return;
@@ -255,12 +263,11 @@ function initHeroIde(): void {
       ctx.fillText(n.label, nx, ny + 0.5);
     });
 
-    if (!REDUCED_MOTION) {
+    if (!isStatic) {
       t += 0.016;
-      requestAnimationFrame(draw);
     }
   };
-  draw();
+  mountCanvasLoop(canvas, ({ isStatic }) => draw(isStatic), { onResize: resize });
 }
 
 /* --------------------------------------------------------------------------
@@ -462,10 +469,9 @@ function initPolystrata(): void {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   };
   resize();
-  window.addEventListener('resize', resize);
 
   let tick = 0;
-  const render = () => {
+  const render = (isStatic = true) => {
     const w = canvas.getBoundingClientRect().width;
     const h = canvas.getBoundingClientRect().height;
     if (w < 10 || h < 10) return;
@@ -540,12 +546,11 @@ function initPolystrata(): void {
     ctx.lineWidth = 2;
     ctx.stroke();
 
-    if (!REDUCED_MOTION) {
+    if (!isStatic) {
       tick += 0.016;
-      requestAnimationFrame(render);
     }
   };
-  render();
+  mountCanvasLoop(canvas, ({ isStatic }) => render(isStatic), { onResize: resize });
 }
 
 /* --------------------------------------------------------------------------

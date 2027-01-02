@@ -1,5 +1,6 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { mountCanvasLoop, createVisibleInterval } from '@shared/motion';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -48,7 +49,7 @@ function initHeroCanvas(): void {
 
   let t = 0;
 
-  const draw = () => {
+  mountCanvasLoop(canvas, ({ isStatic }) => {
     ctx.clearRect(0, 0, size, size);
 
     // Subtle blueprint concentric ticks
@@ -137,7 +138,7 @@ function initHeroCanvas(): void {
 
     // Orbiting routing tokens
     tokens.forEach((tok) => {
-      if (!reducedMotion) tok.angle += tok.speed;
+      if (!isStatic) tok.angle += tok.speed;
       const tx = cx + Math.cos(tok.angle) * tok.ring;
       const ty = cy + Math.sin(tok.angle) * tok.ring;
       ctx.beginPath();
@@ -151,13 +152,10 @@ function initHeroCanvas(): void {
       }
     });
 
-    if (!reducedMotion) {
+    if (!isStatic) {
       t += 0.016;
-      requestAnimationFrame(draw);
     }
-  };
-
-  draw();
+  });
 
   // Telemetry ticker
   const readout = document.getElementById('jk-hero-telemetry');
@@ -168,11 +166,15 @@ function initHeroCanvas(): void {
     'ED25519 EDGE · FAIL-CLOSED VERIFIED',
   ];
   let idx = 0;
-  if (readout && !reducedMotion) {
-    window.setInterval(() => {
-      idx = (idx + 1) % lines.length;
-      readout.textContent = lines[idx];
-    }, 3400);
+  if (readout) {
+    createVisibleInterval(
+      readout,
+      () => {
+        idx = (idx + 1) % lines.length;
+        readout.textContent = lines[idx];
+      },
+      3400
+    );
   }
 }
 
@@ -186,34 +188,34 @@ function initCarousel(): void {
         bg.width = bg.clientWidth || 1200;
         bg.height = bg.clientHeight || 432;
       };
-      resize();
-      window.addEventListener('resize', resize);
 
       let frame = 0;
-      const renderMesh = () => {
-        const w = bg.width;
-        const h = bg.height;
-        ctx.clearRect(0, 0, w, h);
-        ctx.strokeStyle = 'rgba(255, 255, 255, 0.14)';
-        ctx.lineWidth = 1;
-        const cols = 10;
-        const rows = 5;
-        for (let r = 0; r <= rows; r++) {
-          ctx.beginPath();
-          for (let c = 0; c <= cols; c++) {
-            const x = (w / cols) * c;
-            const y = (h / rows) * r + Math.sin(c * 0.7 + r * 0.9 + frame * 0.015) * 14;
-            if (c === 0) ctx.moveTo(x, y);
-            else ctx.lineTo(x, y);
+      mountCanvasLoop(
+        bg,
+        ({ isStatic }) => {
+          const w = bg.width;
+          const h = bg.height;
+          ctx.clearRect(0, 0, w, h);
+          ctx.strokeStyle = 'rgba(255, 255, 255, 0.14)';
+          ctx.lineWidth = 1;
+          const cols = 10;
+          const rows = 5;
+          for (let r = 0; r <= rows; r++) {
+            ctx.beginPath();
+            for (let c = 0; c <= cols; c++) {
+              const x = (w / cols) * c;
+              const y = (h / rows) * r + Math.sin(c * 0.7 + r * 0.9 + frame * 0.015) * 14;
+              if (c === 0) ctx.moveTo(x, y);
+              else ctx.lineTo(x, y);
+            }
+            ctx.stroke();
           }
-          ctx.stroke();
-        }
-        if (!reducedMotion) {
-          frame += 1;
-          requestAnimationFrame(renderMesh);
-        }
-      };
-      renderMesh();
+          if (!isStatic) {
+            frame += 1;
+          }
+        },
+        { onResize: resize }
+      );
     }
   }
 
@@ -235,9 +237,8 @@ function initCarousel(): void {
     btn.addEventListener('click', () => goTo(Number(btn.dataset.goto || 0)));
   });
 
-  if (!reducedMotion) {
-    window.setInterval(() => goTo(current + 1), 7200);
-  }
+  const carouselEl = bg?.closest('section') ?? bg ?? slides[0] ?? null;
+  createVisibleInterval(carouselEl, () => goTo(current + 1), 7200);
 }
 
 /* ==================== 3. MODULE 1: POLYSTRATA + BASINKV ROUTING WORKBENCH ==================== */
@@ -327,6 +328,7 @@ function initPolyStrata(): void {
   let activeTier = POLY_TIERS['tier-8g'];
   let displayedTps = activeTier.tps;
   let phase = 0;
+  let polyLoop: ReturnType<typeof mountCanvasLoop> | null = null;
 
   const setTier = (tierId: string) => {
     const tier = POLY_TIERS[tierId];
@@ -368,6 +370,7 @@ function initPolyStrata(): void {
         if (tpsEl) tpsEl.textContent = displayedTps.toFixed(1);
       },
     });
+    polyLoop?.redraw();
   };
 
   document.querySelectorAll<HTMLButtonElement>('.jk-tier-btn, .jk-toc-btn').forEach((btn) => {
@@ -384,7 +387,7 @@ function initPolyStrata(): void {
     canvas.height = h * dpr;
     ctx.scale(dpr, dpr);
 
-    const drawPoly = () => {
+    polyLoop = mountCanvasLoop(canvas, ({ isStatic }) => {
       ctx.clearRect(0, 0, w, h);
 
       // Left half: 3-tier MoE Expert Pipeline (Hot VRAM / Warm RAM / Cold NVMe)
@@ -508,13 +511,10 @@ function initPolyStrata(): void {
       ctx.fillText(activeTier.ctx === '256K' ? '128K' : '64K', ox + aw / 2 - 12, oy + 16);
       ctx.fillText(activeTier.ctx, ox + aw - 24, oy + 16);
 
-      if (!reducedMotion) {
+      if (!isStatic) {
         phase += 0.012;
-        requestAnimationFrame(drawPoly);
       }
-    };
-
-    drawPoly();
+    });
   }
 }
 

@@ -1,5 +1,6 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { mountCanvasLoop } from '@shared/motion';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -35,7 +36,7 @@ function initHeroCanvas(): void {
     ctx.stroke();
   };
 
-  const draw = () => {
+  const draw = (isStatic = true) => {
     ctx.clearRect(0, 0, w, h);
 
     // Subtle precision coordinate grid
@@ -120,13 +121,12 @@ function initHeroCanvas(): void {
     ctx.fillStyle = 'rgba(255,255,255,0.62)';
     ctx.fillText('DFLASH2 PEAK 399 TOK/S', w - 24, h - 22);
 
-    if (!reducedMotion) {
+    if (!isStatic) {
       t += 0.016;
-      requestAnimationFrame(draw);
     }
   };
 
-  draw();
+  mountCanvasLoop(canvas, ({ isStatic }) => draw(isStatic));
 }
 
 /* ==================== 2. MODULE 1: POLYSTRATA 60/40 AUTOMOTIVE CONFIGURATOR ==================== */
@@ -251,7 +251,7 @@ function initPolyConfigurator(): void {
     canvas.height = h * dpr;
     ctx.scale(dpr, dpr);
 
-    const draw = () => {
+    const draw = (isStatic = true) => {
       ctx.clearRect(0, 0, w, h);
 
       // Left: 3 Sharp Torque Powertrain Channels
@@ -356,13 +356,12 @@ function initPolyConfigurator(): void {
       ctx.fillText('0K', ox, oy + 18);
       ctx.fillText(active.ctx, ox + aw - 28, oy + 18);
 
-      if (!reducedMotion) {
+      if (!isStatic) {
         tick += 0.012;
-        requestAnimationFrame(draw);
       }
     };
 
-    draw();
+    mountCanvasLoop(canvas, ({ isStatic }) => draw(isStatic));
   }
 }
 

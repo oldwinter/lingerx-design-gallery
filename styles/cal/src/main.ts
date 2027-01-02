@@ -1,5 +1,6 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { mountCanvasLoop } from '@shared/motion';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -110,7 +111,6 @@ function initHeroMockup(): void {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   };
   resize();
-  window.addEventListener('resize', resize);
 
   let phase = 0;
   const drawSpark = () => {
@@ -141,11 +141,9 @@ function initHeroMockup(): void {
       else ctx.lineTo(x, y);
     }
     ctx.stroke();
-
-    if (!reducedMotion) requestAnimationFrame(drawSpark);
   };
 
-  drawSpark();
+  mountCanvasLoop(canvas, () => drawSpark(), { onResize: resize });
 }
 
 /* --------------------------------------------------------------------------
@@ -333,7 +331,6 @@ function initCalPoly(): void {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   };
   resize();
-  window.addEventListener('resize', resize);
 
   const tokens = Array.from({ length: 24 }, (_, i) => ({
     t: (i / 24) % 1,
@@ -463,11 +460,9 @@ function initCalPoly(): void {
     ctx.fillStyle = '#047857';
     ctx.font = '600 11px "JetBrains Mono", monospace';
     ctx.fillText(`BasinKV Sparse Curve (${active.ctx})`, left, base - 20);
-
-    if (!reducedMotion) requestAnimationFrame(draw);
   };
 
-  draw();
+  mountCanvasLoop(canvas, () => draw(), { onResize: resize });
 }
 
 /* --------------------------------------------------------------------------

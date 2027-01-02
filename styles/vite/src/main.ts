@@ -1,5 +1,6 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { mountCanvasLoop } from '@shared/motion';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -108,7 +109,6 @@ function initVitePrismCanvas() {
     ctx!.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
   resize();
-  window.addEventListener('resize', resize);
 
   const layers = [
     { name: 'ED25519 FAIL-CLOSED', dy: -94, color: '#d8b4fe' },
@@ -132,7 +132,7 @@ function initVitePrismCanvas() {
     ctx!.stroke();
   }
 
-  function render() {
+  function render(isStatic = true) {
     ctx!.clearRect(0, 0, w, h);
 
     // Subtle hairline architectural grid
@@ -215,13 +215,12 @@ function initVitePrismCanvas() {
     }
     ctx!.textAlign = 'left';
 
-    if (!prefersReducedMotion) {
+    if (!isStatic) {
       t += 0.018;
-      requestAnimationFrame(render);
     }
   }
 
-  render();
+  mountCanvasLoop(canvas, ({ isStatic }) => render(isStatic), { onResize: resize });
 }
 
 /* ============================================================
@@ -360,10 +359,9 @@ function initPolyModule() {
     ctx!.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
   resize();
-  window.addEventListener('resize', resize);
 
   let tick = 0;
-  function render() {
+  function render(isStatic = true) {
     ctx!.clearRect(0, 0, w, h);
 
     // Hairline matrix background
@@ -430,14 +428,13 @@ function initPolyModule() {
     ctx!.lineWidth = 1.8;
     ctx!.stroke();
 
-    if (!prefersReducedMotion) {
+    if (!isStatic) {
       tick += 0.02;
-      requestAnimationFrame(render);
     }
   }
 
   selectProfile('12gb');
-  render();
+  mountCanvasLoop(canvas, ({ isStatic }) => render(isStatic), { onResize: resize });
 }
 
 /* ============================================================

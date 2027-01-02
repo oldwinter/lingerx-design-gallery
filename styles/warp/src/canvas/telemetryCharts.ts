@@ -1,3 +1,4 @@
+import { mountCanvasLoop } from '@shared/motion';
 import type { HardwareProfile } from '../data';
 
 /**
@@ -10,10 +11,8 @@ export function initHeroWaveform(
   const ctx = canvas.getContext('2d');
   if (!ctx) return { setTargetSpeed: () => {}, destroy: () => {} };
 
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let targetSpeed = 128.5;
   let currentSpeed = 128.5;
-  let rafId = 0;
   let tick = 0;
   const samples: number[] = Array.from({ length: 72 }, (_, i) =>
     128.5 + Math.sin(i * 0.3) * 3.8
@@ -30,25 +29,25 @@ export function initHeroWaveform(
   };
 
   resize();
-  window.addEventListener('resize', resize, { passive: true });
 
-  const draw = () => {
+  const draw = (isStatic: boolean) => {
     const rect = canvas.getBoundingClientRect();
     const w = Math.max(200, rect.width);
     const h = Math.max(70, rect.height || 82);
-    tick++;
+    if (!isStatic) {
+      tick++;
+      currentSpeed += (targetSpeed - currentSpeed) * 0.08;
+      const jitter =
+        Math.sin(tick * 0.14) * (targetSpeed * 0.025) +
+        Math.cos(tick * 0.31) * (targetSpeed * 0.015);
+      const val = Math.max(12, currentSpeed + jitter);
 
-    currentSpeed += (targetSpeed - currentSpeed) * 0.08;
-    const jitter =
-      Math.sin(tick * 0.14) * (targetSpeed * 0.025) +
-      Math.cos(tick * 0.31) * (targetSpeed * 0.015);
-    const val = Math.max(12, currentSpeed + jitter);
-
-    if (tick % 3 === 0) {
-      samples.shift();
-      samples.push(val);
-      if (readoutEl && tick % 12 === 0) {
-        readoutEl.textContent = val.toFixed(1);
+      if (tick % 3 === 0) {
+        samples.shift();
+        samples.push(val);
+        if (readoutEl && tick % 12 === 0) {
+          readoutEl.textContent = val.toFixed(1);
+        }
       }
     }
 
@@ -102,22 +101,28 @@ export function initHeroWaveform(
     ctx.arc(w - 3, lastY, 3, 0, Math.PI * 2);
     ctx.fillStyle = '#9ec294';
     ctx.fill();
-
-    if (!reducedMotion) {
-      rafId = requestAnimationFrame(draw);
-    }
   };
 
-  draw();
+  const waveLoop = mountCanvasLoop(
+    canvas,
+    ({ isStatic }) => draw(isStatic),
+    { onResize: resize }
+  );
 
   return {
     setTargetSpeed(tok: number) {
       targetSpeed = tok;
+      if (!waveLoop.isRunning()) {
+        currentSpeed = tok;
+        for (let i = 0; i < samples.length; i++) {
+          samples[i] = tok + Math.sin(i * 0.3) * Math.max(1.5, tok * 0.03);
+        }
+        waveLoop.redraw();
+      }
       if (readoutEl) readoutEl.textContent = tok.toFixed(1);
     },
     destroy() {
-      cancelAnimationFrame(rafId);
-      window.removeEventListener('resize', resize);
+      waveLoop.destroy();
     },
   };
 }
@@ -135,10 +140,8 @@ export function initMoeTopologyCanvas(
   const ctx = canvas.getContext('2d');
   if (!ctx) return { update: () => {}, destroy: () => {} };
 
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let profile = initialProfile;
   let dflash = false;
-  let rafId = 0;
   let frame = 0;
 
   interface TransferPacket {
@@ -166,13 +169,12 @@ export function initMoeTopologyCanvas(
   };
 
   resize();
-  window.addEventListener('resize', resize, { passive: true });
 
-  const render = () => {
+  const render = (isStatic: boolean) => {
     const rect = canvas.getBoundingClientRect();
     const w = Math.max(280, rect.width);
     const h = 310;
-    frame++;
+    if (!isStatic) frame++;
 
     ctx.clearRect(0, 0, w, h);
 
@@ -220,7 +222,7 @@ export function initMoeTopologyCanvas(
         (idx === (activeTokenStep * 7) % profile.hotExperts ||
           idx === (activeTokenStep * 13 + 3) % Math.max(1, profile.hotExperts) ||
           (dflash && idx === (activeTokenStep * 19 + 5) % profile.hotExperts)) &&
-        !reducedMotion;
+        !isStatic;
 
       if (isFiring) {
         ctx.fillStyle = '#f7f5f0';
@@ -325,7 +327,7 @@ export function initMoeTopologyCanvas(
 
       const speedMult = dflash ? 2.4 : 1;
       for (const p of packets) {
-        if (!reducedMotion) {
+        if (!isStatic) {
           p.progress += p.speed * speedMult;
           if (p.progress > 1) p.progress = 0;
         }
@@ -383,7 +385,7 @@ export function initMoeTopologyCanvas(
       ctx.stroke();
       for (let i = 0; i < 4; i++) {
         const p = packets[i];
-        if (!reducedMotion) {
+        if (!isStatic) {
           p.progress += p.speed * (dflash ? 2.4 : 1);
           if (p.progress > 1) p.progress = 0;
         }
@@ -392,23 +394,22 @@ export function initMoeTopologyCanvas(
         ctx.fillRect(px - 6, ly - 2.5, 12, 5);
       }
     }
-
-    if (!reducedMotion) {
-      rafId = requestAnimationFrame(render);
-    }
   };
 
-  render();
+  const polyLoop = mountCanvasLoop(
+    canvas,
+    ({ isStatic }) => render(isStatic),
+    { onResize: resize }
+  );
 
   return {
     update(nextProfile: HardwareProfile, dflashEnabled: boolean) {
       profile = nextProfile;
       dflash = dflashEnabled;
-      if (reducedMotion) render();
+      if (!polyLoop.isRunning()) polyLoop.redraw();
     },
     destroy() {
-      cancelAnimationFrame(rafId);
-      window.removeEventListener('resize', resize);
+      polyLoop.destroy();
     },
   };
 }

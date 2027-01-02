@@ -1,5 +1,6 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { mountCanvasLoop } from '@shared/motion';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -16,7 +17,6 @@ function initOuraHeroCanvas(): void {
 
   let w = 0;
   let h = 0;
-  let rafId = 0;
 
   function resize() {
     const rect = canvas!.getBoundingClientRect();
@@ -127,15 +127,10 @@ function initOuraHeroCanvas(): void {
     ctx!.font = '500 11px "JetBrains Mono", monospace';
     ctx!.fillText('0 B EGRESS', cx, cy + 28);
     ctx!.textAlign = 'left';
-
-    if (!prefersReducedMotion) rafId = requestAnimationFrame(draw);
   }
 
   resize();
-  window.addEventListener('resize', resize);
-  if (prefersReducedMotion) draw(0);
-  else rafId = requestAnimationFrame(draw);
-  window.addEventListener('beforeunload', () => cancelAnimationFrame(rafId));
+  mountCanvasLoop(canvas, ({ elapsedMs }) => draw(elapsedMs), { onResize: resize });
 }
 
 /* ---------------------------------------------------------
@@ -236,7 +231,6 @@ function initOuraPoly(): void {
   let boost = false;
   let w = 0;
   let h = 0;
-  let rafId = 0;
 
   const beads = Array.from({ length: 18 }, (_, i) => ({
     lane: i % 3,
@@ -397,16 +391,11 @@ function initOuraPoly(): void {
       ctx!.fillText('0K', gx, gy + gh + 18);
       ctx!.fillText(active.ctx.includes('256K') ? '256K' : '128K', gx + gw - 32, gy + gh + 18);
     }
-
-    if (!prefersReducedMotion) rafId = requestAnimationFrame(render);
   }
 
   syncUI();
   resize();
-  window.addEventListener('resize', resize);
-  if (prefersReducedMotion) render(0);
-  else rafId = requestAnimationFrame(render);
-  window.addEventListener('beforeunload', () => cancelAnimationFrame(rafId));
+  mountCanvasLoop(canvas, ({ elapsedMs }) => render(elapsedMs), { onResize: resize });
 }
 
 /* ---------------------------------------------------------

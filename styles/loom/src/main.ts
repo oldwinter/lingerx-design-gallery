@@ -1,3 +1,4 @@
+import { mountCanvasLoop } from '@shared/motion';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
@@ -23,14 +24,15 @@ function initLoomHeroCanvas(): void {
   let playing = !prefersReducedMotion;
   let takeOverMode = false;
   let elapsed = 0;
-  let lastTs = performance.now();
 
-  playBtn?.addEventListener('click', () => {
-    playing = !playing;
-    playBtn.setAttribute('aria-pressed', String(playing));
+  const syncPlayBtn = () => {
+    playBtn?.setAttribute('aria-pressed', String(playing));
     if (playIcon) playIcon.textContent = playing ? '❚❚' : '▶';
     if (playText) playText.textContent = playing ? '暂停实景演示' : '继续实景演示';
-  });
+  };
+  syncPlayBtn();
+
+  let redrawHero: (() => void) | null = null;
 
   takeOverBtn?.addEventListener('click', () => {
     takeOverMode = !takeOverMode;
@@ -40,6 +42,7 @@ function initLoomHeroCanvas(): void {
         ? '人工已接管 Browser Open Kitchen · 所有外发暂停等待确认'
         : 'Memory Wiki 95.0% 已同步至 Claude Code / Codex / Pi / Antigravity';
     }
+    redrawHero?.();
   });
 
   const roundRect = (x: number, y: number, w: number, h: number, r: number) => {
@@ -48,10 +51,8 @@ function initLoomHeroCanvas(): void {
     ctx.closePath();
   };
 
-  const draw = (ts: number) => {
-    const dt = Math.min(0.05, (ts - lastTs) / 1000);
-    lastTs = ts;
-    if (playing) elapsed += dt;
+  const draw = (dtSec: number, isStatic: boolean) => {
+    if (!isStatic && playing) elapsed += dtSec;
 
     const w = canvas.width;
     const h = canvas.height;
@@ -213,16 +214,18 @@ function initLoomHeroCanvas(): void {
     }
   };
 
-  draw(performance.now());
-  if (!prefersReducedMotion) {
-    let raf = 0;
-    const loop = (ts: number) => {
-      draw(ts);
-      raf = requestAnimationFrame(loop);
-    };
-    raf = requestAnimationFrame(loop);
-    window.addEventListener('beforeunload', () => cancelAnimationFrame(raf));
-  }
+  const heroLoop = mountCanvasLoop(
+    canvas,
+    ({ dtMs, isStatic }) => draw(dtMs / 1000, isStatic),
+    { paused: !playing }
+  );
+  redrawHero = () => heroLoop.redraw();
+
+  playBtn?.addEventListener('click', () => {
+    playing = !playing;
+    syncPlayBtn();
+    heroLoop.setPaused(!playing);
+  });
 }
 
 /* ============================================================================
@@ -347,7 +350,7 @@ function initPolyStrata(): void {
       speed: 0.0028 + (i % 4) * 0.0007,
     }));
 
-    const render = (ts: number) => {
+    const render = (ts: number, isStatic: boolean) => {
       const t = ts * 0.001;
       const w = canvas.width;
       const h = canvas.height;
@@ -384,7 +387,7 @@ function initPolyStrata(): void {
 
       const rate = Math.max(0.7, active.speed / 100);
       tokens.forEach((tk) => {
-        if (!prefersReducedMotion) tk.x = (tk.x + tk.speed * rate) % 1;
+        if (!isStatic) tk.x = (tk.x + tk.speed * rate) % 1;
         const ln = lanes[tk.lane];
         const px = 206 + tk.x * (w - 252);
         ctx.fillStyle = ln.fill;
@@ -420,16 +423,7 @@ function initPolyStrata(): void {
       ctx.stroke();
     };
 
-    render(0);
-    if (!prefersReducedMotion) {
-      let raf = 0;
-      const tick = (ts: number) => {
-        render(ts);
-        raf = requestAnimationFrame(tick);
-      };
-      raf = requestAnimationFrame(tick);
-      window.addEventListener('beforeunload', () => cancelAnimationFrame(raf));
-    }
+    mountCanvasLoop(canvas, ({ elapsedMs, isStatic }) => render(elapsedMs, isStatic));
   }
 }
 

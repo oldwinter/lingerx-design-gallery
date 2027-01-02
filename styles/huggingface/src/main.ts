@@ -1,5 +1,6 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { createVisibleInterval, mountCanvasLoop } from '@shared/motion';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -182,10 +183,9 @@ function initHeroCanvas() {
   };
 
   resize();
-  window.addEventListener('resize', resize);
 
   let frame = 0;
-  const draw = () => {
+  const draw = (isStatic = true) => {
     ctx.clearRect(0, 0, width, height);
 
     // Subtle blueprint grid on hero night
@@ -244,13 +244,12 @@ function initHeroCanvas() {
       ctx.globalAlpha = 1;
     }
 
-    frame++;
-    if (!prefersReducedMotion) {
-      requestAnimationFrame(draw);
+    if (!isStatic) {
+      frame++;
     }
   };
 
-  draw();
+  mountCanvasLoop(canvas, ({ isStatic }) => draw(isStatic), { onResize: resize });
 }
 
 /* ==========================================================================
@@ -314,14 +313,18 @@ function initHeroBrowser() {
     });
   });
 
-  if (rateEl && !prefersReducedMotion) {
+  if (rateEl) {
     let tick = 0;
-    setInterval(() => {
-      tick++;
-      const jitter = (Math.sin(tick * 0.7) * 2.1).toFixed(1);
-      const val = (189.3 + parseFloat(jitter)).toFixed(1);
-      rateEl.textContent = `LIVE ${val} tok/s · VRAM 18.2/24 GB`;
-    }, 1400);
+    createVisibleInterval(
+      rateEl,
+      () => {
+        tick++;
+        const jitter = (Math.sin(tick * 0.7) * 2.1).toFixed(1);
+        const val = (189.3 + parseFloat(jitter)).toFixed(1);
+        rateEl.textContent = `LIVE ${val} tok/s · VRAM 18.2/24 GB`;
+      },
+      1400
+    );
   }
 }
 
@@ -584,10 +587,9 @@ function initPolyStrata() {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   };
   resize();
-  window.addEventListener('resize', resize);
 
   let phase = 0;
-  const draw = () => {
+  const draw = (isStatic = true) => {
     ctx.clearRect(0, 0, w, h);
 
     // Subtle blueprint grid
@@ -759,13 +761,12 @@ function initPolyStrata() {
       ctx.fillText(currentTier.ctx, gx + gw - 28, gy + 16);
     }
 
-    phase++;
-    if (!prefersReducedMotion) {
-      requestAnimationFrame(draw);
+    if (!isStatic) {
+      phase++;
     }
   };
 
-  draw();
+  mountCanvasLoop(canvas, ({ isStatic }) => draw(isStatic), { onResize: resize });
 }
 
 /* ==========================================================================
@@ -925,10 +926,9 @@ function initAirlock() {
     bCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
   };
   resizeBg();
-  window.addEventListener('resize', resizeBg);
 
   let angle = 0;
-  const drawShapes = () => {
+  const drawShapes = (isStatic = true) => {
     bCtx.clearRect(0, 0, bw, bh);
     const shapes = [
       { cx: bw * 0.86, cy: bh * 0.22, size: 38, speed: 0.008 },
@@ -949,10 +949,11 @@ function initAirlock() {
       bCtx.restore();
     });
 
-    angle++;
-    if (!prefersReducedMotion) requestAnimationFrame(drawShapes);
+    if (!isStatic) {
+      angle++;
+    }
   };
-  drawShapes();
+  mountCanvasLoop(bgCanvas, ({ isStatic }) => drawShapes(isStatic), { onResize: resizeBg });
 }
 
 /* ==========================================================================

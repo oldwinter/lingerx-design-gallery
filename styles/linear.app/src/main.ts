@@ -1,5 +1,6 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { mountCanvasLoop } from '@shared/motion';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -81,7 +82,6 @@ function initLinearHeroCanvas() {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   };
   resize();
-  window.addEventListener('resize', resize);
 
   let frame = 0;
   const lanes = [
@@ -90,7 +90,7 @@ function initLinearHeroCanvas() {
     { name: 'AIRLOCK', yRatio: 0.76, color: '#27a644' },
   ];
 
-  const draw = () => {
+  const draw = (isStatic = true) => {
     const view = heroViews[currentHeroView];
     ctx.clearRect(0, 0, w, h);
 
@@ -153,12 +153,11 @@ function initLinearHeroCanvas() {
     ctx.arc(playX, 10, 3, 0, Math.PI * 2);
     ctx.fill();
 
-    if (!prefersReducedMotion) {
+    if (!isStatic) {
       frame += 1;
-      requestAnimationFrame(draw);
     }
   };
-  draw();
+  mountCanvasLoop(canvas, ({ isStatic }) => draw(isStatic), { onResize: resize });
 }
 initLinearHeroCanvas();
 
@@ -328,10 +327,9 @@ function initLinearPolyCanvas() {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   };
   resize();
-  window.addEventListener('resize', resize);
 
   let step = 0;
-  const draw = () => {
+  const draw = (isStatic = true) => {
     const t = linPolyTiers[activeLinTier];
     const mult = activeLinTier === '24gb' && linDflash ? 1.8 : 1.0;
     const speed = t.vel * mult;
@@ -444,12 +442,11 @@ function initLinearPolyCanvas() {
     ctx.fillStyle = '#d0d6e0';
     ctx.fillText(`BasinKV Bounded (${t.save})`, cRight, cBot - 14);
 
-    if (!prefersReducedMotion) {
+    if (!isStatic) {
       step += 1;
-      requestAnimationFrame(draw);
     }
   };
-  draw();
+  mountCanvasLoop(canvas, ({ isStatic }) => draw(isStatic), { onResize: resize });
 }
 initLinearPolyCanvas();
 updateLinPoly();

@@ -1,5 +1,6 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { manageInfiniteTween, mountCanvasLoop } from '@shared/motion';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -65,10 +66,9 @@ function initHeroCanvas(): void {
     ctx!.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
   resize();
-  window.addEventListener('resize', resize);
 
   let tick = 0;
-  function draw() {
+  function draw(isStatic = true) {
     const w = canvas!.width / dpr;
     const h = canvas!.height / dpr;
     ctx!.clearRect(0, 0, w, h);
@@ -102,12 +102,11 @@ function initHeroCanvas(): void {
     ctx!.lineTo(w, 14);
     ctx!.stroke();
 
-    if (!prefersReduced) {
+    if (!isStatic) {
       tick += 1;
-      requestAnimationFrame(draw);
     }
   }
-  draw();
+  mountCanvasLoop(canvas, ({ isStatic }) => draw(isStatic), { onResize: resize });
 }
 
 /* ─── 3. PolyStrata MoE + BasinKV Banking Ledger Visualizer ─── */
@@ -230,17 +229,25 @@ function initPolyStrata(): void {
     if (bWarmT) bWarmT.textContent = `${d.warm}%`;
     if (bColdT) bColdT.textContent = `${d.cold}%`;
 
-    gsap.to(anim, {
-      speed: tgtSpeed,
-      hot: d.hot,
-      warm: d.warm,
-      cold: d.cold,
-      duration: prefersReduced ? 0.01 : 0.45,
-      ease: 'power2.out',
-      onUpdate: () => {
-        if (speedEl) speedEl.textContent = anim.speed.toFixed(1);
-      },
-    });
+    if (prefersReduced) {
+      anim.speed = tgtSpeed;
+      anim.hot = d.hot;
+      anim.warm = d.warm;
+      anim.cold = d.cold;
+      if (speedEl) speedEl.textContent = anim.speed.toFixed(1);
+    } else {
+      gsap.to(anim, {
+        speed: tgtSpeed,
+        hot: d.hot,
+        warm: d.warm,
+        cold: d.cold,
+        duration: 0.45,
+        ease: 'power2.out',
+        onUpdate: () => {
+          if (speedEl) speedEl.textContent = anim.speed.toFixed(1);
+        },
+      });
+    }
   }
 
   cards.forEach((c) => c.addEventListener('click', () => select(c.dataset.cPoly || 'vram8')));
@@ -259,10 +266,9 @@ function initPolyStrata(): void {
       ctx!.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
     resize();
-    window.addEventListener('resize', resize);
 
     let tick = 0;
-    function draw() {
+    function draw(isStatic = true) {
       const w = canvas!.width / dpr;
       const h = canvas!.height / dpr;
       ctx!.clearRect(0, 0, w, h);
@@ -364,12 +370,11 @@ function initPolyStrata(): void {
       ctx!.fillText('128K', gx + gw * 0.5 - 14, h - 12);
       ctx!.fillText('256K', gx + gw - 28, h - 12);
 
-      if (!prefersReduced) {
+      if (!isStatic) {
         tick += 1;
-        requestAnimationFrame(draw);
       }
     }
-    draw();
+    mountCanvasLoop(canvas, ({ isStatic }) => draw(isStatic), { onResize: resize });
   }
 }
 
@@ -419,10 +424,18 @@ function initAirlockAndAccordions(): void {
   let idx = 0;
   let locked = false;
 
-  if (!prefersReduced && dotOut && dotIn) {
-    gsap.to(dotOut, { attr: { cx: 94 }, duration: 1.4, repeat: -1, ease: 'none' });
-    gsap.to(dotIn, { attr: { cx: 16 }, duration: 1.4, repeat: -1, ease: 'none' });
-  }
+  const dotOutTween = dotOut
+    ? manageInfiniteTween(
+        dotOut,
+        gsap.to(dotOut, { attr: { cx: 94 }, duration: 1.4, repeat: -1, ease: 'none' })
+      )
+    : null;
+  const dotInTween = dotIn
+    ? manageInfiniteTween(
+        dotIn,
+        gsap.to(dotIn, { attr: { cx: 16 }, duration: 1.4, repeat: -1, ease: 'none' })
+      )
+    : null;
 
   function render() {
     const s = C_SCENES[idx];
@@ -455,6 +468,8 @@ function initAirlockAndAccordions(): void {
       pipeIn?.setAttribute('stroke', '#bcbcbc');
       dotOut?.setAttribute('opacity', '0');
       dotIn?.setAttribute('opacity', '0');
+      dotOutTween?.setPaused(true);
+      dotInTween?.setPaused(true);
       pipeStop?.setAttribute('opacity', '1');
       if (auditPol) auditPol.textContent = '策略：Air-Gap 0 B 纯本地硬锁';
       wanCells.forEach((c) => {
@@ -475,6 +490,8 @@ function initAirlockAndAccordions(): void {
       pipeIn?.setAttribute('stroke', '#128842');
       dotOut?.setAttribute('opacity', '1');
       dotIn?.setAttribute('opacity', '1');
+      dotOutTween?.setPaused(false);
+      dotInTween?.setPaused(false);
       pipeStop?.setAttribute('opacity', '0');
       if (auditPol) auditPol.textContent = '策略：易失 RAM 脱敏代理';
       if (wanCells[0]) {

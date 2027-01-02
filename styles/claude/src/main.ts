@@ -1,6 +1,7 @@
 import './styles.css';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { mountCanvasLoop } from '@shared/motion';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -80,7 +81,6 @@ function initHeroCanvas() {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   };
   resize();
-  window.addEventListener('resize', resize);
 
   const nodes = Array.from({ length: 18 }, (_, i) => ({
     angle: (i / 18) * Math.PI * 2,
@@ -91,7 +91,7 @@ function initHeroCanvas() {
   }));
 
   let t = 0;
-  const draw = () => {
+  const draw = (isStatic = true) => {
     const w = canvas.clientWidth || 520;
     const h = canvas.clientHeight || 256;
     ctx.clearRect(0, 0, w, h);
@@ -191,12 +191,11 @@ function initHeroCanvas() {
     ctx.fill();
     ctx.restore();
 
-    if (!prefersReduced) {
+    if (!isStatic) {
       t += 0.016;
-      requestAnimationFrame(draw);
     }
   };
-  draw();
+  mountCanvasLoop(canvas, ({ isStatic }) => draw(isStatic), { onResize: resize });
 }
 
 /* ─── 2. PolyStrata MoE + BasinKV Interactive Router ─── */
@@ -360,10 +359,9 @@ function initPolyCanvas() {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   };
   resize();
-  window.addEventListener('resize', resize);
 
   let frame = 0;
-  const draw = () => {
+  const draw = (isStatic = true) => {
     const w = canvas.clientWidth || 640;
     const h = canvas.clientHeight || 310;
     ctx.clearRect(0, 0, w, h);
@@ -491,12 +489,11 @@ function initPolyCanvas() {
     ctx.fillText('64K', rightX + rightW * 0.44, chartBottom + 18);
     ctx.fillText(tier.context, rightX + rightW - 28, chartBottom + 18);
 
-    if (!prefersReduced) {
+    if (!isStatic) {
       frame += 1;
-      requestAnimationFrame(draw);
     }
   };
-  draw();
+  mountCanvasLoop(canvas, ({ isStatic }) => draw(isStatic), { onResize: resize });
 }
 
 /* ─── 3. 24 GB Four-Tier Process Attribution Relief ─── */

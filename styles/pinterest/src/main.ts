@@ -1,5 +1,6 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { mountCanvasLoop } from '@shared/motion';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -26,7 +27,6 @@ function initHeroPinCanvas(): void {
     canvas!.height = Math.round(h * dpr);
     ctx!.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
-  window.addEventListener('resize', resize);
   resize();
 
   const orbs = Array.from({ length: 14 }, (_, i) => ({
@@ -81,12 +81,9 @@ function initHeroPinCanvas(): void {
       ctx!.arc(x, y, o.size, 0, Math.PI * 2);
       ctx!.fill();
     }
-
-    if (!prefersReducedMotion) requestAnimationFrame(render);
   }
 
-  if (prefersReducedMotion) render(0);
-  else requestAnimationFrame(render);
+  mountCanvasLoop(canvas, ({ elapsedMs }) => render(elapsedMs), { onResize: resize });
 }
 
 /* =========================================================
@@ -315,7 +312,6 @@ function initPolyStrata(): void {
     canvas!.height = Math.round(h * dpr);
     ctx!.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
-  window.addEventListener('resize', resize);
   resize();
 
   const sparks = Array.from({ length: 15 }, (_, i) => ({
@@ -403,12 +399,9 @@ function initPolyStrata(): void {
     ctx!.strokeStyle = '#e60023';
     ctx!.lineWidth = 2.4;
     ctx!.stroke();
-
-    if (!prefersReducedMotion) requestAnimationFrame(frame);
   }
 
-  if (prefersReducedMotion) frame(0);
-  else requestAnimationFrame(frame);
+  mountCanvasLoop(canvas, ({ elapsedMs }) => frame(elapsedMs), { onResize: resize });
 }
 
 function roundRect(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, r: number): void {

@@ -1,5 +1,6 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { mountCanvasLoop } from '@shared/motion';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -107,7 +108,6 @@ function initHeroCanvas(): void {
   }
 
   resize();
-  window.addEventListener('resize', resize);
 
   canvas.addEventListener('pointermove', (ev) => {
     const rect = canvas.getBoundingClientRect();
@@ -315,13 +315,9 @@ function initHeroCanvas(): void {
     if (pointer.active) {
       drawCursor(pointer.x, pointer.y, 'You (Local)', '#000000', '#dceeb1');
     }
-
-    if (!prefersReducedMotion) {
-      requestAnimationFrame(render);
-    }
   }
 
-  requestAnimationFrame(render);
+  mountCanvasLoop(canvas, ({ elapsedMs }) => render(elapsedMs), { onResize: resize });
 }
 
 /* ==========================================================================
@@ -447,7 +443,6 @@ function initPolyStrata(): void {
     ctx!.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
   resize();
-  window.addEventListener('resize', resize);
 
   const numObj = { val: 45.5 };
 
@@ -580,13 +575,9 @@ function initPolyStrata(): void {
     ctx!.strokeStyle = '#1ea64a';
     ctx!.lineWidth = 2;
     ctx!.stroke();
-
-    if (!prefersReducedMotion) {
-      requestAnimationFrame(drawPoly);
-    }
   }
 
-  requestAnimationFrame(drawPoly);
+  mountCanvasLoop(canvas, ({ elapsedMs }) => drawPoly(elapsedMs), { onResize: resize });
 }
 
 /* ==========================================================================

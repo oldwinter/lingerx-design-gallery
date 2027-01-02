@@ -1,6 +1,7 @@
 import './styles.css';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { mountCanvasLoop } from '@shared/motion';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -34,7 +35,6 @@ function initHeroCubeCanvas(): void {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   };
   resize();
-  window.addEventListener('resize', resize, { passive: true });
 
   canvas.addEventListener('pointermove', (e) => {
     const r = canvas.getBoundingClientRect();
@@ -116,7 +116,7 @@ function initHeroCubeCanvas(): void {
     ctx.stroke();
   };
 
-  const render = () => {
+  const render = (isStatic = true) => {
     pointerX += (targetX - pointerX) * 0.08;
     pointerY += (targetY - pointerY) * 0.08;
 
@@ -235,13 +235,12 @@ function initHeroCubeCanvas(): void {
     ctx.fillText('WARM · SYSTEM RAM', Math.min(width - 128, lWarm.x + 12), lWarm.y);
     ctx.fillText('COLD · NVME ZERO-STALL', Math.min(width - 148, lCold.x + 12), lCold.y);
 
-    if (!prefersReduced()) {
+    if (!isStatic) {
       t += 0.016;
-      requestAnimationFrame(render);
     }
   };
 
-  render();
+  mountCanvasLoop(canvas, ({ isStatic }) => render(isStatic), { onResize: resize });
 }
 
 /* -------------------------------------------------------------------------- */
@@ -415,9 +414,8 @@ function initPolyStrataDemo(): void {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   };
   resize();
-  window.addEventListener('resize', resize, { passive: true });
 
-  const draw = () => {
+  const draw = (isStatic = true) => {
     ctx.clearRect(0, 0, w, h);
 
     const padX = 18;
@@ -512,12 +510,11 @@ function initPolyStrataDemo(): void {
     ctx.font = '600 11px Inter, sans-serif';
     ctx.fillText('BasinKV', padX + chartW - 64, chartY + chartH - 22);
 
-    if (!prefersReduced()) {
+    if (!isStatic) {
       animT += 0.018;
-      requestAnimationFrame(draw);
     }
   };
-  draw();
+  mountCanvasLoop(canvas, ({ isStatic }) => draw(isStatic), { onResize: resize });
 }
 
 /* -------------------------------------------------------------------------- */

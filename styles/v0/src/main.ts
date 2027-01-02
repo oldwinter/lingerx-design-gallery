@@ -1,5 +1,6 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { mountCanvasLoop } from '@shared/motion';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -132,10 +133,9 @@ function initHeroComposer() {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   };
   resize();
-  window.addEventListener('resize', resize);
 
   let tick = 0;
-  const draw = () => {
+  const draw = (isStatic = true) => {
     ctx.clearRect(0, 0, w, h);
 
     // Subtle hairline architectural grid inside preview well
@@ -226,10 +226,11 @@ function initHeroComposer() {
     });
 
     burst = Math.max(0, burst * 0.94);
-    tick += 1;
-    if (!REDUCED_MOTION) requestAnimationFrame(draw);
+    if (!isStatic) {
+      tick += 1;
+    }
   };
-  draw();
+  mountCanvasLoop(canvas, ({ isStatic }) => draw(isStatic), { onResize: resize });
 }
 
 /* =========================================================
@@ -393,12 +394,11 @@ function initPolyStrata() {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   };
   resize();
-  window.addEventListener('resize', resize);
 
   const dots = Array.from({ length: 18 }, (_, i) => ({ t: i / 18, lane: i % 3, spd: 0.004 + (i % 4) * 0.0012 }));
   let f = 0;
 
-  const draw = () => {
+  const draw = (isStatic = true) => {
     ctx.clearRect(0, 0, w, h);
     const pad = 14;
     const splitY = h * 0.56;
@@ -485,10 +485,11 @@ function initPolyStrata() {
     ctx.fillStyle = 'rgba(23, 23, 23, 0.08)';
     ctx.fill();
 
-    f += 1;
-    if (!REDUCED_MOTION) requestAnimationFrame(draw);
+    if (!isStatic) {
+      f += 1;
+    }
   };
-  draw();
+  mountCanvasLoop(canvas, ({ isStatic }) => draw(isStatic), { onResize: resize });
 }
 
 /* =========================================================

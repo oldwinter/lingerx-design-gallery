@@ -1,3 +1,4 @@
+import { mountCanvasLoop } from '@shared/motion';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
@@ -32,7 +33,7 @@ const prismCanvas = document.getElementById('prism-columns-canvas') as HTMLCanva
 const pCtx = prismCanvas.getContext('2d')!;
 let prismPhase = 0;
 
-function drawPrismaticColumns() {
+function drawPrismaticColumns(isStatic = true) {
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
   const w = prismCanvas.clientWidth || 1200;
   const h = prismCanvas.clientHeight || 420;
@@ -43,7 +44,7 @@ function drawPrismaticColumns() {
   pCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
   pCtx.clearRect(0, 0, w, h);
 
-  if (!reducedMotion) prismPhase += 0.012;
+  if (!isStatic) prismPhase += 0.012;
 
   const cols = [
     { pos: 0.08, color: 'rgba(120, 86, 255, 0.42)', width: 0.24 },
@@ -74,10 +75,8 @@ function drawPrismaticColumns() {
     pCtx.lineTo(x, h);
     pCtx.stroke();
   }
-
-  if (!reducedMotion) requestAnimationFrame(drawPrismaticColumns);
 }
-drawPrismaticColumns();
+mountCanvasLoop(prismCanvas, ({ isStatic }) => drawPrismaticColumns(isStatic));
 
 /* ==================== 3. HERO GLASS TRAY SHOWCASE TABS ==================== */
 interface TraySpec {
@@ -274,15 +273,19 @@ function applyMpTier(key: string) {
   mpVWarm.textContent = `${t.warm}%`;
   mpVCold.textContent = `${t.cold}%`;
 
-  const o = { v: parseFloat(mpTpsVal.textContent || '45.5') };
-  gsap.to(o, {
-    v: target,
-    duration: reducedMotion ? 0.01 : 0.55,
-    ease: 'power2.out',
-    onUpdate: () => {
-      mpTpsVal.textContent = o.v.toFixed(1);
-    },
-  });
+  if (reducedMotion) {
+    mpTpsVal.textContent = target.toFixed(1);
+  } else {
+    const o = { v: parseFloat(mpTpsVal.textContent || '45.5') };
+    gsap.to(o, {
+      v: target,
+      duration: 0.55,
+      ease: 'power2.out',
+      onUpdate: () => {
+        mpTpsVal.textContent = o.v.toFixed(1);
+      },
+    });
+  }
 }
 
 document.querySelectorAll<HTMLButtonElement>('[data-mp-tier]').forEach((btn) => {
@@ -307,7 +310,7 @@ const mpCanvas = document.getElementById('mp-poly-canvas') as HTMLCanvasElement;
 const mCtx = mpCanvas.getContext('2d')!;
 let mpTick = 0;
 
-function drawMpCanvas() {
+function drawMpCanvas(isStatic = true) {
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
   const w = mpCanvas.clientWidth || 460;
   const h = mpCanvas.clientHeight || 218;
@@ -320,7 +323,7 @@ function drawMpCanvas() {
 
   const spec = MP_TIERS[mpActiveTier];
   const spd = mpDflash ? 2.4 : spec.tps / 55;
-  if (!reducedMotion) mpTick += 0.025 * Math.max(0.7, spd);
+  if (!isStatic) mpTick += 0.025 * Math.max(0.7, spd);
 
   /* Hairline grid */
   mCtx.strokeStyle = '#eaeaea';
@@ -390,10 +393,8 @@ function drawMpCanvas() {
   mCtx.strokeStyle = strokeGrad;
   mCtx.lineWidth = 2;
   mCtx.stroke();
-
-  if (!reducedMotion) requestAnimationFrame(drawMpCanvas);
 }
-drawMpCanvas();
+mountCanvasLoop(mpCanvas, ({ isStatic }) => drawMpCanvas(isStatic));
 
 /* ==================== 5. WINE CHAPTER: PRIVACY AIRLOCK + AIR-GAP 0 B ==================== */
 const MP_SCENES: Record<string, { raw: string; masked: string; restored: string; bytes: string }> = {

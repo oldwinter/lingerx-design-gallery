@@ -1,5 +1,6 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { mountCanvasLoop } from '@shared/motion';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -90,10 +91,9 @@ function initHeroSkyCanvas() {
   }
 
   resize();
-  window.addEventListener('resize', resize);
 
   let t = 0;
-  function drawFrame() {
+  function drawFrame(isStatic = true) {
     ctx!.clearRect(0, 0, width, height);
 
     // Subtle glowing aurora ribbon
@@ -144,13 +144,12 @@ function initHeroSkyCanvas() {
       }
     }
 
-    if (!prefersReducedMotion) {
+    if (!isStatic) {
       t += 0.016;
-      requestAnimationFrame(drawFrame);
     }
   }
 
-  drawFrame();
+  mountCanvasLoop(canvas, ({ isStatic }) => drawFrame(isStatic), { onResize: resize });
 }
 
 /* ============================================================
@@ -299,7 +298,6 @@ function initPolyStrataModule() {
     ctx!.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
   resize();
-  window.addEventListener('resize', resize);
 
   interface Packet {
     tier: number;
@@ -313,7 +311,7 @@ function initPolyStrataModule() {
   }));
 
   let tick = 0;
-  function render() {
+  function render(isStatic = true) {
     ctx!.clearRect(0, 0, w, h);
 
     // Subtle blueprint grid
@@ -402,14 +400,13 @@ function initPolyStrataModule() {
     ctx!.lineWidth = 2;
     ctx!.stroke();
 
-    if (!prefersReducedMotion) {
+    if (!isStatic) {
       tick += 0.02;
-      requestAnimationFrame(render);
     }
   }
 
   applyProfile('12gb');
-  render();
+  mountCanvasLoop(canvas, ({ isStatic }) => render(isStatic), { onResize: resize });
 }
 
 /* ============================================================

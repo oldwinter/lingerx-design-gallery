@@ -1,5 +1,6 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { mountCanvasLoop } from '@shared/motion';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -27,7 +28,6 @@ function initGradientMesh(): void {
     canvas.height = Math.max(180, Math.round(rect.height * 0.5));
   };
   resize();
-  window.addEventListener('resize', resize);
 
   const blobs = [
     { x: 0.12, y: 0.25, r: 0.58, color: '#f5e9d4', sx: 0.4, sy: 0.3, ph: 0.2 },
@@ -39,7 +39,7 @@ function initGradientMesh(): void {
   ];
 
   let t = 0;
-  const render = () => {
+  const render = (isStatic = true) => {
     const w = canvas.width;
     const h = canvas.height;
 
@@ -59,12 +59,11 @@ function initGradientMesh(): void {
     });
     ctx.globalAlpha = 1;
 
-    if (!REDUCED) {
+    if (!isStatic) {
       t += 0.012;
-      requestAnimationFrame(render);
     }
   };
-  render();
+  mountCanvasLoop(canvas, ({ isStatic }) => render(isStatic), { onResize: resize });
 }
 
 /* --------------------------------------------------------------------------
@@ -299,10 +298,9 @@ function initPolystrata(): void {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   };
   resize();
-  window.addEventListener('resize', resize);
 
   let tick = 0;
-  const draw = () => {
+  const draw = (isStatic = true) => {
     const w = canvas.getBoundingClientRect().width;
     const h = canvas.getBoundingClientRect().height;
     if (w < 10 || h < 10) return;
@@ -385,12 +383,11 @@ function initPolystrata(): void {
     ctx.textAlign = 'center';
     ctx.fillText(`BASINKV SPARSE RETENTION (${t.ctx})`, w * 0.5, h - 42);
 
-    if (!REDUCED) {
+    if (!isStatic) {
       tick += 0.016;
-      requestAnimationFrame(draw);
     }
   };
-  draw();
+  mountCanvasLoop(canvas, ({ isStatic }) => draw(isStatic), { onResize: resize });
 }
 
 /* --------------------------------------------------------------------------

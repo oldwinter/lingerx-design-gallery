@@ -1,5 +1,6 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { mountCanvasLoop } from '@shared/motion';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -207,13 +208,9 @@ function initHeroGraph(): void {
       drawOut(topY, 'Memory Wiki', 'LoCoMo 95.0% · Markdown', activeView === 'wiki');
       drawOut(botY, 'Privacy Airlock', activeView === 'airlock' ? 'AIR-GAP 0 B · 4 DAEMONS' : 'RAM Scrub · SHA-256 Lock', activeView === 'airlock');
     }
-
-    if (!prefersReducedMotion) {
-      requestAnimationFrame(draw);
-    }
   };
 
-  draw(0);
+  mountCanvasLoop(canvas, ({ elapsedMs }) => draw(elapsedMs));
 }
 
 /* ==========================================================================
@@ -448,13 +445,9 @@ function initGhPoly(): void {
     ctx.fillStyle = mutedCol;
     ctx.font = '400 10px "JetBrains Mono", monospace';
     ctx.fillText('BASINKV SPARSE KV ALLOCATION (128K – 256K)', 18, h - 10);
-
-    if (!prefersReducedMotion) {
-      requestAnimationFrame(draw);
-    }
   };
 
-  draw(0);
+  mountCanvasLoop(canvas, ({ elapsedMs }) => draw(elapsedMs));
 }
 
 /* ==========================================================================
@@ -667,13 +660,9 @@ function initGhAirlock(): void {
       18,
       h - 14
     );
-
-    if (!prefersReducedMotion) {
-      requestAnimationFrame(draw);
-    }
   };
 
-  draw(0);
+  mountCanvasLoop(canvas, ({ elapsedMs }) => draw(elapsedMs));
 }
 
 /* ==========================================================================

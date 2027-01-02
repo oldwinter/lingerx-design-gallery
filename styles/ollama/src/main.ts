@@ -1,5 +1,6 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { mountCanvasLoop } from '@shared/motion';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -16,7 +17,6 @@ function initHeroInkCanvas(): void {
 
   let width = 0;
   let height = 0;
-  let rafId = 0;
   const packets: Array<{ lane: number; x: number; speed: number; len: number; dir: number }> = [];
 
   function resize() {
@@ -93,20 +93,10 @@ function initHeroInkCanvas(): void {
     ctx!.beginPath();
     ctx!.arc(width / 2, height / 2, 47 + pulse * 4, 0, Math.PI * 2);
     ctx!.stroke();
-
-    if (!prefersReducedMotion) {
-      rafId = requestAnimationFrame(draw);
-    }
   }
 
   resize();
-  window.addEventListener('resize', resize);
-  if (prefersReducedMotion) {
-    draw(0);
-  } else {
-    rafId = requestAnimationFrame(draw);
-  }
-  window.addEventListener('beforeunload', () => cancelAnimationFrame(rafId));
+  mountCanvasLoop(canvas, ({ elapsedMs }) => draw(elapsedMs), { onResize: resize });
 }
 
 /* ---------------------------------------------------------
@@ -330,7 +320,6 @@ function initPolyStrata(): void {
   let dflashOn = false;
   let width = 0;
   let height = 0;
-  let rafId = 0;
   const pulses = Array.from({ length: 24 }, (_, i) => ({
     track: i % 3,
     t: Math.random(),
@@ -508,18 +497,11 @@ function initPolyStrata(): void {
       ctx!.fillText('0K', gx, gy + gh + 16);
       ctx!.fillText(activeTier.ctx.includes('256K') ? '256K' : '128K', gx + gw - 30, gy + gh + 16);
     }
-
-    if (!prefersReducedMotion) {
-      rafId = requestAnimationFrame(render);
-    }
   }
 
   updateUI();
   resize();
-  window.addEventListener('resize', resize);
-  if (prefersReducedMotion) render(0);
-  else rafId = requestAnimationFrame(render);
-  window.addEventListener('beforeunload', () => cancelAnimationFrame(rafId));
+  mountCanvasLoop(canvas, ({ elapsedMs }) => render(elapsedMs), { onResize: resize });
 }
 
 /* ---------------------------------------------------------

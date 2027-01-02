@@ -1,5 +1,6 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { mountCanvasLoop } from '@shared/motion';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -131,7 +132,6 @@ function initHeroTuiCanvas() {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   };
   resize();
-  window.addEventListener('resize', resize);
 
   const experts = Array.from({ length: 32 }, (_, idx) => ({
     id: idx,
@@ -230,13 +230,9 @@ function initHeroTuiCanvas() {
       ctx.fillStyle = '#9a9898';
       ctx.fillText('■ HOT(VRAM)  □ WARM(RAM)  · COLD(NVMe)', matrixX, height - 24);
     }
-
-    if (!prefersReducedMotion) {
-      requestAnimationFrame(draw);
-    }
   };
 
-  draw();
+  mountCanvasLoop(heroCanvas, () => draw(), { onResize: resize });
 }
 
 initHeroTuiCanvas();
@@ -405,7 +401,6 @@ function initPolyCanvas() {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   };
   resize();
-  window.addEventListener('resize', resize);
 
   let tick = 0;
   const render = () => {
@@ -522,13 +517,9 @@ function initPolyCanvas() {
       ctx.fillStyle = '#201d1d';
       ctx.fillText(`─── BasinKV (-${tier.kvSave}% VRAM)`, gx + 10, gy + 30);
     }
-
-    if (!prefersReducedMotion) {
-      requestAnimationFrame(render);
-    }
   };
 
-  render();
+  mountCanvasLoop(polyCanvas, () => render(), { onResize: resize });
 }
 initPolyCanvas();
 

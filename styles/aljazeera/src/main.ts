@@ -1,6 +1,7 @@
 import './styles.css';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { mountCanvasLoop } from '@shared/motion';
 
 gsap.registerPlugin(ScrollTrigger);
 const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -42,7 +43,6 @@ function initHeroWireCanvas() {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   };
   resize();
-  window.addEventListener('resize', resize);
 
   let tick = 0;
   const agents = [
@@ -53,7 +53,7 @@ function initHeroWireCanvas() {
     { name: 'AIRLOCK RAM', x: 0.82, y: 0.68, val: '0 B LEAKED' },
   ];
 
-  const draw = () => {
+  const draw = (isStatic = true) => {
     const w = canvas.clientWidth || 640;
     const h = canvas.clientHeight || 270;
     ctx.clearRect(0, 0, w, h);
@@ -159,12 +159,11 @@ function initHeroWireCanvas() {
       ctx.fillText(ag.val, ax - bw / 2 + 7, ay + 11);
     });
 
-    if (!prefersReduced) {
+    if (!isStatic) {
       tick += 1;
-      requestAnimationFrame(draw);
     }
   };
-  draw();
+  mountCanvasLoop(canvas, ({ isStatic }) => draw(isStatic), { onResize: resize });
 }
 
 /* ─── 2. PolyStrata Interactive Wire Desk ─── */
@@ -330,10 +329,9 @@ function initAjPolyCanvas() {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   };
   resize();
-  window.addEventListener('resize', resize);
 
   let f = 0;
-  const draw = () => {
+  const draw = (isStatic = true) => {
     const w = canvas.clientWidth || 640;
     const h = canvas.clientHeight || 300;
     ctx.clearRect(0, 0, w, h);
@@ -452,12 +450,11 @@ function initAjPolyCanvas() {
     ctx.fillText('128K', rx + rw * 0.46, botY + 18);
     ctx.fillText('256K', rx + rw - 28, botY + 18);
 
-    if (!prefersReduced) {
+    if (!isStatic) {
       f += 1;
-      requestAnimationFrame(draw);
     }
   };
-  draw();
+  mountCanvasLoop(canvas, ({ isStatic }) => draw(isStatic), { onResize: resize });
 }
 
 /* ─── 3. Privacy Airlock Live Dispatch & Air-Gap 0 B Switch ─── */

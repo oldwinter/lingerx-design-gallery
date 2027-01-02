@@ -1,5 +1,6 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { manageInfiniteTween, mountCanvasLoop } from '@shared/motion';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -25,10 +26,9 @@ function initTopoCanvas(): void {
     ctx!.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
   resize();
-  window.addEventListener('resize', resize);
 
   let phase = 0;
-  function draw() {
+  function draw(isStatic = true) {
     ctx!.clearRect(0, 0, w, h);
 
     // Subtle low-contrast topographic iso-contours a few points off #f1efed
@@ -67,12 +67,11 @@ function initTopoCanvas(): void {
       ctx!.stroke();
     }
 
-    if (!prefersReduced) {
+    if (!isStatic) {
       phase += 1;
-      requestAnimationFrame(draw);
     }
   }
-  draw();
+  mountCanvasLoop(canvas, ({ isStatic }) => draw(isStatic), { onResize: resize });
 }
 
 /* ─── 2. Quick Jump Search + Sticky Subnav Active Gold Bar ─── */
@@ -231,17 +230,25 @@ function initPolyStrata(): void {
     if (mWarmLbl) mWarmLbl.textContent = `${t.warm}%`;
     if (mColdLbl) mColdLbl.textContent = `${t.cold}%`;
 
-    gsap.to(state, {
-      speed: targetSpeed,
-      hot: t.hot,
-      warm: t.warm,
-      cold: t.cold,
-      duration: prefersReduced ? 0.01 : 0.5,
-      ease: 'power2.out',
-      onUpdate: () => {
-        if (speedEl) speedEl.textContent = state.speed.toFixed(1);
-      },
-    });
+    if (prefersReduced) {
+      state.speed = targetSpeed;
+      state.hot = t.hot;
+      state.warm = t.warm;
+      state.cold = t.cold;
+      if (speedEl) speedEl.textContent = state.speed.toFixed(1);
+    } else {
+      gsap.to(state, {
+        speed: targetSpeed,
+        hot: t.hot,
+        warm: t.warm,
+        cold: t.cold,
+        duration: 0.5,
+        ease: 'power2.out',
+        onUpdate: () => {
+          if (speedEl) speedEl.textContent = state.speed.toFixed(1);
+        },
+      });
+    }
   }
 
   btns.forEach((b) => b.addEventListener('click', () => applyTier(b.dataset.poly || 'vram8')));
@@ -260,10 +267,9 @@ function initPolyStrata(): void {
       ctx!.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
     resize();
-    window.addEventListener('resize', resize);
 
     let tick = 0;
-    function render() {
+    function render(isStatic = true) {
       const w = canvas!.width / dpr;
       const h = canvas!.height / dpr;
       ctx!.clearRect(0, 0, w, h);
@@ -364,12 +370,11 @@ function initPolyStrata(): void {
       ctx!.fillText('128K', gx + gw * 0.5 - 12, h - 16);
       ctx!.fillText('256K', gx + gw - 28, h - 16);
 
-      if (!prefersReduced) {
+      if (!isStatic) {
         tick += 1;
-        requestAnimationFrame(render);
       }
     }
-    render();
+    mountCanvasLoop(canvas, ({ isStatic }) => render(isStatic), { onResize: resize });
   }
 }
 
@@ -419,10 +424,18 @@ function initAirlock(): void {
   let idx = 0;
   let locked = false;
 
-  if (!prefersReduced && pktOut && pktIn) {
-    gsap.to(pktOut, { attr: { cx: 86 }, duration: 1.5, repeat: -1, ease: 'none' });
-    gsap.to(pktIn, { attr: { cx: 18 }, duration: 1.5, repeat: -1, ease: 'none' });
-  }
+  const pktOutTween = pktOut
+    ? manageInfiniteTween(
+        pktOut,
+        gsap.to(pktOut, { attr: { cx: 86 }, duration: 1.5, repeat: -1, ease: 'none' })
+      )
+    : null;
+  const pktInTween = pktIn
+    ? manageInfiniteTween(
+        pktIn,
+        gsap.to(pktIn, { attr: { cx: 18 }, duration: 1.5, repeat: -1, ease: 'none' })
+      )
+    : null;
 
   function render() {
     const s = SCENES[idx];
@@ -459,6 +472,8 @@ function initAirlock(): void {
       conduitIn?.setAttribute('stroke', '#e4e1dd');
       pktOut?.setAttribute('opacity', '0');
       pktIn?.setAttribute('opacity', '0');
+      pktOutTween?.setPaused(true);
+      pktInTween?.setPaused(true);
       blockIcon?.setAttribute('opacity', '1');
       if (auditStatus) auditStatus.textContent = '当前策略：Air-Gap 0 B 四进程纯本地离线模式';
       wanCells.forEach((c) => {
@@ -479,6 +494,8 @@ function initAirlock(): void {
       conduitIn?.setAttribute('stroke', '#006b8f');
       pktOut?.setAttribute('opacity', '1');
       pktIn?.setAttribute('opacity', '1');
+      pktOutTween?.setPaused(false);
+      pktInTween?.setPaused(false);
       blockIcon?.setAttribute('opacity', '0');
       if (auditStatus) auditStatus.textContent = '当前策略：易失内存脱敏中继';
       if (wanCells[0]) {

@@ -1,5 +1,6 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { mountCanvasLoop } from '@shared/motion';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -131,7 +132,6 @@ function initHeroStudio() {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   };
   resize();
-  window.addEventListener('resize', resize);
 
   let phase = 0;
   const draw = () => {
@@ -215,10 +215,8 @@ function initHeroStudio() {
       12,
       20
     );
-
-    if (!prefersReducedMotion) requestAnimationFrame(draw);
   };
-  draw();
+  mountCanvasLoop(canvas, () => draw(), { onResize: resize });
 }
 
 /* ==========================================================================
@@ -397,7 +395,6 @@ function initSbPoly() {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   };
   resize();
-  window.addEventListener('resize', resize);
 
   let tick = 0;
   const drawPoly = () => {
@@ -440,10 +437,8 @@ function initSbPoly() {
         ctx.fillRect(px, ln.y - 6, 20, 12);
       }
     });
-
-    if (!prefersReducedMotion) requestAnimationFrame(drawPoly);
   };
-  drawPoly();
+  mountCanvasLoop(canvas, () => drawPoly(), { onResize: resize });
 }
 
 /* ==========================================================================

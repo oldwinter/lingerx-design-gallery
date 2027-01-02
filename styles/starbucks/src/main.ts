@@ -1,6 +1,7 @@
 import './styles.css';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { mountCanvasLoop } from '@shared/motion';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -26,7 +27,6 @@ function initSbHeroCanvas() {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   };
   resize();
-  window.addEventListener('resize', resize);
 
   const tokens = Array.from({ length: 22 }, (_, i) => ({
     angle: (i / 22) * Math.PI * 2,
@@ -34,8 +34,6 @@ function initSbHeroCanvas() {
     speed: (i % 2 === 0 ? 1 : -1) * (0.006 + (i % 4) * 0.002),
     r: 4 + (i % 3) * 1.5,
   }));
-
-  let rafId = 0;
   const draw = (ms: number) => {
     const t = ms * 0.001;
     ctx.clearRect(0, 0, w, h);
@@ -113,14 +111,9 @@ function initSbHeroCanvas() {
       ctx.font = '600 11px "JetBrains Mono", monospace';
       ctx.fillText(lbl.txt, lbl.x + 16, h - 17);
     });
-
-    if (!prefersReducedMotion) {
-      rafId = requestAnimationFrame(draw);
-    }
   };
 
-  draw(0);
-  window.addEventListener('beforeunload', () => cancelAnimationFrame(rafId));
+  mountCanvasLoop(canvas, ({ elapsedMs }) => draw(elapsedMs), { onResize: resize });
 }
 
 /* --------------------------------------------------------------------------
@@ -280,9 +273,6 @@ function initSbPolyStrata() {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   };
   resize();
-  window.addEventListener('resize', resize);
-
-  let rafId = 0;
   const draw = (ms: number) => {
     const time = ms * 0.001;
     const tier = SB_TIERS[active];
@@ -336,14 +326,9 @@ function initSbPolyStrata() {
     ctx.strokeStyle = '#d4e9e2';
     ctx.lineWidth = 2.5;
     ctx.stroke();
-
-    if (!prefersReducedMotion) {
-      rafId = requestAnimationFrame(draw);
-    }
   };
 
-  draw(0);
-  window.addEventListener('beforeunload', () => cancelAnimationFrame(rafId));
+  mountCanvasLoop(canvas, ({ elapsedMs }) => draw(elapsedMs), { onResize: resize });
 }
 
 /* --------------------------------------------------------------------------

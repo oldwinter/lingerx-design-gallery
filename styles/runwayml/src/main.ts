@@ -1,5 +1,6 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { manageInfiniteTween, mountCanvasLoop } from '@shared/motion';
 
 gsap.registerPlugin(ScrollTrigger);
 const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -64,7 +65,6 @@ function initHeroCinema() {
   }
 
   resize();
-  window.addEventListener('resize', resize);
   window.addEventListener(
     'pointermove',
     (e) => {
@@ -150,13 +150,9 @@ function initHeroCinema() {
       const s = String(Math.floor(frame / 24) % 60).padStart(2, '0');
       tcEl.textContent = `TC 00:13:${s}:${f} · LOCAL 0 B CLOUD`;
     }
-
-    if (!prefersReduced) {
-      requestAnimationFrame(render);
-    }
   }
 
-  render();
+  mountCanvasLoop(canvas, () => render(), { onResize: resize });
 }
 
 /* -------------------------------------------------------------------------- */
@@ -243,11 +239,9 @@ function initWikiCanvas() {
       ctx!.font = '11px "DM Sans", sans-serif';
       ctx!.fillText(n.label, nx + 10, ny + 4);
     });
-
-    if (!prefersReduced) requestAnimationFrame(draw);
   }
 
-  draw();
+  mountCanvasLoop(canvas, () => draw());
 }
 
 /* -------------------------------------------------------------------------- */
@@ -487,11 +481,9 @@ function initPolyMonitor() {
       else ctx!.lineTo(x, y);
     }
     ctx!.stroke();
-
-    if (!prefersReduced) requestAnimationFrame(draw);
   }
 
-  draw();
+  mountCanvasLoop(canvas, () => draw());
 }
 
 /* -------------------------------------------------------------------------- */
@@ -636,16 +628,20 @@ function initAirlock() {
     });
   });
 
+  const wireDotTween = wireDot
+    ? manageInfiniteTween(
+        wireDot,
+        gsap.fromTo(wireDot, { attr: { cx: 112 } }, { attr: { cx: 208 }, duration: 1.5, repeat: -1, ease: 'none' })
+      )
+    : null;
+
   airgapBtn?.addEventListener('click', () => {
     locked = !locked;
+    wireDotTween?.setPaused(locked);
     render();
   });
 
   render();
-
-  if (!prefersReduced && wireDot) {
-    gsap.fromTo(wireDot, { attr: { cx: 112 } }, { attr: { cx: 208 }, duration: 1.5, repeat: -1, ease: 'none' });
-  }
 }
 
 /* -------------------------------------------------------------------------- */

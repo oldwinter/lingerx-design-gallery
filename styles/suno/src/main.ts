@@ -1,5 +1,6 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { mountCanvasLoop } from '@shared/motion';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -92,15 +93,10 @@ function initHeroAuraCanvas() {
     fade.addColorStop(1, '#101012');
     ctx.fillStyle = fade;
     ctx.fillRect(0, h * 0.55, w, h * 0.45);
-
-    if (!REDUCED_MOTION) {
-      requestAnimationFrame(render);
-    }
   }
 
   resize();
-  render();
-  window.addEventListener('resize', resize);
+  mountCanvasLoop(canvas, () => render(), { onResize: resize });
 }
 
 /* -------------------------------------------------------------------------- */
@@ -366,16 +362,11 @@ function initSunoPolyStrata() {
     ctx.fillText('WARM · SYSTEM RAM', w * 0.38, 24);
     ctx.fillStyle = '#e66121';
     ctx.fillText('COLD · NVME PREFETCH', Math.max(w * 0.7, w - 165), 24);
-
-    if (!REDUCED_MOTION) {
-      requestAnimationFrame(draw);
-    }
   }
 
   syncUI();
   resize();
-  draw();
-  window.addEventListener('resize', resize);
+  mountCanvasLoop(canvas, () => draw(), { onResize: resize });
 }
 
 /* -------------------------------------------------------------------------- */

@@ -1,5 +1,6 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { mountCanvasLoop } from '@shared/motion';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -100,7 +101,7 @@ function initHeroCanvas() {
     ctx.fillText(sub, x + 10, y + 37);
   };
 
-  const renderFrame = () => {
+  const renderFrame = (isStatic = true) => {
     const w = canvas.width;
     const h = canvas.height;
     drawNotebookGrid(w, h);
@@ -231,13 +232,12 @@ function initHeroCanvas() {
       drawBox(394, 88, 162, 110, '#e5e7e0', '#9b9c92', '公网 / 云端 API', 'BLOCKED · 0 Bytes');
     }
 
-    if (!prefersReducedMotion) {
+    if (!isStatic) {
       t += 1;
-      requestAnimationFrame(renderFrame);
     }
   };
 
-  renderFrame();
+  mountCanvasLoop(canvas, ({ isStatic }) => renderFrame(isStatic));
 }
 
 /* ============================================================================
@@ -408,7 +408,7 @@ function initPolyStrata() {
 
   syncTierUI();
 
-  const drawPolyCanvas = () => {
+  const drawPolyCanvas = (isStatic = true) => {
     const w = canvas.width;
     const h = canvas.height;
     ctx.fillStyle = '#ffffff';
@@ -521,13 +521,12 @@ function initPolyStrata() {
       ctx.fill();
     }
 
-    if (!prefersReducedMotion) {
+    if (!isStatic) {
       tick += 1;
-      requestAnimationFrame(drawPolyCanvas);
     }
   };
 
-  drawPolyCanvas();
+  mountCanvasLoop(canvas, ({ isStatic }) => drawPolyCanvas(isStatic));
 }
 
 /* ============================================================================

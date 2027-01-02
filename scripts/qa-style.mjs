@@ -7,6 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
 import sharp from 'sharp';
 import { buildStyle, countExternalScripts, isDirectRun, normalizeLf, syncDesignMd, validateSlug } from './build-style.mjs';
+import { generateThumbnailsForSlug } from './generate-thumbnails.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, '..');
@@ -329,6 +330,9 @@ export async function qaStyle(slug, { skipBuild = false } = {}) {
     const mobilePng = await mPage.screenshot({ type: 'png' });
     await saveWebp(mobilePng, path.join(screenshotsDir, 'mobile.webp'));
     await mobileCtx.close();
+
+    // Keep grid thumbnails & freshness manifest synchronized with fresh screenshots
+    await generateThumbnailsForSlug(slug, { force: true, saveManifest: true });
 
     const passed =
       externalScriptCount === 0 &&

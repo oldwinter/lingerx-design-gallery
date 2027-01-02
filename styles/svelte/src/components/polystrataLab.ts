@@ -1,3 +1,4 @@
+import { mountCanvasLoop } from '@shared/motion';
 import { POLY_TIERS, type PolyTier } from '../data/content';
 
 export function initPolyStrataLab(): void {
@@ -200,7 +201,10 @@ export function initPolyStrataLab(): void {
 
     renderBasinCurve();
     renderTraceLog();
+    redrawRouting?.();
   }
+
+  let redrawRouting: (() => void) | null = null;
 
   // Right-pane tab switch (Curve / Trace)
   const polyTabBtns = document.querySelectorAll<HTMLButtonElement>('[data-poly-tab]');
@@ -237,10 +241,12 @@ export function initPolyStrataLab(): void {
   let phase = 0;
   const sparkline: number[] = Array.from({ length: 42 }, () => 0.5);
 
-  function drawRoutingCanvas() {
+  function drawRoutingCanvas(isStatic = true) {
     if (!ctx) return;
-    phase += dflashOn ? 0.095 : 0.048;
-    stressPulse = Math.max(0, stressPulse - 0.015);
+    if (!isStatic) {
+      phase += dflashOn ? 0.095 : 0.048;
+      stressPulse = Math.max(0, stressPulse - 0.015);
+    }
 
     ctx.clearRect(0, 0, W, H);
 
@@ -340,7 +346,7 @@ export function initPolyStrataLab(): void {
     ctx.strokeRect(16.5, nvmeY + 0.5, 505, 71);
 
     // Update sparkline sample
-    if (!reducedMotion && Math.floor(phase * 10) % 2 === 0) {
+    if (!isStatic && Math.floor(phase * 10) % 2 === 0) {
       const base = dflashOn && activeTier.toksDflash ? 0.88 : Math.min(0.82, activeTier.toksStd / 200 + 0.2);
       const jitter = Math.sin(phase * 2.4) * 0.08 + stressPulse * 0.16;
       sparkline.push(Math.max(0.15, Math.min(0.95, base + jitter)));
@@ -373,12 +379,9 @@ export function initPolyStrataLab(): void {
     ctx.strokeStyle = '#d43008';
     ctx.lineWidth = 2;
     ctx.stroke();
-
-    if (!reducedMotion) {
-      requestAnimationFrame(drawRoutingCanvas);
-    }
   }
 
   updateUI();
-  drawRoutingCanvas();
+  const polyLoop = mountCanvasLoop(canvas, ({ isStatic }) => drawRoutingCanvas(isStatic));
+  redrawRouting = () => polyLoop.redraw();
 }

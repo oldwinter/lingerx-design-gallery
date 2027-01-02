@@ -1,5 +1,6 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { mountCanvasLoop } from '@shared/motion';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -18,6 +19,7 @@ function initHeroMatrix() {
 
   let view: HeroView = 'fabric';
   let frame = 0;
+  let heroLoop: ReturnType<typeof mountCanvasLoop> | null = null;
 
   const statusEl = document.getElementById('ibm-hero-status');
   const statusMap: Record<HeroView, string> = {
@@ -35,6 +37,7 @@ function initHeroMatrix() {
         b.classList.toggle('is-active', b === btn);
       });
       if (statusEl) statusEl.textContent = statusMap[view];
+      heroLoop?.redraw();
     });
   });
 
@@ -87,7 +90,7 @@ function initHeroMatrix() {
     ctx.fillText(sub, x + 12, y + 40);
   };
 
-  const render = () => {
+  heroLoop = mountCanvasLoop(canvas, ({ isStatic }) => {
     const w = canvas.width;
     const h = canvas.height;
     drawCarbonGrid(w, h);
@@ -225,13 +228,10 @@ function initHeroMatrix() {
       drawSquareNode(cx - 86, cy - 34, 172, 68, '#161616', '#161616', '#0f62fe', 'Memory Wiki', 'LoCoMo 95.0% · MD');
     }
 
-    if (!prefersReducedMotion) {
+    if (!isStatic) {
       frame += 1;
-      requestAnimationFrame(render);
     }
-  };
-
-  render();
+  });
 }
 
 /* ============================================================================
@@ -307,6 +307,7 @@ function initPolyStrata() {
   let tier = IBM_POLY_TIERS['12gb'];
   let dflash = false;
   let tick = 0;
+  let polyLoop: ReturnType<typeof mountCanvasLoop> | null = null;
   const counter = { val: tier.baseTok };
 
   const titleEl = document.getElementById('ibm-poly-title');
@@ -361,6 +362,7 @@ function initPolyStrata() {
         },
       });
     }
+    polyLoop?.redraw();
   };
 
   document.querySelectorAll<HTMLButtonElement>('[data-tier]').forEach((btn) => {
@@ -385,7 +387,7 @@ function initPolyStrata() {
 
   updateUI();
 
-  const drawCanvas = () => {
+  polyLoop = mountCanvasLoop(canvas, ({ isStatic }) => {
     const w = canvas.width;
     const h = canvas.height;
     ctx.fillStyle = '#ffffff';
@@ -491,13 +493,10 @@ function initPolyStrata() {
       ctx.fillRect(px, 246, 20, 20);
     }
 
-    if (!prefersReducedMotion) {
+    if (!isStatic) {
       tick += 1;
-      requestAnimationFrame(drawCanvas);
     }
-  };
-
-  drawCanvas();
+  });
 }
 
 /* ============================================================================

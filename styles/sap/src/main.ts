@@ -1,5 +1,6 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { mountCanvasLoop } from '@shared/motion';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -16,7 +17,6 @@ function initSapHeroCanvas(): void {
 
   let width = 0;
   let height = 0;
-  let rafId = 0;
 
   const nodes = [
     { x: 0.22, y: 0.52, label: 'GPU VRAM', sub: 'Hot Experts' },
@@ -140,17 +140,10 @@ function initSapHeroCanvas(): void {
       }
     });
     ctx!.textAlign = 'left';
-
-    if (!prefersReducedMotion) {
-      rafId = requestAnimationFrame(draw);
-    }
   }
 
   resize();
-  window.addEventListener('resize', resize);
-  if (prefersReducedMotion) draw(0);
-  else rafId = requestAnimationFrame(draw);
-  window.addEventListener('beforeunload', () => cancelAnimationFrame(rafId));
+  mountCanvasLoop(canvas, ({ elapsedMs }) => draw(elapsedMs), { onResize: resize });
 }
 
 /* ---------------------------------------------------------
@@ -275,7 +268,6 @@ function initSapPolyStrata(): void {
   let dflashOn = false;
   let width = 0;
   let height = 0;
-  let rafId = 0;
 
   const tokens = Array.from({ length: 24 }, (_, i) => ({
     lane: i % 3,
@@ -435,16 +427,11 @@ function initSapPolyStrata(): void {
       ctx!.fillText('0K', gx, gy + gh + 18);
       ctx!.fillText(active.ctx.includes('256K') ? '256K' : '128K', gx + gw - 32, gy + gh + 18);
     }
-
-    if (!prefersReducedMotion) rafId = requestAnimationFrame(render);
   }
 
   syncUI();
   resize();
-  window.addEventListener('resize', resize);
-  if (prefersReducedMotion) render(0);
-  else rafId = requestAnimationFrame(render);
-  window.addEventListener('beforeunload', () => cancelAnimationFrame(rafId));
+  mountCanvasLoop(canvas, ({ elapsedMs }) => render(elapsedMs), { onResize: resize });
 }
 
 /* ---------------------------------------------------------

@@ -1,3 +1,4 @@
+import { mountCanvasLoop } from '@shared/motion';
 import gsap from 'gsap';
 import { POLYSTRATA_PROFILES, type HardwareTierProfile } from '../data/lingerxData';
 
@@ -282,7 +283,10 @@ export function initPolystrataRouter(): void {
 
     renderHighlights(profile);
     updateBasinKvChart(profile, activeContext);
+    redrawRouter?.();
   };
+
+  let redrawRouter: (() => void) | null = null;
 
   // Tab bindings
   root.querySelectorAll<HTMLButtonElement>('.tier-tab').forEach((btn) => {
@@ -331,7 +335,6 @@ export function initPolystrataRouter(): void {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   };
   resizeCanvas();
-  window.addEventListener('resize', resizeCanvas, { passive: true });
 
   interface Packet {
     progress: number;
@@ -357,7 +360,7 @@ export function initPolystrataRouter(): void {
     ctx.closePath();
   };
 
-  const drawRouter = () => {
+  const drawRouter = (isStatic = true) => {
     ctx.clearRect(0, 0, cw, ch);
 
     const padX = Math.max(14, cw * 0.035);
@@ -460,7 +463,7 @@ export function initPolystrataRouter(): void {
     // Animated MoE expert migration packets
     const speedFactor = Math.max(0.65, activeProfile.tokPerSec / 110);
     for (const p of packets) {
-      if (!prefersReduced) {
+      if (!isStatic) {
         p.progress = (p.progress + p.speed * speedFactor) % 1;
       }
 
@@ -501,11 +504,12 @@ export function initPolystrataRouter(): void {
     ctx.font = '700 11px "IBM Plex Mono", monospace';
     ctx.fillText(`STREAM -> ${activeProfile.tokPerSec} tok/s`, cw - padX, 18);
     ctx.textAlign = 'left';
-
-    if (!prefersReduced) {
-      requestAnimationFrame(drawRouter);
-    }
   };
 
-  drawRouter();
+  const routerLoop = mountCanvasLoop(
+    canvas,
+    ({ isStatic }) => drawRouter(isStatic),
+    { onResize: resizeCanvas }
+  );
+  redrawRouter = () => routerLoop.redraw();
 }

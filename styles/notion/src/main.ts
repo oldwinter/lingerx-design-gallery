@@ -1,5 +1,6 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { mountCanvasLoop } from '@shared/motion';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -103,10 +104,9 @@ function initHeroStickyMesh() {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   };
   resize();
-  window.addEventListener('resize', resize);
 
   let t = 0;
-  const draw = () => {
+  const draw = (isStatic = true) => {
     ctx.clearRect(0, 0, w, h);
 
     // Subtle curved mesh wire arcs on left & right margins (Notion night shift motif)
@@ -150,10 +150,11 @@ function initHeroStickyMesh() {
       });
     }
 
-    t++;
-    if (!prefersReducedMotion) requestAnimationFrame(draw);
+    if (!isStatic) {
+      t++;
+    }
   };
-  draw();
+  mountCanvasLoop(canvas, ({ isStatic }) => draw(isStatic), { onResize: resize });
 }
 
 /* ==========================================================================
@@ -436,7 +437,6 @@ function initPolyStrata() {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   };
   resize();
-  window.addEventListener('resize', resize);
 
   const tokens = Array.from({ length: 16 }, (_, i) => ({
     lane: i % 3,
@@ -445,7 +445,7 @@ function initPolyStrata() {
   }));
 
   let tick = 0;
-  const draw = () => {
+  const draw = (isStatic = true) => {
     ctx.clearRect(0, 0, w, h);
 
     // Warm Notion dot-paper background
@@ -589,10 +589,11 @@ function initPolyStrata() {
       ctx.fillText(`BasinKV ${cur.kvSave}`, gx + 6, gy - 62);
     }
 
-    tick++;
-    if (!prefersReducedMotion) requestAnimationFrame(draw);
+    if (!isStatic) {
+      tick++;
+    }
   };
-  draw();
+  mountCanvasLoop(canvas, ({ isStatic }) => draw(isStatic), { onResize: resize });
 }
 
 /* ==========================================================================

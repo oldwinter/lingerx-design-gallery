@@ -1,5 +1,6 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { mountCanvasLoop } from '@shared/motion';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -123,8 +124,6 @@ function initHeroGlowCanvas(): void {
   pulseGlow = () => {
     ripple = 1;
   };
-
-  window.addEventListener('resize', resize);
   const heroEl = document.getElementById('hero');
   heroEl?.addEventListener('pointermove', (e) => {
     const rect = heroEl.getBoundingClientRect();
@@ -191,17 +190,9 @@ function initHeroGlowCanvas(): void {
       ctx!.arc(px, py, s.r, 0, Math.PI * 2);
       ctx!.fill();
     }
-
-    if (!prefersReducedMotion) {
-      requestAnimationFrame(drawFrame);
-    }
   }
 
-  if (prefersReducedMotion) {
-    drawFrame(0);
-  } else {
-    requestAnimationFrame(drawFrame);
-  }
+  mountCanvasLoop(canvas, ({ elapsedMs }) => drawFrame(elapsedMs), { onResize: resize });
 }
 
 /* =========================================================
@@ -428,7 +419,6 @@ function initPolyStrata(): void {
     canvas!.height = Math.round(h * dpr);
     ctx!.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
-  window.addEventListener('resize', resize);
   resize();
 
   interface TokenPulse {
@@ -550,17 +540,9 @@ function initPolyStrata(): void {
     ctx!.strokeStyle = '#0b57d0';
     ctx!.lineWidth = 2;
     ctx!.stroke();
-
-    if (!prefersReducedMotion) {
-      requestAnimationFrame(render);
-    }
   }
 
-  if (prefersReducedMotion) {
-    render(0);
-  } else {
-    requestAnimationFrame(render);
-  }
+  mountCanvasLoop(canvas, ({ elapsedMs }) => render(elapsedMs), { onResize: resize });
 }
 
 function roundRect(

@@ -1,3 +1,4 @@
+import { mountCanvasLoop } from '@shared/motion';
 import {
   AIRLOCK_PRESETS,
   NETWORK_AUDIT_ROWS,
@@ -40,21 +41,21 @@ export function initAirlockWorkbench(): void {
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // Animate packet sliding along conduit SVG wire when online
-  let packetX = 0;
-  function animateConduitPacket() {
-    if (packetEl && !airgapped && !reducedMotion) {
-      packetX = (packetX + 2.8) % 360;
-      packetEl.setAttribute('cx', packetX.toFixed(1));
-    }
-    if (!reducedMotion) {
-      requestAnimationFrame(animateConduitPacket);
-    }
-  }
-  if (!reducedMotion) {
-    requestAnimationFrame(animateConduitPacket);
-  } else if (packetEl) {
-    packetEl.setAttribute('cx', '180');
-  }
+  let packetX = 180;
+  const conduitTarget = conduitEl || packetEl;
+  const conduitLoop = conduitTarget
+    ? mountCanvasLoop(
+        conduitTarget,
+        ({ isStatic }) => {
+          if (!packetEl) return;
+          if (!isStatic && !airgapped) {
+            packetX = (packetX + 2.8) % 360;
+          }
+          packetEl.setAttribute('cx', packetX.toFixed(1));
+        },
+        { shouldRun: () => !airgapped }
+      )
+    : null;
 
   function renderPresetChips() {
     if (!presetContainer) return;
@@ -289,6 +290,7 @@ export function initAirlockWorkbench(): void {
         ? 'AIR-GAP 0 B 纯本地硬锁：开'
         : 'AIR-GAP 0 B 纯本地硬锁：关';
     }
+    conduitLoop?.sync();
     renderEditors();
   });
 
@@ -297,6 +299,7 @@ export function initAirlockWorkbench(): void {
       airgapped = false;
       airgapBtn?.setAttribute('aria-pressed', 'false');
       if (airgapLabel) airgapLabel.textContent = 'AIR-GAP 0 B 纯本地硬锁：关';
+      conduitLoop?.sync();
     }
     activeTab = 'outbound';
     tabBtns.forEach((b) =>

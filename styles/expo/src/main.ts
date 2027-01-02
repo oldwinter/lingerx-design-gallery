@@ -1,5 +1,6 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { mountCanvasLoop } from '@shared/motion';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -99,15 +100,10 @@ function initHeroSkyCanvas() {
       ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
       ctx.fill();
     }
-
-    if (!REDUCED_MOTION) {
-      requestAnimationFrame(draw);
-    }
   }
 
   resize();
-  draw();
-  window.addEventListener('resize', resize);
+  mountCanvasLoop(canvas, () => draw(), { onResize: resize });
 }
 
 /* -------------------------------------------------------------------------- */
@@ -196,15 +192,10 @@ function initHeroDeviceMockup() {
       const val = (45.2 + Math.sin(tick) * 0.6).toFixed(1);
       tpsEl.textContent = `${val} tok/s`;
     }
-
-    if (!REDUCED_MOTION) {
-      requestAnimationFrame(render);
-    }
   }
 
   resize();
-  render();
-  window.addEventListener('resize', resize);
+  mountCanvasLoop(canvas, () => render(), { onResize: resize });
 }
 
 /* -------------------------------------------------------------------------- */
@@ -516,16 +507,11 @@ function initPolyStrata() {
     ctx.fillText('BASIN', sinkX - 15, sinkY - 4);
     ctx.fillStyle = dflashOn ? '#4ade80' : '#47c2ff';
     ctx.fillText(dflashOn ? '399/s' : 'KV', sinkX - 15, sinkY + 12);
-
-    if (!REDUCED_MOTION) {
-      requestAnimationFrame(drawPoly);
-    }
   }
 
   applyTier('12gb');
   resize();
-  drawPoly();
-  window.addEventListener('resize', resize);
+  mountCanvasLoop(canvas, () => drawPoly(), { onResize: resize });
 }
 
 /* -------------------------------------------------------------------------- */

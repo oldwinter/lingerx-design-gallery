@@ -1,3 +1,4 @@
+import { mountCanvasLoop } from '@shared/motion';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
@@ -48,10 +49,9 @@ if (heroOrbCanvas) {
   };
 
   resizeHeroOrb();
-  window.addEventListener('resize', resizeHeroOrb);
 
   let t = 0;
-  const drawHeroField = () => {
+  const drawHeroField = (isStatic = true) => {
     if (!ctx) return;
     const w = heroOrbCanvas.clientWidth;
     const h = heroOrbCanvas.clientHeight;
@@ -88,12 +88,13 @@ if (heroOrbCanvas) {
       ctx.stroke();
     }
 
-    if (!prefersReducedMotion) {
+    if (!isStatic) {
       t += 0.016;
-      requestAnimationFrame(drawHeroField);
     }
   };
-  drawHeroField();
+  mountCanvasLoop(heroOrbCanvas, ({ isStatic }) => drawHeroField(isStatic), {
+    onResize: resizeHeroOrb,
+  });
 }
 
 /* 3. Hero Audio-Waveform Style Local Agent Deck */
@@ -150,6 +151,9 @@ const heroStatSecondary = document.getElementById('heroStatSecondary');
 const heroWaveToggle = document.getElementById('heroWaveToggle');
 const heroWaveToggleText = document.getElementById('heroWaveToggleText');
 
+let redrawWave: (() => void) | null = null;
+let setWavePaused: ((p: boolean) => void) | null = null;
+
 document.querySelectorAll<HTMLButtonElement>('[data-track]').forEach((btn) => {
   btn.addEventListener('click', () => {
     const idx = Number(btn.dataset.track || 0);
@@ -163,21 +167,25 @@ document.querySelectorAll<HTMLButtonElement>('[data-track]').forEach((btn) => {
     if (heroTrackTitle) heroTrackTitle.textContent = track.title;
     if (heroStatPrimary) heroStatPrimary.textContent = track.primary;
     if (heroStatSecondary) heroStatSecondary.textContent = track.secondary;
+    redrawWave?.();
   });
 });
 
 if (heroWaveToggle && heroWaveToggleText) {
+  heroWaveToggle.setAttribute('aria-pressed', String(wavePlaying));
+  heroWaveToggleText.textContent = wavePlaying ? '实时谐振中' : '已暂停波形';
   heroWaveToggle.addEventListener('click', () => {
     wavePlaying = !wavePlaying;
     heroWaveToggle.setAttribute('aria-pressed', String(wavePlaying));
     heroWaveToggleText.textContent = wavePlaying ? '实时谐振中' : '已暂停波形';
+    setWavePaused?.(!wavePlaying);
   });
 }
 
 if (heroWaveCanvas) {
   const wCtx = heroWaveCanvas.getContext('2d');
   let phase = 0;
-  const renderWave = () => {
+  const renderWave = (isStatic = true) => {
     if (!wCtx) return;
     const w = heroWaveCanvas.width;
     const h = heroWaveCanvas.height;
@@ -206,14 +214,17 @@ if (heroWaveCanvas) {
       wCtx.fill();
     }
 
-    if (wavePlaying) {
+    if (!isStatic && wavePlaying) {
       phase += 0.04;
     }
-    if (!prefersReducedMotion) {
-      requestAnimationFrame(renderWave);
-    }
   };
-  renderWave();
+  const waveLoop = mountCanvasLoop(
+    heroWaveCanvas,
+    ({ isStatic }) => renderWave(isStatic),
+    { paused: !wavePlaying }
+  );
+  redrawWave = () => waveLoop.redraw();
+  setWavePaused = (p: boolean) => waveLoop.setPaused(p);
 }
 
 /* 4. Module 1: PolyStrata MoE + BasinKV Interactive Studio */
@@ -401,7 +412,7 @@ if (polyCanvas) {
   const pCtx = polyCanvas.getContext('2d');
   let pTime = 0;
 
-  const drawPolyCanvas = () => {
+  const drawPolyCanvas = (isStatic = true) => {
     if (!pCtx) return;
     const w = polyCanvas.width;
     const h = polyCanvas.height;
@@ -474,12 +485,11 @@ if (polyCanvas) {
       262
     );
 
-    if (!prefersReducedMotion) {
+    if (!isStatic) {
       pTime += 0.025;
-      requestAnimationFrame(drawPolyCanvas);
     }
   };
-  drawPolyCanvas();
+  mountCanvasLoop(polyCanvas, ({ isStatic }) => drawPolyCanvas(isStatic));
 }
 
 /* 5. Interactive 24 GB 4-Tier Process Attribution Relief */

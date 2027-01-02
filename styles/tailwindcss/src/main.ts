@@ -1,5 +1,6 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { mountCanvasLoop } from '@shared/motion';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -96,7 +97,6 @@ function initHeroIsoCanvas() {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   };
   resize();
-  window.addEventListener('resize', resize);
 
   const plates = [
     { label: 'VRAM · HOT', yBase: 54, color: '#00a6f4', fill: 'rgba(0, 166, 244, 0.08)' },
@@ -114,7 +114,7 @@ function initHeroIsoCanvas() {
   };
 
   let tick = 0;
-  const renderFrame = () => {
+  const renderFrame = (isStatic = true) => {
     ctx.clearRect(0, 0, width, height);
     const cx = width * 0.58;
     const rx = Math.min(width * 0.27, 92);
@@ -182,12 +182,11 @@ function initHeroIsoCanvas() {
       tpsEl.textContent = `${val} tok/s`;
     }
 
-    tick += 1;
-    if (!REDUCED_MOTION) {
-      requestAnimationFrame(renderFrame);
+    if (!isStatic) {
+      tick += 1;
     }
   };
-  renderFrame();
+  mountCanvasLoop(canvas, ({ isStatic }) => renderFrame(isStatic), { onResize: resize });
 }
 
 /* =========================================================
@@ -361,7 +360,6 @@ function initPolyStrata() {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   };
   resize();
-  window.addEventListener('resize', resize);
 
   const particles = Array.from({ length: 24 }, (_, idx) => ({
     t: idx / 24,
@@ -370,7 +368,7 @@ function initPolyStrata() {
   }));
 
   let frame = 0;
-  const draw = () => {
+  const draw = (isStatic = true) => {
     ctx.clearRect(0, 0, w, h);
     const pad = 16;
     const splitY = h * 0.56;
@@ -490,12 +488,11 @@ function initPolyStrata() {
     ctx.fillStyle = '#00598a';
     ctx.fillText('BasinKV Sparse', chartRight - 96, chartBottom - 10);
 
-    frame += 1;
-    if (!REDUCED_MOTION) {
-      requestAnimationFrame(draw);
+    if (!isStatic) {
+      frame += 1;
     }
   };
-  draw();
+  mountCanvasLoop(canvas, ({ isStatic }) => draw(isStatic), { onResize: resize });
 }
 
 /* =========================================================

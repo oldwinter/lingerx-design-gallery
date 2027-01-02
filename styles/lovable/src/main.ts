@@ -1,5 +1,6 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { mountCanvasLoop } from '@shared/motion';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -17,7 +18,6 @@ function initAuraCanvas(): void {
     canvas.height = canvas.clientHeight || 680;
   };
   resize();
-  window.addEventListener('resize', resize);
 
   const orbs = [
     { x: 0.24, y: 0.32, r: 0.44, color: 'rgba(244, 178, 138, 0.28)', vx: 0.0005, vy: 0.0004, p: 0 },
@@ -27,7 +27,7 @@ function initAuraCanvas(): void {
 
   let t = 0;
 
-  const draw = () => {
+  const draw = (isStatic = true) => {
     const w = canvas.width;
     const h = canvas.height;
     ctx.clearRect(0, 0, w, h);
@@ -43,13 +43,12 @@ function initAuraCanvas(): void {
       ctx.fillRect(0, 0, w, h);
     });
 
-    if (!reducedMotion) {
+    if (!isStatic) {
       t += 0.014;
-      requestAnimationFrame(draw);
     }
   };
 
-  draw();
+  mountCanvasLoop(canvas, ({ isStatic }) => draw(isStatic), { onResize: resize });
 }
 
 /* ==================== 2. SIGNATURE AI COMPOSER INTERACTION ==================== */
@@ -230,7 +229,7 @@ function initPolyStrata(): void {
     canvas.height = h * dpr;
     ctx.scale(dpr, dpr);
 
-    const draw = () => {
+    const draw = (isStatic = true) => {
       ctx.clearRect(0, 0, w, h);
 
       // Subtle warm notebook dot-grid
@@ -359,13 +358,12 @@ function initPolyStrata(): void {
       ctx.fillText('0K', ox, oy + 18);
       ctx.fillText(active.ctx.includes('256K') ? '256K' : '128K', ox + aw - 28, oy + 18);
 
-      if (!reducedMotion) {
+      if (!isStatic) {
         tick += 0.011;
-        requestAnimationFrame(draw);
       }
     };
 
-    draw();
+    mountCanvasLoop(canvas, ({ isStatic }) => draw(isStatic));
   }
 }
 

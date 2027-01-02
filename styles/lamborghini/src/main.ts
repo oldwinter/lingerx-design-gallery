@@ -1,9 +1,8 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { mountCanvasLoop, prefersReducedMotion } from '@shared/motion';
 
 gsap.registerPlugin(ScrollTrigger);
-
-const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* =========================================================
    1. NAVIGATION DRAWER
@@ -41,18 +40,10 @@ function initHeroCanvas(): void {
   const pauseIcon = document.getElementById('lambo-pause-icon');
   const progressBar = document.getElementById('lambo-hero-progress');
 
-  let paused = prefersReducedMotion;
+  let paused = prefersReducedMotion();
   let w = 0;
   let h = 0;
   let t = 0;
-  let raf = 0;
-
-  pauseBtn?.addEventListener('click', () => {
-    paused = !paused;
-    pauseBtn.setAttribute('aria-pressed', String(paused));
-    if (pauseIcon) pauseIcon.textContent = paused ? '▶' : '❚❚';
-    if (!paused) loop();
-  });
 
   const resize = () => {
     const rect = canvas.getBoundingClientRect();
@@ -62,7 +53,6 @@ function initHeroCanvas(): void {
     canvas.width = Math.round(w * dpr);
     canvas.height = Math.round(h * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    draw(t);
   };
 
   const drawHex = (cx: number, cy: number, r: number) => {
@@ -155,17 +145,23 @@ function initHeroCanvas(): void {
     }
   };
 
-  const loop = () => {
-    if (paused) return;
-    t += 0.016;
-    draw(t);
-    raf = requestAnimationFrame(loop);
-  };
+  const heroLoop = mountCanvasLoop(
+    canvas,
+    ({ isStatic }) => {
+      if (!isStatic) {
+        t += 0.016;
+      }
+      draw(t);
+    },
+    { onResize: resize, paused }
+  );
 
-  window.addEventListener('resize', resize);
-  resize();
-  if (!paused) loop();
-  window.addEventListener('beforeunload', () => cancelAnimationFrame(raf));
+  pauseBtn?.addEventListener('click', () => {
+    paused = !paused;
+    pauseBtn.setAttribute('aria-pressed', String(paused));
+    if (pauseIcon) pauseIcon.textContent = paused ? '▶' : '❚❚';
+    heroLoop.setPaused(paused);
+  });
 }
 
 /* =========================================================
@@ -257,6 +253,7 @@ function initPowertrain(): void {
   const coldEl = document.getElementById('l-cold-val');
 
   let cur = DRIVE_MODES['12gb'];
+  let polyLoop: ReturnType<typeof mountCanvasLoop> | null = null;
   const anim = { tps: cur.tps };
 
   const apply = (id: string) => {
@@ -274,7 +271,7 @@ function initPowertrain(): void {
     if (coldEl) coldEl.textContent = cur.cold;
 
     const target = boost?.checked ? cur.tpsBoost : cur.tps;
-    if (prefersReducedMotion) {
+    if (prefersReducedMotion()) {
       anim.tps = target;
       if (tpsEl) tpsEl.textContent = target >= 100 ? String(Math.round(target)) : target.toFixed(1);
     } else {
@@ -289,6 +286,7 @@ function initPowertrain(): void {
         },
       });
     }
+    polyLoop?.redraw();
   };
 
   tabs.forEach((t) => t.addEventListener('click', () => apply(t.dataset.drive || '12gb')));
@@ -314,9 +312,11 @@ function initPowertrain(): void {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   };
 
-  const render = () => {
-    ctx.fillStyle = '#000000';
-    ctx.fillRect(0, 0, w, h);
+  polyLoop = mountCanvasLoop(
+    canvas,
+    ({ isStatic }) => {
+      ctx.fillStyle = '#000000';
+      ctx.fillRect(0, 0, w, h);
 
     // Angular telemetry grid
     ctx.strokeStyle = 'rgba(255, 255, 255, 0.06)';
@@ -399,15 +399,12 @@ function initPowertrain(): void {
     ctx.stroke();
     ctx.lineWidth = 1;
 
-    if (!prefersReducedMotion) {
+    if (!isStatic) {
       frame += 1;
-      requestAnimationFrame(render);
     }
-  };
-
-  window.addEventListener('resize', resize);
-  resize();
-  render();
+    },
+    { onResize: resize }
+  );
 }
 
 /* =========================================================
@@ -486,7 +483,7 @@ function initAirlock(): void {
       if (auditVal) auditVal.textContent = `五类透明审计 · ${s.bytes} REDACTED`;
     }
 
-    if (anim && !prefersReducedMotion) {
+    if (anim && !prefersReducedMotion()) {
       gsap.fromTo('.chamber-card', { y: 6 }, { y: 0, duration: 0.3, stagger: 0.07 });
     }
   };
@@ -675,7 +672,7 @@ function initPitLane(): void {
     timers = [];
     const lines = L_PLATS[curPlat].dry;
     if (!dryOut) return;
-    if (prefersReducedMotion) {
+    if (prefersReducedMotion()) {
       dryOut.textContent = lines.join('\n');
       return;
     }
@@ -740,7 +737,7 @@ function initPitLane(): void {
 }
 
 function initScrollMotion(): void {
-  if (prefersReducedMotion) return;
+  if (prefersReducedMotion()) return;
 
   gsap.from('.mode-tab', {
     y: 16,

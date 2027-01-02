@@ -1,4 +1,5 @@
 import './styles.css';
+import { mountCanvasLoop } from '@shared/motion';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
@@ -30,13 +31,6 @@ function initClayHeroCanvas(): void {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   };
   resize();
-  window.addEventListener('resize', resize);
-
-  canvas.addEventListener('pointermove', (e) => {
-    const rect = canvas.getBoundingClientRect();
-    mx = (e.clientX - rect.left) / Math.max(1, rect.width);
-    my = (e.clientY - rect.top) / Math.max(1, rect.height);
-  });
 
   const drawClaySphere = (
     cx: number,
@@ -172,15 +166,25 @@ function initClayHeroCanvas(): void {
     drawClaySphere(orbX, orbY, 13, '#ffe399', '#e8b94a', '#ba8a1e', false);
   };
 
-  render();
-  if (prefersReducedMotion) return;
+  const heroLoop = mountCanvasLoop(
+    canvas,
+    ({ isStatic }) => {
+      if (!isStatic) t += 0.018;
+      render();
+    },
+    { onResize: resize }
+  );
 
-  const loop = () => {
-    t += 0.018;
-    render();
-    requestAnimationFrame(loop);
-  };
-  requestAnimationFrame(loop);
+  canvas.addEventListener(
+    'pointermove',
+    (e) => {
+      if (!heroLoop.isRunning()) return;
+      const rect = canvas.getBoundingClientRect();
+      mx = (e.clientX - rect.left) / Math.max(1, rect.width);
+      my = (e.clientY - rect.top) / Math.max(1, rect.height);
+    },
+    { passive: true }
+  );
 }
 
 /* --------------------------------------------------------------------------
@@ -344,7 +348,6 @@ function initClayPolyStrata(): void {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   };
   resize();
-  window.addEventListener('resize', resize);
 
   const drawRoundRect = (x: number, y: number, rw: number, rh: number, r: number) => {
     const rad = Math.min(r, rw / 2, rh / 2);
@@ -420,15 +423,14 @@ function initClayPolyStrata(): void {
   };
 
   updateReadout();
-  render();
-  if (prefersReducedMotion) return;
-
-  const loop = () => {
-    phase += 0.015;
-    render();
-    requestAnimationFrame(loop);
-  };
-  requestAnimationFrame(loop);
+  mountCanvasLoop(
+    canvas,
+    ({ isStatic }) => {
+      if (!isStatic) phase += 0.015;
+      render();
+    },
+    { onResize: resize }
+  );
 }
 
 /* --------------------------------------------------------------------------

@@ -1,5 +1,6 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { mountCanvasLoop } from '@shared/motion';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -51,7 +52,6 @@ function initGhostHeroCanvas(): void {
     ctx!.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
   resize();
-  window.addEventListener('resize', resize);
 
   document.querySelectorAll<HTMLButtonElement>('[data-ghost-view]').forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -254,13 +254,9 @@ function initGhostHeroCanvas(): void {
         }
       });
     }
-
-    if (!prefersReducedMotion) {
-      requestAnimationFrame(frame);
-    }
   }
 
-  requestAnimationFrame(frame);
+  mountCanvasLoop(canvas, ({ elapsedMs }) => frame(elapsedMs), { onResize: resize });
 }
 
 /* ==========================================================================
@@ -357,7 +353,6 @@ function initGhostPoly(): void {
     ctx!.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
   resize();
-  window.addEventListener('resize', resize);
 
   const animVal = { n: 45.5 };
 
@@ -468,13 +463,9 @@ function initGhostPoly(): void {
     ctx!.strokeStyle = '#d1ff19';
     ctx!.lineWidth = 2;
     ctx!.stroke();
-
-    if (!prefersReducedMotion) {
-      requestAnimationFrame(draw);
-    }
   }
 
-  requestAnimationFrame(draw);
+  mountCanvasLoop(canvas, ({ elapsedMs }) => draw(elapsedMs), { onResize: resize });
 }
 
 /* ==========================================================================

@@ -1,4 +1,5 @@
 import './styles.css';
+import { mountCanvasLoop, prefersReducedMotion as isReducedMotion } from '@shared/motion';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
@@ -18,7 +19,7 @@ function initBmwHeroCanvas(): void {
   let w = 0;
   let h = 0;
   let t = 0;
-  let paused = false;
+  let paused = isReducedMotion();
 
   const resize = () => {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -29,15 +30,14 @@ function initBmwHeroCanvas(): void {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   };
   resize();
-  window.addEventListener('resize', resize);
 
   const toggleBtn = document.getElementById('bmwHeroToggleBtn');
   const toggleIcon = document.getElementById('bmwHeroToggleIcon');
-  toggleBtn?.addEventListener('click', () => {
-    paused = !paused;
-    toggleBtn.setAttribute('aria-pressed', String(paused));
+  const syncToggleBtn = () => {
+    toggleBtn?.setAttribute('aria-pressed', String(paused));
     if (toggleIcon) toggleIcon.textContent = paused ? '▶' : '❚❚';
-  });
+  };
+  syncToggleBtn();
 
   const draw = () => {
     ctx.fillStyle = '#000000';
@@ -142,17 +142,20 @@ function initBmwHeroCanvas(): void {
     ctx.textAlign = 'left';
   };
 
-  draw();
-  if (prefersReducedMotion) return;
-
-  const loop = () => {
-    if (!paused) {
-      t += 0.016;
+  const heroLoop = mountCanvasLoop(
+    canvas,
+    ({ isStatic }) => {
+      if (!isStatic) t += 0.016;
       draw();
-    }
-    requestAnimationFrame(loop);
-  };
-  requestAnimationFrame(loop);
+    },
+    { onResize: resize, paused }
+  );
+
+  toggleBtn?.addEventListener('click', () => {
+    paused = !paused;
+    syncToggleBtn();
+    heroLoop.setPaused(paused);
+  });
 }
 
 /* --------------------------------------------------------------------------
@@ -323,7 +326,6 @@ function initBmwPolyStrata(): void {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   };
   resize();
-  window.addEventListener('resize', resize);
 
   const draw = () => {
     const w = canvas.clientWidth || 640;
@@ -403,15 +405,14 @@ function initBmwPolyStrata(): void {
   };
 
   sync();
-  draw();
-  if (prefersReducedMotion) return;
-
-  const tick = () => {
-    phase += 0.016;
-    draw();
-    requestAnimationFrame(tick);
-  };
-  requestAnimationFrame(tick);
+  mountCanvasLoop(
+    canvas,
+    ({ isStatic }) => {
+      if (!isStatic) phase += 0.016;
+      draw();
+    },
+    { onResize: resize }
+  );
 }
 
 /* --------------------------------------------------------------------------

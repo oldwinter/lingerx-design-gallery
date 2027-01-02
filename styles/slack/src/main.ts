@@ -1,5 +1,6 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { mountCanvasLoop } from '@shared/motion';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -53,7 +54,6 @@ function initHeroMeshCanvas(): void {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
   resize();
-  window.addEventListener('resize', resize);
 
   let t = 0;
   function draw(): void {
@@ -74,10 +74,8 @@ function initHeroMeshCanvas(): void {
       ctx.arc(cx, cy, o.r, 0, Math.PI * 2);
       ctx.fill();
     }
-
-    if (!prefersReducedMotion) requestAnimationFrame(draw);
   }
-  draw();
+  mountCanvasLoop(canvas, () => draw(), { onResize: resize });
 }
 
 /* --------------------------------------------------------------------------
@@ -448,10 +446,8 @@ function initPolyStudio(): void {
     ctx.fillText('BASINKV 稀疏驻留（不 OOM）', cw - 178, botY - 8);
     ctx.fillStyle = '#cc4117';
     ctx.fillText('传统全量 KV', cw - 92, topY + 18);
-
-    if (!prefersReducedMotion) requestAnimationFrame(draw);
   }
-  draw();
+  mountCanvasLoop(canvas, () => draw());
 }
 
 /* --------------------------------------------------------------------------

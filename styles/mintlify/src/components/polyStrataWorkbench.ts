@@ -1,3 +1,4 @@
+import { mountCanvasLoop } from '@shared/motion';
 import { POLYSTRATA_PRESETS, type PolyStrataPreset } from '../data/lingerxData';
 
 interface ExpertParticle {
@@ -264,12 +265,11 @@ export function initPolyStrataWorkbench(container: HTMLElement): () => void {
 
   const canvas = root.querySelector<HTMLCanvasElement>('[data-ps-canvas]');
   const ctx = canvas?.getContext('2d') ?? null;
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   let currentPreset: PolyStrataPreset = POLYSTRATA_PRESETS[0];
-  let rafId = 0;
   let width = 640;
   let height = 250;
+  let redrawPoly: (() => void) | null = null;
 
   const particles: ExpertParticle[] = Array.from({ length: 42 }, (_, i) => ({
     lane: (i % 3) as 0 | 1 | 2,
@@ -314,6 +314,7 @@ export function initPolyStrataWorkbench(container: HTMLElement): () => void {
     if (curveHost) {
       curveHost.innerHTML = buildCurveSvg(preset);
     }
+    redrawPoly?.();
   };
 
   const resize = () => {
@@ -327,7 +328,7 @@ export function initPolyStrataWorkbench(container: HTMLElement): () => void {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   };
 
-  const drawCanvas = (time: number) => {
+  const drawCanvas = (time: number, isStatic: boolean) => {
     if (!ctx) return;
     ctx.clearRect(0, 0, width, height);
 
@@ -418,7 +419,7 @@ export function initPolyStrataWorkbench(container: HTMLElement): () => void {
     for (const p of particles) {
       const lane = lanes[p.lane];
       if (lane.share <= 0) continue;
-      if (!reducedMotion) {
+      if (!isStatic) {
         p.progress = (p.progress + p.speed * currentPreset.particleSpeed) % 1;
       }
       const t = p.progress;
@@ -474,10 +475,6 @@ export function initPolyStrataWorkbench(container: HTMLElement): () => void {
     ctx.fillStyle = '#00d4a4';
     ctx.font = '500 11px "Geist Mono", monospace';
     ctx.fillText(`${currentPreset.contextWindow} · $0 Cloud`, rightX + 12, outCenterY + 26);
-
-    if (!reducedMotion) {
-      rafId = requestAnimationFrame(drawCanvas);
-    }
   };
 
   // Wire preset buttons
@@ -508,13 +505,17 @@ export function initPolyStrataWorkbench(container: HTMLElement): () => void {
   }
 
   syncDom(POLYSTRATA_PRESETS[0]);
-  resize();
-  window.addEventListener('resize', resize);
-  rafId = requestAnimationFrame(drawCanvas);
+  const polyLoop = canvas
+    ? mountCanvasLoop(
+        canvas,
+        ({ elapsedMs, isStatic }) => drawCanvas(elapsedMs, isStatic),
+        { onResize: resize }
+      )
+    : null;
+  redrawPoly = polyLoop ? () => polyLoop.redraw() : null;
 
   return () => {
-    cancelAnimationFrame(rafId);
-    window.removeEventListener('resize', resize);
+    polyLoop?.destroy();
     offs.forEach((off) => off());
   };
 }

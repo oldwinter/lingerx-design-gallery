@@ -1,5 +1,6 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { mountCanvasLoop } from '@shared/motion';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -106,7 +107,7 @@ function initHeroAsciiCanvas(): void {
     }
   };
 
-  const render = () => {
+  const render = (isStatic = true) => {
     const spec = ARCH_SPECS[currentArch];
     ctx.clearRect(0, 0, logicalW, logicalH);
     ctx.fillStyle = '#fafafa';
@@ -241,13 +242,12 @@ function initHeroAsciiCanvas(): void {
     ctx.fillStyle = '#f35815';
     ctx.fillRect(busCursorX, 314, 16, 3);
 
-    if (!prefersReducedMotion) {
+    if (!isStatic) {
       tick += 1;
-      requestAnimationFrame(render);
     }
   };
 
-  render();
+  mountCanvasLoop(canvas, ({ isStatic }) => render(isStatic));
 
   // Wire Product Tabs
   const tabs = document.querySelectorAll<HTMLButtonElement>('#arch-deck .product-tab');
@@ -454,7 +454,7 @@ function initPolyStrata(): void {
       canvas.height = H * dpr;
       ctx.scale(dpr, dpr);
 
-      const drawPoly = () => {
+      const drawPoly = (isStatic = true) => {
         const tier = POLY_TIERS[activeTier];
         ctx.clearRect(0, 0, W, H);
         ctx.fillStyle = '#fafafa';
@@ -576,13 +576,12 @@ function initPolyStrata(): void {
         ctx.fillText('■ 热:GPU  ■ 温:RAM  ■ 冷:NVMe', 12, 214);
         ctx.fillText(`DFlash2: ${dflashOn ? 'ON (投机加速中)' : 'OFF'} · 0 阻塞调度`, gx, 214);
 
-        if (!prefersReducedMotion) {
+        if (!isStatic) {
           frame += 1;
-          requestAnimationFrame(drawPoly);
         }
       };
 
-      drawPoly();
+      mountCanvasLoop(canvas, ({ isStatic }) => drawPoly(isStatic));
     }
   }
 }

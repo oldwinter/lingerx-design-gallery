@@ -1,3 +1,4 @@
+import { mountCanvasLoop } from '@shared/motion';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
@@ -40,13 +41,6 @@ function initAsciiHero(): void {
   };
 
   resize();
-  window.addEventListener('resize', resize);
-
-  canvas.parentElement?.addEventListener('pointermove', (e) => {
-    const rect = canvas.getBoundingClientRect();
-    mouseX = (e.clientX - rect.left) / Math.max(1, rect.width);
-    mouseY = (e.clientY - rect.top) / Math.max(1, rect.height);
-  });
 
   const renderFrame = (timeMs: number) => {
     const t = timeMs * 0.001;
@@ -117,16 +111,22 @@ function initAsciiHero(): void {
     }
   };
 
-  renderFrame(0);
-  if (!prefersReducedMotion) {
-    let rafId = 0;
-    const loop = (ts: number) => {
-      renderFrame(ts);
-      rafId = requestAnimationFrame(loop);
-    };
-    rafId = requestAnimationFrame(loop);
-    window.addEventListener('beforeunload', () => cancelAnimationFrame(rafId));
-  }
+  const heroLoop = mountCanvasLoop(
+    canvas,
+    ({ elapsedMs }) => renderFrame(elapsedMs),
+    { onResize: resize }
+  );
+
+  canvas.parentElement?.addEventListener(
+    'pointermove',
+    (e) => {
+      if (!heroLoop.isRunning()) return;
+      const rect = canvas.getBoundingClientRect();
+      mouseX = (e.clientX - rect.left) / Math.max(1, rect.width);
+      mouseY = (e.clientY - rect.top) / Math.max(1, rect.height);
+    },
+    { passive: true }
+  );
 }
 
 /* ============================================================================
@@ -505,7 +505,7 @@ function initPolyStrata(): void {
       speed: 0.18 + (i % 5) * 0.04,
     }));
 
-    const drawPoly = (ts: number) => {
+    const drawPoly = (ts: number, isStatic: boolean) => {
       const time = ts * 0.001;
       const cw = canvas.width;
       const ch = canvas.height;
@@ -564,7 +564,7 @@ function initPolyStrata(): void {
       // Flowing token routing pulses
       const speedMult = Math.max(0.6, activeTier.speed / 95);
       particles.forEach((p) => {
-        if (!prefersReducedMotion) {
+        if (!isStatic) {
           p.t = (p.t + 0.004 * speedMult * p.speed * 3) % 1;
         }
         const lane = lanes[p.lane];
@@ -598,16 +598,7 @@ function initPolyStrata(): void {
       ctx.stroke();
     };
 
-    drawPoly(0);
-    if (!prefersReducedMotion) {
-      let raf = 0;
-      const tick = (ts: number) => {
-        drawPoly(ts);
-        raf = requestAnimationFrame(tick);
-      };
-      raf = requestAnimationFrame(tick);
-      window.addEventListener('beforeunload', () => cancelAnimationFrame(raf));
-    }
+    mountCanvasLoop(canvas, ({ elapsedMs, isStatic }) => drawPoly(elapsedMs, isStatic));
   }
 }
 

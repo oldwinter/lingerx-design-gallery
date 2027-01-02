@@ -1,5 +1,6 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { mountCanvasLoop } from '@shared/motion';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -47,11 +48,10 @@ function initSiliconHeroCanvas() {
     ctx!.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
   resize();
-  window.addEventListener('resize', resize);
 
   let t = 0;
 
-  function render() {
+  function render(isStatic = true) {
     ctx!.clearRect(0, 0, w, h);
 
     // CAD technical grid
@@ -142,13 +142,12 @@ function initSiliconHeroCanvas() {
     ctx!.fillStyle = 'rgba(255,255,255,0.72)';
     ctx!.fillText('VRAM HOT  ·  RAM WARM  ·  NVMe COLD', dx, dy + dieH + 20);
 
-    if (!prefersReducedMotion) {
+    if (!isStatic) {
       t += 0.02;
-      requestAnimationFrame(render);
     }
   }
 
-  render();
+  mountCanvasLoop(canvas, ({ isStatic }) => render(isStatic), { onResize: resize });
 }
 
 /* ============================================================
@@ -296,10 +295,9 @@ function initPolyModule() {
     ctx!.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
   resize();
-  window.addEventListener('resize', resize);
 
   let tick = 0;
-  function draw() {
+  function draw(isStatic = true) {
     ctx!.clearRect(0, 0, w, h);
 
     // Technical grid
@@ -363,14 +361,13 @@ function initPolyModule() {
     ctx!.lineWidth = 2;
     ctx!.stroke();
 
-    if (!prefersReducedMotion) {
+    if (!isStatic) {
       tick += 0.02;
-      requestAnimationFrame(draw);
     }
   }
 
   setProfile('12gb');
-  draw();
+  mountCanvasLoop(canvas, ({ isStatic }) => draw(isStatic), { onResize: resize });
 }
 
 /* ============================================================

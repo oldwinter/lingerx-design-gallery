@@ -1,4 +1,5 @@
 import './styles.css';
+import { mountCanvasLoop } from '@shared/motion';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
@@ -41,8 +42,6 @@ function initHeroGridCanvas(): void {
   let w = 0;
   let h = 0;
   let paused = prefersReduced;
-  let elapsed = 0;
-  let lastTs = performance.now();
 
   const resize = () => {
     const r = canvas.getBoundingClientRect();
@@ -53,7 +52,6 @@ function initHeroGridCanvas(): void {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   };
   resize();
-  window.addEventListener('resize', resize);
 
   const draw = (t: number) => {
     ctx.clearRect(0, 0, w, h);
@@ -131,38 +129,23 @@ function initHeroGridCanvas(): void {
     });
   };
 
-  draw(0);
-
-  let rafId = 0;
-  const loop = (now: number) => {
-    if (paused) {
-      rafId = 0;
-      return;
-    }
-    elapsed += (now - lastTs) * 0.001;
-    draw(elapsed);
-    lastTs = now;
-    rafId = requestAnimationFrame(loop);
-  };
-
-  pauseBtn?.addEventListener('click', () => {
-    paused = !paused;
-    pauseBtn.setAttribute('aria-pressed', paused ? 'true' : 'false');
-    if (pauseGlyph) pauseGlyph.textContent = paused ? '▶' : '❚❚';
-    if (!paused && !rafId) {
-      lastTs = performance.now();
-      rafId = requestAnimationFrame(loop);
-    }
-  });
-
   if (prefersReduced && pauseGlyph) {
     pauseGlyph.textContent = '▶';
     pauseBtn?.setAttribute('aria-pressed', 'true');
   }
 
-  if (!paused) {
-    rafId = requestAnimationFrame(loop);
-  }
+  const heroLoop = mountCanvasLoop(
+    canvas,
+    ({ elapsedMs }) => draw(elapsedMs * 0.001),
+    { onResize: resize, paused }
+  );
+
+  pauseBtn?.addEventListener('click', () => {
+    paused = !paused;
+    pauseBtn.setAttribute('aria-pressed', paused ? 'true' : 'false');
+    if (pauseGlyph) pauseGlyph.textContent = paused ? '▶' : '❚❚';
+    heroLoop.setPaused(paused);
+  });
 }
 
 /* ==========================================================================
@@ -284,15 +267,26 @@ function initPolyStrata(): void {
       }
     }
 
-    gsap.to(anim, {
-      hot: t.hot,
-      warm: t.warm,
-      cold: t.cold,
-      pace: boost ? 2.5 : current === 'rtx24' ? 1.6 : 1,
-      duration: prefersReduced ? 0 : 0.55,
-      ease: 'power2.out',
-    });
+    const nextPace = boost ? 2.5 : current === 'rtx24' ? 1.6 : 1;
+    if (prefersReduced) {
+      anim.hot = t.hot;
+      anim.warm = t.warm;
+      anim.cold = t.cold;
+      anim.pace = nextPace;
+      redrawPoly?.();
+    } else {
+      gsap.to(anim, {
+        hot: t.hot,
+        warm: t.warm,
+        cold: t.cold,
+        pace: nextPace,
+        duration: 0.55,
+        ease: 'power2.out',
+      });
+    }
   };
+
+  let redrawPoly: (() => void) | null = null;
 
   tabs.forEach((tab) => {
     tab.addEventListener('click', () => {
@@ -342,7 +336,6 @@ function initPolyStrata(): void {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   };
   resize();
-  window.addEventListener('resize', resize);
 
   const draw = (ms: number) => {
     const t = ms * 0.001;
@@ -455,14 +448,10 @@ function initPolyStrata(): void {
     ctx.stroke();
   };
 
-  draw(0);
-  if (!prefersReduced) {
-    const tick = (ms: number) => {
-      draw(ms);
-      requestAnimationFrame(tick);
-    };
-    requestAnimationFrame(tick);
-  }
+  const polyLoop = mountCanvasLoop(canvas, ({ elapsedMs }) => draw(elapsedMs), {
+    onResize: resize,
+  });
+  redrawPoly = () => polyLoop.redraw();
 }
 
 /* ==========================================================================

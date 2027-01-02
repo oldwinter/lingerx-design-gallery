@@ -1,5 +1,6 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { mountCanvasLoop } from '@shared/motion';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -51,7 +52,6 @@ function initHeroPhotoCanvas() {
     canvas.height = Math.round(h * dpr);
   };
   resize();
-  window.addEventListener('resize', resize);
 
   // Architectural glass-tower facade & rocky geological contour layers
   const towers = Array.from({ length: 18 }, (_, i) => ({
@@ -62,7 +62,7 @@ function initHeroPhotoCanvas() {
   }));
 
   let t = 0;
-  const draw = () => {
+  const draw = (isStatic = true) => {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
     // Deep charcoal photographic sky gradient
@@ -134,12 +134,11 @@ function initHeroPhotoCanvas() {
       ctx.fillRect(c.x, c.y + dy, c.s, c.s);
     });
 
-    if (!reducedMotion) {
+    if (!isStatic) {
       t += 0.012;
-      requestAnimationFrame(draw);
     }
   };
-  draw();
+  mountCanvasLoop(canvas, ({ isStatic }) => draw(isStatic), { onResize: resize });
 }
 
 /* -------------------------------------------------------------------------- */
@@ -311,7 +310,7 @@ function initPolyStrata() {
   if (!ctx) return;
 
   let frame = 0;
-  const render = () => {
+  const render = (isStatic = true) => {
     const rect = canvas.getBoundingClientRect();
     const w = Math.max(300, rect.width || 720);
     const h = 290;
@@ -424,12 +423,11 @@ function initPolyStrata() {
       tokEl.textContent = dispTok.toFixed(1);
     }
 
-    if (!reducedMotion) {
+    if (!isStatic) {
       frame += 1;
-      requestAnimationFrame(render);
     }
   };
-  render();
+  mountCanvasLoop(canvas, ({ isStatic }) => render(isStatic));
 }
 
 /* -------------------------------------------------------------------------- */
@@ -548,7 +546,7 @@ function initAirlock() {
   if (!ctx) return;
 
   let t = 0;
-  const draw = () => {
+  const draw = (isStatic = true) => {
     const rect = canvas.getBoundingClientRect();
     const w = Math.max(260, rect.width || 500);
     const h = 68;
@@ -614,12 +612,11 @@ function initAirlock() {
     }
 
     ctx.textAlign = 'left';
-    if (!reducedMotion) {
+    if (!isStatic) {
       t += 1;
-      requestAnimationFrame(draw);
     }
   };
-  draw();
+  mountCanvasLoop(canvas, ({ isStatic }) => draw(isStatic));
 }
 
 /* -------------------------------------------------------------------------- */
